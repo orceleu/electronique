@@ -6,17 +6,12 @@ import { useRouter } from "next/navigation";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
   onAuthStateChanged,
   User,
 } from "firebase/auth";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
-  DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
@@ -25,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { LoaderIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export default function getFullAccess() {
+export default function GetFullAccess() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [repassword, setRePassword] = useState("");
@@ -81,7 +76,6 @@ export default function getFullAccess() {
         password
       );
       console.log(userCresidential.user);
-      const user = userCresidential.user;
 
       navigate.push("/dashboard");
     } catch (error) {

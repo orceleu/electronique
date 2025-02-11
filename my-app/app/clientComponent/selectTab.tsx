@@ -335,16 +335,16 @@ export default function SelectTab() {
                   className="rounded-md"
                   key={index + 2}
                 />
-                <div className="flex  mx-auto my-auto" key={index + 3}>
+                <div className="flex  mx-auto my-auto p-2" key={index + 3}>
                   <div>
                     {" "}
                     <p
-                      className="text-white font-semibold text-xl"
+                      className="text-white font-semibold md:text-xl"
                       key={index + 4}
                     >
                       {data.name}
                     </p>
-                    <p className="text-white " key={index + 5}>
+                    <p className="text-white sm:text-sm" key={index + 5}>
                       {data.description}
                     </p>
                   </div>

@@ -6,9 +6,6 @@ import { useRouter } from "next/navigation";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signOut,
   onAuthStateChanged,
   User,
 } from "firebase/auth";
@@ -73,7 +70,6 @@ export default function Auth() {
         password
       );
       console.log(userCresidential.user);
-      const user = userCresidential.user;
 
       navigate.push("/dashboard");
     } catch (error) {

@@ -41,7 +41,7 @@ export default function ResistivityCalculator() {
       const resistance = resistivity * (convertedLength / s);
       setResult(`${resistance.toFixed(6)} Ω`);
     } catch (e) {
-      setResult("Erreur de calcul");
+      setResult(`error:${e}`);
     }
   };
 

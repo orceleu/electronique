@@ -1,23 +1,20 @@
 "use client";
 import React from "react";
 import { Button } from "@/components/ui/button";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { MoreHorizontal, TextIcon, UserIcon } from "lucide-react";
 
-import { Cloud, CreditCard } from "lucide-react";
+import { CreditCard } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuPortal,
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import logo from "../../public/logo.jpg";
 export default function NavBar() {
   const router = useRouter();
   return (

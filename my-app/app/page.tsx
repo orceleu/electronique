@@ -1,7 +1,5 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { Button } from "@/components/ui/button";
-import SelectTab from "./clientComponent/selectTab";
 import electrorep from "../public/electroniquerep1.png";
 export default function Home() {
   const NavBar = dynamic(() => import("./clientComponent/navBar"), {
@@ -39,7 +37,7 @@ export default function Home() {
           (Get access to a thousant of ressources, schematic, and calculation)
         </p>
 
-        <SelectTab />
+        <Select />
       </main>
       <div className="flex my-auto justify-end end-3 bg-gray-100 w-full h-[100px] fixed bottom-0">
         <GetFullaccess />

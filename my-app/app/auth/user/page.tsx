@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { auth, db } from "../../auth/firebase/config";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -211,13 +211,15 @@ export default function Users() {
                         alt=""
                         className="rounded-md"
                       />
-                      <div className="flex  mx-auto my-auto">
+                      <div className="flex  mx-auto my-auto p-2">
                         <div>
                           {" "}
-                          <p className="text-white font-semibold text-xl">
+                          <p className="text-white font-semibold md:text-xl">
                             {data.name}
                           </p>
-                          <p className="text-white ">{data.description}</p>
+                          <p className="text-white sm:text-sm">
+                            {data.description}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -240,30 +242,41 @@ export default function Users() {
                 </div>
                 <div className="flex justify-center">
                   <div className="grid gap-2">
-<div className="flex items-center gap-5 my-3">
-                  <p className="text-gray-600 font-semibold">Type:</p>
-                  <ToggleGroup type="single">
-                    <ToggleGroupItem value="a" onSelect={(e)=>{console.log(` selection: ${e}`)}}>Main circuit</ToggleGroupItem>
-                    <ToggleGroupItem value="b">application</ToggleGroupItem>
-                    <ToggleGroupItem value="c">focus</ToggleGroupItem>
-                  </ToggleGroup>
-                </div>
-                <div className="flex items-center gap-1 md:gap-3 my-3">
-                  <p className="text-gray-600 font-semibold">Category:</p>
-                  <ToggleGroup type="single" className="grid grid-cols-4 gap-3">
-                    <ToggleGroupItem value="a">Charger</ToggleGroupItem>
-                    <ToggleGroupItem value="b">amplifier</ToggleGroupItem>
-                    <ToggleGroupItem value="c">detector</ToggleGroupItem>
-                    <ToggleGroupItem value="d">alimentation</ToggleGroupItem>
-                    <ToggleGroupItem value="e">oscillator</ToggleGroupItem>
-                    <ToggleGroupItem value="f">Led</ToggleGroupItem>
-                    <ToggleGroupItem value="g">converter</ToggleGroupItem>
-                    <ToggleGroupItem value="h">radio</ToggleGroupItem>
-                  </ToggleGroup>
-                </div>
+                    <div className="flex items-center gap-5 my-3">
+                      <p className="text-gray-600 font-semibold">Type:</p>
+                      <ToggleGroup type="single">
+                        <ToggleGroupItem
+                          value="a"
+                          onSelect={(e) => {
+                            console.log(` selection: ${e}`);
+                          }}
+                        >
+                          Main circuit
+                        </ToggleGroupItem>
+                        <ToggleGroupItem value="b">application</ToggleGroupItem>
+                        <ToggleGroupItem value="c">focus</ToggleGroupItem>
+                      </ToggleGroup>
+                    </div>
+                    <div className="flex items-center gap-1 md:gap-3 my-3">
+                      <p className="text-gray-600 font-semibold">Category:</p>
+                      <ToggleGroup
+                        type="single"
+                        className="grid grid-cols-4 gap-3"
+                      >
+                        <ToggleGroupItem value="a">Charger</ToggleGroupItem>
+                        <ToggleGroupItem value="b">amplifier</ToggleGroupItem>
+                        <ToggleGroupItem value="c">detector</ToggleGroupItem>
+                        <ToggleGroupItem value="d">
+                          alimentation
+                        </ToggleGroupItem>
+                        <ToggleGroupItem value="e">oscillator</ToggleGroupItem>
+                        <ToggleGroupItem value="f">Led</ToggleGroupItem>
+                        <ToggleGroupItem value="g">converter</ToggleGroupItem>
+                        <ToggleGroupItem value="h">radio</ToggleGroupItem>
+                      </ToggleGroup>
+                    </div>
                   </div>
                 </div>
-                
 
                 <div className="grid grid-cols-3 gap-3 w-full">
                   {filteredData.map((data, index) => (

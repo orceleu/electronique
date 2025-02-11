@@ -1,13 +1,9 @@
 "use client";
 import React, { useState } from "react";
 
-interface AppProps {}
-
-const ResistorCode: React.FC<AppProps> = () => {
+const ResistorCode = () => {
   const [resistance, setResistance] = useState("");
   const [bandColors, setBandColors] = useState<string[]>(["", "", "", ""]);
-  const [multiplier, setMultiplier] = useState(1);
-  const [tolerance, setTolerance] = useState("+-20%");
 
   const colorCodes: { [key: string]: number } = {
     black: 0,
@@ -70,7 +66,7 @@ const ResistorCode: React.FC<AppProps> = () => {
       resistanceValue *= 0.01;
     }
 
-    setResistance(`${resistanceValue} Ω ${tolerance}`);
+    setResistance(`${resistanceValue} Ω `);
   };
 
   return (
