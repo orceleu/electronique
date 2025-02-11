@@ -52,6 +52,7 @@ export default function Auth() {
       } catch (error) {
         console.log("your password length must be up 6 ");
         console.error(error);
+        setIsLoginLoading(false);
       }
     } else {
       console.log("password must be identique!");
@@ -63,6 +64,7 @@ export default function Auth() {
   };
   const HandleSubmit = async (e: any) => {
     e.preventDefault();
+    setIsLoginLoading(true);
     try {
       const userCresidential = await signInWithEmailAndPassword(
         auth,
@@ -71,9 +73,10 @@ export default function Auth() {
       );
       console.log(userCresidential.user);
 
-      navigate.push("/dashboard");
+      navigate.push("/auth/user");
     } catch (error) {
       console.log(error);
+      setIsLoginLoading(false);
     }
   };
   return (
@@ -121,7 +124,7 @@ export default function Auth() {
 
                 <Button
                   type="submit"
-                  className="w-full mt-4 bg-blue-600 hover:bg-blue-500"
+                  className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
                 >
                   {isLoginLoading ? (
                     <>
@@ -179,7 +182,7 @@ export default function Auth() {
                 </div>
                 <Button
                   type="submit"
-                  className="w-full mt-4 bg-blue-600 hover:bg-blue-500"
+                  className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
                 >
                   {isLoginLoading ? (
                     <>

@@ -3,6 +3,7 @@ import React from "react";
 import { useState, useEffect } from "react";
 import { auth } from "../auth/firebase/config";
 import { useRouter } from "next/navigation";
+import { useToast } from "@/components/hooks/use-toast";
 import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
@@ -25,7 +26,7 @@ export default function GetFullAccess() {
   const [password, setPassword] = useState("");
   const [repassword, setRePassword] = useState("");
   const [isLoginLoading, setIsLoginLoading] = useState(false);
-  //const { toast } = useToast();
+  const { toast } = useToast();
   const navigate = useRouter();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
@@ -58,17 +59,23 @@ export default function GetFullAccess() {
       } catch (error) {
         console.log("your password length must be up 6 ");
         console.error(error);
+        setIsLoginLoading(false);
+        toast({
+          variant: "destructive",
+          title: `${error}`,
+        });
       }
     } else {
       console.log("password must be identique!");
-      /*toast({
-          variant: "destructive",
-          title: "password must be identique!",
-        });*/
+      toast({
+        variant: "destructive",
+        title: "password must be identique!",
+      });
     }
   };
   const HandleSubmit = async (e: any) => {
     e.preventDefault();
+    setIsLoginLoading(true);
     try {
       const userCresidential = await signInWithEmailAndPassword(
         auth,
@@ -77,9 +84,14 @@ export default function GetFullAccess() {
       );
       console.log(userCresidential.user);
 
-      navigate.push("/dashboard");
+      navigate.push("/auth/user");
     } catch (error) {
       console.log(error);
+      setIsLoginLoading(false);
+      toast({
+        variant: "destructive",
+        title: `${error}`,
+      });
     }
   };
   return (
@@ -130,7 +142,7 @@ export default function GetFullAccess() {
 
                     <Button
                       type="submit"
-                      className="w-full mt-4 bg-blue-600 hover:bg-blue-500"
+                      className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
                     >
                       {isLoginLoading ? (
                         <>
@@ -193,7 +205,7 @@ export default function GetFullAccess() {
                     </div>
                     <Button
                       type="submit"
-                      className="w-full mt-4 bg-blue-600 hover:bg-blue-500"
+                      className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
                     >
                       {isLoginLoading ? (
                         <>
