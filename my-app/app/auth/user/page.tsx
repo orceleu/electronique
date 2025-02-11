@@ -17,6 +17,13 @@ import { useRouter } from "next/navigation";
 import { collection, doc, getDoc, getDocs } from "firebase/firestore";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import SelectTab from "@/app/clientComponent/selectTab";
+import {
+  CircuitBoardIcon,
+  Download,
+  Files,
+  Share,
+  Share2Icon,
+} from "lucide-react";
 
 interface Document {
   name: string;
@@ -24,6 +31,19 @@ interface Document {
   category: string;
   imageUrl: string;
 }
+
+const downloadImage = async (imageUrl: string) => {
+  if (!imageUrl) return;
+  const response = await fetch(imageUrl);
+  const blob = await response.blob();
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "electroLab.jpg"; // Nom du fichier à télécharger
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+};
+export { downloadImage };
 export default function Users() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
@@ -73,6 +93,147 @@ export default function Users() {
       //no need to list pro data
     }
   };
+
+  const component = [
+    {
+      name: "resistance",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "transistor",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "capacitor",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "diode",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "inductor",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "led",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "optocoupler",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "photoTransistor",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "regulator",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "effect hall sensor",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "diac",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "transformer",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "ceramic resonator",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "relay",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "fuse",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "micro electret",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "quartz",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "NE555",
+      image: colortov,
+      isIc: true,
+      forPro: false,
+    },
+    {
+      name: "TL494",
+      image: colortov,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "TDA2822",
+      image: colortov,
+      isIc: true,
+      forPro: false,
+    },
+    {
+      name: "LM386",
+      image: colortov,
+      isIc: true,
+      forPro: false,
+    },
+    {
+      name: "TDA3886",
+      image: colortov,
+      isIc: true,
+      forPro: false,
+    },
+    {
+      name: "74HC08",
+      image: colortov,
+      isIc: true,
+      forPro: false,
+    },
+  ];
   const getCustomerdata = async (userId: string) => {
     const docRef = doc(db, "users", userId); // replace with customerID
     const docSnap = await getDoc(docRef);
@@ -141,33 +302,24 @@ export default function Users() {
   };
 
   // Fonction pour filtrer les données
-  const filteredData = schematicsDataPro.filter((data) =>
+  const filteredDataCalculation = calculationList.filter((data) =>
+    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+  const filteredDataSchematics = schematicsDataPro.filter((data) =>
+    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+  const filteredDataComponent = component.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const downloadImage = async (imageUrl: string) => {
-    if (!imageUrl) return;
-    const response = await fetch(imageUrl);
-    const blob = await response.blob();
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "image.jpg"; // Nom du fichier à télécharger
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
   return (
     <div>
-      <Button onClick={logOut}>Log out</Button>
-      <Button
-        onClick={() => {
-          downloadImage(
-            "https://superb-caterpillar-664.convex.cloud/api/storage/a728e816-34ee-4600-86cd-b63564567989"
-          );
-        }}
-      >
-        downloadImage
-      </Button>
+      <div className="flex justify-end">
+        <Button onClick={logOut} className="p-3">
+          Log out
+        </Button>
+      </div>
+
       <p className="text-center text-xl my-5">
         {" "}
         is user pro: <span>{isUserPro}</span>
@@ -189,12 +341,14 @@ export default function Users() {
                   <Input
                     className="max-w-[500px] my-[50px]"
                     placeholder="search by name "
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                   />
                 </div>
 
                 <p>calculator</p>
 
-                {calculationList.map((data, index) => (
+                {filteredDataCalculation.map((data, index) => (
                   <div key={index} className="grid   w-full">
                     <div
                       className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
@@ -278,17 +432,36 @@ export default function Users() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 w-full">
-                  {filteredData.map((data, index) => (
-                    <div key={index}>
-                      <div className="flex justify-center shadow-sm rounded-md ">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
+                  {filteredDataSchematics.map((data, index) => (
+                    <div key={index} className="shadow-sm rounded-md">
+                      <div className="flex justify-center p-1">
                         <Image
                           src={data.imageUrl}
                           alt=""
-                          className="w-full max-h-[500px] p-3"
+                          className="w-full max-h-[500px]"
                           width={500}
                           height={500}
                         />
+                      </div>
+                      <div className="flex justify-end ">
+                        <div className="flex items-center gap-3 p-2">
+                          <Button variant="ghost">
+                            <Share2Icon className="text-gray-500" />
+                          </Button>
+
+                          <Button variant="ghost">
+                            <Files className="text-gray-500" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            onClick={() => {
+                              downloadImage(data.imageUrl);
+                            }}
+                          >
+                            <Download className="text-gray-500" />
+                          </Button>
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -306,7 +479,35 @@ export default function Users() {
                     placeholder="search by name "
                   />
                 </div>
-                <p>component</p>
+                <div className="grid grid-cols-2 gap-3">
+                  {filteredDataComponent.map((data, index) => (
+                    <div
+                      key={index}
+                      className="grid gap-2 shadow-md rounded-md w-full"
+                    >
+                      <div
+                        key={index + 4}
+                        className="flex justify-end my-2 w-full mx-2"
+                      >
+                        {data.isIc && (
+                          <>
+                            <CircuitBoardIcon className="text-green-600 mr-5" />
+                          </>
+                        )}
+                      </div>
+
+                      <p
+                        className="text-center text-gray-600 font-bold my-2"
+                        key={index + 1}
+                      >
+                        {data.name}.
+                      </p>
+                      <div key={index + 2} className="flex justify-center">
+                        <Image src={data.image} alt="" key={index + 3} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </TabsContent>
             </Tabs>
           </div>

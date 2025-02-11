@@ -12,7 +12,8 @@ import resistivity from "../../public/calculator_resistivite.png";
 import diviseurtension from "../../public/calculator_diviseur_de_tension.png";
 import ohmslaw from "../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { CircuitBoardIcon } from "lucide-react";
+import { CircuitBoardIcon, Download, File, Share2Icon } from "lucide-react";
+import { downloadImage } from "../auth/user/page";
 
 export default function SelectTab() {
   const router = useRouter();
@@ -400,21 +401,37 @@ export default function SelectTab() {
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 w-full">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
             {filteredDataSchematics.map((data, index) => (
-              <div key={index}>
-                <div
-                  className="flex justify-center shadow-sm rounded-md "
-                  key={index + 1}
-                >
+              <div key={index} className="shadow-sm rounded-md">
+                <div className="flex justify-center p-1 " key={index + 1}>
                   <Image
                     src={data.imageUrl}
                     alt=""
-                    className="w-full max-h-[500px] p-3"
+                    className="w-full max-h-[500px]"
                     width={500}
                     height={500}
                     key={index + 2}
                   />
+                </div>
+                <div className="flex justify-end ">
+                  <div className="flex items-center gap-3 p-2">
+                    <Button variant="ghost">
+                      <Share2Icon className="text-gray-500" />
+                    </Button>
+
+                    <Button variant="ghost">
+                      <File className="text-gray-500" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => {
+                        downloadImage(data.imageUrl);
+                      }}
+                    >
+                      <Download className="text-gray-500" />
+                    </Button>
+                  </div>
                 </div>
               </div>
             ))}
