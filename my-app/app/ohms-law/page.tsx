@@ -1,0 +1,93 @@
+"use client";
+import { useState } from "react";
+
+const OhmLaw = () => {
+  const [voltage, setVoltage] = useState<string>("");
+  const [resistance, setResistance] = useState<string>("");
+  const [current, setCurrent] = useState<string>("");
+  const [power, setPower] = useState<string>("");
+
+  const calculate = () => {
+    let U = parseFloat(voltage);
+    let R = parseFloat(resistance);
+    let I = parseFloat(current);
+    let P = parseFloat(power);
+
+    if (!isNaN(U) && !isNaN(R)) I = U / R;
+    if (!isNaN(U) && !isNaN(I)) R = U / I;
+    if (!isNaN(R) && !isNaN(I)) U = R * I;
+    if (!isNaN(U) && !isNaN(I)) P = U * I;
+    if (!isNaN(U) && !isNaN(R)) P = (U * U) / R;
+    if (!isNaN(R) && !isNaN(I)) P = R * (I * I);
+    if (!isNaN(P) && !isNaN(I)) U = P / I;
+    if (!isNaN(P) && !isNaN(R)) U = Math.sqrt(P * R);
+    if (!isNaN(P) && !isNaN(U)) I = P / U;
+    if (!isNaN(P) && !isNaN(R)) I = Math.sqrt(P / R);
+    if (!isNaN(P) && !isNaN(I)) R = P / (I * I);
+    if (!isNaN(P) && !isNaN(U)) R = (U * U) / P;
+
+    setVoltage(U ? U.toFixed(2) : "");
+    setResistance(R ? R.toFixed(2) : "");
+    setCurrent(I ? I.toFixed(2) : "");
+    setPower(P ? P.toFixed(2) : "");
+  };
+
+  const clearFields = () => {
+    setVoltage("");
+    setResistance("");
+    setCurrent("");
+    setPower("");
+  };
+
+  return (
+    <div className="p-6 max-w-md mx-auto bg-white shadow-md rounded-lg">
+      <h2 className="text-xl font-semibold mb-4">Loi d'Ohm</h2>
+      <div className="space-y-2">
+        <input
+          type="text"
+          placeholder="Tension (V)"
+          value={voltage}
+          onChange={(e) => setVoltage(e.target.value)}
+          className="w-full p-2 border rounded"
+        />
+        <input
+          type="text"
+          placeholder="Résistance (Ω)"
+          value={resistance}
+          onChange={(e) => setResistance(e.target.value)}
+          className="w-full p-2 border rounded"
+        />
+        <input
+          type="text"
+          placeholder="Intensité (A)"
+          value={current}
+          onChange={(e) => setCurrent(e.target.value)}
+          className="w-full p-2 border rounded"
+        />
+        <input
+          type="text"
+          placeholder="Puissance (W)"
+          value={power}
+          onChange={(e) => setPower(e.target.value)}
+          className="w-full p-2 border rounded"
+        />
+      </div>
+      <div className="flex justify-between mt-4">
+        <button
+          onClick={calculate}
+          className="px-4 py-2 bg-blue-500 text-white rounded"
+        >
+          Calculer
+        </button>
+        <button
+          onClick={clearFields}
+          className="px-4 py-2 bg-gray-400 text-white rounded"
+        >
+          Effacer
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default OhmLaw;

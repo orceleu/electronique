@@ -1,0 +1,203 @@
+"use client";
+import React from "react";
+import { useState, useEffect } from "react";
+import { auth } from "../auth/firebase/config";
+import { useRouter } from "next/navigation";
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged,
+  User,
+} from "firebase/auth";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { LoaderIcon } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+export default function Auth() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [repassword, setRePassword] = useState("");
+  const [isLoginLoading, setIsLoginLoading] = useState(false);
+  //const { toast } = useToast();
+  const navigate = useRouter();
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+      console.log(` urerr: ${user}`);
+      if (user != null) {
+        router.replace("/auth/user");
+        console.log(currentUser?.email);
+      }
+    });
+    return () => unsubscribe();
+  }, [user]);
+
+  const handleSignUp = async (e: any) => {
+    e.preventDefault();
+    console.log({ email, password });
+
+    if (password == repassword) {
+      setIsLoginLoading(true);
+      try {
+        const res = await createUserWithEmailAndPassword(auth, email, password);
+        console.log({ res });
+        setEmail("");
+        setPassword("");
+        // createCustomerId(email);
+
+        router.replace("/auth/user");
+      } catch (error) {
+        console.log("your password length must be up 6 ");
+        console.error(error);
+      }
+    } else {
+      console.log("password must be identique!");
+      /*toast({
+          variant: "destructive",
+          title: "password must be identique!",
+        });*/
+    }
+  };
+  const HandleSubmit = async (e: any) => {
+    e.preventDefault();
+    try {
+      const userCresidential = await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+      );
+      console.log(userCresidential.user);
+      const user = userCresidential.user;
+
+      navigate.push("/dashboard");
+    } catch (error) {
+      console.log(error);
+    }
+  };
+  return (
+    <div className="bg-gray-100">
+      {" "}
+      <br />
+      <br />
+      <div className="flex items-center justify-center min-h-screen  p-5">
+        <div className="w-full max-w-md p-6 space-y-4 bg-white shadow-md rounded-lg">
+          <Tabs defaultValue="login" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+              <TabsTrigger value="login">Login</TabsTrigger>
+              <TabsTrigger value="createAccount">Register</TabsTrigger>
+            </TabsList>
+            <TabsContent value="login" className="p-6 space-y-4">
+              <h2 className="text-2xl font-bold text-center">Login</h2>
+
+              <form className=" space-y-4" onSubmit={HandleSubmit}>
+                <div className="p-2">
+                  <label className="block text-sm font-medium mb-1">
+                    Email
+                  </label>
+                  <Input
+                    type="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full"
+                    required
+                  />
+                </div>
+                <div className="p-2">
+                  <label className="block text-sm font-medium mb-1">
+                    Password
+                  </label>
+                  <Input
+                    type="password"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full"
+                    required
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  className="w-full mt-4 bg-blue-600 hover:bg-blue-500"
+                >
+                  {isLoginLoading ? (
+                    <>
+                      <LoaderIcon className="animate-spin" />
+                    </>
+                  ) : (
+                    <p>Login</p>
+                  )}
+                </Button>
+              </form>
+            </TabsContent>
+            <TabsContent value="createAccount" className="p-6 space-y-4">
+              <h2 className="text-2xl font-bold text-center">Create Account</h2>
+
+              <form className=" space-y-4" onSubmit={handleSignUp}>
+                {" "}
+                <div className="p-2">
+                  <label className="block text-sm font-medium mb-1">
+                    Email
+                  </label>
+                  <Input
+                    type="email"
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full"
+                    required
+                  />
+                </div>
+                <div className="p-2">
+                  <label className="block text-sm font-medium mb-1">
+                    Password
+                  </label>
+                  <Input
+                    type="password"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full"
+                    required
+                  />
+                </div>
+                <div className="p-2">
+                  <label className="block text-sm font-medium mb-1">
+                    Re-type password
+                  </label>
+                  <Input
+                    type="password"
+                    placeholder="Enter your password"
+                    value={repassword}
+                    onChange={(e) => setRePassword(e.target.value)}
+                    className="w-full"
+                    required
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  className="w-full mt-4 bg-blue-600 hover:bg-blue-500"
+                >
+                  {isLoginLoading ? (
+                    <>
+                      <LoaderIcon className="animate-spin" />
+                    </>
+                  ) : (
+                    <p>Register</p>
+                  )}
+                </Button>
+              </form>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
+    </div>
+  );
+}
