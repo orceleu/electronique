@@ -13,7 +13,6 @@ import diviseurtension from "../../public/calculator_diviseur_de_tension.png";
 import ohmslaw from "../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CircuitBoardIcon, Download, File, Share2Icon } from "lucide-react";
-import { downloadImage } from "../auth/user/page";
 
 export default function SelectTab() {
   const router = useRouter();
@@ -285,7 +284,17 @@ export default function SelectTab() {
         break;
     }
   };
-
+  const downloadImage = async (imageUrl: string) => {
+    if (!imageUrl) return;
+    const response = await fetch(imageUrl);
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "electroLab.jpg"; // Nom du fichier à télécharger
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())

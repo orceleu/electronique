@@ -32,18 +32,6 @@ interface Document {
   imageUrl: string;
 }
 
-const downloadImage = async (imageUrl: string) => {
-  if (!imageUrl) return;
-  const response = await fetch(imageUrl);
-  const blob = await response.blob();
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(blob);
-  link.download = "electroLab.jpg"; // Nom du fichier à télécharger
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-};
-export { downloadImage };
 export default function Users() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
@@ -300,7 +288,17 @@ export default function Users() {
         break;
     }
   };
-
+  const downloadImage = async (imageUrl: string) => {
+    if (!imageUrl) return;
+    const response = await fetch(imageUrl);
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "electroLab.jpg"; // Nom du fichier à télécharger
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
