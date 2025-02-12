@@ -11,6 +11,7 @@ import resistivity from "../../../public/calculator_resistivite.png";
 import diviseurtension from "../../../public/calculator_diviseur_de_tension.png";
 import ohmslaw from "../../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Separator } from "@/components/ui/separator";
 
 import { signOut, onAuthStateChanged, User } from "firebase/auth";
 import { useRouter } from "next/navigation";
@@ -21,9 +22,11 @@ import {
   CircuitBoardIcon,
   Download,
   Files,
-  Share,
+  LoaderIcon,
+  LogOutIcon,
   Share2Icon,
 } from "lucide-react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Document {
   name: string;
@@ -312,209 +315,251 @@ export default function Users() {
 
   return (
     <div>
-      <div className="flex justify-end">
-        <Button onClick={logOut} className="p-3">
-          Log out
+      <div className="flex justify-between shadow-sm">
+        <p className="text-center text-xl p-3 text-slate-700 font-bold">
+          ElectroLab.
+        </p>
+        <Button onClick={logOut} variant="ghost" className="my-auto">
+          <LogOutIcon />
         </Button>
       </div>
 
-      <p className="text-center text-xl my-5">
-        {" "}
-        is user pro: <span>{isUserPro}</span>
-      </p>
-      {isUserPro === "pro" ? (
-        <>
-          <div className="flex justify-center">
-            <Tabs
-              defaultValue="Schematics"
-              className="w-full mx-5 md:mx-[100px] my-[50px]"
-            >
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="Calculator">Calculator</TabsTrigger>
-                <TabsTrigger value="Schematics">Schematics</TabsTrigger>
-                <TabsTrigger value="Component">Component</TabsTrigger>
-              </TabsList>
-              <TabsContent value="Calculator">
-                <div className="flex justify-center">
-                  <Input
-                    className="max-w-[500px] my-[50px]"
-                    placeholder="search by name "
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                </div>
-
-                <p>calculator</p>
-
-                {filteredDataCalculation.map((data, index) => (
-                  <div key={index} className="grid   w-full">
-                    <div
-                      className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
-                      onClick={() => {
-                        openCalculation(index);
-                        console.log(index);
-                      }}
-                    >
-                      {" "}
-                      <Image
-                        src={data.icon}
-                        width={100}
-                        height={100}
-                        alt=""
-                        className="rounded-md"
+      {schematicsDataPro.length == 0 ? (
+        <div className="flex justify-center">
+          <LoaderIcon className="animate-spin" />
+        </div>
+      ) : (
+        <div>
+          {" "}
+          {isUserPro === "pro" ? (
+            <>
+              <div className="flex justify-center">
+                <Tabs
+                  defaultValue="Schematics"
+                  className="w-full mx-5 md:mx-[100px] my-[50px]"
+                >
+                  <TabsList className="grid w-full grid-cols-3">
+                    <TabsTrigger value="Calculator">Calculator</TabsTrigger>
+                    <TabsTrigger value="Schematics">Schematics</TabsTrigger>
+                    <TabsTrigger value="Component">Component</TabsTrigger>
+                  </TabsList>
+                  <TabsContent value="Calculator">
+                    <div className="flex justify-center">
+                      <Input
+                        className="max-w-[500px] my-[50px]"
+                        placeholder="search by name "
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
                       />
-                      <div className="flex  mx-auto my-auto p-2">
-                        <div>
-                          {" "}
-                          <p className="text-white font-semibold md:text-xl">
-                            {data.name}
-                          </p>
-                          <p className="text-white sm:text-sm">
-                            {data.description}
-                          </p>
-                        </div>
-                      </div>
                     </div>
-                  </div>
-                ))}
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-              </TabsContent>
-              <TabsContent value="Schematics">
-                <div className="flex justify-center">
-                  <Input
-                    className="max-w-[500px] my-[50px]"
-                    placeholder="search by name "
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                  />
-                </div>
-                <div className="flex justify-center">
-                  <div className="grid gap-2">
-                    <div className="flex items-center gap-5 my-3">
-                      <p className="text-gray-600 font-semibold">Type:</p>
-                      <ToggleGroup type="single">
-                        <ToggleGroupItem
-                          value="a"
-                          onSelect={(e) => {
-                            console.log(` selection: ${e}`);
-                          }}
-                        >
-                          Main circuit
-                        </ToggleGroupItem>
-                        <ToggleGroupItem value="b">application</ToggleGroupItem>
-                        <ToggleGroupItem value="c">focus</ToggleGroupItem>
-                      </ToggleGroup>
-                    </div>
-                    <div className="flex items-center gap-1 md:gap-3 my-3">
-                      <p className="text-gray-600 font-semibold">Category:</p>
-                      <ToggleGroup
-                        type="single"
-                        className="grid grid-cols-4 gap-3"
-                      >
-                        <ToggleGroupItem value="a">Charger</ToggleGroupItem>
-                        <ToggleGroupItem value="b">amplifier</ToggleGroupItem>
-                        <ToggleGroupItem value="c">detector</ToggleGroupItem>
-                        <ToggleGroupItem value="d">
-                          alimentation
-                        </ToggleGroupItem>
-                        <ToggleGroupItem value="e">oscillator</ToggleGroupItem>
-                        <ToggleGroupItem value="f">Led</ToggleGroupItem>
-                        <ToggleGroupItem value="g">converter</ToggleGroupItem>
-                        <ToggleGroupItem value="h">radio</ToggleGroupItem>
-                      </ToggleGroup>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
-                  {filteredDataSchematics.map((data, index) => (
-                    <div key={index} className="shadow-sm rounded-md">
-                      <div className="flex justify-center p-1">
-                        <Image
-                          src={data.imageUrl}
-                          alt=""
-                          className="w-full max-h-[500px]"
-                          width={500}
-                          height={500}
-                        />
-                      </div>
-                      <div className="flex justify-end ">
-                        <div className="flex items-center gap-3 p-2">
-                          <Button variant="ghost">
-                            <Share2Icon className="text-gray-500" />
-                          </Button>
-
-                          <Button variant="ghost">
-                            <Files className="text-gray-500" />
-                          </Button>
-                          <Button
-                            variant="ghost"
+                    <Separator className="mt-5" />
+                    <ScrollArea className="w-full h-[500px] md:h-screen">
+                      {filteredDataCalculation.map((data, index) => (
+                        <div key={index} className="grid   w-full">
+                          <div
+                            className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
                             onClick={() => {
-                              downloadImage(data.imageUrl);
+                              openCalculation(index);
+                              console.log(index);
                             }}
                           >
-                            <Download className="text-gray-500" />
-                          </Button>
+                            {" "}
+                            <Image
+                              src={data.icon}
+                              width={100}
+                              height={100}
+                              alt=""
+                              className="rounded-md"
+                            />
+                            <div className="flex  mx-auto my-auto p-2">
+                              <div>
+                                {" "}
+                                <p className="text-white font-semibold md:text-xl">
+                                  {data.name}
+                                </p>
+                                <p className="text-white sm:text-sm">
+                                  {data.description}
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </ScrollArea>
+                    <br />
+                    <br />
+                    <br />
+                    <br />
+                    <br />
+                  </TabsContent>
+                  <TabsContent value="Schematics">
+                    <div className="flex justify-center">
+                      <Input
+                        className="max-w-[500px] my-[50px]"
+                        placeholder="search by name "
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
+                      />
+                    </div>
+                    <div className="flex justify-center">
+                      <div className="grid gap-2">
+                        <div className="flex items-center gap-5 my-3">
+                          <p className="text-gray-600 font-semibold">Type:</p>
+                          <ToggleGroup type="single">
+                            <ToggleGroupItem
+                              value="a"
+                              onClick={(e) => {
+                                console.log(` selection: ${e}`);
+                              }}
+                            >
+                              Main circuit
+                            </ToggleGroupItem>
+                            <ToggleGroupItem value="b">
+                              application
+                            </ToggleGroupItem>
+                            <ToggleGroupItem value="c">focus</ToggleGroupItem>
+                          </ToggleGroup>
+                        </div>
+                        <div className="flex items-center gap-1 md:gap-3 my-3">
+                          <p className="text-gray-600 font-semibold">
+                            Category:
+                          </p>
+                          <ToggleGroup
+                            type="single"
+                            className="grid grid-cols-4 gap-3"
+                          >
+                            <ToggleGroupItem value="a">Charger</ToggleGroupItem>
+                            <ToggleGroupItem value="b">
+                              amplifier
+                            </ToggleGroupItem>
+                            <ToggleGroupItem value="c">
+                              detector
+                            </ToggleGroupItem>
+                            <ToggleGroupItem value="d">
+                              alimentation
+                            </ToggleGroupItem>
+                            <ToggleGroupItem value="e">
+                              oscillator
+                            </ToggleGroupItem>
+                            <ToggleGroupItem value="f">Led</ToggleGroupItem>
+                            <ToggleGroupItem value="g">
+                              converter
+                            </ToggleGroupItem>
+                            <ToggleGroupItem value="h">radio</ToggleGroupItem>
+                          </ToggleGroup>
                         </div>
                       </div>
                     </div>
-                  ))}
-                </div>
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-              </TabsContent>
-              <TabsContent value="Component">
-                <div className="flex justify-center">
-                  <Input
-                    className="max-w-[500px] my-[50px]"
-                    placeholder="search by name "
-                  />
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  {filteredDataComponent.map((data, index) => (
-                    <div
-                      key={index}
-                      className="grid gap-2 shadow-md rounded-md w-full"
-                    >
-                      <div
-                        key={index + 4}
-                        className="flex justify-end my-2 w-full mx-2"
-                      >
-                        {data.isIc && (
-                          <>
-                            <CircuitBoardIcon className="text-green-600 mr-5" />
-                          </>
-                        )}
-                      </div>
+                    <Separator className="mt-5" />
+                    <ScrollArea className="w-full h-[500px] md:h-screen">
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-10 w-full">
+                        {filteredDataSchematics.map((data, index) => (
+                          <div key={index} className="shadow-sm rounded-md">
+                            <div className="flex justify-center p-1">
+                              <Image
+                                src={data.imageUrl}
+                                alt=""
+                                className="w-full max-h-[500px]"
+                                width={500}
+                                height={500}
+                              />
+                            </div>
+                            <div className="flex justify-end ">
+                              <div className="flex items-center gap-3 p-2">
+                                <Button variant="ghost">
+                                  <Share2Icon className="text-gray-500" />
+                                </Button>
 
-                      <p
-                        className="text-center text-gray-600 font-bold my-2"
-                        key={index + 1}
-                      >
-                        {data.name}.
-                      </p>
-                      <div key={index + 2} className="flex justify-center">
-                        <Image src={data.image} alt="" key={index + 3} />
+                                <Button variant="ghost">
+                                  <Files className="text-gray-500" />
+                                </Button>
+                                <Button
+                                  variant="ghost"
+                                  onClick={() => {
+                                    downloadImage(data.imageUrl);
+                                  }}
+                                >
+                                  <Download className="text-gray-500" />
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
+                        ))}
                       </div>
+                    </ScrollArea>
+                    <br />
+                    <br />
+                    <br />
+                    <br />
+                    <br />
+                  </TabsContent>
+                  <TabsContent value="Component">
+                    <div className="flex justify-center">
+                      <Input
+                        className="max-w-[500px] my-[50px]"
+                        placeholder="search by name "
+                      />
                     </div>
-                  ))}
-                </div>
-              </TabsContent>
-            </Tabs>
-          </div>
-        </>
-      ) : (
-        <>
-          <SelectTab />
-        </>
+                    <Separator className="mt-5" />
+                    <ScrollArea className="w-full h-[500px] md:h-screen">
+                      <div className="grid grid-cols-2 gap-3">
+                        {filteredDataComponent.map((data, index) => (
+                          <div
+                            key={index}
+                            className="grid gap-2 shadow-md rounded-md w-full"
+                          >
+                            <div
+                              key={index + 4}
+                              className="flex justify-end my-2 w-full mx-2"
+                            >
+                              {data.isIc && (
+                                <>
+                                  <CircuitBoardIcon className="text-green-600 mr-5" />
+                                </>
+                              )}
+                            </div>
+
+                            <p
+                              className="text-center text-gray-600 font-bold my-2"
+                              key={index + 1}
+                            >
+                              {data.name}.
+                            </p>
+                            <div
+                              key={index + 2}
+                              className="flex justify-center"
+                            >
+                              <Image
+                                src={data.image}
+                                alt=""
+                                key={index + 3}
+                                width={400}
+                                height={400}
+                              />
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </ScrollArea>
+                  </TabsContent>
+                </Tabs>
+              </div>
+            </>
+          ) : (
+            <>
+              <SelectTab />
+            </>
+          )}
+        </div>
       )}
+      {isUserPro !== "free" ? (
+        <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
+          <div className="flex items-center gap-2 p-2">
+            <p className="text-gray-700 font-bold">BUY LIFETIME ACCESS.</p>
+            <Button>Get Pro,5$</Button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
