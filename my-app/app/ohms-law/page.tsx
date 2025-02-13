@@ -1,6 +1,9 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import Image from "next/image";
 import { useState } from "react";
-
+import ohmsLaw from "@/public/ohms-law-formula-wheel.png";
 const OhmLaw = () => {
   const [voltage, setVoltage] = useState<string>("");
   const [resistance, setResistance] = useState<string>("");
@@ -40,53 +43,75 @@ const OhmLaw = () => {
   };
 
   return (
-    <div className="p-6 max-w-md mx-auto bg-white shadow-md rounded-lg">
-      <h2 className="text-xl font-semibold mb-4">Loi d&apos;Ohm</h2>
-      <div className="space-y-2">
-        <input
-          type="text"
-          placeholder="Tension (V)"
-          value={voltage}
-          onChange={(e) => setVoltage(e.target.value)}
-          className="w-full p-2 border rounded"
-        />
-        <input
-          type="text"
-          placeholder="Résistance (Ω)"
-          value={resistance}
-          onChange={(e) => setResistance(e.target.value)}
-          className="w-full p-2 border rounded"
-        />
-        <input
-          type="text"
-          placeholder="Intensité (A)"
-          value={current}
-          onChange={(e) => setCurrent(e.target.value)}
-          className="w-full p-2 border rounded"
-        />
-        <input
-          type="text"
-          placeholder="Puissance (W)"
-          value={power}
-          onChange={(e) => setPower(e.target.value)}
-          className="w-full p-2 border rounded"
+    <>
+      <div className="p-6 max-w-md mx-auto bg-gray-100 shadow-md rounded-lg mt-[100px]">
+        <h2 className="text-xl font-semibold mb-4">Ohm&apos;s Law</h2>
+        <div className="space-y-2">
+          <div className="flex items-center gap-3">
+            <Input
+              type="text"
+              placeholder="Tension (V)"
+              value={voltage}
+              onChange={(e) => setVoltage(e.target.value)}
+              className="w-full p-2 border rounded"
+            />
+            <p className="text-gray-600 font-bold ">Volts.</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Input
+              type="text"
+              placeholder="Résistance "
+              value={resistance}
+              onChange={(e) => setResistance(e.target.value)}
+              className="w-full p-2 border rounded"
+            />
+            <p className="text-gray-600 font-bold ">(Ω).</p>
+          </div>
+          <div className="flex items-center gap-3">
+            {" "}
+            <Input
+              type="text"
+              placeholder="Intensité (A)"
+              value={current}
+              onChange={(e) => setCurrent(e.target.value)}
+              className="w-full p-2 border rounded"
+            />
+            <p className="text-gray-600 font-bold ">A.</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Input
+              type="text"
+              placeholder="Puissance (W)"
+              value={power}
+              onChange={(e) => setPower(e.target.value)}
+              className="w-full p-2 border rounded"
+            />
+            <p className="text-gray-600 font-bold ">W.</p>
+          </div>
+        </div>
+        <div className="flex justify-between mt-4">
+          <Button
+            onClick={calculate}
+            className="px-4 py-2 bg-gray-500 text-white rounded"
+          >
+            Compute
+          </Button>
+          <Button
+            onClick={clearFields}
+            className="px-4 py-2 bg-red-400 text-white rounded"
+          >
+            Clear
+          </Button>
+        </div>
+      </div>{" "}
+      <div className="flex justify-center">
+        <Image
+          src={ohmsLaw}
+          alt=""
+          className="size-[150px] md:size-[300px] my-10"
         />
       </div>
-      <div className="flex justify-between mt-4">
-        <button
-          onClick={calculate}
-          className="px-4 py-2 bg-blue-500 text-white rounded"
-        >
-          Calculer
-        </button>
-        <button
-          onClick={clearFields}
-          className="px-4 py-2 bg-gray-400 text-white rounded"
-        >
-          Effacer
-        </button>
-      </div>
-    </div>
+    </>
   );
 };
 

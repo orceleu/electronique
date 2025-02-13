@@ -9,6 +9,13 @@ import rtocolor from "../../../public/calculator_logo_r_to_color.png";
 import resistancemontage from "../../../public/calculator_resistanceserieparr.png";
 import resistivity from "../../../public/calculator_resistivite.png";
 import diviseurtension from "../../../public/calculator_diviseur_de_tension.png";
+import dropVoltage from "@/public/calculator_drop_voltage.png";
+import serieParrCapacitor from "@/public/calculator_condensatorserrieparr.png";
+import acDcPower from "@/public/calculator_puisssance_ac_dc.png";
+import deltastar from "@/public/calculator_deltastar.png";
+import ledresistor from "@/public/calculator_ledresistor.png";
+import resistanceImg from "@/public/component_resistance.png";
+
 import ohmslaw from "../../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
@@ -26,7 +33,6 @@ import {
   LogOutIcon,
   Share2Icon,
 } from "lucide-react";
-import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Document {
   name: string;
@@ -40,37 +46,74 @@ export default function Users() {
   const [user, setUser] = useState<User | null>(null);
   const [isUserPro, setUserPro] = useState("free");
   const [searchQuery, setSearchQuery] = useState("");
+  const [loading, setLoading] = useState(true);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const calculationList = [
     {
+      id: 1,
       icon: colortov,
       name: "resistor code color",
       description: "calculation of value from code color",
     },
     {
+      id: 2,
       icon: rtocolor,
       name: "resistor code color",
       description: "calculation of code color from value",
     },
     {
+      id: 3,
       icon: resistancemontage,
       name: "resistance serie/parallel",
       description: "calculation of resistance serie/perallel.",
     },
     {
+      id: 4,
       icon: resistivity,
       name: "resistivity",
       description: "calculation of resistance conductor.",
     },
     {
+      id: 5,
       icon: diviseurtension,
       name: "diviseur de tension",
       description: "calculation of vout resitanse divider.",
     },
     {
+      id: 6,
       icon: ohmslaw,
       name: "Ohms law",
       description: "calculation of ohms law.",
+    },
+    {
+      id: 7,
+      icon: dropVoltage,
+      name: "Drop voltage",
+      description: "calculation drop voltage in conductor.",
+    },
+    {
+      id: 8,
+      icon: ledresistor,
+      name: "led resistor",
+      description: "LED resistor calculation.",
+    },
+    {
+      id: 9,
+      icon: serieParrCapacitor,
+      name: "serie paralelle capacitor",
+      description: "serie parallele capacitor equivalence.",
+    },
+    {
+      id: 10,
+      icon: deltastar,
+      name: "Delta -> star converter",
+      description: "convert delta to star.",
+    },
+    {
+      id: 11,
+      icon: acDcPower,
+      name: "ac dc power",
+      description: "compute ac dc power.",
     },
   ];
 
@@ -88,7 +131,7 @@ export default function Users() {
   const component = [
     {
       name: "resistance",
-      image: colortov,
+      image: resistanceImg,
       isIc: false,
       forPro: false,
     },
@@ -228,6 +271,9 @@ export default function Users() {
   const getCustomerdata = async (userId: string) => {
     const docRef = doc(db, "users", userId); // replace with customerID
     const docSnap = await getDoc(docRef);
+    if (docSnap) {
+      setLoading(false);
+    }
     if (docSnap.exists()) {
       if (docSnap.data().ispro) {
         listSchematicsPro(docSnap.data().ispro);
@@ -281,7 +327,7 @@ export default function Users() {
         router.push("/resistivity");
         break;
       case 4:
-        router.push("/ohms-law");
+        router.push("/voltage-divider");
         break;
       case 5:
         router.push("/ohms-law");
@@ -324,9 +370,9 @@ export default function Users() {
         </Button>
       </div>
 
-      {schematicsDataPro.length == 0 ? (
+      {loading ? (
         <div className="flex justify-center">
-          <LoaderIcon className="animate-spin" />
+          <LoaderIcon className="animate-spin mt-[100px]" />
         </div>
       ) : (
         <div>
@@ -353,39 +399,39 @@ export default function Users() {
                       />
                     </div>
                     <Separator className="mt-5" />
-                    <ScrollArea className="w-full h-[500px] md:h-screen">
-                      {filteredDataCalculation.map((data, index) => (
-                        <div key={index} className="grid   w-full">
-                          <div
-                            className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
-                            onClick={() => {
-                              openCalculation(index);
-                              console.log(index);
-                            }}
-                          >
-                            {" "}
-                            <Image
-                              src={data.icon}
-                              width={100}
-                              height={100}
-                              alt=""
-                              className="rounded-md"
-                            />
-                            <div className="flex  mx-auto my-auto p-2">
-                              <div>
-                                {" "}
-                                <p className="text-white font-semibold md:text-xl">
-                                  {data.name}
-                                </p>
-                                <p className="text-white sm:text-sm">
-                                  {data.description}
-                                </p>
-                              </div>
+
+                    {filteredDataCalculation.map((data, index) => (
+                      <div key={index} className="grid   w-full">
+                        <div
+                          className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
+                          onClick={() => {
+                            openCalculation(data.id - 1);
+                            console.log(index);
+                          }}
+                        >
+                          {" "}
+                          <Image
+                            src={data.icon}
+                            width={100}
+                            height={100}
+                            alt=""
+                            className="rounded-md"
+                          />
+                          <div className="flex  mx-auto my-auto p-2">
+                            <div>
+                              {" "}
+                              <p className="text-white font-semibold md:text-xl">
+                                {data.name}
+                              </p>
+                              <p className="text-white sm:text-sm">
+                                {data.description}
+                              </p>
                             </div>
                           </div>
                         </div>
-                      ))}
-                    </ScrollArea>
+                      </div>
+                    ))}
+
                     <br />
                     <br />
                     <br />
@@ -451,42 +497,42 @@ export default function Users() {
                       </div>
                     </div>
                     <Separator className="mt-5" />
-                    <ScrollArea className="w-full h-[500px] md:h-screen">
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-10 w-full">
-                        {filteredDataSchematics.map((data, index) => (
-                          <div key={index} className="shadow-sm rounded-md">
-                            <div className="flex justify-center p-1">
-                              <Image
-                                src={data.imageUrl}
-                                alt=""
-                                className="w-full max-h-[500px]"
-                                width={500}
-                                height={500}
-                              />
-                            </div>
-                            <div className="flex justify-end ">
-                              <div className="flex items-center gap-3 p-2">
-                                <Button variant="ghost">
-                                  <Share2Icon className="text-gray-500" />
-                                </Button>
 
-                                <Button variant="ghost">
-                                  <Files className="text-gray-500" />
-                                </Button>
-                                <Button
-                                  variant="ghost"
-                                  onClick={() => {
-                                    downloadImage(data.imageUrl);
-                                  }}
-                                >
-                                  <Download className="text-gray-500" />
-                                </Button>
-                              </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-10 w-full">
+                      {filteredDataSchematics.map((data, index) => (
+                        <div key={index} className="shadow-sm rounded-md">
+                          <div className="flex justify-center p-1">
+                            <Image
+                              src={data.imageUrl}
+                              alt=""
+                              className="w-full max-h-[500px]"
+                              width={500}
+                              height={500}
+                            />
+                          </div>
+                          <div className="flex justify-end ">
+                            <div className="flex items-center gap-3 p-2">
+                              <Button variant="ghost">
+                                <Share2Icon className="text-gray-500" />
+                              </Button>
+
+                              <Button variant="ghost">
+                                <Files className="text-gray-500" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                onClick={() => {
+                                  downloadImage(data.imageUrl);
+                                }}
+                              >
+                                <Download className="text-gray-500" />
+                              </Button>
                             </div>
                           </div>
-                        ))}
-                      </div>
-                    </ScrollArea>
+                        </div>
+                      ))}
+                    </div>
+
                     <br />
                     <br />
                     <br />
@@ -501,46 +547,42 @@ export default function Users() {
                       />
                     </div>
                     <Separator className="mt-5" />
-                    <ScrollArea className="w-full h-[500px] md:h-screen">
-                      <div className="grid grid-cols-2 gap-3">
-                        {filteredDataComponent.map((data, index) => (
-                          <div
-                            key={index}
-                            className="grid gap-2 shadow-md rounded-md w-full"
-                          >
-                            <div
-                              key={index + 4}
-                              className="flex justify-end my-2 w-full mx-2"
-                            >
-                              {data.isIc && (
-                                <>
-                                  <CircuitBoardIcon className="text-green-600 mr-5" />
-                                </>
-                              )}
-                            </div>
 
-                            <p
-                              className="text-center text-gray-600 font-bold my-2"
-                              key={index + 1}
-                            >
-                              {data.name}.
-                            </p>
-                            <div
-                              key={index + 2}
-                              className="flex justify-center"
-                            >
-                              <Image
-                                src={data.image}
-                                alt=""
-                                key={index + 3}
-                                width={400}
-                                height={400}
-                              />
-                            </div>
+                    <div className="grid grid-cols-2 gap-3">
+                      {filteredDataComponent.map((data, index) => (
+                        <div
+                          key={index}
+                          className="grid gap-2 shadow-md rounded-md w-full"
+                        >
+                          <div
+                            key={index + 4}
+                            className="flex justify-end my-2 w-full mx-2"
+                          >
+                            {data.isIc && (
+                              <>
+                                <CircuitBoardIcon className="text-green-600 mr-5" />
+                              </>
+                            )}
                           </div>
-                        ))}
-                      </div>
-                    </ScrollArea>
+
+                          <p
+                            className="text-center text-gray-600 font-bold my-2"
+                            key={index + 1}
+                          >
+                            {data.name}.
+                          </p>
+                          <div key={index + 2} className="flex justify-center">
+                            <Image
+                              src={data.image}
+                              alt=""
+                              key={index + 3}
+                              width={400}
+                              height={400}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </TabsContent>
                 </Tabs>
               </div>
@@ -555,8 +597,18 @@ export default function Users() {
       {isUserPro !== "free" ? (
         <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
           <div className="flex items-center gap-2 p-2">
-            <p className="text-gray-700 font-bold">BUY LIFETIME ACCESS.</p>
-            <Button>Get Pro,5$</Button>
+            <div className="grid gap-1">
+              <p className="text-gray-700 font-bold">BUY LIFETIME ACCESS.</p>
+              <p>
+                Access to{" "}
+                <span className="text-emerald-500 text-sm  font-bold">
+                  850+
+                </span>{" "}
+                tested schematics,and more avanced calculation
+              </p>
+            </div>
+
+            <Button>Get Pro(5$)</Button>
           </div>
         </div>
       ) : null}

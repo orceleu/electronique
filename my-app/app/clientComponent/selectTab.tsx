@@ -13,7 +13,6 @@ import diviseurtension from "../../public/calculator_diviseur_de_tension.png";
 import ohmslaw from "../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CircuitBoardIcon, Download, File, Share2Icon } from "lucide-react";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 
 export default function SelectTab() {
@@ -328,44 +327,42 @@ export default function SelectTab() {
             />
           </div>
           <Separator className="mt-5" />
-          <ScrollArea className="w-full h-[500px] md:h-screen">
-            {filteredDataCalculation.map((data, index) => (
-              <div key={index} className="grid   w-full">
-                <div
-                  className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
-                  onClick={() => {
-                    openCalculation(index);
-                    console.log(index);
-                  }}
-                  key={index + 1}
-                >
-                  {" "}
-                  <Image
-                    src={data.icon}
-                    width={100}
-                    height={100}
-                    alt=""
-                    className="rounded-md"
-                    key={index + 2}
-                  />
-                  <div className="flex  mx-auto my-auto p-2" key={index + 3}>
-                    <div>
-                      {" "}
-                      <p
-                        className="text-white font-semibold md:text-xl"
-                        key={index + 4}
-                      >
-                        {data.name}
-                      </p>
-                      <p className="text-white sm:text-sm" key={index + 5}>
-                        {data.description}
-                      </p>
-                    </div>
+          {filteredDataCalculation.map((data, index) => (
+            <div key={index} className="grid   w-full">
+              <div
+                className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
+                onClick={() => {
+                  openCalculation(index);
+                  console.log(index);
+                }}
+                key={index + 1}
+              >
+                {" "}
+                <Image
+                  src={data.icon}
+                  width={100}
+                  height={100}
+                  alt=""
+                  className="rounded-md"
+                  key={index + 2}
+                />
+                <div className="flex  mx-auto my-auto p-2" key={index + 3}>
+                  <div>
+                    {" "}
+                    <p
+                      className="text-white font-semibold md:text-xl"
+                      key={index + 4}
+                    >
+                      {data.name}
+                    </p>
+                    <p className="text-white sm:text-sm" key={index + 5}>
+                      {data.description}
+                    </p>
                   </div>
                 </div>
               </div>
-            ))}{" "}
-          </ScrollArea>
+            </div>
+          ))}{" "}
           <br />
           <br />
           <br />
@@ -414,43 +411,43 @@ export default function SelectTab() {
             </div>
           </div>
           <Separator className="mt-5" />
-          <ScrollArea className="w-full h-[500px] md:h-screen">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
-              {filteredDataSchematics.map((data, index) => (
-                <div key={index} className="shadow-sm rounded-md">
-                  <div className="flex justify-center p-1 " key={index + 1}>
-                    <Image
-                      src={data.imageUrl}
-                      alt=""
-                      className="w-full max-h-[500px]"
-                      width={500}
-                      height={500}
-                      key={index + 2}
-                    />
-                  </div>
-                  <div className="flex justify-end ">
-                    <div className="flex items-center gap-3 p-2">
-                      <Button variant="ghost">
-                        <Share2Icon className="text-gray-500" />
-                      </Button>
 
-                      <Button variant="ghost">
-                        <File className="text-gray-500" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        onClick={() => {
-                          downloadImage(data.imageUrl);
-                        }}
-                      >
-                        <Download className="text-gray-500" />
-                      </Button>
-                    </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
+            {filteredDataSchematics.map((data, index) => (
+              <div key={index} className="shadow-sm rounded-md">
+                <div className="flex justify-center p-1 " key={index + 1}>
+                  <Image
+                    src={data.imageUrl}
+                    alt=""
+                    className="w-full max-h-[500px]"
+                    width={500}
+                    height={500}
+                    key={index + 2}
+                  />
+                </div>
+                <div className="flex justify-end ">
+                  <div className="flex items-center gap-3 p-2">
+                    <Button variant="ghost">
+                      <Share2Icon className="text-gray-500" />
+                    </Button>
+
+                    <Button variant="ghost">
+                      <File className="text-gray-500" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => {
+                        downloadImage(data.imageUrl);
+                      }}
+                    >
+                      <Download className="text-gray-500" />
+                    </Button>
                   </div>
                 </div>
-              ))}
-            </div>
-          </ScrollArea>
+              </div>
+            ))}
+          </div>
+
           <br />
           <br />
           <br />
@@ -467,37 +464,36 @@ export default function SelectTab() {
             />
           </div>
           <Separator className="mt-5" />
-          <ScrollArea className="w-full h-[500px] md:h-screen">
-            <div className="grid grid-cols-2 gap-3">
-              {filteredDataComponent.map((data, index) => (
-                <div
-                  key={index}
-                  className="grid gap-2 shadow-md rounded-md w-full"
-                >
-                  <div
-                    key={index + 4}
-                    className="flex justify-end my-2 w-full mx-2"
-                  >
-                    {data.isIc && (
-                      <>
-                        <CircuitBoardIcon className="text-green-600 mr-5" />
-                      </>
-                    )}
-                  </div>
 
-                  <p
-                    className="text-center text-gray-600 font-bold my-2"
-                    key={index + 1}
-                  >
-                    {data.name}.
-                  </p>
-                  <div key={index + 2} className="flex justify-center">
-                    <Image src={data.image} alt="" key={index + 3} />
-                  </div>
+          <div className="grid grid-cols-2 gap-3">
+            {filteredDataComponent.map((data, index) => (
+              <div
+                key={index}
+                className="grid gap-2 shadow-md rounded-md w-full"
+              >
+                <div
+                  key={index + 4}
+                  className="flex justify-end my-2 w-full mx-2"
+                >
+                  {data.isIc && (
+                    <>
+                      <CircuitBoardIcon className="text-green-600 mr-5" />
+                    </>
+                  )}
                 </div>
-              ))}
-            </div>
-          </ScrollArea>
+
+                <p
+                  className="text-center text-gray-600 font-bold my-2"
+                  key={index + 1}
+                >
+                  {data.name}.
+                </p>
+                <div key={index + 2} className="flex justify-center">
+                  <Image src={data.image} alt="" key={index + 3} />
+                </div>
+              </div>
+            ))}
+          </div>
         </TabsContent>
       </Tabs>
     </div>
