@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
 const DeltaToStar = () => {
@@ -37,53 +39,55 @@ const DeltaToStar = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto p-6 bg-white shadow-lg rounded-xl mt-10">
-      <h2 className="text-xl font-bold text-center mb-4">
-        Delta to Star Conversion
-      </h2>
-      <div className="space-y-4">
-        <input
-          type="text"
-          placeholder="Enter R1"
-          value={r1}
-          onChange={(e) => setR1(e.target.value)}
-          className="w-full p-2 border rounded-md"
-        />
-        <input
-          type="text"
-          placeholder="Enter R2"
-          value={r2}
-          onChange={(e) => setR2(e.target.value)}
-          className="w-full p-2 border rounded-md"
-        />
-        <input
-          type="text"
-          placeholder="Enter R3"
-          value={r3}
-          onChange={(e) => setR3(e.target.value)}
-          className="w-full p-2 border rounded-md"
-        />
-        <button
-          onClick={computeR}
-          className="w-full bg-blue-500 text-white p-2 rounded-md hover:bg-blue-600"
-        >
-          Compute
-        </button>
-        <button
-          onClick={clearFields}
-          className="w-full bg-gray-400 text-white p-2 rounded-md hover:bg-gray-500"
-        >
-          Clear
-        </button>
-        {result && (
-          <div className="mt-4 p-4 bg-gray-100 rounded-md text-center">
-            <pre className="whitespace-pre-wrap text-lg font-semibold">
-              {result}
-            </pre>
-          </div>
-        )}
+    <>
+      <div className="max-w-md mx-auto p-6 bg-gray-100 shadow-lg rounded-xl mt-[100px]">
+        <h2 className="text-xl font-bold text-center mb-4">
+          Delta to Star Conversion
+        </h2>
+        <div className="space-y-4">
+          <Input
+            type="number"
+            placeholder="Enter R1"
+            value={r1}
+            onChange={(e) => setR1(e.target.value)}
+            className="w-full p-2 border rounded-md"
+          />
+          <Input
+            type="number"
+            placeholder="Enter R2"
+            value={r2}
+            onChange={(e) => setR2(e.target.value)}
+            className="w-full p-2 border rounded-md"
+          />
+          <Input
+            type="number"
+            placeholder="Enter R3"
+            value={r3}
+            onChange={(e) => setR3(e.target.value)}
+            className="w-full p-2 border rounded-md"
+          />
+          <Button
+            onClick={computeR}
+            className="w-full bg-gray-500 text-white p-2 "
+          >
+            Compute
+          </Button>
+          <Button
+            onClick={clearFields}
+            className="w-full bg-red-500 text-white p-2 rounded-md hover:bg-gray-500"
+          >
+            reset
+          </Button>
+          {result && (
+            <div className="mt-4 p-4 bg-white rounded-md text-center">
+              <pre className="whitespace-pre-wrap text-lg font-semibold">
+                {result}
+              </pre>
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 

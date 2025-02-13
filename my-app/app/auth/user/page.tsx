@@ -15,7 +15,11 @@ import acDcPower from "@/public/calculator_puisssance_ac_dc.png";
 import deltastar from "@/public/calculator_deltastar.png";
 import ledresistor from "@/public/calculator_ledresistor.png";
 import resistanceImg from "@/public/component_resistance.png";
-
+import inductor from "@/public/calculator_inducteur.png";
+import resonance from "@/public/calculator_resonance_lc.png";
+import batterytime from "@/public/calculator_batterytime.png";
+import highlowpassfilter from "@/public/calculator_filtre.png";
+import ceramicvalue from "@/public/calculator_ceramic_cap.png";
 import ohmslaw from "../../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
@@ -52,55 +56,55 @@ export default function Users() {
     {
       id: 1,
       icon: colortov,
-      name: "resistor code color",
+      name: "Resistor code color",
       description: "calculation of value from code color",
     },
     {
       id: 2,
       icon: rtocolor,
-      name: "resistor code color",
-      description: "calculation of code color from value",
+      name: "Resistor code color.",
+      description: "calculation of code color from value.",
     },
     {
       id: 3,
       icon: resistancemontage,
-      name: "resistance serie/parallel",
+      name: "Resistance serie/parallel.",
       description: "calculation of resistance serie/perallel.",
     },
     {
       id: 4,
       icon: resistivity,
-      name: "resistivity",
+      name: "Resistivity.",
       description: "calculation of resistance conductor.",
     },
     {
       id: 5,
       icon: diviseurtension,
-      name: "diviseur de tension",
+      name: "Voltage divider.",
       description: "calculation of vout resitanse divider.",
     },
     {
       id: 6,
       icon: ohmslaw,
-      name: "Ohms law",
+      name: "Ohms law.",
       description: "calculation of ohms law.",
     },
     {
       id: 7,
       icon: dropVoltage,
-      name: "Drop voltage",
+      name: "Drop voltage.",
       description: "calculation drop voltage in conductor.",
     },
     {
       id: 8,
       icon: ledresistor,
-      name: "led resistor",
+      name: "LED resistor.",
       description: "LED resistor calculation.",
     },
     {
       id: 9,
       icon: serieParrCapacitor,
-      name: "serie paralelle capacitor",
+      name: "Serie paralelle capacitor",
       description: "serie parallele capacitor equivalence.",
     },
     {
@@ -112,38 +116,38 @@ export default function Users() {
     {
       id: 11,
       icon: acDcPower,
-      name: "ac dc power",
+      name: "AC DC power.",
       description: "compute ac dc power.",
     },
     {
       id: 12,
-      icon: acDcPower,
-      name: "LC resonance",
-      description: "compute LC ",
+      icon: resonance,
+      name: "LC resonance.",
+      description: "compute LC resonant frequency. ",
     },
     {
       id: 13,
-      icon: acDcPower,
-      name: "Inductor conception",
-      description: "compute LC ",
+      icon: inductor,
+      name: "Inductor conception.",
+      description: "conception of inductance.",
     },
     {
       id: 14,
-      icon: acDcPower,
-      name: "high/low pass filter",
-      description: "compute LC ",
+      icon: highlowpassfilter,
+      name: "High/low pass filter.",
+      description: "compute cuttoff frequency/decibel & out voltage. ",
     },
     {
       id: 15,
-      icon: acDcPower,
-      name: "time battery",
-      description: "compute LC ",
+      icon: batterytime,
+      name: "time battery.",
+      description: "compute remaining time of battery. ",
     },
     {
       id: 16,
-      icon: acDcPower,
-      name: "ceramic capacitor value",
-      description: "compute LC ",
+      icon: ceramicvalue,
+      name: "Ceramic capacitor value",
+      description: "compute ceramic value capacitance. ",
     },
   ];
 

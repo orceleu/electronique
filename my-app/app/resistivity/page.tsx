@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
 const materials = [
@@ -46,87 +48,94 @@ export default function ResistivityCalculator() {
   };
 
   return (
-    <div className="p-6 max-w-lg mx-auto bg-white rounded-lg shadow-md space-y-4">
-      <h2 className="text-xl font-semibold">Calculateur de Résistivité</h2>
-      <div>
-        <label className="block font-medium">Matériau :</label>
-        <select
-          className="w-full p-2 border rounded"
-          value={materialIndex}
-          onChange={(e) => setMaterialIndex(parseInt(e.target.value))}
+    <>
+      <div className="p-6 max-w-lg mx-auto bg-gray-100 mt-[100px] rounded-lg shadow-md space-y-4">
+        <h2 className="text-xl font-semibold">Resistivity calculator.</h2>
+        <div>
+          <label className="block font-medium">Matériau :</label>
+          <select
+            className="w-full p-2 border rounded"
+            value={materialIndex}
+            onChange={(e) => setMaterialIndex(parseInt(e.target.value))}
+          >
+            {materials.map((mat, index) => (
+              <option key={mat.name} value={index}>
+                {mat.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label className="block font-medium">Lengh:</label>
+          <div className="flex space-x-2">
+            <Input
+              type="number"
+              className="flex-1 p-2 border rounded"
+              value={length}
+              onChange={(e) => setLength(e.target.value)}
+            />
+            <select
+              className="p-2 border rounded"
+              value={lengthUnitIndex}
+              onChange={(e) => setLengthUnitIndex(parseInt(e.target.value))}
+            >
+              {lengthUnits.map((unit, index) => (
+                <option key={unit} value={index}>
+                  {unit}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label className="block font-medium">Diameter :</label>
+          <div className="flex space-x-2">
+            <Input
+              type="number"
+              className="flex-1 p-2 border rounded"
+              value={section}
+              onChange={(e) => setSection(e.target.value)}
+            />
+            <select
+              className="p-2 border rounded"
+              value={sectionUnitIndex}
+              onChange={(e) => setSectionUnitIndex(parseInt(e.target.value))}
+            >
+              {sectionUnits.map((unit, index) => (
+                <option key={unit} value={index}>
+                  {unit}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <Button
+          className="w-full bg-gray-600 text-white py-2 "
+          onClick={computeResistivity}
         >
-          {materials.map((mat, index) => (
-            <option key={mat.name} value={index}>
-              {mat.name}
-            </option>
-          ))}
-        </select>
+          Compute
+        </Button>
+        <Button
+          className="w-full bg-red-500 text-white py-2 rounded hover:bg-gray-600"
+          onClick={() => {
+            setLength("");
+            setSection("");
+            setResult(null);
+          }}
+        >
+          Reset
+        </Button>
+        {result && (
+          <div className="mt-4 p-4 bg-white rounded-md text-center">
+            <pre className="text-center text-lg font-bold">
+              Resistance: {result}
+            </pre>
+          </div>
+        )}
       </div>
-      <div>
-        <label className="block font-medium">Longueur :</label>
-        <div className="flex space-x-2">
-          <input
-            type="number"
-            className="flex-1 p-2 border rounded"
-            value={length}
-            onChange={(e) => setLength(e.target.value)}
-          />
-          <select
-            className="p-2 border rounded"
-            value={lengthUnitIndex}
-            onChange={(e) => setLengthUnitIndex(parseInt(e.target.value))}
-          >
-            {lengthUnits.map((unit, index) => (
-              <option key={unit} value={index}>
-                {unit}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-      <div>
-        <label className="block font-medium">Section :</label>
-        <div className="flex space-x-2">
-          <input
-            type="number"
-            className="flex-1 p-2 border rounded"
-            value={section}
-            onChange={(e) => setSection(e.target.value)}
-          />
-          <select
-            className="p-2 border rounded"
-            value={sectionUnitIndex}
-            onChange={(e) => setSectionUnitIndex(parseInt(e.target.value))}
-          >
-            {sectionUnits.map((unit, index) => (
-              <option key={unit} value={index}>
-                {unit}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-      <button
-        className="w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600"
-        onClick={computeResistivity}
-      >
-        Calculer
-      </button>
-      <button
-        className="w-full bg-gray-500 text-white py-2 rounded hover:bg-gray-600"
-        onClick={() => {
-          setLength("");
-          setSection("");
-          setResult(null);
-        }}
-      >
-        Réinitialiser
-      </button>
-      {result && (
-        <div className="mt-4 p-4 bg-gray-100 rounded text-center font-semibold">
-          Résistance: {result}
-        </div>
-      )}
-    </div>
+      <br />
+      <br />
+      <br />
+    </>
   );
 }

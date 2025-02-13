@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
 const ResistanceCalculator = () => {
@@ -33,58 +35,65 @@ const ResistanceCalculator = () => {
   };
 
   return (
-    <div className="p-4 max-w-md mx-auto bg-white rounded-xl shadow-md space-y-4">
-      <h2 className="text-xl font-semibold text-center">
-        Calculateur de Résistance
-      </h2>
-      <div className="flex space-x-4">
-        <button
-          className={`px-4 py-2 border rounded ${
-            isSerie ? "bg-blue-500 text-white" : "bg-gray-200"
-          }`}
-          onClick={() => setIsSerie(true)}
+    <>
+      <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-xl mt-[100px] shadow-md space-y-4">
+        <h2 className="text-xl font-semibold text-center">
+          Resistance calculator.
+        </h2>
+        <div className="flex space-x-4">
+          <button
+            className={`px-4 py-2 border rounded ${
+              isSerie ? "bg-blue-500 text-white" : "bg-gray-200"
+            }`}
+            onClick={() => setIsSerie(true)}
+          >
+            Serie
+          </button>
+          <button
+            className={`px-4 py-2 border rounded ${
+              !isSerie ? "bg-blue-500 text-white" : "bg-gray-200"
+            }`}
+            onClick={() => setIsSerie(false)}
+          >
+            Parallel
+          </button>
+        </div>
+        <div className="grid grid-cols-3 gap-2">
+          {values.map((value, index) => (
+            <div key={index} className="flex items-center gap-2">
+              <Input
+                key={index + 1}
+                type="number"
+                value={value}
+                onChange={(e) => handleChange(index, e.target.value)}
+                className="p-2 border rounded"
+                placeholder={`R${index + 1}`}
+              />
+            </div>
+          ))}
+        </div>
+        <Button
+          onClick={compute}
+          className="w-full bg-gray-600 text-white py-2 "
         >
-          Série
-        </button>
-        <button
-          className={`px-4 py-2 border rounded ${
-            !isSerie ? "bg-blue-500 text-white" : "bg-gray-200"
-          }`}
-          onClick={() => setIsSerie(false)}
+          Compute
+        </Button>
+        <Button
+          onClick={clear}
+          className="w-full bg-red-500 text-white py-2 rounded"
         >
-          Parallèle
-        </button>
-      </div>
-      <div className="grid grid-cols-3 gap-2">
-        {values.map((value, index) => (
-          <input
-            key={index}
-            type="number"
-            value={value}
-            onChange={(e) => handleChange(index, e.target.value)}
-            className="p-2 border rounded"
-            placeholder={`R${index + 1}`}
-          />
-        ))}
-      </div>
-      <button
-        onClick={compute}
-        className="w-full bg-green-500 text-white py-2 rounded"
-      >
-        Calculer
-      </button>
-      <button
-        onClick={clear}
-        className="w-full bg-red-500 text-white py-2 rounded"
-      >
-        Réinitialiser
-      </button>
-      {result !== null && (
-        <p className="text-center text-lg font-bold">
-          Résultat: {result.toFixed(2)} Ω
-        </p>
-      )}
-    </div>
+          Reset
+        </Button>
+
+        {result && (
+          <div className="mt-4 p-4 bg-white rounded-md text-center">
+            <pre className="text-center text-lg font-bold">
+              Result: {result.toFixed(2)} Ω
+            </pre>
+          </div>
+        )}
+      </div>{" "}
+    </>
   );
 };
 export default ResistanceCalculator;

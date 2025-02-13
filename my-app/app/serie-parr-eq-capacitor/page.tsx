@@ -1,18 +1,44 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
+
+const unitMultipliers = {
+  pF: 1e-12,
+  nF: 1e-9,
+  uF: 1e-6,
+  F: 1,
+};
 
 export default function Condensator() {
   const [mode, setMode] = useState<"serie" | "parallele">("serie");
-  const [values, setValues] = useState<number[]>(Array(9).fill(0));
+  const [values, setValues] = useState<
+    { value: number; unit: keyof typeof unitMultipliers }[]
+  >(Array(9).fill({ value: 0, unit: "F" }));
   const [result, setResult] = useState<number | null>(null);
+  const [resultUnit, setResultUnit] =
+    useState<keyof typeof unitMultipliers>("F");
 
   useEffect(() => {
-    setResult(mode === "serie" ? computeSerie(values) : computeParr(values));
+    const convertedValues = values.map(
+      ({ value, unit }) => value * unitMultipliers[unit]
+    );
+    setResult(
+      mode === "serie"
+        ? computeSerie(convertedValues)
+        : computeParr(convertedValues)
+    );
   }, [values, mode]);
 
   function handleChange(index: number, value: string) {
     const newValues = [...values];
-    newValues[index] = parseFloat(value) || 0;
+    newValues[index] = { ...newValues[index], value: parseFloat(value) || 0 };
+    setValues(newValues);
+  }
+
+  function handleUnitChange(index: number, unit: keyof typeof unitMultipliers) {
+    const newValues = [...values];
+    newValues[index] = { ...newValues[index], unit };
     setValues(newValues);
   }
 
@@ -27,52 +53,97 @@ export default function Condensator() {
   }
 
   function reset() {
-    setValues(Array(9).fill(0));
+    setValues(Array(9).fill({ value: 0, unit: "F" }));
     setResult(null);
   }
 
+  function convertResult(): string {
+    if (result === null) return "-";
+    return `${(result / unitMultipliers[resultUnit]).toFixed(
+      12
+    )} ${resultUnit}`;
+  }
+
   return (
-    <div className="p-6 max-w-lg mx-auto bg-white rounded-lg shadow-lg">
-      <h1 className="text-xl font-bold mb-4">Calculateur de Condensateurs</h1>
-      <div className="flex gap-4 mb-4">
-        <button
-          onClick={() => setMode("serie")}
-          className={`px-4 py-2 rounded ${
-            mode === "serie" ? "bg-blue-500 text-white" : "bg-gray-200"
-          }`}
+    <>
+      <div className="p-6 max-w-lg mx-auto bg-gray-100 mt-[100px] rounded-lg shadow-lg">
+        <h1 className="text-xl text-center font-bold mb-4">
+          Capacitor eq calculation.
+        </h1>
+        <div className="flex gap-4 mb-4">
+          <button
+            onClick={() => setMode("serie")}
+            className={`px-4 py-2 rounded ${
+              mode === "serie" ? "bg-blue-500 text-white" : "bg-gray-200"
+            }`}
+          >
+            Serie
+          </button>
+          <button
+            onClick={() => setMode("parallele")}
+            className={`px-4 py-2 rounded ${
+              mode === "parallele" ? "bg-blue-500 text-white" : "bg-gray-200"
+            }`}
+          >
+            Parallel
+          </button>
+        </div>
+        <div className="grid grid-cols-3 gap-2 mb-4">
+          {values.map((entry, index) => (
+            <div key={index} className="flex items-center space-x-2">
+              <Input
+                type="number"
+                value={entry.value || ""}
+                onChange={(e) => handleChange(index, e.target.value)}
+                className="border p-2 rounded w-full"
+                placeholder={`C${index + 1}`}
+              />
+              <select
+                value={entry.unit}
+                onChange={(e) =>
+                  handleUnitChange(
+                    index,
+                    e.target.value as keyof typeof unitMultipliers
+                  )
+                }
+                className="border p-2 rounded"
+              >
+                <option value="pF">pF</option>
+                <option value="nF">nF</option>
+                <option value="uF">µF</option>
+                <option value="F">F</option>
+              </select>
+            </div>
+          ))}
+        </div>
+
+        <Button
+          onClick={reset}
+          className="bg-red-500 text-white px-4 py-2 w-full"
         >
-          Série
-        </button>
-        <button
-          onClick={() => setMode("parallele")}
-          className={`px-4 py-2 rounded ${
-            mode === "parallele" ? "bg-blue-500 text-white" : "bg-gray-200"
-          }`}
-        >
-          Parallèle
-        </button>
+          Reset
+        </Button>
+
+        {result !== null && (
+          <div className="mt-4 p-4 bg-white rounded-md text-center">
+            <pre className="text-center text-lg font-bold">
+              Result: {convertResult()}
+            </pre>
+            <select
+              value={resultUnit}
+              onChange={(e) =>
+                setResultUnit(e.target.value as keyof typeof unitMultipliers)
+              }
+              className="border p-2 rounded mt-2"
+            >
+              <option value="pF">pF</option>
+              <option value="nF">nF</option>
+              <option value="uF">µF</option>
+              <option value="F">F</option>
+            </select>
+          </div>
+        )}
       </div>
-      <div className="grid grid-cols-3 gap-2 mb-4">
-        {values.map((value, index) => (
-          <input
-            key={index}
-            type="number"
-            value={value || ""}
-            onChange={(e) => handleChange(index, e.target.value)}
-            className="border p-2 rounded"
-            placeholder={`C${index + 1}`}
-          />
-        ))}
-      </div>
-      <div className="text-lg font-semibold mb-4">
-        Résultat : {result !== null ? `${result.toFixed(6)} F` : "-"}
-      </div>
-      <button
-        onClick={reset}
-        className="bg-red-500 text-white px-4 py-2 rounded"
-      >
-        Réinitialiser
-      </button>
-    </div>
+    </>
   );
 }

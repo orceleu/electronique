@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
 
 const LCResonanceCalculator: React.FC = () => {
@@ -33,14 +35,14 @@ const LCResonanceCalculator: React.FC = () => {
       { value: 1, label: "H" },
     ],
     result: [
-      { value: 1e-12, label: "p" },
-      { value: 1e-9, label: "n" },
-      { value: 1e-6, label: "u" },
-      { value: 1e-3, label: "m" },
-      { value: 1, label: "" },
-      { value: 1e3, label: "K" },
-      { value: 1e6, label: "M" },
-      { value: 1e9, label: "G" },
+      { value: 1e-12, label: "pico" },
+      { value: 1e-9, label: "nano" },
+      { value: 1e-6, label: "micro" },
+      { value: 1e-3, label: "milli" },
+      { value: 1, label: "1" },
+      { value: 1e3, label: "Kilo" },
+      { value: 1e6, label: "Mega" },
+      { value: 1e9, label: "Giga" },
     ],
   };
 
@@ -85,142 +87,152 @@ const LCResonanceCalculator: React.FC = () => {
   ]);
 
   return (
-    <div className="container mx-auto p-4">
-      <h2 className="text-2xl font-bold mb-4">LC Resonance Calculator</h2>
+    <>
+      <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
+        <h2 className="text-2xl text-center font-bold mb-4">
+          LC Resonance Calculator
+        </h2>
+        <p className="text-center text-gray-600 my-2">
+          (Leave one field empty to calculate it&apos;s value)
+        </p>
 
-      <div className="mb-4">
-        <label
-          htmlFor="frequency"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Frequency:
-        </label>
-        <div className="flex">
-          <input
-            type="number"
-            id="frequency"
-            value={frequency}
-            onChange={(e) => setFrequency(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-24"
-          />
-          <select
-            value={frequencyUnit}
-            onChange={(e) => setFrequencyUnit(parseFloat(e.target.value))}
-            className="border border-gray-300 rounded px-3 py-2 ml-2"
+        <div className="mb-4">
+          <label
+            htmlFor="frequency"
+            className="block text-gray-700 font-bold mb-2"
           >
-            {units.frequency.map((unit) => (
+            Frequency:
+          </label>
+          <div className="flex items-center gap-2">
+            <Input
+              type="number"
+              id="frequency"
+              value={frequency}
+              onChange={(e) => setFrequency(e.target.value)}
+              className="border border-gray-300 rounded px-3 py-2 w-full"
+            />
+            <select
+              value={frequencyUnit}
+              onChange={(e) => setFrequencyUnit(parseFloat(e.target.value))}
+              className="border border-gray-300 rounded px-3 py-2 ml-2"
+            >
+              {units.frequency.map((unit) => (
+                <option key={unit.label} value={unit.value}>
+                  {unit.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <label
+            htmlFor="inductance"
+            className="block text-gray-700 font-bold mb-2"
+          >
+            Inductance:
+          </label>
+          <div className="flex items-center gap-2">
+            <Input
+              type="number"
+              id="inductance"
+              value={inductance}
+              onChange={(e) => setInductance(e.target.value)}
+              className="border border-gray-300 rounded px-3 py-2 w-full"
+            />
+            <select
+              value={inductanceUnit}
+              onChange={(e) => setInductanceUnit(parseFloat(e.target.value))}
+              className="border border-gray-300 rounded px-3 py-2 ml-2"
+            >
+              {units.inductance.map((unit) => (
+                <option key={unit.label} value={unit.value}>
+                  {unit.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <label
+            htmlFor="capacitance"
+            className="block text-gray-700 font-bold mb-2"
+          >
+            Capacitance:
+          </label>
+          <div className="flex items-center gap-2">
+            <Input
+              type="number"
+              id="capacitance"
+              value={capacitance}
+              onChange={(e) => setCapacitance(e.target.value)}
+              className="border border-gray-300 rounded px-3 py-2 w-24"
+            />
+            <select
+              value={capacitanceUnit}
+              onChange={(e) => setCapacitanceUnit(parseFloat(e.target.value))}
+              className="border border-gray-300 rounded px-3 py-2 ml-2"
+            >
+              {units.capacitance.map((unit) => (
+                <option key={unit.label} value={unit.value}>
+                  {unit.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <label
+            htmlFor="resultUnit"
+            className="block text-gray-700 font-bold mb-2"
+          >
+            Result Unit:
+          </label>
+          <select
+            value={resultUnit}
+            onChange={(e) => {
+              setResultUnit(parseFloat(e.target.value));
+              setResultUnitText(
+                units.result.find(
+                  (unit) => unit.value === parseFloat(e.target.value)
+                )?.label || ""
+              );
+            }}
+            className="border border-gray-300 rounded px-3 py-2"
+          >
+            {units.result.map((unit) => (
               <option key={unit.label} value={unit.value}>
                 {unit.label}
               </option>
             ))}
           </select>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <label
-          htmlFor="inductance"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Inductance:
-        </label>
-        <div className="flex">
-          <input
-            type="number"
-            id="inductance"
-            value={inductance}
-            onChange={(e) => setInductance(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-24"
-          />
-          <select
-            value={inductanceUnit}
-            onChange={(e) => setInductanceUnit(parseFloat(e.target.value))}
-            className="border border-gray-300 rounded px-3 py-2 ml-2"
-          >
-            {units.inductance.map((unit) => (
-              <option key={unit.label} value={unit.value}>
-                {unit.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="mb-4">
-        <label
-          htmlFor="capacitance"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Capacitance:
-        </label>
-        <div className="flex">
-          <input
-            type="number"
-            id="capacitance"
-            value={capacitance}
-            onChange={(e) => setCapacitance(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-24"
-          />
-          <select
-            value={capacitanceUnit}
-            onChange={(e) => setCapacitanceUnit(parseFloat(e.target.value))}
-            className="border border-gray-300 rounded px-3 py-2 ml-2"
-          >
-            {units.capacitance.map((unit) => (
-              <option key={unit.label} value={unit.value}>
-                {unit.label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="mb-4">
-        <label
-          htmlFor="resultUnit"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Result Unit:
-        </label>
-        <select
-          value={resultUnit}
-          onChange={(e) => {
-            setResultUnit(parseFloat(e.target.value));
-            setResultUnitText(
-              units.result.find(
-                (unit) => unit.value === parseFloat(e.target.value)
-              )?.label || ""
-            );
-          }}
-          className="border border-gray-300 rounded px-3 py-2"
-        >
-          {units.result.map((unit) => (
-            <option key={unit.label} value={unit.value}>
-              {unit.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="flex">
-        <button
+        <Button
           onClick={compute}
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2"
+          className="bg-gray-600 w-full text-white font-bold my-2 px-4 rounded "
         >
           Compute
-        </button>
-        <button
+        </Button>
+        <Button
           onClick={clear}
-          className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
+          className="bg-red-500 w-full  text-white font-bold my-2 px-4 rounded"
         >
-          Clear
-        </button>
-      </div>
+          Reset
+        </Button>
 
-      <div className="mt-4">
-        <pre className="text-lg font-bold">Result: {result}</pre>
+        <div className="p-2 border rounded-md bg-white">
+          <pre className="whitespace-pre-wrap text-center">
+            Result: {result}
+          </pre>
+        </div>
       </div>
-    </div>
+      <br />
+      <br />
+      <br />
+    </>
   );
 };
 

@@ -1,4 +1,6 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
 function PuissanceDC() {
@@ -35,14 +37,14 @@ function PuissanceDC() {
       </h2>
 
       <div className="flex flex-col gap-3">
-        <input
+        <Input
           type="number"
           placeholder="Tension (V)"
           value={tension}
           onChange={(e) => setTension(e.target.value)}
           className="p-2 border rounded-md"
         />
-        <input
+        <Input
           type="number"
           placeholder="Intensité (A)"
           value={intensite}
@@ -50,22 +52,22 @@ function PuissanceDC() {
           className="p-2 border rounded-md"
         />
 
-        <button
+        <Button
           onClick={handleCompute}
-          className="p-2 bg-blue-600 text-white rounded-md"
+          className="p-2 bg-gray-600 text-white rounded-md"
         >
-          Calculer
-        </button>
+          Compute
+        </Button>
         <button
           onClick={handleClear}
-          className="p-2 bg-gray-500 text-white rounded-md"
+          className="p-2 bg-red-500 text-white rounded-md"
         >
-          Effacer
+          Reset
         </button>
 
         {result && (
-          <div className="p-2 border rounded-md bg-gray-100 text-center text-lg font-semibold">
-            {result}
+          <div className="p-2 border rounded-md bg-white">
+            <pre className="whitespace-pre-wrap text-center">{result}</pre>
           </div>
         )}
       </div>
@@ -132,27 +134,27 @@ function PuissanceAC() {
   };
 
   return (
-    <div className="max-w-lg mx-auto p-4 border rounded-lg shadow-md bg-gray-50">
+    <div className="max-w-lg mx-auto p-4 rounded-lg shadow-md mt-10 bg-gray-50">
       <h2 className="text-xl font-bold text-center mb-4">
         Calcul de Puissance AC
       </h2>
 
       <div className="flex flex-col gap-3">
-        <input
+        <Input
           type="number"
           placeholder="Tension (V)"
           value={tension}
           onChange={(e) => setTension(e.target.value)}
           className="p-2 border rounded-md"
         />
-        <input
+        <Input
           type="number"
           placeholder="Intensité (A)"
           value={intensite}
           onChange={(e) => setIntensite(e.target.value)}
           className="p-2 border rounded-md"
         />
-        <input
+        <Input
           type="number"
           placeholder="Angle de déphasage (°)"
           value={angle}
@@ -160,22 +162,22 @@ function PuissanceAC() {
           className="p-2 border rounded-md"
         />
 
-        <button
+        <Button
           onClick={handleCompute}
-          className="p-2 bg-blue-600 text-white rounded-md"
+          className="p-2 bg-gray-600 text-white rounded-md"
         >
-          Calculer
-        </button>
-        <button
+          Compute
+        </Button>
+        <Button
           onClick={handleClear}
-          className="p-2 bg-gray-500 text-white rounded-md"
+          className="p-2 bg-red-500 text-white rounded-md"
         >
-          Effacer
-        </button>
+          Reset
+        </Button>
 
         {result && (
-          <div className="p-2 border rounded-md bg-gray-100">
-            <pre className="whitespace-pre-wrap">{result}</pre>
+          <div className="p-2 border rounded-md bg-white">
+            <pre className="whitespace-pre-wrap text-center">{result}</pre>
           </div>
         )}
       </div>
@@ -187,21 +189,23 @@ export default function PuissanceAcDc() {
   const [selectedOption, setSelectedOption] = useState<"DC" | "AC">("DC");
 
   return (
-    <div className="max-w-lg mx-auto p-4">
-      <h1 className="text-xl font-bold text-center mb-4">
-        Calculateur de Puissance AC/DC
-      </h1>
+    <>
+      <div className="max-w-lg mx-auto mt-[100px] p-4">
+        <h1 className="text-xl font-bold text-center mb-4">
+          Calculateur de Puissance AC/DC
+        </h1>
 
-      <select
-        value={selectedOption}
-        onChange={(e) => setSelectedOption(e.target.value as "DC" | "AC")}
-        className="w-full p-2 border rounded-md mb-4"
-      >
-        <option value="DC">Puissance DC</option>
-        <option value="AC">Puissance AC</option>
-      </select>
+        <select
+          value={selectedOption}
+          onChange={(e) => setSelectedOption(e.target.value as "DC" | "AC")}
+          className="w-full p-2 border rounded-md mb-4"
+        >
+          <option value="DC">Puissance DC</option>
+          <option value="AC">Puissance AC</option>
+        </select>
 
-      <div>{selectedOption === "DC" ? <PuissanceDC /> : <PuissanceAC />}</div>
-    </div>
+        <div>{selectedOption === "DC" ? <PuissanceDC /> : <PuissanceAC />}</div>
+      </div>{" "}
+    </>
   );
 }

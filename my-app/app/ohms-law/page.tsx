@@ -45,7 +45,12 @@ const OhmLaw = () => {
   return (
     <>
       <div className="p-6 max-w-md mx-auto bg-gray-100 shadow-md rounded-lg mt-[100px]">
-        <h2 className="text-xl font-semibold mb-4">Ohm&apos;s Law</h2>
+        <h2 className="text-xl font-semibold mb-4 text-center">
+          Ohm&apos;s Law
+        </h2>
+        <p className="text-center text-gray-600 my-5">
+          (Leave one field empty to compute it&apos;s value.)
+        </p>
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <Input
@@ -89,16 +94,16 @@ const OhmLaw = () => {
             <p className="text-gray-600 font-bold ">W.</p>
           </div>
         </div>
-        <div className="flex justify-between mt-4">
+        <div className=" mt-4">
           <Button
             onClick={calculate}
-            className="px-4 py-2 bg-gray-500 text-white rounded"
+            className="px-4 py-2 bg-gray-600 my-4 w-full text-white rounded"
           >
             Compute
           </Button>
           <Button
             onClick={clearFields}
-            className="px-4 py-2 bg-red-400 text-white rounded"
+            className="px-4 py-2 bg-red-500 w-full text-white rounded"
           >
             Clear
           </Button>
@@ -111,6 +116,9 @@ const OhmLaw = () => {
           className="size-[150px] md:size-[300px] my-10"
         />
       </div>
+      <br />
+      <br />
+      <br />
     </>
   );
 };
