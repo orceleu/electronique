@@ -1,0 +1,157 @@
+"use client";
+import { useState, useEffect } from "react";
+
+const CeramicCapacitorCalculator: React.FC = () => {
+  const [inputValue, setInputValue] = useState("");
+  const [result, setResult] = useState("");
+  const [tolerance, setTolerance] = useState("C"); // Default tolerance
+
+  const tolerances = [
+    { value: "C", label: "+-0.25pF" },
+    { value: "J", label: "+-5%" },
+    { value: "K", label: "+-10%" },
+    { value: "M", label: "+-20%" },
+    { value: "D", label: "+-0.5pF" },
+    { value: "Z", label: "-20 +80%" },
+    { value: "F", label: "+-1%" },
+    { value: "G", label: "+-2%" },
+  ];
+
+  const computeCapacitor = () => {
+    const enteredValue = parseInt(inputValue, 10) || 0; // Parse as integer
+
+    if (enteredValue < 100) {
+      setResult(
+        `${enteredValue} pF ${
+          tolerances.find((t) => t.value === tolerance)?.label || ""
+        }`
+      );
+      return;
+    }
+
+    const valueString = enteredValue.toString();
+    const prefix = parseInt(valueString.slice(0, 2), 10);
+    const multiplierDigit = valueString[2];
+
+    if (
+      multiplierDigit === "7" ||
+      multiplierDigit === "8" ||
+      multiplierDigit === "9"
+    ) {
+      setResult("Invalid multiplier digit (7, 8, or 9).");
+      return;
+    }
+
+    let multiplier = 1;
+    switch (multiplierDigit) {
+      case "0":
+        multiplier = 1;
+        break;
+      case "1":
+        multiplier = 10;
+        break;
+      case "2":
+        multiplier = 100;
+        break;
+      case "3":
+        multiplier = 1000;
+        break;
+      case "4":
+        multiplier = 10000;
+        break;
+      case "5":
+        multiplier = 100000;
+        break;
+      case "6":
+        multiplier = 1000000;
+        break;
+    }
+
+    let calculatedValue = prefix * multiplier;
+    let unit = "pF";
+
+    if (calculatedValue >= 1000) {
+      calculatedValue /= 1000;
+      unit = "nF";
+    }
+
+    setResult(
+      `${calculatedValue} ${unit} ${
+        tolerances.find((t) => t.value === tolerance)?.label || ""
+      }`
+    );
+  };
+
+  const clear = () => {
+    setInputValue("");
+    setResult("");
+  };
+
+  useEffect(() => {
+    computeCapacitor(); // Compute on mount and tolerance change
+  }, [tolerance]);
+
+  return (
+    <div className="container mx-auto p-4">
+      <h2 className="text-2xl font-bold mb-4">Ceramic Capacitor Calculator</h2>
+
+      <div className="mb-4">
+        <label
+          htmlFor="inputValue"
+          className="block text-gray-700 font-bold mb-2"
+        >
+          Value:
+        </label>
+        <input
+          type="number"
+          id="inputValue"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+          className="border border-gray-300 rounded px-3 py-2 w-32"
+        />
+      </div>
+
+      <div className="mb-4">
+        <label
+          htmlFor="tolerance"
+          className="block text-gray-700 font-bold mb-2"
+        >
+          Tolerance:
+        </label>
+        <select
+          id="tolerance"
+          value={tolerance}
+          onChange={(e) => setTolerance(e.target.value)}
+          className="border border-gray-300 rounded px-3 py-2 w-32"
+        >
+          {tolerances.map((t) => (
+            <option key={t.value} value={t.value}>
+              {t.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div className="flex">
+        <button
+          onClick={computeCapacitor}
+          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2"
+        >
+          Compute
+        </button>
+        <button
+          onClick={clear}
+          className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
+        >
+          Clear
+        </button>
+      </div>
+
+      <div className="mt-4">
+        <pre className="text-lg font-bold">Result: {result}</pre>
+      </div>
+    </div>
+  );
+};
+
+export default CeramicCapacitorCalculator;

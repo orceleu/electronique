@@ -115,6 +115,36 @@ export default function Users() {
       name: "ac dc power",
       description: "compute ac dc power.",
     },
+    {
+      id: 12,
+      icon: acDcPower,
+      name: "LC resonance",
+      description: "compute LC ",
+    },
+    {
+      id: 13,
+      icon: acDcPower,
+      name: "Inductor conception",
+      description: "compute LC ",
+    },
+    {
+      id: 14,
+      icon: acDcPower,
+      name: "high/low pass filter",
+      description: "compute LC ",
+    },
+    {
+      id: 15,
+      icon: acDcPower,
+      name: "time battery",
+      description: "compute LC ",
+    },
+    {
+      id: 16,
+      icon: acDcPower,
+      name: "ceramic capacitor value",
+      description: "compute LC ",
+    },
   ];
 
   const listSchematicsPro = async (isPro: boolean) => {
@@ -332,7 +362,36 @@ export default function Users() {
       case 5:
         router.push("/ohms-law");
         break;
-
+      case 6:
+        router.push("/drop-voltage");
+        break;
+      case 7:
+        router.push("/led-resistor");
+        break;
+      case 8:
+        router.push("/serie-parr-eq-capacitor");
+        break;
+      case 9:
+        router.push("/delta-star-converter");
+        break;
+      case 10:
+        router.push("/ac-dc-power");
+        break;
+      case 11:
+        router.push("/lcresonance");
+        break;
+      case 12:
+        router.push("/inductor-conception");
+        break;
+      case 13:
+        router.push("/highlowpass-filter");
+        break;
+      case 14:
+        router.push("/time-battery");
+        break;
+      case 15:
+        router.push("/ceramic-capacitor");
+        break;
       default:
         break;
     }

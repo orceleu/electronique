@@ -1,0 +1,136 @@
+"use client";
+import { useState } from "react";
+
+const resistivityValues: Record<string, number> = {
+  Argent: 0.0000000159,
+  Cuivre: 0.0000000168,
+  Or: 0.0000000172,
+  Aluminium: 0.0000000244,
+  Calcium: 0.0000000282,
+  Tungstene: 0.0000000336,
+  Zinc: 0.000000056,
+  Nickel: 0.000000059,
+  Lithium: 0.0000000699,
+  Fer: 0.0000000928,
+  Platine: 0.0000001,
+  Etain: 0.000000106,
+};
+
+const lengthConversions: Record<string, number> = {
+  cm: 0.01,
+  dm: 0.1,
+  m: 1.0,
+  dam: 10.0,
+  hm: 100.0,
+  km: 1000.0,
+};
+
+const sectionConversions: Record<string, number> = {
+  mm: 0.001,
+  cm: 0.01,
+  dm: 0.1,
+};
+
+export default function VoltageDropCalculator() {
+  const [material, setMaterial] = useState("Cuivre");
+  const [lengthUnit, setLengthUnit] = useState("m");
+  const [sectionUnit, setSectionUnit] = useState("mm");
+  const [length, setLength] = useState("");
+  const [section, setSection] = useState("");
+  const [current, setCurrent] = useState("");
+  const [voltageDrop, setVoltageDrop] = useState<number | null>(null);
+
+  const computeVoltageDrop = () => {
+    if (!length || !section || !current) return;
+
+    const resistivity = resistivityValues[material];
+    const convertedLength = parseFloat(length) * lengthConversions[lengthUnit];
+    const convertedSection =
+      parseFloat(section) * sectionConversions[sectionUnit];
+    const currentValue = parseFloat(current);
+    const s = 0.785 * (convertedSection * convertedSection);
+    const result = resistivity * (convertedLength / s) * currentValue;
+
+    setVoltageDrop(result);
+  };
+
+  return (
+    <div className="p-4 max-w-md mx-auto bg-white shadow-md rounded-xl">
+      <h2 className="text-xl font-bold mb-4">Calcul de la Chute de Tension</h2>
+      <label className="block">
+        Matériau:
+        <select
+          className="w-full p-2 border rounded"
+          value={material}
+          onChange={(e) => setMaterial(e.target.value)}
+        >
+          {Object.keys(resistivityValues).map((mat) => (
+            <option key={mat} value={mat}>
+              {mat}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block mt-2">
+        Longueur ({lengthUnit}):
+        <input
+          type="number"
+          className="w-full p-2 border rounded"
+          value={length}
+          onChange={(e) => setLength(e.target.value)}
+        />
+      </label>
+      <select
+        className="w-full p-2 border rounded mt-1"
+        value={lengthUnit}
+        onChange={(e) => setLengthUnit(e.target.value)}
+      >
+        {Object.keys(lengthConversions).map((unit) => (
+          <option key={unit} value={unit}>
+            {unit}
+          </option>
+        ))}
+      </select>
+      <label className="block mt-2">
+        Section ({sectionUnit}):
+        <input
+          type="number"
+          className="w-full p-2 border rounded"
+          value={section}
+          onChange={(e) => setSection(e.target.value)}
+        />
+      </label>
+      <select
+        className="w-full p-2 border rounded mt-1"
+        value={sectionUnit}
+        onChange={(e) => setSectionUnit(e.target.value)}
+      >
+        {Object.keys(sectionConversions).map((unit) => (
+          <option key={unit} value={unit}>
+            {unit}
+          </option>
+        ))}
+      </select>
+      <label className="block mt-2">
+        Courant (A):
+        <input
+          type="number"
+          className="w-full p-2 border rounded"
+          value={current}
+          onChange={(e) => setCurrent(e.target.value)}
+        />
+      </label>
+      <button
+        onClick={computeVoltageDrop}
+        className="w-full mt-4 p-2 bg-blue-500 text-white rounded"
+      >
+        Calculer
+      </button>
+      {voltageDrop !== null && (
+        <p className="mt-4 font-semibold">
+          Résultat: {voltageDrop.toFixed(4)} Volt(s)
+        </p>
+      )}
+    </div>
+  );
+}
