@@ -1,4 +1,8 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const HighLowPassFilter: React.FC = () => {
@@ -9,7 +13,7 @@ const HighLowPassFilter: React.FC = () => {
   const [result, setResult] = useState("");
   const [capacitanceUnit, setCapacitanceUnit] = useState(1e-6); // pF, nF, uF, mF
   const [isHighPass, setIsHighPass] = useState(true); // True for high-pass, false for low-pass
-
+  const route = useRouter();
   const units = {
     capacitance: [
       { value: 1e-12, label: "pF" },
@@ -116,133 +120,148 @@ const HighLowPassFilter: React.FC = () => {
   ]);
 
   return (
-    <div className="container mx-auto p-4">
-      <h2 className="text-2xl font-bold mb-4">
-        High/Low Pass Filter Calculator
-      </h2>
-
-      <div className="mb-4">
-        <label
-          htmlFor="inputVoltage"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Input Voltage (V):
-        </label>
-        <input
-          type="number"
-          id="inputVoltage"
-          value={inputVoltage}
-          onChange={(e) => setInputVoltage(e.target.value)}
-          className="border border-gray-300 rounded px-3 py-2 w-32"
-        />
+    <>
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          Electrolab: High/Low Pass Filter Calculator.
+        </pre>
       </div>
+      <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
+        <h2 className="text-2xl font-bold mb-4">
+          High/Low Pass Filter Calculator
+        </h2>
 
-      <div className="mb-4">
-        <label
-          htmlFor="capacitance"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Capacitance:
-        </label>
-        <div className="flex">
-          <input
-            type="number"
-            id="capacitance"
-            value={capacitance}
-            onChange={(e) => setCapacitance(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-24"
-          />
-          <select
-            value={capacitanceUnit}
-            onChange={(e) => setCapacitanceUnit(parseFloat(e.target.value))}
-            className="border border-gray-300 rounded px-3 py-2 ml-2"
+        <div className="mb-4">
+          <label
+            htmlFor="inputVoltage"
+            className="block text-gray-700 font-bold mb-2"
           >
-            {units.capacitance.map((unit) => (
-              <option key={unit.label} value={unit.value}>
-                {unit.label}
-              </option>
-            ))}
-          </select>
+            Input Voltage (V):
+          </label>
+          <Input
+            type="number"
+            id="inputVoltage"
+            value={inputVoltage}
+            onChange={(e) => setInputVoltage(e.target.value)}
+            className="border border-gray-300 rounded px-3 py-2 w-32"
+          />
         </div>
-      </div>
 
-      <div className="mb-4">
-        <label
-          htmlFor="resistance"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Resistance (Ω):
-        </label>
-        <input
-          type="number"
-          id="resistance"
-          value={resistance}
-          onChange={(e) => setResistance(e.target.value)}
-          className="border border-gray-300 rounded px-3 py-2 w-32"
-        />
-      </div>
+        <div className="mb-4">
+          <label
+            htmlFor="capacitance"
+            className="block text-gray-700 font-bold mb-2"
+          >
+            Capacitance:
+          </label>
+          <div className="flex">
+            <Input
+              type="number"
+              id="capacitance"
+              value={capacitance}
+              onChange={(e) => setCapacitance(e.target.value)}
+              className="border border-gray-300 rounded px-3 py-2 w-24"
+            />
+            <select
+              value={capacitanceUnit}
+              onChange={(e) => setCapacitanceUnit(parseFloat(e.target.value))}
+              className="border border-gray-300 rounded px-3 py-2 ml-2"
+            >
+              {units.capacitance.map((unit) => (
+                <option key={unit.label} value={unit.value}>
+                  {unit.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
 
-      <div className="mb-4">
-        <label
-          htmlFor="frequency"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Frequency (Hz):
-        </label>
-        <input
-          type="number"
-          id="frequency"
-          value={frequency}
-          onChange={(e) => setFrequency(e.target.value)}
-          className="border border-gray-300 rounded px-3 py-2 w-32"
-        />
-      </div>
+        <div className="mb-4">
+          <label
+            htmlFor="resistance"
+            className="block text-gray-700 font-bold mb-2"
+          >
+            Resistance (Ω):
+          </label>
+          <Input
+            type="number"
+            id="resistance"
+            value={resistance}
+            onChange={(e) => setResistance(e.target.value)}
+            className="border border-gray-300 rounded px-3 py-2 w-32"
+          />
+        </div>
 
-      <div className="mb-4">
-        <label className="block text-gray-700 font-bold mb-2">
-          Filter Type:
-        </label>
+        <div className="mb-4">
+          <label
+            htmlFor="frequency"
+            className="block text-gray-700 font-bold mb-2"
+          >
+            Frequency (Hz):
+          </label>
+          <Input
+            type="number"
+            id="frequency"
+            value={frequency}
+            onChange={(e) => setFrequency(e.target.value)}
+            className="border border-gray-300 rounded px-3 py-2 w-32"
+          />
+        </div>
+
+        <div className="mb-4">
+          <label className="block text-gray-700 font-bold mb-2">
+            Filter Type:
+          </label>
+          <div className="flex">
+            <label className="mr-4">
+              <input
+                type="radio"
+                checked={isHighPass}
+                onChange={() => setIsHighPass(true)}
+                className="mr-2"
+              />
+              High-Pass
+            </label>
+            <label>
+              <input
+                type="radio"
+                checked={!isHighPass}
+                onChange={() => setIsHighPass(false)}
+                className="mr-2"
+              />
+              Low-Pass
+            </label>
+          </div>
+        </div>
+
         <div className="flex">
-          <label className="mr-4">
-            <input
-              type="radio"
-              checked={isHighPass}
-              onChange={() => setIsHighPass(true)}
-              className="mr-2"
-            />
-            High-Pass
-          </label>
-          <label>
-            <input
-              type="radio"
-              checked={!isHighPass}
-              onChange={() => setIsHighPass(false)}
-              className="mr-2"
-            />
-            Low-Pass
-          </label>
+          <Button
+            onClick={computeResult}
+            className="bg-gray-600  text-white font-bold py-2 px-4 rounded mr-2"
+          >
+            Compute
+          </Button>
+          <Button
+            onClick={clear}
+            className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
+          >
+            Clear
+          </Button>
+        </div>
+
+        <div className="p-2 border rounded-md bg-white my-10">
+          <pre className="whitespace-pre-wrap font-bold text-center">
+            Result: {result}
+          </pre>
         </div>
       </div>
-
-      <div className="flex">
-        <button
-          onClick={computeResult}
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2"
-        >
-          Compute
-        </button>
-        <button
-          onClick={clear}
-          className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
-        >
-          Clear
-        </button>
-      </div>
-
-      <div className="mt-4">
-        <pre className="text-lg font-bold">Result: {result}</pre>
-      </div>
-    </div>
+      <br />
+      <br />
+      <br />
+    </>
   );
 };
 

@@ -1,6 +1,8 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function LedResistorCalculator() {
@@ -10,7 +12,7 @@ export default function LedResistorCalculator() {
   const [VTypeDeLed, setVTypeDeLed] = useState(1.8);
   const [checkTypeMontage, setCheckTypeMontage] = useState(true);
   const [result, setResult] = useState("-");
-
+  const route = useRouter();
   const handleCompute = () => {
     if (
       tensionAppliquer !== null &&
@@ -54,6 +56,15 @@ export default function LedResistorCalculator() {
 
   return (
     <>
+      {" "}
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          Electrolab: High/Low Pass Filter Calculator.
+        </pre>
+      </div>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-lg rounded-xl">
         <h2 className="text-xl font-bold mb-4">LED resistance calculator</h2>
         <div className="space-y-2">
@@ -139,8 +150,10 @@ export default function LedResistorCalculator() {
         </div>
 
         {result && (
-          <div className="mt-4 p-4 bg-white rounded-md text-center">
-            <pre className="text-center text-lg font-bold">{result}</pre>
+          <div className="mt-4 p-4 bg-white border rounded-md text-center">
+            <pre className="whitespace-pre-wrap font-bold text-center">
+              {result}
+            </pre>
           </div>
         )}
       </div>

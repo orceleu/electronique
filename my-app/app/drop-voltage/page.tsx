@@ -1,8 +1,11 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import Image from "next/image";
 import { useState } from "react";
-
+import chutetension from "@/public/chute_de_tension.png";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 const resistivityValues: Record<string, number> = {
   Argent: 0.0000000159,
   Cuivre: 0.0000000168,
@@ -41,7 +44,7 @@ export default function VoltageDropCalculator() {
   const [section, setSection] = useState("");
   const [current, setCurrent] = useState("");
   const [voltageDrop, setVoltageDrop] = useState<number | null>(null);
-
+  const route = useRouter();
   const computeVoltageDrop = () => {
     if (!length || !section || !current) return;
 
@@ -58,8 +61,17 @@ export default function VoltageDropCalculator() {
 
   return (
     <>
+      {" "}
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          Electrolab: Drop voltage calculator.
+        </pre>
+      </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100  mt-[100px] shadow-md rounded-xl">
-        <h2 className="text-xl font-bold mb-4 text-center">
+        <h2 className="text-xl font-bold mb-4 text-center underline">
           Drop voltage calculator.
         </h2>
         <label className="block">
@@ -97,7 +109,7 @@ export default function VoltageDropCalculator() {
           ))}
         </select>
         <label className="block mt-2">
-          Section ({sectionUnit}):
+          Diameter ({sectionUnit}):
           <Input
             type="number"
             className="w-full p-2 border rounded"
@@ -127,18 +139,25 @@ export default function VoltageDropCalculator() {
         </label>
         <Button
           onClick={computeVoltageDrop}
-          className="w-full mt-4 p-2 bg-blue-500 text-white rounded"
+          className="w-full mt-4 p-2 bg-gray-600 text-white rounded"
         >
           Compute
         </Button>
         {voltageDrop && (
           <div className="mt-4 p-4 bg-white border rounded-md text-center">
-            <pre className="whitespace-pre-wrap text-center">
+            <pre className="whitespace-pre-wrap font-bold text-center">
               Result: {voltageDrop.toFixed(4)} Volt(s)
             </pre>
           </div>
         )}
-      </div>{" "}
+
+        <div className="flex justify-center my-5">
+          <Image src={chutetension} alt="" className="rounded-md" />
+        </div>
+      </div>
+      <br />
+      <br />
+      <br />
     </>
   );
 }

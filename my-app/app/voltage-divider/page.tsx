@@ -2,8 +2,9 @@
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import Image from "next/image";
 import { useState } from "react";
-
+import voltageDivider from "@/public/diviseur_de_tension.png";
 export default function VoltageDivider() {
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");
@@ -132,7 +133,13 @@ export default function VoltageDivider() {
         >
           reset
         </Button>
+        <div className="flex justify-center my-5">
+          <Image src={voltageDivider} alt="" className="rounded-md" />
+        </div>
       </div>{" "}
+      <br />
+      <br />
+      <br />
     </>
   );
 }

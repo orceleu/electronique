@@ -1,17 +1,22 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const InductorConception: React.FC = () => {
   const [length, setLength] = useState("");
   const [turns, setTurns] = useState("");
   const [diameter, setDiameter] = useState("");
-  const [result, setResult] = useState("-");
+  const [result, setResult] = useState("");
   const [lengthUnit, setLengthUnit] = useState(1); // cm, dm, m, dam, hm, km
   const [diameterUnit, setDiameterUnit] = useState(0.001); // mm, cm, dm, m
   const [permeability, setPermeability] = useState(1); // Air, Solenoidal, Toroidal
   const [inductanceUnit, setInductanceUnit] = useState(1e-6); // uH, nH, mH, H
   const [inductanceUnitLabel, setInductanceUnitLabel] = useState("uH");
+  const route = useRouter();
   const units = {
     inductance: [
       { value: 1e-6, label: "uH" },
@@ -66,166 +71,188 @@ const InductorConception: React.FC = () => {
   }, [length, turns, diameter, lengthUnit, diameterUnit, permeability]);
 
   return (
-    <div className="container mx-auto p-4">
-      <h2 className="text-2xl font-bold mb-4">Inductor Conception</h2>
+    <>
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          Electrolab: High/Low Pass Filter Calculator.
+        </pre>
+      </div>
+      <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
+        <h2 className="text-2xl font-bold mb-4">Inductor Conception</h2>
 
-      <div className="mb-4">
-        <label htmlFor="length" className="block text-gray-700 font-bold mb-2">
-          Length:
-        </label>
-        <div className="flex">
-          <input
+        <div className="mb-4">
+          <label
+            htmlFor="length"
+            className="block text-gray-700 font-bold mb-2"
+          >
+            Length:
+          </label>
+          <div className="flex">
+            <Input
+              type="number"
+              id="length"
+              value={length}
+              onChange={(e) => setLength(e.target.value)}
+              className="border border-gray-300 rounded px-3 py-2 w-24"
+            />
+            <select
+              value={lengthUnit}
+              onChange={(e) => setLengthUnit(parseFloat(e.target.value))}
+              className="border border-gray-300 rounded px-3 py-2 ml-2"
+            >
+              {units.length.map((unit) => (
+                <option key={unit.label} value={unit.value}>
+                  {unit.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <label htmlFor="turns" className="block text-gray-700 font-bold mb-2">
+            Turns:
+          </label>
+          <Input
             type="number"
-            id="length"
-            value={length}
-            onChange={(e) => setLength(e.target.value)}
+            id="turns"
+            value={turns}
+            onChange={(e) => setTurns(e.target.value)}
             className="border border-gray-300 rounded px-3 py-2 w-24"
           />
-          <select
-            value={lengthUnit}
-            onChange={(e) => setLengthUnit(parseFloat(e.target.value))}
-            className="border border-gray-300 rounded px-3 py-2 ml-2"
+        </div>
+
+        <div className="mb-4">
+          <label
+            htmlFor="diameter"
+            className="block text-gray-700 font-bold mb-2"
           >
-            {units.length.map((unit) => (
+            Diameter:
+          </label>
+          <div className="flex">
+            <Input
+              type="number"
+              id="diameter"
+              value={diameter}
+              onChange={(e) => setDiameter(e.target.value)}
+              className="border border-gray-300 rounded px-3 py-2 w-24"
+            />
+            <select
+              value={diameterUnit}
+              onChange={(e) => setDiameterUnit(parseFloat(e.target.value))}
+              className="border border-gray-300 rounded px-3 py-2 ml-2"
+            >
+              {units.diameter.map((unit) => (
+                <option key={unit.label} value={unit.value}>
+                  {unit.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mb-4">
+          <label className="block text-gray-700 font-bold mb-2">
+            Permeability:
+          </label>
+          <div className="flex">
+            {" "}
+            {/* Added a div for flexbox layout */}
+            <label className="mr-4">
+              {" "}
+              {/* Added margin for spacing */}
+              <Input
+                type="radio"
+                value={1}
+                checked={permeability === 1}
+                onChange={() => setPermeability(1)}
+                className="mr-2" // Added margin for spacing
+              />
+              Air
+            </label>
+            <label className="mr-4">
+              {" "}
+              {/* Added margin for spacing */}
+              <Input
+                type="radio"
+                value={330}
+                checked={permeability === 330}
+                onChange={() => setPermeability(330)}
+                className="mr-2" // Added margin for spacing
+              />
+              Solenoidal
+            </label>
+            <label>
+              <Input
+                type="radio"
+                value={500}
+                checked={permeability === 500}
+                onChange={() => setPermeability(500)}
+                className="mr-2" // Added margin for spacing
+              />
+              Toroidal
+            </label>
+          </div>
+        </div>
+        <div className="mb-4">
+          <label
+            htmlFor="inductance"
+            className="block text-gray-700 font-bold mb-2"
+          >
+            Inductance Unit:
+          </label>
+          <select
+            value={inductanceUnit}
+            onChange={(e) => {
+              setInductanceUnit(parseFloat(e.target.value));
+              setInductanceUnitLabel(
+                units.inductance.find(
+                  (unit) => unit.value === parseFloat(e.target.value)
+                )?.label || ""
+              );
+              computeInductor();
+            }}
+            className="border border-gray-300 rounded px-3 py-2"
+          >
+            {units.inductance.map((unit) => (
               <option key={unit.label} value={unit.value}>
                 {unit.label}
               </option>
             ))}
           </select>
         </div>
-      </div>
 
-      <div className="mb-4">
-        <label htmlFor="turns" className="block text-gray-700 font-bold mb-2">
-          Turns:
-        </label>
-        <input
-          type="number"
-          id="turns"
-          value={turns}
-          onChange={(e) => setTurns(e.target.value)}
-          className="border border-gray-300 rounded px-3 py-2 w-24"
-        />
-      </div>
-
-      <div className="mb-4">
-        <label
-          htmlFor="diameter"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Diameter:
-        </label>
         <div className="flex">
-          <input
-            type="number"
-            id="diameter"
-            value={diameter}
-            onChange={(e) => setDiameter(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-24"
-          />
-          <select
-            value={diameterUnit}
-            onChange={(e) => setDiameterUnit(parseFloat(e.target.value))}
-            className="border border-gray-300 rounded px-3 py-2 ml-2"
+          <Button
+            onClick={computeInductor}
+            className="bg-gray-600  text-white font-bold py-2 px-4 rounded mr-2"
           >
-            {units.diameter.map((unit) => (
-              <option key={unit.label} value={unit.value}>
-                {unit.label}
-              </option>
-            ))}
-          </select>
+            Compute
+          </Button>
+          <Button
+            onClick={clear}
+            className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
+          >
+            Clear
+          </Button>
         </div>
+
+        {result && (
+          <div className="p-2 border rounded-md bg-white my-10">
+            <pre className="whitespace-pre-wrap font-bold text-center">
+              Result: {result}
+            </pre>
+          </div>
+        )}
       </div>
 
-      <div className="mb-4">
-        <label className="block text-gray-700 font-bold mb-2">
-          Permeability:
-        </label>
-        <div className="flex">
-          {" "}
-          {/* Added a div for flexbox layout */}
-          <label className="mr-4">
-            {" "}
-            {/* Added margin for spacing */}
-            <input
-              type="radio"
-              value={1}
-              checked={permeability === 1}
-              onChange={() => setPermeability(1)}
-              className="mr-2" // Added margin for spacing
-            />
-            Air
-          </label>
-          <label className="mr-4">
-            {" "}
-            {/* Added margin for spacing */}
-            <input
-              type="radio"
-              value={330}
-              checked={permeability === 330}
-              onChange={() => setPermeability(330)}
-              className="mr-2" // Added margin for spacing
-            />
-            Solenoidal
-          </label>
-          <label>
-            <input
-              type="radio"
-              value={500}
-              checked={permeability === 500}
-              onChange={() => setPermeability(500)}
-              className="mr-2" // Added margin for spacing
-            />
-            Toroidal
-          </label>
-        </div>
-      </div>
-      <div className="mb-4">
-        <label
-          htmlFor="inductance"
-          className="block text-gray-700 font-bold mb-2"
-        >
-          Inductance Unit:
-        </label>
-        <select
-          value={inductanceUnit}
-          onChange={(e) => {
-            setInductanceUnit(parseFloat(e.target.value));
-            setInductanceUnitLabel(
-              units.inductance.find(
-                (unit) => unit.value === parseFloat(e.target.value)
-              )?.label || ""
-            );
-          }}
-          className="border border-gray-300 rounded px-3 py-2"
-        >
-          {units.inductance.map((unit) => (
-            <option key={unit.label} value={unit.value}>
-              {unit.label}
-            </option>
-          ))}
-        </select>
-      </div>
-
-      <div className="flex">
-        <button
-          onClick={computeInductor}
-          className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2"
-        >
-          Compute
-        </button>
-        <button
-          onClick={clear}
-          className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
-        >
-          Clear
-        </button>
-      </div>
-
-      <div className="mt-4">
-        <pre className="text-lg font-bold">Result: {result}</pre>
-      </div>
-    </div>
+      <br />
+      <br />
+      <br />
+    </>
   );
 };
 

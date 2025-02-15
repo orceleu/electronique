@@ -90,7 +90,7 @@ const LCResonanceCalculator: React.FC = () => {
     <>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
         <h2 className="text-2xl text-center font-bold mb-4">
-          LC Resonance Calculator
+          LC Resonance Calculator.
         </h2>
         <p className="text-center text-gray-600 my-2">
           (Leave one field empty to calculate it&apos;s value)
@@ -108,6 +108,7 @@ const LCResonanceCalculator: React.FC = () => {
               type="number"
               id="frequency"
               value={frequency}
+              placeholder="F"
               onChange={(e) => setFrequency(e.target.value)}
               className="border border-gray-300 rounded px-3 py-2 w-full"
             />
@@ -136,6 +137,7 @@ const LCResonanceCalculator: React.FC = () => {
             <Input
               type="number"
               id="inductance"
+              placeholder="L"
               value={inductance}
               onChange={(e) => setInductance(e.target.value)}
               className="border border-gray-300 rounded px-3 py-2 w-full"
@@ -165,6 +167,7 @@ const LCResonanceCalculator: React.FC = () => {
             <Input
               type="number"
               id="capacitance"
+              placeholder="C"
               value={capacitance}
               onChange={(e) => setCapacitance(e.target.value)}
               className="border border-gray-300 rounded px-3 py-2 w-24"
@@ -224,7 +227,7 @@ const LCResonanceCalculator: React.FC = () => {
         </Button>
 
         <div className="p-2 border rounded-md bg-white">
-          <pre className="whitespace-pre-wrap text-center">
+          <pre className="whitespace-pre-wrap font-bold text-center">
             Result: {result}
           </pre>
         </div>
