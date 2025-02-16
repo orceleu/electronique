@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { appName } from "../constKey/constKey";
 
 export default function LedResistorCalculator() {
   const [tensionAppliquer, setTensionAppliquer] = useState(0);
@@ -62,40 +63,40 @@ export default function LedResistorCalculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: High/Low Pass Filter Calculator.
+          {appName}: LED resistance calculator.
         </pre>
       </div>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-lg rounded-xl">
-        <h2 className="text-xl font-bold mb-4">LED resistance calculator</h2>
+        <h2 className="text-xl font-bold mb-4">LED resistance calculator.</h2>
         <div className="space-y-2">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full">
             {" "}
             <Input
               type="number"
               placeholder="Tension appliquée (V)"
               value={tensionAppliquer}
               onChange={(e) => setTensionAppliquer(parseFloat(e.target.value))}
-              className="w-full p-2 border rounded"
+              className="w-full "
             />
             <p>V</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full">
             <Input
               type="number"
               placeholder="Nombre de LED"
               value={nbrdeLed}
               onChange={(e) => setNbrdeLed(parseFloat(e.target.value))}
-              className="w-full p-2 border rounded"
+              className="w-full"
             />
             <p>LED</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 w-full">
             <Input
               type="number"
               placeholder="Intensité (mA)"
               value={intensiteMa}
               onChange={(e) => setIntensiteMa(parseFloat(e.target.value))}
-              className="w-full p-2 border rounded"
+              className="w-full"
             />
             <p>ma</p>
           </div>
@@ -103,7 +104,7 @@ export default function LedResistorCalculator() {
           <select
             value={VTypeDeLed}
             onChange={(e) => setVTypeDeLed(parseFloat(e.target.value))}
-            className="w-full p-2 border rounded"
+            className="w-full "
           >
             <option value={1.8}>LED Rouge (1.8V)</option>
             <option value={3.6}>LED Bleue (3.6V)</option>

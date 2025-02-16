@@ -20,6 +20,13 @@ import resonance from "@/public/calculator_resonance_lc.png";
 import batterytime from "@/public/calculator_batterytime.png";
 import highlowpassfilter from "@/public/calculator_filtre.png";
 import ceramicvalue from "@/public/calculator_ceramic_cap.png";
+import ne555calc from "@/public/calculator_555.png";
+import lcImp from "@/public/calculator_xlc.png";
+import rlcImp from "@/public/calculator_xrlc.png";
+import transfo from "@/public/calculator_tranfo.png";
+import rctime from "@/public/calculator_time_c.png";
+import rms from "@/public/calculator_tension_rms.png";
+import electroniqueImg from "@/public/histoire-composant-electronique.jpg";
 import ohmslaw from "../../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
@@ -37,6 +44,7 @@ import {
   LogOutIcon,
   Share2Icon,
 } from "lucide-react";
+import { appName } from "@/app/constKey/constKey";
 
 interface Document {
   name: string;
@@ -149,8 +157,117 @@ export default function Users() {
       name: "Ceramic capacitor value",
       description: "compute ceramic value capacitance. ",
     },
+    {
+      id: 17,
+      icon: lcImp,
+      name: "Impedance L/C",
+      description: "compute xc/xl. ",
+    },
+    {
+      id: 18,
+      icon: rlcImp,
+      name: "Impedance RLC",
+      description: "compute XRl/XRC. ",
+    },
+    {
+      id: 19,
+      icon: ne555calc,
+      name: "Ne555",
+      description: "compute R/C Ne555. ",
+    },
+    {
+      id: 20,
+      icon: transfo,
+      name: "transformer Parameter",
+      description: "compute transformer parameter. ",
+    },
+    {
+      id: 21,
+      icon: rctime,
+      name: "RC time const",
+      description: "compute charging time C. ",
+    },
+    {
+      id: 22,
+      icon: rms,
+      name: "RMS calculator",
+      description: "compute RMS voltage. ",
+    },
   ];
 
+  const openCalculation = (calc: number) => {
+    switch (calc) {
+      case 0:
+        router.push("/resistor-code");
+
+        break;
+      case 1:
+        router.push("/resistance-to-color");
+        break;
+      case 2:
+        router.push("/resistance-serie-parr");
+        break;
+      case 3:
+        router.push("/resistivity");
+        break;
+      case 4:
+        router.push("/voltage-divider");
+        break;
+      case 5:
+        router.push("/ohms-law");
+        break;
+      case 6:
+        router.push("/drop-voltage");
+        break;
+      case 7:
+        router.push("/led-resistor");
+        break;
+      case 8:
+        router.push("/serie-parr-eq-capacitor");
+        break;
+      case 9:
+        router.push("/delta-star-converter");
+        break;
+      case 10:
+        router.push("/ac-dc-power");
+        break;
+      case 11:
+        router.push("/lcresonance");
+        break;
+      case 12:
+        router.push("/inductor-conception");
+        break;
+      case 13:
+        router.push("/highlowpass-filter");
+        break;
+      case 14:
+        router.push("/time-battery");
+        break;
+      case 15:
+        router.push("/ceramic-capacitor");
+        break;
+      case 16:
+        router.push("/impedance-lc");
+        break;
+      case 17:
+        router.push("/impedance-rlc");
+        break;
+      case 18:
+        router.push("/ne555-calculator");
+        break;
+      case 19:
+        router.push("/transformerParr");
+        break;
+      case 20:
+        router.push("/rcrltime-const");
+        break;
+      case 21:
+        router.push("/rms-calculator");
+        break;
+      default:
+        break;
+    }
+  };
   const listSchematicsPro = async (isPro: boolean) => {
     if (isPro) {
       const querySnapshot = await getDocs(collection(db, "schema"));
@@ -345,61 +462,6 @@ export default function Users() {
     }
   };
 
-  const openCalculation = (calc: number) => {
-    switch (calc) {
-      case 0:
-        router.push("/resistor-code");
-
-        break;
-      case 1:
-        router.push("/resistance-to-color");
-        break;
-      case 2:
-        router.push("/resistance-serie-parr");
-        break;
-      case 3:
-        router.push("/resistivity");
-        break;
-      case 4:
-        router.push("/voltage-divider");
-        break;
-      case 5:
-        router.push("/ohms-law");
-        break;
-      case 6:
-        router.push("/drop-voltage");
-        break;
-      case 7:
-        router.push("/led-resistor");
-        break;
-      case 8:
-        router.push("/serie-parr-eq-capacitor");
-        break;
-      case 9:
-        router.push("/delta-star-converter");
-        break;
-      case 10:
-        router.push("/ac-dc-power");
-        break;
-      case 11:
-        router.push("/lcresonance");
-        break;
-      case 12:
-        router.push("/inductor-conception");
-        break;
-      case 13:
-        router.push("/highlowpass-filter");
-        break;
-      case 14:
-        router.push("/time-battery");
-        break;
-      case 15:
-        router.push("/ceramic-capacitor");
-        break;
-      default:
-        break;
-    }
-  };
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
     const response = await fetch(imageUrl);
@@ -432,6 +494,8 @@ export default function Users() {
           <LogOutIcon />
         </Button>
       </div>
+
+      <Image src={electroniqueImg} alt="" />
 
       {loading ? (
         <div className="flex justify-center">
@@ -607,6 +671,8 @@ export default function Users() {
                       <Input
                         className="max-w-[500px] my-[50px]"
                         placeholder="search by name "
+                        value={searchQuery}
+                        onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </div>
                     <Separator className="mt-5" />
@@ -657,6 +723,11 @@ export default function Users() {
           )}
         </div>
       )}
+
+      <p className="font-bold text-xl text-center mb-[100px]">
+        2020 - 2025 {appName}
+      </p>
+
       {isUserPro !== "free" ? (
         <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
           <div className="flex items-center gap-2 p-2">
@@ -671,7 +742,7 @@ export default function Users() {
               </p>
             </div>
 
-            <Button>Get Pro(5$)</Button>
+            <Button>Get Pro(7$)</Button>
           </div>
         </div>
       ) : null}

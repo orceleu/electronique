@@ -2,9 +2,10 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-
+import schematicsLowpassFilter from "@/public/filte_passe_haut_passe_bas.png";
 const HighLowPassFilter: React.FC = () => {
   const [inputVoltage, setInputVoltage] = useState("");
   const [capacitance, setCapacitance] = useState("");
@@ -134,7 +135,7 @@ const HighLowPassFilter: React.FC = () => {
           High/Low Pass Filter Calculator
         </h2>
 
-        <div className="mb-4">
+        <div className="mb-4 w-full">
           <label
             htmlFor="inputVoltage"
             className="block text-gray-700 font-bold mb-2"
@@ -146,24 +147,24 @@ const HighLowPassFilter: React.FC = () => {
             id="inputVoltage"
             value={inputVoltage}
             onChange={(e) => setInputVoltage(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-32"
+            className=" w-full"
           />
         </div>
 
-        <div className="mb-4">
+        <div className="mb-4 w-full">
           <label
             htmlFor="capacitance"
             className="block text-gray-700 font-bold mb-2"
           >
             Capacitance:
           </label>
-          <div className="flex">
+          <div className="flex w-full">
             <Input
               type="number"
               id="capacitance"
               value={capacitance}
               onChange={(e) => setCapacitance(e.target.value)}
-              className="border border-gray-300 rounded px-3 py-2 w-24"
+              className="w-full"
             />
             <select
               value={capacitanceUnit}
@@ -179,7 +180,7 @@ const HighLowPassFilter: React.FC = () => {
           </div>
         </div>
 
-        <div className="mb-4">
+        <div className="mb-4 w-full">
           <label
             htmlFor="resistance"
             className="block text-gray-700 font-bold mb-2"
@@ -191,7 +192,7 @@ const HighLowPassFilter: React.FC = () => {
             id="resistance"
             value={resistance}
             onChange={(e) => setResistance(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-32"
+            className="w-full"
           />
         </div>
 
@@ -207,7 +208,7 @@ const HighLowPassFilter: React.FC = () => {
             id="frequency"
             value={frequency}
             onChange={(e) => setFrequency(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-32"
+            className="w-full"
           />
         </div>
 
@@ -252,11 +253,19 @@ const HighLowPassFilter: React.FC = () => {
           </Button>
         </div>
 
-        <div className="p-2 border rounded-md bg-white my-10">
-          <pre className="whitespace-pre-wrap font-bold text-center">
-            Result: {result}
-          </pre>
-        </div>
+        {result && (
+          <div className="p-2 border rounded-md bg-white my-10">
+            <pre className="whitespace-pre-wrap font-bold text-center">
+              Result: {result}
+            </pre>
+          </div>
+        )}
+
+        <Image
+          src={schematicsLowpassFilter}
+          alt=""
+          className="rounded-md mt-10"
+        />
       </div>
       <br />
       <br />

@@ -1,14 +1,18 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import deldats from "@/public/star_delta.png";
+import Image from "next/image";
+import { appName } from "../constKey/constKey";
 const DeltaToStar = () => {
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");
   const [r3, setR3] = useState("");
   const [result, setResult] = useState<string | null>(null);
-
+  const route = useRouter();
   const computeR = () => {
     const valR1 = parseFloat(r1);
     const valR2 = parseFloat(r2);
@@ -40,9 +44,17 @@ const DeltaToStar = () => {
 
   return (
     <>
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: Delta to Star Conversion.
+        </pre>
+      </div>
       <div className="max-w-md mx-auto p-6 bg-gray-100 shadow-lg rounded-xl mt-[100px]">
         <h2 className="text-xl font-bold text-center mb-4">
-          Delta to Star Conversion
+          Delta to Star Conversion.
         </h2>
         <div className="space-y-4">
           <Input
@@ -86,7 +98,11 @@ const DeltaToStar = () => {
             </div>
           )}
         </div>
+        <Image src={deldats} alt="" className="my-3 rounded-md" />
       </div>
+      <br />
+      <br />
+      <br />
     </>
   );
 };

@@ -1,8 +1,12 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ArrowLeftIcon } from "lucide-react";
 import { useState, useEffect } from "react";
-
+import { appName } from "../constKey/constKey";
+import { useRouter } from "next/navigation";
+import resonancelc from "@/public/resonance_lc.png";
+import Image from "next/image";
 const LCResonanceCalculator: React.FC = () => {
   const [frequency, setFrequency] = useState("");
   const [inductance, setInductance] = useState("");
@@ -13,7 +17,7 @@ const LCResonanceCalculator: React.FC = () => {
   const [inductanceUnit, setInductanceUnit] = useState(1e-6); // pH, nH, uH, mH, H
   const [resultUnit, setResultUnit] = useState(1); // pico, nano, micro, milli, 1, Kilo, Mega, Giga
   const [resultUnitText, setResultUnitText] = useState("");
-
+  const route = useRouter();
   const units = {
     frequency: [
       { value: 1, label: "Hz" },
@@ -88,6 +92,15 @@ const LCResonanceCalculator: React.FC = () => {
 
   return (
     <>
+      {" "}
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: LC Resonance Calculator.
+        </pre>
+      </div>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
         <h2 className="text-2xl text-center font-bold mb-4">
           LC Resonance Calculator.
@@ -231,6 +244,8 @@ const LCResonanceCalculator: React.FC = () => {
             Result: {result}
           </pre>
         </div>
+
+        <Image src={resonancelc} alt="" className="rounded-md my-5" />
       </div>
       <br />
       <br />

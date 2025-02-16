@@ -2,6 +2,9 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
+import { appName } from "../constKey/constKey";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 const unitMultipliers = {
   pF: 1e-12,
@@ -14,11 +17,11 @@ export default function Condensator() {
   const [mode, setMode] = useState<"serie" | "parallele">("serie");
   const [values, setValues] = useState<
     { value: number; unit: keyof typeof unitMultipliers }[]
-  >(Array(9).fill({ value: 0, unit: "F" }));
+  >(Array(9).fill({ value: 0, unit: "uF" }));
   const [result, setResult] = useState<number | null>(null);
   const [resultUnit, setResultUnit] =
-    useState<keyof typeof unitMultipliers>("F");
-
+    useState<keyof typeof unitMultipliers>("uF");
+  const route = useRouter();
   useEffect(() => {
     const convertedValues = values.map(
       ({ value, unit }) => value * unitMultipliers[unit]
@@ -66,7 +69,15 @@ export default function Condensator() {
 
   return (
     <>
-      <div className="p-6 max-w-lg mx-auto bg-gray-100 mt-[100px] rounded-lg shadow-lg">
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: Capacitor equivalence calculation.
+        </pre>
+      </div>
+      <div className="p-6 max-w-lg mx-auto bg-gray-100 mt-[100px] rounded-md shadow-md">
         <h1 className="text-xl text-center font-bold mb-4">
           Capacitor eq calculation.
         </h1>
@@ -124,9 +135,9 @@ export default function Condensator() {
           Reset
         </Button>
 
-        {result !== null && (
-          <div className="mt-4 p-4 bg-white rounded-md text-center">
-            <pre className="text-center text-lg font-bold">
+        {result && (
+          <div className="mt-4 p-4 bg-white border rounded-md text-center">
+            <pre className="whitespace-pre-wrap font-bold text-center">
               Result: {convertResult()}
             </pre>
             <select

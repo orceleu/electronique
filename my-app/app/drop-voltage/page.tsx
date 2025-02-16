@@ -6,6 +6,7 @@ import { useState } from "react";
 import chutetension from "@/public/chute_de_tension.png";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { appName } from "../constKey/constKey";
 const resistivityValues: Record<string, number> = {
   Argent: 0.0000000159,
   Cuivre: 0.0000000168,
@@ -67,7 +68,7 @@ export default function VoltageDropCalculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: Drop voltage calculator.
+          {appName}: Drop voltage calculator.
         </pre>
       </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100  mt-[100px] shadow-md rounded-xl">

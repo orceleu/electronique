@@ -5,7 +5,9 @@ import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
-
+import inductorC from "@/public/conception_inductance_air.png";
+import Image from "next/image";
+import { appName } from "../constKey/constKey";
 const InductorConception: React.FC = () => {
   const [length, setLength] = useState("");
   const [turns, setTurns] = useState("");
@@ -77,7 +79,7 @@ const InductorConception: React.FC = () => {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: High/Low Pass Filter Calculator.
+          {appName}: Inductor Conception.
         </pre>
       </div>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
@@ -90,13 +92,13 @@ const InductorConception: React.FC = () => {
           >
             Length:
           </label>
-          <div className="flex">
+          <div className="flex w-full">
             <Input
               type="number"
               id="length"
               value={length}
               onChange={(e) => setLength(e.target.value)}
-              className="border border-gray-300 rounded px-3 py-2 w-24"
+              className="w-full"
             />
             <select
               value={lengthUnit}
@@ -112,7 +114,7 @@ const InductorConception: React.FC = () => {
           </div>
         </div>
 
-        <div className="mb-4">
+        <div className="mb-4 w-full">
           <label htmlFor="turns" className="block text-gray-700 font-bold mb-2">
             Turns:
           </label>
@@ -121,7 +123,7 @@ const InductorConception: React.FC = () => {
             id="turns"
             value={turns}
             onChange={(e) => setTurns(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-24"
+            className="w-full"
           />
         </div>
 
@@ -132,13 +134,13 @@ const InductorConception: React.FC = () => {
           >
             Diameter:
           </label>
-          <div className="flex">
+          <div className="flex w-full">
             <Input
               type="number"
               id="diameter"
               value={diameter}
               onChange={(e) => setDiameter(e.target.value)}
-              className="border border-gray-300 rounded px-3 py-2 w-24"
+              className="w-full"
             />
             <select
               value={diameterUnit}
@@ -154,7 +156,7 @@ const InductorConception: React.FC = () => {
           </div>
         </div>
 
-        <div className="mb-4">
+        <div className="mb-4 w-full">
           <label className="block text-gray-700 font-bold mb-2">
             Permeability:
           </label>
@@ -247,6 +249,8 @@ const InductorConception: React.FC = () => {
             </pre>
           </div>
         )}
+
+        <Image src={inductorC} alt="" className="rounded-md" />
       </div>
 
       <br />

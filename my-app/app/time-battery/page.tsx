@@ -2,9 +2,10 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import timebatt from "@/public/calculator_batterytime.png";
 const BatteryTimeCalculator: React.FC = () => {
   const [batteryCapacity, setBatteryCapacity] = useState("");
   const [currentConsumption, setCurrentConsumption] = useState("");
@@ -68,7 +69,7 @@ const BatteryTimeCalculator: React.FC = () => {
             id="batteryCapacity"
             value={batteryCapacity}
             onChange={(e) => setBatteryCapacity(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-32"
+            className="w-full"
           />
         </div>
 
@@ -84,7 +85,7 @@ const BatteryTimeCalculator: React.FC = () => {
             id="currentConsumption"
             value={currentConsumption}
             onChange={(e) => setCurrentConsumption(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-32"
+            className="w-full"
           />
         </div>
 
@@ -100,20 +101,20 @@ const BatteryTimeCalculator: React.FC = () => {
             id="dischargePercentage"
             value={dischargePercentage}
             onChange={(e) => setDischargePercentage(e.target.value)}
-            className="border border-gray-300 rounded px-3 py-2 w-32"
+            className="w-full"
           />
         </div>
 
         <div className="flex">
           <Button
             onClick={computeTime}
-            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mr-2"
+            className="bg-gray-600  text-white font-bold py-2 px-4 rounded mr-2"
           >
             Compute
           </Button>
           <Button
             onClick={clear}
-            className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
+            className="bg-red-500  text-white font-bold py-2 px-4 rounded"
           >
             Clear
           </Button>
@@ -126,6 +127,7 @@ const BatteryTimeCalculator: React.FC = () => {
             </pre>
           </div>
         )}
+        <Image src={timebatt} alt="" className="rounded-md" />
       </div>
 
       <br />

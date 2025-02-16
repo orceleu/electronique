@@ -5,13 +5,15 @@ import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
 import voltageDivider from "@/public/diviseur_de_tension.png";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 export default function VoltageDivider() {
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");
   const [vin, setVin] = useState("");
   const [vout, setVout] = useState("");
   const [color, setColor] = useState("#0B0303");
-
+  const route = useRouter();
   const computeValues = () => {
     try {
       const r1Value = parseFloat(r1);
@@ -61,10 +63,18 @@ export default function VoltageDivider() {
 
   return (
     <>
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          Electrolab: Voltage divider.
+        </pre>
+      </div>
       <div className="max-w-md mx-auto p-4 mt-[100px] bg-gray-100 shadow-md rounded-lg">
         <h2 className="text-xl text-center font-bold mb-4">Voltage divider.</h2>
         <p className="my-3 text-center text-gray-600">
-          (leave one field empty to compute it&apos;s value)
+          (leave two field empty to compute it&apos;s value)
         </p>
         <div className="flex items-center gap-2">
           <Input
