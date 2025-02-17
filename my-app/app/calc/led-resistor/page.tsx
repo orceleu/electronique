@@ -1,11 +1,12 @@
 "use client";
+import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { appName } from "../constKey/constKey";
-
+import ledimg from "@/public/led_resistance.png";
 export default function LedResistorCalculator() {
   const [tensionAppliquer, setTensionAppliquer] = useState(0);
   const [nbrdeLed, setNbrdeLed] = useState(1);
@@ -157,6 +158,7 @@ export default function LedResistorCalculator() {
             </pre>
           </div>
         )}
+        <Image src={ledimg} alt="" className="my-3 rounded-md" />
       </div>
     </>
   );

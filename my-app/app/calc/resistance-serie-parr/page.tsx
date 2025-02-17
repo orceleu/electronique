@@ -1,17 +1,41 @@
 "use client";
+import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
+import resistanceserieimg from "@/public/resistance_serie_parralelle.png";
+import Image from "next/image";
+const units = ["Ω", "kΩ", "MΩ"];
 
 const ResistanceCalculator = () => {
   const [values, setValues] = useState(Array(9).fill(""));
+  const [unitsSelected, setUnitsSelected] = useState(Array(9).fill("Ω"));
   const [isSerie, setIsSerie] = useState(true);
   const [result, setResult] = useState<number | null>(null);
-
+  const route = useRouter();
   const handleChange = (index: number, value: string) => {
     const newValues = [...values];
     newValues[index] = value;
     setValues(newValues);
+  };
+
+  const handleUnitChange = (index: number, unit: string) => {
+    const newUnits = [...unitsSelected];
+    newUnits[index] = unit;
+    setUnitsSelected(newUnits);
+  };
+
+  const convertToOhms = (value: number, unit: string) => {
+    switch (unit) {
+      case "kΩ":
+        return value * 1_000;
+      case "MΩ":
+        return value * 1_000_000;
+      default:
+        return value;
+    }
   };
 
   const computeSerie = (resistances: number[]) => {
@@ -25,7 +49,9 @@ const ResistanceCalculator = () => {
   };
 
   const compute = () => {
-    const resistances = values.map((v) => parseFloat(v) || 0);
+    const resistances = values.map((v, i) =>
+      convertToOhms(parseFloat(v) || 0, unitsSelected[i])
+    );
     setResult(isSerie ? computeSerie(resistances) : computeParr(resistances));
   };
 
@@ -34,11 +60,24 @@ const ResistanceCalculator = () => {
     setResult(null);
   };
 
+  useEffect(() => {
+    compute();
+  }, [isSerie, values, unitsSelected]);
+
   return (
     <>
+      {" "}
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: Resistance eq Calculator.
+        </pre>
+      </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-xl mt-[100px] shadow-md space-y-4">
         <h2 className="text-xl font-semibold text-center">
-          Resistance calculator.
+          Resistance Calculator.
         </h2>
         <div className="flex space-x-4">
           <button
@@ -62,22 +101,26 @@ const ResistanceCalculator = () => {
           {values.map((value, index) => (
             <div key={index} className="flex items-center gap-2">
               <Input
-                key={index + 1}
                 type="number"
                 value={value}
                 onChange={(e) => handleChange(index, e.target.value)}
-                className="p-2 border rounded"
+                className="p-2 border rounded w-full"
                 placeholder={`R${index + 1}`}
               />
+              <select
+                value={unitsSelected[index]}
+                onChange={(e) => handleUnitChange(index, e.target.value)}
+                className="p-2 border rounded"
+              >
+                {units.map((unit) => (
+                  <option key={unit} value={unit}>
+                    {unit}
+                  </option>
+                ))}
+              </select>
             </div>
           ))}
         </div>
-        <Button
-          onClick={compute}
-          className="w-full bg-gray-600 text-white py-2 "
-        >
-          Compute
-        </Button>
         <Button
           onClick={clear}
           className="w-full bg-red-500 text-white py-2 rounded"
@@ -85,15 +128,21 @@ const ResistanceCalculator = () => {
           Reset
         </Button>
 
-        {result && (
+        {result !== null && (
           <div className="mt-4 p-4 bg-white rounded-md text-center">
             <pre className="text-center text-lg font-bold">
               Result: {result.toFixed(2)} Ω
             </pre>
           </div>
         )}
-      </div>{" "}
+
+        <Image src={resistanceserieimg} alt="" className="rounded-md my-3" />
+      </div>
+      <br />
+      <br />
+      <br />
     </>
   );
 };
+
 export default ResistanceCalculator;

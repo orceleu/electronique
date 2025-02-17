@@ -2,10 +2,11 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
-import { appName } from "../constKey/constKey";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-
+import { appName } from "@/app/constKey/constKey";
+import serieparrcapImg from "@/public/condensateur_serie_parralelle.png";
+import Image from "next/image";
 const unitMultipliers = {
   pF: 1e-12,
   nF: 1e-9,
@@ -56,7 +57,7 @@ export default function Condensator() {
   }
 
   function reset() {
-    setValues(Array(9).fill({ value: 0, unit: "F" }));
+    setValues(Array(9).fill({ value: 0, unit: "uF" }));
     setResult(null);
   }
 
@@ -77,7 +78,7 @@ export default function Condensator() {
           {appName}: Capacitor equivalence calculation.
         </pre>
       </div>
-      <div className="p-6 max-w-lg mx-auto bg-gray-100 mt-[100px] rounded-md shadow-md">
+      <div className="p-6 max-w-md mx-auto bg-gray-100 mt-[100px] rounded-md shadow-md">
         <h1 className="text-xl text-center font-bold mb-4">
           Capacitor eq calculation.
         </h1>
@@ -154,7 +155,11 @@ export default function Condensator() {
             </select>
           </div>
         )}
+        <Image src={serieparrcapImg} alt="" className="rounded-md my-3" />
       </div>
+      <br />
+      <br />
+      <br />
     </>
   );
 }

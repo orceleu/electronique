@@ -4,12 +4,15 @@ import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
 import ohmsLaw from "@/public/ohms-law-formula-wheel.png";
+import { ArrowLeftIcon } from "lucide-react";
+import { appName } from "@/app/constKey/constKey";
+import { useRouter } from "next/navigation";
 const OhmLaw = () => {
   const [voltage, setVoltage] = useState<string>("");
   const [resistance, setResistance] = useState<string>("");
   const [current, setCurrent] = useState<string>("");
   const [power, setPower] = useState<string>("");
-
+  const route = useRouter();
   const calculate = () => {
     let U = parseFloat(voltage);
     let R = parseFloat(resistance);
@@ -44,12 +47,20 @@ const OhmLaw = () => {
 
   return (
     <>
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: ohm&apos;s law calculation.
+        </pre>
+      </div>
       <div className="p-6 max-w-md mx-auto bg-gray-100 shadow-md rounded-lg mt-[100px]">
         <h2 className="text-xl font-semibold mb-4 text-center">
           Ohm&apos;s Law
         </h2>
         <p className="text-center text-gray-600 my-5">
-          (Leave one field empty to compute it&apos;s value.)
+          (Leave two field empty to compute it&apos;s value.)
         </p>
         <div className="space-y-2">
           <div className="flex items-center gap-3">
@@ -107,15 +118,15 @@ const OhmLaw = () => {
           >
             Clear
           </Button>
+        </div>{" "}
+        <div className="flex justify-center">
+          <Image
+            src={ohmsLaw}
+            alt=""
+            className="size-[150px] md:size-[300px] my-10"
+          />
         </div>
       </div>{" "}
-      <div className="flex justify-center">
-        <Image
-          src={ohmsLaw}
-          alt=""
-          className="size-[150px] md:size-[300px] my-10"
-        />
-      </div>
       <br />
       <br />
       <br />

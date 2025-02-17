@@ -6,7 +6,7 @@ import { useState } from "react";
 import chutetension from "@/public/chute_de_tension.png";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { appName } from "../constKey/constKey";
+import { appName } from "@/app/constKey/constKey";
 const resistivityValues: Record<string, number> = {
   Argent: 0.0000000159,
   Cuivre: 0.0000000168,

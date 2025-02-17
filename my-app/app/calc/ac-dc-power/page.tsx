@@ -1,13 +1,15 @@
 "use client";
+import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 function PuissanceDC() {
   const [tension, setTension] = useState("");
   const [intensite, setIntensite] = useState("");
   const [result, setResult] = useState<string | null>(null);
-
   const computePower = (tension: number, intensite: number) => {
     return (tension * intensite).toFixed(2);
   };
@@ -31,9 +33,9 @@ function PuissanceDC() {
   };
 
   return (
-    <div className="max-w-lg mx-auto p-4 border rounded-lg shadow-md bg-gray-50">
+    <div className="max-w-md mx-auto p-4  rounded-md shadow-md bg-gray-100">
       <h2 className="text-xl font-bold text-center mb-4">
-        Calcul de Puissance DC
+        DC power calculation .
       </h2>
 
       <div className="flex flex-col gap-3">
@@ -134,9 +136,9 @@ function PuissanceAC() {
   };
 
   return (
-    <div className="max-w-lg mx-auto p-4 rounded-lg shadow-md mt-10 bg-gray-50">
+    <div className="max-w-md mx-auto p-4 rounded-md shadow-md  bg-gray-50">
       <h2 className="text-xl font-bold text-center mb-4">
-        Calcul de Puissance AC
+        AC power calculation.
       </h2>
 
       <div className="flex flex-col gap-3">
@@ -187,14 +189,19 @@ function PuissanceAC() {
 
 export default function PuissanceAcDc() {
   const [selectedOption, setSelectedOption] = useState<"DC" | "AC">("DC");
-
+  const route = useRouter();
   return (
     <>
+      {" "}
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: Power calculator.
+        </pre>
+      </div>
       <div className="max-w-lg mx-auto mt-[100px] p-4">
-        <h1 className="text-xl font-bold text-center mb-4">
-          Calculateur de Puissance AC/DC
-        </h1>
-
         <select
           value={selectedOption}
           onChange={(e) => setSelectedOption(e.target.value as "DC" | "AC")}

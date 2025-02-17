@@ -1,8 +1,12 @@
 "use client";
+import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import resistivityimg from "@/public/resistivite.png";
+import Image from "next/image";
 const materials = [
   { name: "Argent", resistivity: 0.0000000159 },
   { name: "Cuivre", resistivity: 0.0000000168 },
@@ -30,7 +34,7 @@ export default function ResistivityCalculator() {
   const [lengthUnitIndex, setLengthUnitIndex] = useState(2);
   const [sectionUnitIndex, setSectionUnitIndex] = useState(0);
   const [result, setResult] = useState<string | null>(null);
-
+  const route = useRouter();
   const computeResistivity = () => {
     if (!length || !section) return;
     try {
@@ -49,8 +53,18 @@ export default function ResistivityCalculator() {
 
   return (
     <>
-      <div className="p-6 max-w-lg mx-auto bg-gray-100 mt-[100px] rounded-lg shadow-md space-y-4">
-        <h2 className="text-xl font-semibold">Resistivity calculator.</h2>
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: Resistitvity calculation.
+        </pre>
+      </div>
+      <div className="p-6 max-w-md mx-auto bg-gray-100 mt-[100px] rounded-md shadow-md space-y-4">
+        <h2 className="text-xl font-semibold text-center">
+          Resistivity calculator.
+        </h2>
         <div>
           <label className="block font-medium">Matériau :</label>
           <select
@@ -132,6 +146,8 @@ export default function ResistivityCalculator() {
             </pre>
           </div>
         )}
+
+        <Image src={resistivityimg} alt="" className="rounded-md my-3" />
       </div>
       <br />
       <br />

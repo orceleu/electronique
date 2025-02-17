@@ -3,10 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
 import { useState, useEffect } from "react";
-import { appName } from "../constKey/constKey";
 import { useRouter } from "next/navigation";
 import resonancelc from "@/public/resonance_lc.png";
 import Image from "next/image";
+import { appName } from "@/app/constKey/constKey";
 const LCResonanceCalculator: React.FC = () => {
   const [frequency, setFrequency] = useState("");
   const [inductance, setInductance] = useState("");
@@ -183,7 +183,7 @@ const LCResonanceCalculator: React.FC = () => {
               placeholder="C"
               value={capacitance}
               onChange={(e) => setCapacitance(e.target.value)}
-              className="border border-gray-300 rounded px-3 py-2 w-24"
+              className="py-2 w-full"
             />
             <select
               value={capacitanceUnit}

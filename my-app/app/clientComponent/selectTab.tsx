@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
@@ -262,23 +262,23 @@ export default function SelectTab() {
   const openCalculation = (calc: number) => {
     switch (calc) {
       case 0:
-        router.push("/resistor-code");
+        router.push("/calc/resistor-code");
 
         break;
       case 1:
-        router.push("/resistance-to-color");
+        router.push("/calc/resistance-to-color");
         break;
       case 2:
-        router.push("/resistance-serie-parr");
+        router.push("/calc/resistance-serie-parr");
         break;
       case 3:
-        router.push("/resistivity");
+        router.push("/calc/resistivity");
         break;
       case 4:
-        router.push("/ohms-law");
+        router.push("/calc/ohms-law");
         break;
       case 5:
-        router.push("/ohms-law");
+        router.push("/calc/ohms-law");
         break;
 
       default:

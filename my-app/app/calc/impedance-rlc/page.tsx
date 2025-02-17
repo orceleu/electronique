@@ -1,11 +1,13 @@
 "use client";
 
+import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-
+import impedancerlcimg from "@/public/impedance_r_l_c.png";
 export default function ImpedanceCalculator() {
   const [circuitType, setCircuitType] = useState("rl");
   const [resistance, setResistance] = useState(1000);
@@ -58,7 +60,7 @@ export default function ImpedanceCalculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: Impedance calculator.
+          {appName}: RL/C reactance calculation.
         </pre>
       </div>
       <div className="max-w-md mx-auto p-4 rounded-md mt-[100px] shadow-md bg-gray-100">
@@ -81,7 +83,7 @@ export default function ImpedanceCalculator() {
           <div className="flex">
             <Input
               type="number"
-              className="border p-2 w-full"
+              className=" p-2 w-full"
               value={resistance}
               onChange={(e) => setResistance(parseFloat(e.target.value))}
             />
@@ -102,7 +104,7 @@ export default function ImpedanceCalculator() {
             <div className="flex">
               <Input
                 type="number"
-                className="border p-2 w-full"
+                className=" p-2 w-full"
                 value={inductance}
                 onChange={(e) => setInductance(parseFloat(e.target.value))}
               />
@@ -166,7 +168,12 @@ export default function ImpedanceCalculator() {
             Impedance: {calculateImpedance()} Ω
           </pre>
         </div>
+
+        <Image src={impedancerlcimg} alt="" className="my-3 rounded-md" />
       </div>
+      <br />
+      <br />
+      <br />
     </>
   );
 }

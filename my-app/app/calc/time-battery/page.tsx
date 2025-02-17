@@ -127,7 +127,7 @@ const BatteryTimeCalculator: React.FC = () => {
             </pre>
           </div>
         )}
-        <Image src={timebatt} alt="" className="rounded-md" />
+        <Image src={timebatt} alt="" className="rounded-md my-3" />
       </div>
 
       <br />

@@ -198,71 +198,71 @@ export default function Users() {
   const openCalculation = (calc: number) => {
     switch (calc) {
       case 0:
-        router.push("/resistor-code");
+        router.push("/calc/resistor-code");
 
         break;
       case 1:
-        router.push("/resistance-to-color");
+        router.push("/calc/resistance-to-color");
         break;
       case 2:
-        router.push("/resistance-serie-parr");
+        router.push("/calc/resistance-serie-parr");
         break;
       case 3:
-        router.push("/resistivity");
+        router.push("/calc/resistivity");
         break;
       case 4:
-        router.push("/voltage-divider");
+        router.push("/calc/voltage-divider");
         break;
       case 5:
-        router.push("/ohms-law");
+        router.push("/calc/ohms-law");
         break;
       case 6:
-        router.push("/drop-voltage");
+        router.push("/calc/drop-voltage");
         break;
       case 7:
-        router.push("/led-resistor");
+        router.push("/calc/led-resistor");
         break;
       case 8:
-        router.push("/serie-parr-eq-capacitor");
+        router.push("/calc/serie-parr-eq-capacitor");
         break;
       case 9:
-        router.push("/delta-star-converter");
+        router.push("/calc/delta-star-converter");
         break;
       case 10:
-        router.push("/ac-dc-power");
+        router.push("/calc//ac-dc-power");
         break;
       case 11:
-        router.push("/lcresonance");
+        router.push("/calc//lcresonance");
         break;
       case 12:
-        router.push("/inductor-conception");
+        router.push("/calc//inductor-conception");
         break;
       case 13:
-        router.push("/highlowpass-filter");
+        router.push("/calc/highlowpass-filter");
         break;
       case 14:
-        router.push("/time-battery");
+        router.push("/calc/time-battery");
         break;
       case 15:
-        router.push("/ceramic-capacitor");
+        router.push("/calc/ceramic-capacitor");
         break;
       case 16:
-        router.push("/impedance-lc");
+        router.push("/calc/impedance-lc");
         break;
       case 17:
-        router.push("/impedance-rlc");
+        router.push("/calc/impedance-rlc");
         break;
       case 18:
-        router.push("/ne555-calculator");
+        router.push("/calc/ne555-calculator");
         break;
       case 19:
-        router.push("/transformerParr");
+        router.push("/calc/transformerParr");
         break;
       case 20:
-        router.push("/rcrltime-const");
+        router.push("/calc/rcrltime-const");
         break;
       case 21:
-        router.push("/rms-calculator");
+        router.push("/calc/rms-calculator");
         break;
       default:
         break;

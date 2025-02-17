@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import deldats from "@/public/star_delta.png";
 import Image from "next/image";
-import { appName } from "../constKey/constKey";
+import { appName } from "@/app/constKey/constKey";
 const DeltaToStar = () => {
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");

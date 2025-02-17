@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import inductorC from "@/public/conception_inductance_air.png";
 import Image from "next/image";
-import { appName } from "../constKey/constKey";
+import { appName } from "@/app/constKey/constKey";
 const InductorConception: React.FC = () => {
   const [length, setLength] = useState("");
   const [turns, setTurns] = useState("");

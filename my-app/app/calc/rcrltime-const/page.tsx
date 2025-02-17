@@ -2,8 +2,10 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import tempRcimg from "@/public/temp_rc.png";
 const UNIT_CONVERSIONS: any = {
   Ω: 1,
   kΩ: 1e3,
@@ -132,8 +134,12 @@ export default function RcTimeConstantCalculator() {
               {result}
             </pre>
           </div>
-        )}
+        )}{" "}
+        <Image src={tempRcimg} alt="" className="my-3 rounded-md" />
       </div>{" "}
+      <br />
+      <br />
+      <br />
     </>
   );
 }
