@@ -18,7 +18,7 @@ const ResistorColorNumber = () => {
   };
 
   return (
-    <div className="container mx-auto p-4">
+    <div className="container mx-auto p-3">
       <h1 className="text-2xl font-bold mb-4">
         Resistor Color to Number Calculator
       </h1>
@@ -31,7 +31,7 @@ const ResistorColorNumber = () => {
         <option value={1}>5 Bands</option>
         <option value={2}>6 Bands</option>
       </select>
-      <div className="mt-4 border p-4 rounded shadow">
+      <div className="mt-4 border p-1 rounded-md shadow md">
         {renderSelectedComponent()}
       </div>
     </div>

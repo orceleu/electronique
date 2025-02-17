@@ -140,7 +140,7 @@ export default function ResistivityCalculator() {
           Reset
         </Button>
         {result && (
-          <div className="mt-4 p-4 bg-white rounded-md text-center">
+          <div className="mt-4 p-4 bg-white border rounded-md text-center">
             <pre className="text-center text-lg font-bold">
               Resistance: {result}
             </pre>

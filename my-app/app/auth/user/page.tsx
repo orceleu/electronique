@@ -56,9 +56,9 @@ interface Document {
 export default function Users() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
-  const [isUserPro, setUserPro] = useState("free");
+  const [isUserPro, setUserPro] = useState("pro");
   const [searchQuery, setSearchQuery] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const calculationList = [
     {

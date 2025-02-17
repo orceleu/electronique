@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import impedancelcimg from "@/public/impedance_l_c.png";
 import Image from "next/image";
 const frequencyUnits = ["Hz", "KHz", "MHz", "GHz"];
@@ -39,7 +39,9 @@ export default function LcImpedance() {
       console.error("Invalid input", e);
     }
   };
-
+  useEffect(() => {
+    computeImpedance();
+  }, [isInductor, selectedFreqUnit, selectedLcUnit]);
   return (
     <>
       <div className=" flex w-full justify-start fixed top-0 shadow-md  bg-white">
@@ -62,7 +64,6 @@ export default function LcImpedance() {
             }`}
             onClick={() => {
               setIsInductor(true);
-              computeImpedance();
             }}
           >
             Inductor (L)
@@ -73,7 +74,6 @@ export default function LcImpedance() {
             }`}
             onClick={() => {
               setIsInductor(false);
-              computeImpedance();
             }}
           >
             Capacitor (C)
