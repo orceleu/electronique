@@ -164,7 +164,7 @@ const FourBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold">2st</pre>
+          <pre className="text-center my-2 font-bold">2nd</pre>
 
           <div className="grid gap-2 h-min">
             <Button

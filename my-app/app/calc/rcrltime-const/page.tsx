@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import tempRcimg from "@/public/temp_rc.png";
+import { appName } from "@/app/constKey/constKey";
 const UNIT_CONVERSIONS: any = {
   Ω: 1,
   kΩ: 1e3,
@@ -59,7 +60,7 @@ export default function RcTimeConstantCalculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: RC time.
+          {appName}: RC time.
         </pre>
       </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-md mt-[100px] shadow-md">
