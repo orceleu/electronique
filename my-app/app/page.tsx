@@ -31,11 +31,13 @@ export default function Home() {
         />
 
         <p className="text-4xl font-bold text-center mt-[100px]">
-          A simple way to learn electronics
+          A better way to learn electronics.
         </p>
         <p className="text-gray-500 my-5 text-center">
-          (Get access to a thousant of ressources, schematic, and calculation)
+          (Get access to a thousant of well oganized ressources, schematics, and
+          calculation)
         </p>
+        <p className="my-3 text-gray-500">Created by student for student.</p>
 
         <Select />
       </main>

@@ -1,100 +1,63 @@
 "use client";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { ArrowLeftIcon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { appName } from "@/app/constKey/constKey";
+import FourBandsNumber from "./FourBandsNumber";
+import FiveBandsNumber from "./FiveBandsNumber";
+import SixBandsNumber from "./SixBandsNumber";
 
-const colorMap: Record<string, { color: string; name: string }> = {
-  "0": { color: "#0B0303", name: "Black" },
-  "1": { color: "#4C1A0B", name: "Brown" },
-  "2": { color: "#F60202", name: "Red" },
-  "3": { color: "#FF5722", name: "Orange" },
-  "4": { color: "#FFC107", name: "Yellow" },
-  "5": { color: "#0CF115", name: "Green" },
-  "6": { color: "#0228FA", name: "Blue" },
-  "7": { color: "#D703FB", name: "Purple" },
-  "8": { color: "#9C9A9A", name: "Gray" },
-  "9": { color: "#FDFBFB", name: "White" },
-};
+const ResistorNumberColor = () => {
+  const [selectedBand, setSelectedBand] = useState<number>(0);
+  const route = useRouter();
+  const renderSelectedComponent = () => {
+    switch (selectedBand) {
+      case 0:
+        return <FourBandsNumber />;
+      case 1:
+        return <FiveBandsNumber />;
+      case 2:
+        return <SixBandsNumber />;
 
-const unitMultipliers: any = { Ω: 1, KΩ: 1000, MΩ: 1000000 };
-const toleranceColors: any = {
-  "±20%": "#E2E6E5",
-  "±10%": "#8A8989",
-  "±5%": "#B18603",
-};
-
-export default function ResistorCalculatorColor() {
-  const [resistance, setResistance] = useState("");
-  const [unit, setUnit] = useState("Ω");
-  const [tolerance, setTolerance] = useState("±20%");
-  const [bands, setBands] = useState<string[]>([
-    "#FFFFFF",
-    "#FFFFFF",
-    "#FFFFFF",
-    "#FFFFFF",
-  ]);
-
-  const computeColors = () => {
-    if (!resistance) return;
-
-    const resistanceValue = parseFloat(resistance) * unitMultipliers[unit];
-    const digits = resistanceValue.toString().replace(/\D/g, "");
-    if (digits.length < 2) return;
-
-    const band1 = colorMap[digits[0]]?.color || "#FFFFFF";
-    const band2 = colorMap[digits[1]]?.color || "#FFFFFF";
-    const band3 =
-      Object.values(colorMap)[Math.min(digits.length - 2, 9)]?.color ||
-      "#FFFFFF";
-    const band4 = toleranceColors[tolerance] || "#FFFFFF";
-
-    setBands([band1, band2, band3, band4]);
+      default:
+        return null;
+    }
   };
 
   return (
-    <div className="p-4 bg-gray-100 rounded-lg w-96">
-      <input
-        type="text"
-        value={resistance}
-        onChange={(e) => setResistance(e.target.value)}
-        placeholder="Enter resistance"
-        className="p-2 border rounded w-full"
-      />
-      <select
-        value={unit}
-        onChange={(e) => setUnit(e.target.value)}
-        className="mt-2 p-2 border rounded w-full"
-      >
-        {Object.keys(unitMultipliers).map((u) => (
-          <option key={u} value={u}>
-            {u}
-          </option>
-        ))}
-      </select>
-      <select
-        value={tolerance}
-        onChange={(e) => setTolerance(e.target.value)}
-        className="mt-2 p-2 border rounded w-full"
-      >
-        {Object.keys(toleranceColors).map((t) => (
-          <option key={t} value={t}>
-            {t}
-          </option>
-        ))}
-      </select>
-      <button
-        onClick={computeColors}
-        className="mt-4 p-2 bg-blue-500 text-white rounded w-full"
-      >
-        Compute
-      </button>
-      <div className="mt-4 flex space-x-2">
-        {bands.map((color, index) => (
-          <div
-            key={index}
-            className="w-8 h-16 rounded"
-            style={{ backgroundColor: color }}
-          ></div>
-        ))}
+    <>
+      <br />
+      <br />
+      <br />
+      <br />
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: Resistance color code.
+        </pre>
       </div>
-    </div>
+      <div className="container mx-auto p-3">
+        <h1 className="text-2xl font-bold mb-4 text-center">
+          Resistor Number to color Calculator.
+        </h1>
+        <select
+          className="border p-2 rounded"
+          value={selectedBand}
+          onChange={(e) => setSelectedBand(Number(e.target.value))}
+        >
+          <option value={0}>3/4 Bands</option>
+          <option value={1}>5 Bands</option>
+          <option value={2}>6 Bands</option>
+        </select>
+        <div className="mt-4 border p-1 rounded-md shadow md">
+          {renderSelectedComponent()}
+        </div>
+      </div>{" "}
+    </>
   );
-}
+};
+
+export default ResistorNumberColor;

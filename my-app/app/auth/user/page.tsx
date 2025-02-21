@@ -27,6 +27,21 @@ import transfo from "@/public/calculator_tranfo.png";
 import rctime from "@/public/calculator_time_c.png";
 import rms from "@/public/calculator_tension_rms.png";
 import electroniqueImg from "@/public/histoire-composant-electronique.jpg";
+import piattenuator from "@/public/calculateur_attenuateur_pi.png";
+import capacitorconception from "@/public/calculator_condensator_concp.png";
+import dbcalculator from "@/public/calculator_db.png";
+import startodelta from "@/public/calculator_stardelta.png";
+import frequence from "@/public/calculator_frequence.png";
+import inductanceserieparr from "@/public/calculator_inductance_serie_parral.png";
+import comp_bobine from "@/public/component_bobine.png";
+import comp_capacitor from "@/public/component_condensateur.png";
+import comp_diode from "@/public/component_diode.png";
+import comp_led from "@/public/component_led.png";
+import comp_opto from "@/public/component_diode.png";
+import comp_potentiometer from "@/public/component_potentiometre.png";
+import comp_thermistance from "@/public/component_thermistance.png";
+import comp_transistor from "@/public/component_transistorr.png";
+import comp_reg from "@/public/component_regulateur78.png";
 import ohmslaw from "../../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
@@ -116,6 +131,18 @@ export default function Users() {
       description: "serie parallele capacitor equivalence.",
     },
     {
+      id: 16,
+      icon: ceramicvalue,
+      name: "Ceramic capacitor value",
+      description: "compute ceramic value capacitance. ",
+    },
+    {
+      id: 24,
+      icon: capacitorconception,
+      name: "Capacitor conception",
+      description: "compute RMS voltage. ",
+    },
+    {
       id: 10,
       icon: deltastar,
       name: "Delta -> star converter",
@@ -123,22 +150,30 @@ export default function Users() {
     },
     {
       id: 11,
-      icon: acDcPower,
-      name: "AC DC power.",
-      description: "compute ac dc power.",
+      icon: startodelta,
+      name: "Star delta converter",
+      description: "convert star to delta. ",
     },
     {
       id: 12,
-      icon: resonance,
-      name: "LC resonance.",
-      description: "compute LC resonant frequency. ",
-    },
-    {
-      id: 13,
       icon: inductor,
       name: "Inductor conception.",
       description: "conception of inductance.",
     },
+    {
+      id: 27,
+      icon: inductanceserieparr,
+      name: "Inductor serie parr.",
+      description: "serie parr inductance montage.",
+    },
+
+    {
+      id: 13,
+      icon: resonance,
+      name: "LC resonance.",
+      description: "compute LC resonant frequency. ",
+    },
+
     {
       id: 14,
       icon: highlowpassfilter,
@@ -146,16 +181,10 @@ export default function Users() {
       description: "compute cuttoff frequency/decibel & out voltage. ",
     },
     {
-      id: 15,
-      icon: batterytime,
-      name: "time battery.",
-      description: "compute remaining time of battery. ",
-    },
-    {
-      id: 16,
-      icon: ceramicvalue,
-      name: "Ceramic capacitor value",
-      description: "compute ceramic value capacitance. ",
+      id: 23,
+      icon: piattenuator,
+      name: "Pi attenuator",
+      description: "compute Pi filter. ",
     },
     {
       id: 17,
@@ -163,17 +192,12 @@ export default function Users() {
       name: "Impedance L/C",
       description: "compute xc/xl. ",
     },
+
     {
       id: 18,
       icon: rlcImp,
       name: "Impedance RLC",
       description: "compute XRl/XRC. ",
-    },
-    {
-      id: 19,
-      icon: ne555calc,
-      name: "Ne555",
-      description: "compute R/C Ne555. ",
     },
     {
       id: 20,
@@ -182,16 +206,48 @@ export default function Users() {
       description: "compute transformer parameter. ",
     },
     {
+      id: 19,
+      icon: ne555calc,
+      name: "Ne555",
+      description: "compute R/C Ne555. ",
+    },
+
+    {
       id: 21,
       icon: rctime,
       name: "RC time const",
       description: "compute charging time C. ",
     },
     {
+      id: 28,
+      icon: frequence,
+      name: "frequency",
+      description: "frequency calculator.",
+    },
+    {
       id: 22,
       icon: rms,
       name: "RMS calculator",
       description: "compute RMS voltage. ",
+    },
+
+    {
+      id: 15,
+      icon: batterytime,
+      name: "time battery.",
+      description: "compute remaining time of battery. ",
+    },
+    {
+      id: 25,
+      icon: dbcalculator,
+      name: "decibel calculator",
+      description: "compute DB. ",
+    },
+    {
+      id: 26,
+      icon: acDcPower,
+      name: "AC DC power.",
+      description: "compute ac dc power.",
     },
   ];
 
@@ -288,37 +344,37 @@ export default function Users() {
     },
     {
       name: "transistor",
-      image: colortov,
+      image: comp_transistor,
       isIc: false,
       forPro: false,
     },
     {
       name: "capacitor",
-      image: colortov,
+      image: comp_capacitor,
       isIc: false,
       forPro: false,
     },
     {
       name: "diode",
-      image: colortov,
+      image: comp_diode,
       isIc: false,
       forPro: false,
     },
     {
       name: "inductor",
-      image: colortov,
+      image: comp_bobine,
       isIc: false,
       forPro: false,
     },
     {
       name: "led",
-      image: colortov,
+      image: comp_led,
       isIc: false,
       forPro: false,
     },
     {
       name: "optocoupler",
-      image: colortov,
+      image: comp_opto,
       isIc: false,
       forPro: false,
     },
@@ -330,7 +386,7 @@ export default function Users() {
     },
     {
       name: "regulator",
-      image: colortov,
+      image: comp_reg,
       isIc: false,
       forPro: false,
     },
@@ -526,38 +582,39 @@ export default function Users() {
                       />
                     </div>
                     <Separator className="mt-5" />
-
-                    {filteredDataCalculation.map((data, index) => (
-                      <div key={index} className="grid   w-full">
-                        <div
-                          className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
-                          onClick={() => {
-                            openCalculation(data.id - 1);
-                            console.log(index);
-                          }}
-                        >
-                          {" "}
-                          <Image
-                            src={data.icon}
-                            width={100}
-                            height={100}
-                            alt=""
-                            className="rounded-md"
-                          />
-                          <div className="flex  mx-auto my-auto p-2">
-                            <div>
-                              {" "}
-                              <p className="text-white font-semibold md:text-xl">
-                                {data.name}
-                              </p>
-                              <p className="text-white sm:text-sm">
-                                {data.description}
-                              </p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3   w-full">
+                      {filteredDataCalculation.map((data, index) => (
+                        <div key={index} className="grid  w-full">
+                          <div
+                            className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
+                            onClick={() => {
+                              openCalculation(data.id - 1);
+                              console.log(index);
+                            }}
+                          >
+                            {" "}
+                            <Image
+                              src={data.icon}
+                              width={100}
+                              height={100}
+                              alt=""
+                              className="rounded-md"
+                            />
+                            <div className="flex  mx-auto my-auto p-2">
+                              <div>
+                                {" "}
+                                <p className="text-white font-semibold md:text-xl">
+                                  {data.name}
+                                </p>
+                                <p className="text-white sm:text-sm">
+                                  {data.description}
+                                </p>
+                              </div>
                             </div>
                           </div>
                         </div>
-                      </div>
-                    ))}
+                      ))}{" "}
+                    </div>
 
                     <br />
                     <br />
@@ -677,7 +734,7 @@ export default function Users() {
                     </div>
                     <Separator className="mt-5" />
 
-                    <div className="grid grid-cols-2 gap-3">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                       {filteredDataComponent.map((data, index) => (
                         <div
                           key={index}
@@ -705,8 +762,8 @@ export default function Users() {
                               src={data.image}
                               alt=""
                               key={index + 3}
-                              width={400}
-                              height={400}
+                              width={100}
+                              height={100}
                             />
                           </div>
                         </div>
