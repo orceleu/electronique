@@ -108,8 +108,41 @@ const LCResonanceCalculator: React.FC = () => {
         <p className="text-center text-gray-600 my-2">
           (Leave one field empty to calculate it&apos;s value)
         </p>
+        <div className="p-2 border rounded-md bg-white">
+          <div className="grid gap-2">
+            <pre className="whitespace-pre-wrap font-bold text-center">
+              Result: {result}
+            </pre>{" "}
+            <div className="mb-4 mx-auto">
+              <label
+                htmlFor="resultUnit"
+                className="block text-gray-700 font-bold mb-2"
+              >
+                Result Unit:
+              </label>
+              <select
+                value={resultUnit}
+                onChange={(e) => {
+                  setResultUnit(parseFloat(e.target.value));
+                  setResultUnitText(
+                    units.result.find(
+                      (unit) => unit.value === parseFloat(e.target.value)
+                    )?.label || ""
+                  );
+                }}
+                className="border border-gray-300 rounded px-3 py-2"
+              >
+                {units.result.map((unit) => (
+                  <option key={unit.label} value={unit.value}>
+                    {unit.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
 
-        <div className="mb-4">
+        <div className="my-4">
           <label
             htmlFor="frequency"
             className="block text-gray-700 font-bold mb-2"
@@ -199,33 +232,6 @@ const LCResonanceCalculator: React.FC = () => {
           </div>
         </div>
 
-        <div className="mb-4">
-          <label
-            htmlFor="resultUnit"
-            className="block text-gray-700 font-bold mb-2"
-          >
-            Result Unit:
-          </label>
-          <select
-            value={resultUnit}
-            onChange={(e) => {
-              setResultUnit(parseFloat(e.target.value));
-              setResultUnitText(
-                units.result.find(
-                  (unit) => unit.value === parseFloat(e.target.value)
-                )?.label || ""
-              );
-            }}
-            className="border border-gray-300 rounded px-3 py-2"
-          >
-            {units.result.map((unit) => (
-              <option key={unit.label} value={unit.value}>
-                {unit.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
         <Button
           onClick={compute}
           className="bg-gray-600 w-full text-white font-bold my-2 px-4 rounded "
@@ -238,12 +244,6 @@ const LCResonanceCalculator: React.FC = () => {
         >
           Reset
         </Button>
-
-        <div className="p-2 border rounded-md bg-white">
-          <pre className="whitespace-pre-wrap font-bold text-center">
-            Result: {result}
-          </pre>
-        </div>
 
         <Image src={resonancelc} alt="" className="rounded-md my-5" />
       </div>

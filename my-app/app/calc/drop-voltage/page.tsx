@@ -75,6 +75,11 @@ export default function VoltageDropCalculator() {
         <h2 className="text-xl font-bold mb-4 text-center underline">
           Drop voltage calculator.
         </h2>
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <pre className="whitespace-pre-wrap font-bold text-center">
+            Result: {voltageDrop?.toFixed(4) || "-"} Volt(s)
+          </pre>
+        </div>
         <label className="block">
           Matériau:
           <select
@@ -144,13 +149,17 @@ export default function VoltageDropCalculator() {
         >
           Compute
         </Button>
-        {voltageDrop && (
-          <div className="mt-4 p-4 bg-white border rounded-md text-center">
-            <pre className="whitespace-pre-wrap font-bold text-center">
-              Result: {voltageDrop.toFixed(4)} Volt(s)
-            </pre>
-          </div>
-        )}
+        <Button
+          onClick={() => {
+            setCurrent("");
+            setVoltageDrop(null);
+            setLength("");
+            setSection("");
+          }}
+          className="w-full mt-4 p-2 bg-red-500 text-white rounded"
+        >
+          Reset
+        </Button>
 
         <div className="flex justify-center my-5">
           <Image src={chutetension} alt="" className="rounded-md" />

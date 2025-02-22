@@ -14,7 +14,7 @@ export default function FourBandsNumber() {
   const [tolerance, setTolerance] = useState<string>("#B18603");
   const [toleranceV, setToleranceV] = useState<string>("Or");
 
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState("100");
   const [convertValue, setConvertValue] = useState("kΩ");
   const setNumberOfZero = useRef("");
   const processValue = () => {
@@ -36,6 +36,13 @@ export default function FourBandsNumber() {
     ) {
       correspondantValue(stringValue[2], 2);
       setMultiplier("#B18603");
+      setMultiplierV("Gold");
+    }
+
+    if (convertToOhms(Number(value), convertValue) < 1) {
+      correspondantValue(stringValue[2], 1);
+      correspondantValue(stringValue[3], 2);
+      setMultiplier("#8A8989");
       setMultiplierV("Silver");
     }
   };

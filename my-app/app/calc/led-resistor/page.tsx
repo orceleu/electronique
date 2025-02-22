@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import ledimg from "@/public/led_resistance.png";
 export default function LedResistorCalculator() {
-  const [tensionAppliquer, setTensionAppliquer] = useState(0);
+  const [tensionAppliquer, setTensionAppliquer] = useState(12);
   const [nbrdeLed, setNbrdeLed] = useState(1);
   const [intensiteMa, setIntensiteMa] = useState(10);
   const [VTypeDeLed, setVTypeDeLed] = useState(1.8);
@@ -145,7 +145,7 @@ export default function LedResistorCalculator() {
               setIntensiteMa(10);
               setResult("-");
             }}
-            className="w-full p-2 bg-gray-500 text-white rounded"
+            className="w-full p-2 bg-red-500 text-white rounded"
           >
             reset
           </Button>

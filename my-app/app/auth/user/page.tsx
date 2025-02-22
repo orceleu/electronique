@@ -37,7 +37,7 @@ import comp_bobine from "@/public/component_bobine.png";
 import comp_capacitor from "@/public/component_condensateur.png";
 import comp_diode from "@/public/component_diode.png";
 import comp_led from "@/public/component_led.png";
-import comp_opto from "@/public/component_diode.png";
+import comp_opto from "@/public/component_opto.png";
 import comp_potentiometer from "@/public/component_potentiometre.png";
 import comp_thermistance from "@/public/component_thermistance.png";
 import comp_transistor from "@/public/component_transistorr.png";
@@ -131,120 +131,120 @@ export default function Users() {
       description: "serie parallele capacitor equivalence.",
     },
     {
-      id: 16,
+      id: 10,
       icon: ceramicvalue,
       name: "Ceramic capacitor value",
       description: "compute ceramic value capacitance. ",
     },
     {
-      id: 24,
+      id: 11,
       icon: capacitorconception,
       name: "Capacitor conception",
       description: "compute RMS voltage. ",
     },
     {
-      id: 10,
+      id: 12,
       icon: deltastar,
       name: "Delta -> star converter",
       description: "convert delta to star.",
     },
     {
-      id: 11,
+      id: 13,
       icon: startodelta,
       name: "Star delta converter",
       description: "convert star to delta. ",
     },
     {
-      id: 12,
+      id: 14,
       icon: inductor,
       name: "Inductor conception.",
       description: "conception of inductance.",
     },
     {
-      id: 27,
+      id: 15,
       icon: inductanceserieparr,
       name: "Inductor serie parr.",
       description: "serie parr inductance montage.",
     },
 
     {
-      id: 13,
+      id: 16,
       icon: resonance,
       name: "LC resonance.",
       description: "compute LC resonant frequency. ",
     },
 
     {
-      id: 14,
+      id: 17,
       icon: highlowpassfilter,
       name: "High/low pass filter.",
       description: "compute cuttoff frequency/decibel & out voltage. ",
     },
     {
-      id: 23,
+      id: 18,
       icon: piattenuator,
       name: "Pi attenuator",
       description: "compute Pi filter. ",
     },
     {
-      id: 17,
+      id: 19,
       icon: lcImp,
       name: "Impedance L/C",
       description: "compute xc/xl. ",
     },
 
     {
-      id: 18,
+      id: 20,
       icon: rlcImp,
       name: "Impedance RLC",
       description: "compute XRl/XRC. ",
     },
     {
-      id: 20,
+      id: 21,
       icon: transfo,
       name: "transformer Parameter",
       description: "compute transformer parameter. ",
     },
     {
-      id: 19,
+      id: 22,
       icon: ne555calc,
       name: "Ne555",
       description: "compute R/C Ne555. ",
     },
 
     {
-      id: 21,
+      id: 23,
       icon: rctime,
       name: "RC time const",
       description: "compute charging time C. ",
     },
     {
-      id: 28,
+      id: 24,
       icon: frequence,
       name: "frequency",
       description: "frequency calculator.",
     },
     {
-      id: 22,
+      id: 25,
       icon: rms,
       name: "RMS calculator",
       description: "compute RMS voltage. ",
     },
 
     {
-      id: 15,
+      id: 26,
       icon: batterytime,
       name: "time battery.",
       description: "compute remaining time of battery. ",
     },
     {
-      id: 25,
+      id: 27,
       icon: dbcalculator,
       name: "decibel calculator",
       description: "compute DB. ",
     },
     {
-      id: 26,
+      id: 28,
       icon: acDcPower,
       name: "AC DC power.",
       description: "compute ac dc power.",
@@ -282,44 +282,63 @@ export default function Users() {
         router.push("/calc/serie-parr-eq-capacitor");
         break;
       case 9:
-        router.push("/calc/delta-star-converter");
-        break;
-      case 10:
-        router.push("/calc//ac-dc-power");
-        break;
-      case 11:
-        router.push("/calc//lcresonance");
-        break;
-      case 12:
-        router.push("/calc//inductor-conception");
-        break;
-      case 13:
-        router.push("/calc/highlowpass-filter");
-        break;
-      case 14:
-        router.push("/calc/time-battery");
-        break;
-      case 15:
         router.push("/calc/ceramic-capacitor");
         break;
+      case 10:
+        router.push("/calc/capacitor-conception");
+        break;
+      case 11:
+        router.push("/calc/delta-star-converter");
+        break;
+      case 12:
+        router.push("/calc/star-delta-converter");
+        break;
+      case 13:
+        router.push("/calc/inductor-conception");
+        break;
+      case 14:
+        router.push("/calc/inductor-serie-parr");
+        break;
+      case 15:
+        router.push("/calc/lcresonance");
+        break;
       case 16:
-        router.push("/calc/impedance-lc");
+        router.push("/calc/highlowpass-filter");
         break;
       case 17:
-        router.push("/calc/impedance-rlc");
+        router.push("/calc/pi-attenuator");
         break;
       case 18:
-        router.push("/calc/ne555-calculator");
+        router.push("/calc/impedance-lc");
         break;
       case 19:
-        router.push("/calc/transformerParr");
+        router.push("/calc/impedance-rlc");
         break;
       case 20:
-        router.push("/calc/rcrltime-const");
+        router.push("/calc/transformerParr");
         break;
       case 21:
+        router.push("/calc/ne555-calculator");
+        break;
+      case 22:
+        router.push("/calc/rcrltime-const");
+        break;
+      case 23:
+        router.push("/calc/frequency-calc");
+        break;
+      case 24:
         router.push("/calc/rms-calculator");
         break;
+      case 25:
+        router.push("/calc/time-battery");
+        break;
+      case 26:
+        router.push("/calc/db-calc");
+        break;
+      case 27:
+        router.push("/calc/ac-dc-power");
+        break;
+
       default:
         break;
     }
@@ -379,8 +398,8 @@ export default function Users() {
       forPro: false,
     },
     {
-      name: "photoTransistor",
-      image: colortov,
+      name: "thermistance",
+      image: comp_thermistance,
       isIc: false,
       forPro: false,
     },
@@ -391,7 +410,13 @@ export default function Users() {
       forPro: false,
     },
     {
-      name: "effect hall sensor",
+      name: "potentiometer",
+      image: comp_potentiometer,
+      isIc: false,
+      forPro: false,
+    },
+    {
+      name: "hall effect sensor",
       image: colortov,
       isIc: false,
       forPro: false,
@@ -581,12 +606,12 @@ export default function Users() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </div>
-                    <Separator className="mt-5" />
+                    <Separator className="mt-5 mb-2" />
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3   w-full">
                       {filteredDataCalculation.map((data, index) => (
                         <div key={index} className="grid  w-full">
                           <div
-                            className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
+                            className="flex bg-slate-500  justify-between rounded-md w-full"
                             onClick={() => {
                               openCalculation(data.id - 1);
                               console.log(index);

@@ -99,6 +99,23 @@ export default function Condensator() {
           >
             Parallel
           </button>
+        </div>{" "}
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <pre className="whitespace-pre-wrap font-bold text-center">
+            Result: {convertResult()}
+          </pre>
+          <select
+            value={resultUnit}
+            onChange={(e) =>
+              setResultUnit(e.target.value as keyof typeof unitMultipliers)
+            }
+            className="border p-2 rounded mt-2"
+          >
+            <option value="pF">pF</option>
+            <option value="nF">nF</option>
+            <option value="uF">µF</option>
+            <option value="F">F</option>
+          </select>
         </div>
         <div className="grid grid-cols-3 gap-2 mb-4">
           {values.map((entry, index) => (
@@ -128,33 +145,12 @@ export default function Condensator() {
             </div>
           ))}
         </div>
-
         <Button
           onClick={reset}
           className="bg-red-500 text-white px-4 py-2 w-full"
         >
           Reset
         </Button>
-
-        {result && (
-          <div className="mt-4 p-4 bg-white border rounded-md text-center">
-            <pre className="whitespace-pre-wrap font-bold text-center">
-              Result: {convertResult()}
-            </pre>
-            <select
-              value={resultUnit}
-              onChange={(e) =>
-                setResultUnit(e.target.value as keyof typeof unitMultipliers)
-              }
-              className="border p-2 rounded mt-2"
-            >
-              <option value="pF">pF</option>
-              <option value="nF">nF</option>
-              <option value="uF">µF</option>
-              <option value="F">F</option>
-            </select>
-          </div>
-        )}
         <Image src={serieparrcapImg} alt="" className="rounded-md my-3" />
       </div>
       <br />
