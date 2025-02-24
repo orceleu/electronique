@@ -65,8 +65,9 @@ export default function ResistivityCalculator() {
         <h2 className="text-xl font-semibold text-center">
           Resistivity calculator.
         </h2>
+
         <div>
-          <label className="block font-medium">Matériau :</label>
+          <label className="block font-medium">Conductor material :</label>
           <select
             className="w-full p-2 border rounded"
             value={materialIndex}
@@ -139,14 +140,11 @@ export default function ResistivityCalculator() {
         >
           Reset
         </Button>
-        {result && (
-          <div className="mt-4 p-4 bg-white border rounded-md text-center">
-            <pre className="text-center text-lg font-bold">
-              Resistance: {result}
-            </pre>
-          </div>
-        )}
-
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <pre className="text-center text-lg font-bold">
+            Resistance: {result || ""}
+          </pre>
+        </div>
         <Image src={resistivityimg} alt="" className="rounded-md my-3" />
       </div>
       <br />

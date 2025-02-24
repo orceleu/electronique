@@ -37,7 +37,9 @@ export default function Home() {
           (Get access to a thousant of well oganized ressources, schematics, and
           calculation)
         </p>
-        <p className="my-3 text-gray-500">Created by student for student.</p>
+        <p className="my-3 text-center  text-gray-500">
+          Created by student for student.
+        </p>
 
         <Select />
       </main>

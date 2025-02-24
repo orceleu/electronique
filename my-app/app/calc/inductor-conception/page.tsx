@@ -83,14 +83,16 @@ const InductorConception: React.FC = () => {
         </pre>
       </div>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
-        <h2 className="text-2xl font-bold mb-4">Inductor Conception</h2>
+        <h2 className="text-2xl font-bold mb-4 text-center">
+          Inductor Conception.
+        </h2>
 
         <div className="mb-4">
           <label
             htmlFor="length"
             className="block text-gray-700 font-bold mb-2"
           >
-            Length:
+            Lenght:
           </label>
           <div className="flex w-full">
             <Input
@@ -163,7 +165,7 @@ const InductorConception: React.FC = () => {
           <div className="flex">
             {" "}
             {/* Added a div for flexbox layout */}
-            <label className="mr-4">
+            <label className="mr-2">
               {" "}
               {/* Added margin for spacing */}
               <Input
@@ -175,7 +177,7 @@ const InductorConception: React.FC = () => {
               />
               Air
             </label>
-            <label className="mr-4">
+            <label className="mr-2">
               {" "}
               {/* Added margin for spacing */}
               <Input
@@ -199,56 +201,56 @@ const InductorConception: React.FC = () => {
             </label>
           </div>
         </div>
-        <div className="mb-4">
-          <label
-            htmlFor="inductance"
-            className="block text-gray-700 font-bold mb-2"
-          >
-            Inductance Unit:
-          </label>
-          <select
-            value={inductanceUnit}
-            onChange={(e) => {
-              setInductanceUnit(parseFloat(e.target.value));
-              setInductanceUnitLabel(
-                units.inductance.find(
-                  (unit) => unit.value === parseFloat(e.target.value)
-                )?.label || ""
-              );
-              computeInductor();
-            }}
-            className="border border-gray-300 rounded px-3 py-2"
-          >
-            {units.inductance.map((unit) => (
-              <option key={unit.label} value={unit.value}>
-                {unit.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex">
+        <div className="grid gap-3 w-full">
           <Button
             onClick={computeInductor}
-            className="bg-gray-600  text-white font-bold py-2 px-4 rounded mr-2"
+            className="bg-gray-600  text-white font-bold py-2 px-4 rounded "
           >
             Compute
           </Button>
           <Button
             onClick={clear}
-            className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
+            className="bg-red-500  text-white font-bold py-2 px-4 rounded"
           >
-            Clear
+            Reset
           </Button>
         </div>
 
-        {result && (
-          <div className="p-2 border rounded-md bg-white my-10">
-            <pre className="whitespace-pre-wrap font-bold text-center">
-              Result: {result}
-            </pre>
+        <div className="p-2 my-4 border rounded-md bg-white ">
+          <pre className="whitespace-pre-wrap font-bold text-center">
+            Result: {result}
+          </pre>
+
+          <div className="flex justify-center w-full">
+            <div className="my-2 ">
+              <label
+                htmlFor="inductance"
+                className="block text-gray-700 font-bold mb-2"
+              >
+                Unit:
+              </label>
+              <select
+                value={inductanceUnit}
+                onChange={(e) => {
+                  setInductanceUnit(parseFloat(e.target.value));
+                  setInductanceUnitLabel(
+                    units.inductance.find(
+                      (unit) => unit.value === parseFloat(e.target.value)
+                    )?.label || ""
+                  );
+                  computeInductor();
+                }}
+                className="border border-gray-300 rounded px-3 py-2"
+              >
+                {units.inductance.map((unit) => (
+                  <option key={unit.label} value={unit.value}>
+                    {unit.label}
+                  </option>
+                ))}
+              </select>
+            </div>{" "}
           </div>
-        )}
+        </div>
 
         <Image src={inductorC} alt="" className="rounded-md" />
       </div>

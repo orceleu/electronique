@@ -75,13 +75,9 @@ export default function VoltageDropCalculator() {
         <h2 className="text-xl font-bold mb-4 text-center underline">
           Drop voltage calculator.
         </h2>
-        <div className="my-4 p-4 bg-white border rounded-md text-center">
-          <pre className="whitespace-pre-wrap font-bold text-center">
-            Result: {voltageDrop?.toFixed(4) || "-"} Volt(s)
-          </pre>
-        </div>
+
         <label className="block">
-          Matériau:
+          conductor material:
           <select
             className="w-full p-2 border rounded"
             value={material}
@@ -95,7 +91,7 @@ export default function VoltageDropCalculator() {
           </select>
         </label>
         <label className="block mt-2">
-          Lengh ({lengthUnit}):
+          Lengh: ({lengthUnit}):
           <Input
             type="number"
             className="w-full p-2 border rounded"
@@ -115,7 +111,7 @@ export default function VoltageDropCalculator() {
           ))}
         </select>
         <label className="block mt-2">
-          Diameter ({sectionUnit}):
+          Diameter: ({sectionUnit}):
           <Input
             type="number"
             className="w-full p-2 border rounded"
@@ -160,7 +156,11 @@ export default function VoltageDropCalculator() {
         >
           Reset
         </Button>
-
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <pre className="whitespace-pre-wrap font-bold text-center">
+            Result: {voltageDrop?.toFixed(4) || "-"} Volt(s)
+          </pre>
+        </div>
         <div className="flex justify-center my-5">
           <Image src={chutetension} alt="" className="rounded-md" />
         </div>

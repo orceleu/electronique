@@ -64,11 +64,13 @@ export default function LedResistorCalculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: LED resistance calculator.
+          {appName}: LED resistor calculator.
         </pre>
       </div>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-lg rounded-xl">
-        <h2 className="text-xl font-bold mb-4">LED resistance calculator.</h2>
+        <h2 className="text-xl font-bold text-center  mb-4">
+          LED resistor calculator.
+        </h2>
         <div className="space-y-2">
           <div className="flex items-center gap-2 w-full">
             {" "}
@@ -105,7 +107,7 @@ export default function LedResistorCalculator() {
           <select
             value={VTypeDeLed}
             onChange={(e) => setVTypeDeLed(parseFloat(e.target.value))}
-            className="w-full "
+            className="w-full border rounded p-2"
           >
             <option value={1.8}>LED Rouge (1.8V)</option>
             <option value={3.6}>LED Bleue (3.6V)</option>
@@ -160,6 +162,9 @@ export default function LedResistorCalculator() {
         )}
         <Image src={ledimg} alt="" className="my-3 rounded-md" />
       </div>
+      <br />
+      <br />
+      <br />
     </>
   );
 }

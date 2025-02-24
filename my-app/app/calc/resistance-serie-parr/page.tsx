@@ -72,13 +72,14 @@ const ResistanceCalculator = () => {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Resistance eq Calculator.
+          {appName}: Resistor serie/parallel Calculator.
         </pre>
       </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-xl mt-[100px] shadow-md space-y-4">
         <h2 className="text-xl font-semibold text-center">
-          Resistance Calculator.
+          Resistor Calculator.
         </h2>
+
         <div className="flex space-x-4">
           <button
             className={`px-4 py-2 border rounded ${
@@ -127,15 +128,13 @@ const ResistanceCalculator = () => {
         >
           Reset
         </Button>
-
         {result !== null && (
-          <div className="mt-4 p-4 bg-white rounded-md text-center">
+          <div className="my-4 p-4 bg-white border rounded-md text-center">
             <pre className="text-center text-lg font-bold">
               Result: {result.toFixed(2)} Ω
             </pre>
           </div>
         )}
-
         <Image src={resistanceserieimg} alt="" className="rounded-md my-3" />
       </div>
       <br />
