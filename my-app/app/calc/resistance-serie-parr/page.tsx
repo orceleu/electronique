@@ -14,6 +14,7 @@ const ResistanceCalculator = () => {
   const [unitsSelected, setUnitsSelected] = useState(Array(9).fill("Ω"));
   const [isSerie, setIsSerie] = useState(true);
   const [result, setResult] = useState<number | null>(null);
+  const [convertResult, setConvertResult] = useState("");
   const route = useRouter();
   const handleChange = (index: number, value: string) => {
     const newValues = [...values];
@@ -33,6 +34,16 @@ const ResistanceCalculator = () => {
         return value * 1_000;
       case "MΩ":
         return value * 1_000_000;
+      default:
+        return value;
+    }
+  };
+  const convertresToOhm = (value: number, unit: string) => {
+    switch (unit) {
+      case "kΩ":
+        return value / 1_000;
+      case "MΩ":
+        return value / 1_000_000;
       default:
         return value;
     }
@@ -130,9 +141,26 @@ const ResistanceCalculator = () => {
         </Button>
         {result !== null && (
           <div className="my-4 p-4 bg-white border rounded-md text-center">
-            <pre className="text-center text-lg font-bold">
-              Result: {result.toFixed(2)} Ω
-            </pre>
+            <div className="flex justify-center">
+              <div className="flex items-center gap-2">
+                <pre className="text-center text-lg font-bold">
+                  Result: {convertresToOhm(result, convertResult)}
+                </pre>
+                <select
+                  value={convertResult}
+                  onChange={(e) => {
+                    setConvertResult(e.target.value);
+                  }}
+                  className="p-2 border rounded"
+                >
+                  {units.map((unit) => (
+                    <option key={unit} value={unit}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>{" "}
+              </div>
+            </div>
           </div>
         )}
         <Image src={resistanceserieimg} alt="" className="rounded-md my-3" />

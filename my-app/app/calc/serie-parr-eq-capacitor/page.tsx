@@ -63,9 +63,7 @@ export default function Condensator() {
 
   function convertResult(): string {
     if (result === null) return "-";
-    return `${(result / unitMultipliers[resultUnit]).toFixed(
-      12
-    )} ${resultUnit}`;
+    return `${result / unitMultipliers[resultUnit]} `;
   }
 
   return (
@@ -135,21 +133,25 @@ export default function Condensator() {
           Reset
         </Button>{" "}
         <div className="my-4 p-4 bg-white border rounded-md text-center">
-          <pre className="whitespace-pre-wrap font-bold text-center">
-            Result: {convertResult()}
-          </pre>
-          <select
-            value={resultUnit}
-            onChange={(e) =>
-              setResultUnit(e.target.value as keyof typeof unitMultipliers)
-            }
-            className="border p-2 rounded mt-2"
-          >
-            <option value="pF">pF</option>
-            <option value="nF">nF</option>
-            <option value="uF">µF</option>
-            <option value="F">F</option>
-          </select>
+          <div className="flex justify-center">
+            <div className="flex items-center gap-2">
+              <pre className="whitespace-pre-wrap font-bold text-center">
+                Result: {convertResult()}
+              </pre>
+              <select
+                value={resultUnit}
+                onChange={(e) =>
+                  setResultUnit(e.target.value as keyof typeof unitMultipliers)
+                }
+                className="border p-2 rounded mt-2"
+              >
+                <option value="pF">pF</option>
+                <option value="nF">nF</option>
+                <option value="uF">µF</option>
+                <option value="F">F</option>
+              </select>{" "}
+            </div>
+          </div>
         </div>
         <Image src={serieparrcapImg} alt="" className="rounded-md my-3" />
       </div>

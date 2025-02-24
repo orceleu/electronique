@@ -1,47 +1,88 @@
 "use client";
 import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
-
+import { useEffect, useState } from "react";
+const units = ["nH", "uH", "mH", "H"];
 const InductanceCalculator = () => {
-  const [mode, setMode] = useState<"serie" | "parallel">("serie");
-  const [inductances, setInductances] = useState(Array(9).fill(""));
+  const [values, setValues] = useState(Array(9).fill(""));
+  const [unitsSelected, setUnitsSelected] = useState(Array(9).fill("uH"));
+  const [isSerie, setIsSerie] = useState(true);
   const [result, setResult] = useState<number | null>(null);
+  const [convertResult, setConvertResult] = useState("");
   const route = useRouter();
   const handleChange = (index: number, value: string) => {
-    const newValues = [...inductances];
+    const newValues = [...values];
     newValues[index] = value;
-    setInductances(newValues);
+    setValues(newValues);
   };
 
-  const computeSerie = (values: number[]) =>
-    values.reduce((acc, val) => acc + val, 0);
-
-  const computeParallel = (values: number[]) => {
-    const validValues = values.filter((val) => val !== 0);
-    return validValues.length === 0
-      ? 0
-      : 1 / validValues.reduce((acc, val) => acc + 1 / val, 0);
+  const handleUnitChange = (index: number, unit: string) => {
+    const newUnits = [...unitsSelected];
+    newUnits[index] = unit;
+    setUnitsSelected(newUnits);
   };
 
-  const calculate = () => {
-    const parsedValues = inductances.map((val) => parseFloat(val) || 0);
-    setResult(
-      mode === "serie"
-        ? computeSerie(parsedValues)
-        : computeParallel(parsedValues)
+  const convertToOhms = (value: number, unit: string) => {
+    switch (unit) {
+      case "nH":
+        return value * 1e-9;
+      case "uH":
+        return value * 1e-6;
+      case "mH":
+        return value * 1e-3;
+      case "H":
+        return value * 1;
+      default:
+        return value;
+    }
+  };
+  const convertresToH = (value: number, unit: string) => {
+    switch (unit) {
+      case "nH":
+        return value / 1e-9;
+      case "uH":
+        return value / 1e-6;
+      case "mH":
+        return value / 1e-3;
+      case "H":
+        return value / 1;
+      default:
+        return value;
+    }
+  };
+
+  const computeSerie = (resistances: number[]) => {
+    return resistances.reduce((acc, r) => acc + r, 0);
+  };
+
+  const computeParr = (resistances: number[]) => {
+    const nonZeroResistances = resistances.filter((r) => r !== 0);
+    if (nonZeroResistances.length === 0) return 0;
+    return 1 / nonZeroResistances.reduce((acc, r) => acc + 1 / r, 0);
+  };
+
+  const compute = () => {
+    const resistances = values.map((v, i) =>
+      convertToOhms(parseFloat(v) || 0, unitsSelected[i])
     );
+    setResult(isSerie ? computeSerie(resistances) : computeParr(resistances));
   };
 
-  const reset = () => {
-    setInductances(Array(9).fill(""));
+  const clear = () => {
+    setValues(Array(9).fill(""));
     setResult(null);
   };
 
+  useEffect(() => {
+    compute();
+  }, [isSerie, values, unitsSelected]);
+
   return (
     <>
+      {" "}
       <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
         <Button variant="ghost" className="m-2" onClick={() => route.back()}>
           <ArrowLeftIcon />
@@ -50,59 +91,83 @@ const InductanceCalculator = () => {
           {appName}: Inductor serie/parallel Calculator.
         </pre>
       </div>
-      <br />
-      <br />
-      <br />
-      <div className="p-6 bg-white shadow-lg rounded-lg max-w-md mx-auto">
-        <h2 className="text-lg font-bold mb-4 text-center">
-          Inductor serie/parallel Calculator.
+      <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-xl mt-[100px] shadow-md space-y-4">
+        <h2 className="text-xl font-semibold text-center">
+          Inductor Calculator.
         </h2>
-        <div className="flex gap-4 mb-4">
+
+        <div className="flex space-x-4">
           <button
-            onClick={() => setMode("serie")}
-            className={`px-4 py-2 rounded ${
-              mode === "serie" ? "bg-blue-500 text-white" : "bg-gray-200"
+            className={`px-4 py-2 border rounded ${
+              isSerie ? "bg-blue-500 text-white" : "bg-gray-200"
             }`}
+            onClick={() => setIsSerie(true)}
           >
-            Série
+            Serie
           </button>
           <button
-            onClick={() => setMode("parallel")}
-            className={`px-4 py-2 rounded ${
-              mode === "parallel" ? "bg-blue-500 text-white" : "bg-gray-200"
+            className={`px-4 py-2 border rounded ${
+              !isSerie ? "bg-blue-500 text-white" : "bg-gray-200"
             }`}
+            onClick={() => setIsSerie(false)}
           >
-            Parallèle
+            Parallel
           </button>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          {inductances.map((val, index) => (
-            <input
-              key={index}
-              type="number"
-              value={val}
-              onChange={(e) => handleChange(index, e.target.value)}
-              className="border p-2 rounded text-center w-full"
-              placeholder={`L${index + 1}`}
-            />
+          {values.map((value, index) => (
+            <div key={index} className="flex items-center gap-2">
+              <Input
+                type="number"
+                value={value}
+                onChange={(e) => handleChange(index, e.target.value)}
+                className="p-2 border rounded w-full"
+                placeholder={`L${index + 1}`}
+              />
+              <select
+                value={unitsSelected[index]}
+                onChange={(e) => handleUnitChange(index, e.target.value)}
+                className="p-2 border rounded"
+              >
+                {units.map((unit) => (
+                  <option key={unit} value={unit}>
+                    {unit}
+                  </option>
+                ))}
+              </select>
+            </div>
           ))}
         </div>
-        <button
-          onClick={calculate}
-          className="mt-4 w-full bg-green-500 text-white py-2 rounded"
+        <Button
+          onClick={clear}
+          className="w-full bg-red-500 text-white py-2 rounded"
         >
-          Calculer
-        </button>
-        <button
-          onClick={reset}
-          className="mt-2 w-full bg-red-500 text-white py-2 rounded"
-        >
-          Réinitialiser
-        </button>
-
-        <p className="mt-4 text-lg font-bold">
-          Résultat: {result?.toFixed(4) || "-"} H
-        </p>
+          Reset
+        </Button>
+        {result !== null && (
+          <div className="my-4 p-4 bg-white border rounded-md text-center">
+            <div className="flex justify-center">
+              <div className="flex items-center gap-2">
+                <pre className="text-center text-lg font-bold">
+                  {convertresToH(result, convertResult)}
+                </pre>
+                <select
+                  value={convertResult}
+                  onChange={(e) => {
+                    setConvertResult(e.target.value);
+                  }}
+                  className="p-2 border rounded"
+                >
+                  {units.map((unit) => (
+                    <option key={unit} value={unit}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>{" "}
+              </div>
+            </div>{" "}
+          </div>
+        )}
       </div>
       <br />
       <br />

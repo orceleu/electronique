@@ -26,7 +26,7 @@ import rlcImp from "@/public/calculator_xrlc.png";
 import transfo from "@/public/calculator_tranfo.png";
 import rctime from "@/public/calculator_time_c.png";
 import rms from "@/public/calculator_tension_rms.png";
-import electroniqueImg from "@/public/histoire-composant-electronique.jpg";
+import electroniqueImg from "@/public/electrolabimglab.jpg";
 import piattenuator from "@/public/calculateur_attenuateur_pi.png";
 import capacitorconception from "@/public/calculator_condensator_concp.png";
 import dbcalculator from "@/public/calculator_db.png";
