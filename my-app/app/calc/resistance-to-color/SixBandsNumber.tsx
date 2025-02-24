@@ -1,6 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import React, { useRef, useState } from "react";
+import { AlertTriangleIcon, CheckCheck } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { isResistanceValueValid } from "./CkeckResistor";
 
 function SixBandsNumber() {
   const [band1, setBand1] = useState<string>("#4C1A0B");
@@ -15,14 +17,16 @@ function SixBandsNumber() {
 
   const [tolerance, setTolerance] = useState<string>("#B18603");
   const [toleranceV, setToleranceV] = useState<string>("Or");
-
-  const [value, setValue] = useState("");
+  const [isValid, setIsvalid] = useState(true);
+  const [serie, setSerie] = useState("E24");
+  const [value, setValue] = useState("100");
   const [convertValue, setConvertValue] = useState("kΩ");
   const setNumberOfZero = useRef("");
 
   const processValue = () => {
     if (Number(value) >= 1) {
       let stringValue = convertToOhms(Number(value), convertValue).toString();
+      setIsvalid(isResistanceValueValid(Number(stringValue), serie));
       console.log(`${stringValue[1] == undefined ? "a" : stringValue[1]}`);
       correspondantValue(stringValue[0], 1);
       correspondantValue(
@@ -74,18 +78,28 @@ function SixBandsNumber() {
     switch (value) {
       case "Gold":
         setTolerance("#B18603");
+        setSerie("E24");
         break;
       case "Silver":
         setTolerance("#9C9A9A");
+        setSerie("E12");
         break;
       case "Brown":
         setTolerance("#4C1A0B");
+        setSerie("E96");
+        break;
+      case "Red":
+        setTolerance("#F60202");
+        setSerie("E48");
         break;
 
       default:
         break;
     }
   };
+  useEffect(() => {
+    processValue();
+  }, [tolerance, serie]);
   const colorTable = [
     "Black",
     "Brown",
@@ -371,6 +385,21 @@ function SixBandsNumber() {
   };
   return (
     <div className="p-1 bg-gray-100 rounded-md">
+      <div className="flex justify-center">
+        <div className="flex items-center gap-2">
+          <p>
+            serie:<span className="font-semibold">{serie}</span>
+          </p>
+          <p>isValid:</p>{" "}
+          <p>
+            {isValid ? (
+              <CheckCheck className="text-emerald-500" />
+            ) : (
+              <AlertTriangleIcon className="text-yellow-600" />
+            )}
+          </p>
+        </div>
+      </div>
       <div className="flex justify-center">
         <div className="grid grid-cols-6 gap-5 my-5 w-[400px] border border-gray-500 rounded-md">
           <div

@@ -310,7 +310,7 @@ export default function SelectTab() {
     <div className="flex justify-center">
       <Tabs
         defaultValue="Schematics"
-        className="w-full mx-5 md:mx-[100px] my-[50px]"
+        className="w-full mx-5 md:mx-[100px] my-5 md:my-[50px]"
       >
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="Calculator">Calculator</TabsTrigger>
