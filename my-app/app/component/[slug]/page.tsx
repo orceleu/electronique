@@ -66,7 +66,7 @@ matériau utilisé. Les résistances ont des valeurs spécifiques qui peuvent ê
 export default async function ElectronicsComponent({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
   let selectedDoc = 0;
 
@@ -83,12 +83,8 @@ export default async function ElectronicsComponent({
         break;
     }
   };
-  const getSlug = async (params: any) => {
-    const { slug } = await params;
-    selectDoc(slug);
-    return slug;
-  };
-  await getSlug(params);
+
+  selectDoc((await params).slug);
 
   return (
     <div>
