@@ -285,6 +285,20 @@ export default function SelectTab() {
         break;
     }
   };
+  const openComponent = (calc: number) => {
+    switch (calc) {
+      case 0:
+        router.push("/component/resistance");
+
+        break;
+      case 1:
+        router.push("/component/capacitor");
+        break;
+
+      default:
+        break;
+    }
+  };
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
     const response = await fetch(imageUrl);
@@ -382,12 +396,18 @@ export default function SelectTab() {
             <div className="grid gap-2">
               <div className="flex items-center gap-5 my-3">
                 <p className="text-gray-600 font-semibold">Type:</p>
-                <ToggleGroup type="single">
+                <ToggleGroup
+                  type="single"
+                  onChange={(e) => {
+                    console.log(` selection: ${e}`);
+                  }}
+                >
                   <ToggleGroupItem
                     value="a"
-                    onSelect={(e) => {
+                    onChange={(e) => {
                       console.log(` selection: ${e}`);
                     }}
+                    onClick={() => console.log("click")}
                   >
                     Main circuit
                   </ToggleGroupItem>
@@ -470,6 +490,9 @@ export default function SelectTab() {
               <div
                 key={index}
                 className="grid gap-2 shadow-md rounded-md w-full"
+                onClick={() => {
+                  openComponent(index);
+                }}
               >
                 <div
                   key={index + 4}

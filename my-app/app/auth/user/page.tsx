@@ -343,6 +343,20 @@ export default function Users() {
         break;
     }
   };
+  const openComponent = (calc: number) => {
+    switch (calc) {
+      case 0:
+        router.push("/component/resistance");
+
+        break;
+      case 1:
+        router.push("/component/capacitor");
+        break;
+
+      default:
+        break;
+    }
+  };
   const listSchematicsPro = async (isPro: boolean) => {
     if (isPro) {
       const querySnapshot = await getDocs(collection(db, "schema"));
@@ -764,6 +778,9 @@ export default function Users() {
                         <div
                           key={index}
                           className="grid gap-2 shadow-md rounded-md w-full"
+                          onClick={() => {
+                            openComponent(index);
+                          }}
                         >
                           <div
                             key={index + 4}

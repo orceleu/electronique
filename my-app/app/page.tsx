@@ -26,28 +26,24 @@ export default function Home() {
           <Image
             src={electrorep}
             alt="Background"
-            layout="fill"
-            objectFit="cover"
-            className="z-[-1]  brightness-50" // Met l'image en arrière-plan
+            className="  brightness-50" // Met l'image en arrière-plan
           />
-          <div className="relative z-10 text-white p-5 ">
-            Created by Ing Euler.
-          </div>
         </div>
-        <p className="text-4xl font-bold text-center text-white mt-[50px] md:mt-[100px] p-4">
+        <div className=" p-5 font-thin">Created by Ing Euler.</div>
+        <p className="text-4xl font-bold text-center  mt-[30px] md:mt-[50px] p-4">
           A better way to learn electronics.
         </p>
-        <p className=" my-1 text-center p-4 text-white ">
+        <p className=" my-1 text-center p-4  ">
           (Get access to a thousant of well oganized ressources, schematics, and
           calculation)
         </p>
-        <p className="text-center p-4 text-white ">
-          Votre assistant électronique pour tous vos projets. Simplifiez votre
-          travail avec :
-        </p>{" "}
-        <div className="flex justify-center p-4">
-          <div className="grid gap-2 my-4 shadow-lg rounded-md max-w-lg bg-slate-50 border p-4">
-            <p className="text-gray-700 ">
+        <div className="flex justify-center ">
+          <div className="grid gap-2 my-4 shadow-lg rounded-md w-full mx-5 md:mx-[100px] bg-slate-50 border p-4">
+            <p className="text-center p-4 font-bold">
+              Votre assistant électronique pour tous vos projets. Simplifiez
+              votre travail avec :
+            </p>{" "}
+            <p className="text-gray-700">
               <span className="font-bold">-Calculs et conversions :</span> Des
               outils essentiels pour vos besoins quotidiens.
             </p>
@@ -57,7 +53,7 @@ export default function Home() {
               portée de main, conçue pour les{" "}
               <span className="font-semibold text-emerald-600">amateurs</span>,{" "}
               <span className="font-semibold text-emerald-600">étudiants</span>{" "}
-              les et les{" "}
+              et les{" "}
               <span className="font-semibold text-emerald-600">
                 professionnels
               </span>{" "}
