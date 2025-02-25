@@ -7,10 +7,14 @@ interface BodyComponentType {
 }
 function BodyComponent({ title, description }: BodyComponentType) {
   return (
-    <div className="grid gap-3">
-      <p className=" font-bold text-md">{title}</p>
-      <FormatedText text={description} />
-    </div>
+    <>
+      {title !== "" || description !== "" ? (
+        <div className="grid gap-3">
+          <p className=" font-bold text-md mt-5">{title}</p>
+          <FormatedText text={description} />
+        </div>
+      ) : null}
+    </>
   );
 }
 

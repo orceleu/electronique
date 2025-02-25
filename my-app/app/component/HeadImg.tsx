@@ -4,7 +4,7 @@ import React from "react";
 function HeadImg({ img }: any) {
   return (
     <div>
-      <Image src={img} alt="img" className=" size-32" />
+      <Image src={img} alt="img" className="shadow-md rounded-md" />
     </div>
   );
 }

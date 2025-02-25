@@ -34,7 +34,7 @@ const FormatedText: React.FC<FormattedTextProps> = ({ text }) => {
     return parts;
   };
 
-  return <p className="text-sm">{formatText(text)}</p>;
+  return <p className="text-gray-700">{formatText(text)}</p>;
 };
 
 export default FormatedText;

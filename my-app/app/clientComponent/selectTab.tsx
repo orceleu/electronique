@@ -292,6 +292,9 @@ export default function SelectTab() {
 
         break;
       case 1:
+        router.push("/component/transistor");
+        break;
+      case 3:
         router.push("/component/capacitor");
         break;
 

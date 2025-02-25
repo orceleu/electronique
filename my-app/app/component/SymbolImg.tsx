@@ -13,16 +13,13 @@ function SymbolImg({
   return (
     <div>
       <div className="grid gap-2">
-        <p>Symbol</p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
+        <p className="font-bold mt-10">Symbol</p>
+        <div className="flex items-center gap-2">
           {img1 ? (
             <Image src={img1 || null} alt="img" className=" size-16" />
           ) : null}
           {img1 ? (
             <Image src={img2 || null} alt="img" className=" size-16" />
-          ) : null}
-          {img1 ? (
-            <Image src={img3 || null} alt="img" className=" size-16" />
           ) : null}
         </div>
       </div>
