@@ -5,15 +5,13 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React from "react";
 interface RouteType {
-  path: string;
-  name: string;
   title: string;
 }
-export default function TopBar({ path, name, title }: RouteType) {
+export default function TopBar({ title }: RouteType) {
   const route = useRouter();
   return (
     <div className="fixed top-0 w-full  bg-slate-100 shadow-md">
-      <div className="p-2 flex justify-between">
+      <div className="p-2 flex items-center">
         <Button
           className="hover:bg-slate-200"
           variant="ghost"
@@ -21,14 +19,7 @@ export default function TopBar({ path, name, title }: RouteType) {
         >
           <ArrowLeftIcon />
         </Button>
-        <p>{title}</p>
-        <Button
-          className="hover:bg-slate-200"
-          variant="ghost"
-          onClick={() => route.push(path)}
-        >
-          go to {name}
-        </Button>
+        <p className="mx-auto font-bold text-center flex-1">{title}</p>
       </div>
     </div>
   );

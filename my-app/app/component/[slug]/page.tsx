@@ -3,6 +3,7 @@ import { db } from "@/app/auth/firebase/config";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import TopBar from "../TopBar";
+import { appName } from "@/app/constKey/constKey";
 
 export default async function ElectronicsComponent({
   params,
@@ -49,7 +50,7 @@ export default async function ElectronicsComponent({
   return (
     <>
       {" "}
-      <TopBar path="/" title="" name="" />
+      <TopBar title={`${appName}/component`} />
       <br />
       <br />
       <div className="max-w-3xl mx-auto p-6">
@@ -101,7 +102,7 @@ export default async function ElectronicsComponent({
               <img
                 src={src || ""}
                 alt={alt || "Image"}
-                className="w-full h-auto   mx-auto"
+                className=" max-w-xl my-2 md:my-10 h-auto   mx-auto"
               />
             ),
             a: ({ href, children }) => (
