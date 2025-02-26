@@ -7,7 +7,7 @@ import TopBar from "../TopBar";
 export default async function ElectronicsComponent({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
   const searchDocInDataBase = async (key: string): Promise<string> => {
     try {
