@@ -14,7 +14,11 @@ StackEdit stores your files in your browser, which means all your files are auto
 ## Create files and folders
 
 The file explorer is accessible using the button in left corner of the navigation bar. You can create a new file by clicking the **New file** button in the file explorer. You can also create folders by clicking the **New folder** button.
+# Liste avec des puces personnalisées
 
+- Élément classique
+- Un autre élément
+- Dernier élément
 ## Switch to another file
 
 All your files and folders are presented as a tree in the file explorer. You can switch from one to another by clicking a file in the tree.
@@ -143,9 +147,16 @@ const BlogPage: React.FC = () => {
           p: ({ node, ...props }) => (
             <p className=" text-gray-800 my-1" {...props} />
           ),
-          li: ({ node, ...props }) => (
-            <li className=" text-gray-500 my-1" {...props} />
+          ul: ({ node, ...props }) => (
+            <ul
+              className="list-disc list-inside text-gray-700 space-y-2"
+              {...props}
+            />
           ),
+          li: ({ node, ...props }) => (
+            <li className=" before:mr-2 my-1" {...props} />
+          ),
+
           table: ({ node, ...props }) => (
             <table
               className="table-auto w-full border-collapse border my-5 border-gray-300"

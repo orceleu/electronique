@@ -1,115 +1,122 @@
-import BodyComponent from "../BodyComponent";
-import HeadImg from "../HeadImg";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "@/app/auth/firebase/config";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import TopBar from "../TopBar";
-import SymbolImg from "../SymbolImg";
-import { bdcomp } from "../text/data";
-import Image from "next/image";
+
 export default async function ElectronicsComponent({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: { slug: string };
 }) {
-  let selectedDoc = 0;
-
-  const selectDoc = (selected: string) => {
-    switch (selected) {
-      case "resistance":
-        selectedDoc = 0;
-        break;
-      case "capacitor":
-        selectedDoc = 1;
-        break;
-
-      default:
-        break;
+  const searchDocInDataBase = async (key: string): Promise<string> => {
+    try {
+      const q = query(
+        collection(db, "component_texts"),
+        where("title", "==", key)
+      );
+      const querySnapshot = await getDocs(q);
+      return querySnapshot.docs.map((doc) => doc.data().content)[0] || "";
+    } catch (error) {
+      console.error("Erreur lors de la récupération des données :", error);
+      return "Erreur lors du chargement du contenu.";
     }
   };
+  function reformatTextWithLineBreaks(text: string): string {
+    return text
+      .replace(/"\n\n"/g, "\n\n\n") // Double saut de ligne -> Triple saut de ligne
+      .replace(/"\n"/g, "\n\n"); // Simple saut de ligne -> Double saut de ligne
+  }
+  function splitTextByLinesAndAddDoubleNewLines(text: string): string {
+    // Split le texte en un tableau en utilisant les sauts de ligne comme séparateur
+    const linesArray: string[] = text.split("&");
 
-  selectDoc((await params).slug);
+    // Ajoute 2 sauts de ligne supplémentaires à chaque élément du tableau
+    const linesWithDoubleNewLines: string[] = linesArray.map(
+      (line) => line + "\n\n"
+    );
+
+    // Convertit le tableau en une chaîne de caractères
+    const resultString: string = linesWithDoubleNewLines.join("");
+
+    return resultString;
+  }
+  const markdownContent = splitTextByLinesAndAddDoubleNewLines(
+    await searchDocInDataBase((await params).slug)
+  );
+  console.log(markdownContent);
 
   return (
-    <div>
+    <>
+      {" "}
+      <TopBar path="/" title="" name="" />
       <br />
       <br />
+      <div className="max-w-3xl mx-auto p-6">
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          components={{
+            h1: ({ node, ...props }) => (
+              <h1
+                className="text-5xl font-bold text-gray-700 my-10 text-center"
+                {...props}
+              />
+            ),
+            h2: ({ node, ...props }) => (
+              <h2
+                className="text-2xl font-semibold text-gray-600 mt-5 mb-1"
+                {...props}
+              />
+            ),
+            h3: ({ node, ...props }) => (
+              <h2
+                className="text-xl font-semibold text-gray-600 mt-5 mb-1"
+                {...props}
+              />
+            ),
+            p: ({ node, ...props }) => (
+              <p className=" text-gray-800 my-1" {...props} />
+            ),
+            ul: ({ node, ...props }) => (
+              <ul className="list-disc  text-gray-700 " {...props} />
+            ),
+            li: ({ node, ...props }) => <li {...props} />,
 
-      <TopBar
-        path={bdcomp[selectedDoc]?.pathCalc}
-        name={bdcomp[selectedDoc]?.nameCalc}
-        title={bdcomp[selectedDoc]?.title}
-      />
-      <div className="grid gap-2 p-5 md:mx-[100px] lg:mx-[150px]">
-        <HeadImg img={bdcomp[selectedDoc]?.image} />
-        <SymbolImg
-          img1={bdcomp[selectedDoc]?.symbol1}
-          img2={bdcomp[selectedDoc]?.symbol2}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title}
-          description={bdcomp[selectedDoc]?.description}
-        />{" "}
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title1}
-          description={bdcomp[selectedDoc]?.description1}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title2}
-          description={bdcomp[selectedDoc]?.description2}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title3}
-          description={bdcomp[selectedDoc]?.description3}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title4}
-          description={bdcomp[selectedDoc]?.description4}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title5}
-          description={bdcomp[selectedDoc]?.description5}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title6}
-          description={bdcomp[selectedDoc]?.description6}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title7}
-          description={bdcomp[selectedDoc]?.description7}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title8}
-          description={bdcomp[selectedDoc]?.description8}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title9}
-          description={bdcomp[selectedDoc]?.description9}
-        />
-        <BodyComponent
-          title={bdcomp[selectedDoc]?.title10}
-          description={bdcomp[selectedDoc]?.description10}
-        />
-        {bdcomp[selectedDoc].learningImg1 !== "" ? (
-          <div className="flex justify-center">
-            {" "}
-            <Image
-              src={bdcomp[selectedDoc]?.learningImg1}
-              alt=""
-              className="md:max-w-[600px]"
-            />
-          </div>
-        ) : null}
-        <br />
-        {bdcomp[selectedDoc].learningImg2 !== "" ? (
-          <div className="flex justify-center">
-            <Image
-              src={bdcomp[selectedDoc]?.learningImg2}
-              alt=""
-              className="md:max-w-[600px]"
-            />
-          </div>
-        ) : null}
+            table: ({ node, ...props }) => (
+              <table
+                className="table-auto w-full border-collapse border my-5 border-gray-300"
+                {...props}
+              />
+            ),
+            th: ({ node, ...props }) => (
+              <th
+                className="border border-gray-300 bg-gray-200 px-4 py-2"
+                {...props}
+              />
+            ),
+            td: ({ node, ...props }) => (
+              <td className="border border-gray-300 px-4 py-2" {...props} />
+            ),
+            img: ({ src, alt }) => (
+              <img
+                src={src || ""}
+                alt={alt || "Image"}
+                className="w-full h-auto   mx-auto"
+              />
+            ),
+            a: ({ href, children }) => (
+              <a
+                href={href}
+                className="underline text-blue-600 hover:text-blue-800"
+              >
+                {children}
+              </a>
+            ),
+          }}
+        >
+          {markdownContent}
+        </ReactMarkdown>
       </div>
-      <br />
-      <br />
-    </div>
+    </>
   );
 }
