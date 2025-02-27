@@ -6,7 +6,8 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import resonancelc from "@/public/resonance_lc.png";
 import Image from "next/image";
-import { appName } from "@/app/constKey/constKey";
+import { appName, textUpgrade } from "@/app/constKey/constKey";
+import AuthProtection from "@/app/clientComponent/authProtection";
 const LCResonanceCalculator: React.FC = () => {
   const [frequency, setFrequency] = useState("");
   const [inductance, setInductance] = useState("");
@@ -17,6 +18,7 @@ const LCResonanceCalculator: React.FC = () => {
   const [inductanceUnit, setInductanceUnit] = useState(1e-6); // pH, nH, uH, mH, H
   const [resultUnit, setResultUnit] = useState(1); // pico, nano, micro, milli, 1, Kilo, Mega, Giga
   const [resultUnitText, setResultUnitText] = useState("");
+  const [isPro, setIspro] = useState(false);
   const route = useRouter();
   const units = {
     frequency: [
@@ -59,11 +61,19 @@ const LCResonanceCalculator: React.FC = () => {
       const res = 1 / (2 * Math.PI * Math.sqrt(l * c)) / resultUnit;
       setResult(`${res} ${resultUnitText}HZ`);
     } else if (c === 0 && f > 0 && l > 0) {
-      const res = 1 / (2 * Math.PI * f * (2 * Math.PI * f) * l) / resultUnit;
-      setResult(`${res} ${resultUnitText}farad`);
+      if (isPro) {
+        const res = 1 / (2 * Math.PI * f * (2 * Math.PI * f) * l) / resultUnit;
+        setResult(`${res} ${resultUnitText}farad`);
+      } else {
+        alert(textUpgrade);
+      }
     } else if (l === 0 && f > 0 && c > 0) {
-      const res = 1 / (2 * Math.PI * f * (2 * Math.PI * f) * c) / resultUnit;
-      setResult(`${res} ${resultUnitText}Henry`);
+      if (isPro) {
+        const res = 1 / (2 * Math.PI * f * (2 * Math.PI * f) * c) / resultUnit;
+        setResult(`${res} ${resultUnitText}Henry`);
+      } else {
+        alert(textUpgrade);
+      }
     } else if (f === 0 && l === 0 && c === 0) {
       setResult("-");
     } else if (f === 0 || l === 0 || c === 0) {
@@ -92,7 +102,7 @@ const LCResonanceCalculator: React.FC = () => {
 
   return (
     <>
-      {" "}
+      <AuthProtection />
       <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
         <Button variant="ghost" className="m-2" onClick={() => route.back()}>
           <ArrowLeftIcon />
@@ -211,19 +221,14 @@ const LCResonanceCalculator: React.FC = () => {
         >
           Reset
         </Button>
-        <div className="p-2 border rounded-md bg-white">
-          <div className="grid gap-2">
-            <pre className="whitespace-pre-wrap font-bold text-center">
-              Result: {result}
-            </pre>{" "}
-            <div className="mb-4 mx-auto">
-              <label
-                htmlFor="resultUnit"
-                className="block text-gray-700 font-bold mb-2"
-              >
-                Unit:
-              </label>
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <div className="flex justify-center">
+            <div className="flex items-center gap-2">
+              <pre className="whitespace-pre-wrap font-bold text-center">
+                {result}
+              </pre>{" "}
               <select
+                disabled={!isPro}
                 value={resultUnit}
                 onChange={(e) => {
                   setResultUnit(parseFloat(e.target.value));
@@ -240,7 +245,7 @@ const LCResonanceCalculator: React.FC = () => {
                     {unit.label}
                   </option>
                 ))}
-              </select>
+              </select>{" "}
             </div>
           </div>
         </div>

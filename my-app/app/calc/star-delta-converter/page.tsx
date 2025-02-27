@@ -99,12 +99,13 @@ const StarToDeltaCalculator = () => {
         >
           Clear
         </Button>
-
-        {result && (
-          <pre className="mt-4 font-bold text-center whitespace-pre-wrap">
-            {result}
-          </pre>
-        )}
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <div className="flex justify-center">
+            <pre className="mt-4 font-bold text-center whitespace-pre-wrap">
+              {result || "-"}
+            </pre>
+          </div>
+        </div>
 
         <Image src={stardel} alt="" className="my-3 rounded-md" />
       </div>

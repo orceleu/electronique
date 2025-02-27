@@ -13,16 +13,15 @@ const InductorConception: React.FC = () => {
   const [turns, setTurns] = useState("");
   const [diameter, setDiameter] = useState("");
   const [result, setResult] = useState("");
-  const [lengthUnit, setLengthUnit] = useState(1); // cm, dm, m, dam, hm, km
+  const [lengthUnit, setLengthUnit] = useState(0.01); // cm, dm, m, dam, hm, km
   const [diameterUnit, setDiameterUnit] = useState(0.001); // mm, cm, dm, m
   const [permeability, setPermeability] = useState(1); // Air, Solenoidal, Toroidal
   const [inductanceUnit, setInductanceUnit] = useState(1e-6); // uH, nH, mH, H
-  const [inductanceUnitLabel, setInductanceUnitLabel] = useState("uH");
   const route = useRouter();
   const units = {
     inductance: [
-      { value: 1e-6, label: "uH" },
       { value: 1e-9, label: "nH" },
+      { value: 1e-6, label: "uH" },
       { value: 1e-3, label: "mH" },
       { value: 1, label: "H" },
     ],
@@ -51,9 +50,7 @@ const InductorConception: React.FC = () => {
       const area = 0.785 * (d * d);
       const resultValue =
         0.0000001 * ((4 * Math.PI * (n * n) * area) / l) * permeability;
-      setResult(
-        `${(resultValue / inductanceUnit).toFixed(2)} ${inductanceUnitLabel}`
-      ); // Apply inductance unit conversion here
+      setResult(`${resultValue / inductanceUnit} `); // Apply inductance unit conversion here
     } catch (e) {
       // Handle potential errors (e.g., invalid input)
       console.error("Error calculating inductance:", e);
@@ -70,7 +67,15 @@ const InductorConception: React.FC = () => {
 
   useEffect(() => {
     computeInductor();
-  }, [length, turns, diameter, lengthUnit, diameterUnit, permeability]);
+  }, [
+    length,
+    turns,
+    diameter,
+    inductanceUnit,
+    lengthUnit,
+    diameterUnit,
+    permeability,
+  ]);
 
   return (
     <>
@@ -215,30 +220,16 @@ const InductorConception: React.FC = () => {
             Reset
           </Button>
         </div>
-
-        <div className="p-2 my-4 border rounded-md bg-white ">
-          <pre className="whitespace-pre-wrap font-bold text-center">
-            Result: {result}
-          </pre>
-
-          <div className="flex justify-center w-full">
-            <div className="my-2 ">
-              <label
-                htmlFor="inductance"
-                className="block text-gray-700 font-bold mb-2"
-              >
-                Unit:
-              </label>
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <div className="flex justify-center">
+            <div className="flex items-center gap-2">
+              <pre className="whitespace-pre-wrap font-bold text-center">
+                {result || "-"}
+              </pre>
               <select
                 value={inductanceUnit}
                 onChange={(e) => {
                   setInductanceUnit(parseFloat(e.target.value));
-                  setInductanceUnitLabel(
-                    units.inductance.find(
-                      (unit) => unit.value === parseFloat(e.target.value)
-                    )?.label || ""
-                  );
-                  computeInductor();
                 }}
                 className="border border-gray-300 rounded px-3 py-2"
               >
@@ -248,7 +239,7 @@ const InductorConception: React.FC = () => {
                   </option>
                 ))}
               </select>
-            </div>{" "}
+            </div>
           </div>
         </div>
 

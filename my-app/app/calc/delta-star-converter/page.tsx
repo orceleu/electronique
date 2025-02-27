@@ -90,13 +90,13 @@ const DeltaToStar = () => {
           >
             reset
           </Button>
-          {result && (
-            <div className="mt-4 p-4 bg-white rounded-md text-center">
-              <pre className="whitespace-pre-wrap text-lg font-semibold">
-                {result}
+          <div className="my-4 p-4 bg-white border rounded-md text-center">
+            <div className="flex justify-center">
+              <pre className="mt-4 font-bold text-center whitespace-pre-wrap">
+                {result || "-"}
               </pre>
             </div>
-          )}
+          </div>
         </div>
         <Image src={deldats} alt="" className="my-3 rounded-md" />
       </div>

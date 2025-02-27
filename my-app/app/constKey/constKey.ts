@@ -1,2 +1,3 @@
 const appName = "Electrolab";
-export { appName };
+const textUpgrade = "Upgrade to pro to access this feature.";
+export { appName, textUpgrade };

@@ -136,7 +136,7 @@ export default function Condensator() {
           <div className="flex justify-center">
             <div className="flex items-center gap-2">
               <pre className="whitespace-pre-wrap font-bold text-center">
-                Result: {convertResult()}
+                {convertResult()}
               </pre>
               <select
                 value={resultUnit}

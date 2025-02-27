@@ -42,6 +42,24 @@ import comp_potentiometer from "@/public/component_potentiometre.png";
 import comp_thermistance from "@/public/component_thermistance.png";
 import comp_transistor from "@/public/component_transistorr.png";
 import comp_reg from "@/public/component_regulateur78.png";
+import comp_hall_effect from "@/public/componentt_effet_hall.png";
+import comp_diac from "@/public/component_diac.png";
+import comp_tranformer from "@/public/component_transfo.png";
+import comp_resonator from "@/public/component_resonator.png";
+import comp_fuse from "@/public/component_fusible.png";
+import comp_relay from "@/public/component_relais.png";
+import comp_micro from "@/public/component_micro.png";
+import comp_quartz from "@/public/component_quartz.png";
+import comp_ceramic from "@/public/component_ceramique.png";
+import comp_diode_v from "@/public/component_diode_varicaap.png";
+import comp_ne555 from "@/public/component_ne555.png";
+import comp_photo_diode from "@/public/component_photo_diode.png";
+import comp_photo_transistor from "@/public/component_photo_transistor.png";
+import comp_photo_resistance from "@/public/component_photo_resistance.png";
+import comp_diode_zener from "@/public/component_diode_zener.png";
+import comp_thyristor from "@/public/component_thyristor.png";
+import comp_mov from "@/public/component_mov.png";
+
 import ohmslaw from "../../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
@@ -350,6 +368,9 @@ export default function Users() {
 
         break;
       case 1:
+        router.push("/component/bipolar-transistor");
+        break;
+      case 2:
         router.push("/component/capacitor");
         break;
 
@@ -370,148 +391,228 @@ export default function Users() {
 
   const component = [
     {
-      name: "resistance",
+      name: "resistor",
       image: resistanceImg,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
-      name: "transistor",
+      name: "Bipolar transistor",
       image: comp_transistor,
       isIc: false,
       forPro: false,
+      category: "transistor",
     },
     {
-      name: "capacitor",
+      name: "electrolytic capacitor",
       image: comp_capacitor,
       isIc: false,
       forPro: false,
+      category: "",
+    },
+    {
+      name: "no plarized capacitor",
+      image: comp_ceramic,
+      isIc: false,
+      forPro: false,
+      category: "capacitor",
+    },
+    {
+      name: "Varistor",
+      image: comp_mov,
+      isIc: false,
+      forPro: false,
+      category: "resistor",
+    },
+    {
+      name: "photo resistor",
+      image: comp_photo_resistance,
+      isIc: false,
+      forPro: false,
+      category: "sensor/resistance",
+    },
+    {
+      name: "photo transistor",
+      image: comp_photo_transistor,
+      isIc: false,
+      forPro: false,
+      category: "sensor/transistor",
+    },
+    {
+      name: "photo diode",
+      image: comp_photo_diode,
+      isIc: false,
+      forPro: false,
+      category: "sensor/diode",
     },
     {
       name: "diode",
       image: comp_diode,
       isIc: false,
       forPro: false,
+      category: "",
+    },
+    {
+      name: "diode varicap",
+      image: comp_diode_v,
+      isIc: false,
+      forPro: false,
+      category: "diode",
+    },
+    {
+      name: "diode zener",
+      image: comp_diode_zener,
+      isIc: false,
+      forPro: false,
+      category: "diode",
+    },
+    {
+      name: "thyristor",
+      image: comp_thyristor,
+      isIc: false,
+      forPro: false,
+      category: "",
     },
     {
       name: "inductor",
       image: comp_bobine,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "led",
       image: comp_led,
       isIc: false,
       forPro: false,
+      category: "diode",
     },
     {
       name: "optocoupler",
       image: comp_opto,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "thermistance",
       image: comp_thermistance,
       isIc: false,
       forPro: false,
+      category: "resistor",
     },
     {
       name: "regulator",
       image: comp_reg,
       isIc: false,
       forPro: false,
+      category: "IC",
     },
     {
       name: "potentiometer",
       image: comp_potentiometer,
       isIc: false,
       forPro: false,
+      category: "resistor",
     },
     {
       name: "hall effect sensor",
-      image: colortov,
+      image: comp_hall_effect,
       isIc: false,
       forPro: false,
+      category: "sensor",
     },
     {
       name: "diac",
-      image: colortov,
+      image: comp_diac,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "transformer",
-      image: colortov,
+      image: comp_tranformer,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "ceramic resonator",
-      image: colortov,
+      image: comp_resonator,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "relay",
-      image: colortov,
+      image: comp_relay,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "fuse",
-      image: colortov,
+      image: comp_fuse,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "micro electret",
-      image: colortov,
+      image: comp_micro,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "quartz",
-      image: colortov,
+      image: comp_quartz,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "NE555",
-      image: colortov,
+      image: comp_ne555,
       isIc: true,
       forPro: false,
+      category: "IC",
     },
     {
       name: "TL494",
       image: colortov,
       isIc: false,
       forPro: false,
+      category: "IC/PWM",
     },
     {
       name: "TDA2822",
       image: colortov,
       isIc: true,
       forPro: false,
+      category: "IC/audio",
     },
     {
       name: "LM386",
       image: colortov,
       isIc: true,
       forPro: false,
+      category: "IC/audio",
     },
     {
       name: "TDA3886",
       image: colortov,
       isIc: true,
       forPro: false,
+      category: "IC/audio",
     },
     {
       name: "74HC08",
       image: colortov,
       isIc: true,
       forPro: false,
+      category: "IC/TTL",
     },
   ];
   const getCustomerdata = async (userId: string) => {
@@ -625,7 +726,7 @@ export default function Users() {
                       {filteredDataCalculation.map((data, index) => (
                         <div key={index} className="grid  w-full">
                           <div
-                            className="flex bg-slate-500  justify-between rounded-md w-full"
+                            className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
                             onClick={() => {
                               openCalculation(data.id - 1);
                               console.log(index);
@@ -723,7 +824,10 @@ export default function Users() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-10 w-full">
                       {filteredDataSchematics.map((data, index) => (
-                        <div key={index} className="shadow-sm rounded-md">
+                        <div
+                          key={index}
+                          className="shadow-sm hover:border-[2px] rounded-md"
+                        >
                           <div className="flex justify-center p-1">
                             <Image
                               src={data.imageUrl}
@@ -766,18 +870,18 @@ export default function Users() {
                     <div className="flex justify-center">
                       <Input
                         className="max-w-[500px] my-[50px]"
-                        placeholder="search by name "
+                        placeholder="search by name or category"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </div>
-                    <Separator className="mt-5" />
+                    <Separator className="my-5" />
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                       {filteredDataComponent.map((data, index) => (
                         <div
                           key={index}
-                          className="grid gap-2 shadow-md rounded-md w-full"
+                          className="grid gap-1 bg-gray-100 hover:border-[2px] rounded-md w-full"
                           onClick={() => {
                             openComponent(index);
                           }}
@@ -794,11 +898,20 @@ export default function Users() {
                           </div>
 
                           <p
-                            className="text-center text-gray-600 font-bold my-2"
+                            className="text-center text-gray-600 font-bold mt-2"
                             key={index + 1}
                           >
                             {data.name}.
                           </p>
+                          {data.category !== "" && (
+                            <p
+                              className="text-center txt-sm text-gray-600"
+                              key={index + 5}
+                            >
+                              (Category:{data.category}.)
+                            </p>
+                          )}
+
                           <div key={index + 2} className="flex justify-center">
                             <Image
                               src={data.image}
