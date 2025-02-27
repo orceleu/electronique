@@ -46,7 +46,18 @@ import comp_potentiometer from "@/public/component_potentiometre.png";
 import comp_thermistance from "@/public/component_thermistance.png";
 import comp_transistor from "@/public/component_transistorr.png";
 import comp_reg from "@/public/component_regulateur78.png";
+import comp_all_reg from "@/public/component_all_regulator.png";
+import comp_all_quartz from "@/public/component_all_quartz.png";
+import comp_all_resonator from "@/public/component_all_ceramic_resonator.png";
+import comp_all_diac from "@/public/component_all_diac.png";
+import comp_all_bobine from "@/public/component_all_inductor.png";
+import comp_all_opto from "@/public/component_all_optocoupler.png";
 import comp_hall_effect from "@/public/componentt_effet_hall.png";
+import comp_tl494 from "@/public/tl494.png";
+import comp_tda2822 from "@/public/tda2822.png";
+import comp_lm386 from "@/public/lm386.png";
+import comp_tda3886 from "@/public/tda3886.png";
+import comp_74hc from "@/public/74hcxx.png";
 import comp_diac from "@/public/component_diac.png";
 import comp_tranformer from "@/public/component_transfo.png";
 import comp_resonator from "@/public/component_resonator.png";
@@ -432,7 +443,7 @@ export default function Users() {
     },
     {
       name: "inductor",
-      image: comp_bobine,
+      image: comp_all_bobine,
       isIc: false,
       forPro: false,
       category: "",
@@ -440,7 +451,7 @@ export default function Users() {
 
     {
       name: "optocoupler",
-      image: comp_opto,
+      image: comp_all_opto,
       isIc: false,
       forPro: false,
       category: "",
@@ -448,7 +459,7 @@ export default function Users() {
 
     {
       name: "regulator",
-      image: comp_reg,
+      image: comp_all_reg,
       isIc: false,
       forPro: false,
       category: "IC",
@@ -463,7 +474,7 @@ export default function Users() {
     },
     {
       name: "diac",
-      image: comp_diac,
+      image: comp_all_diac,
       isIc: false,
       forPro: false,
       category: "",
@@ -477,7 +488,7 @@ export default function Users() {
     },
     {
       name: "ceramic resonator",
-      image: comp_resonator,
+      image: comp_all_resonator,
       isIc: false,
       forPro: false,
       category: "",
@@ -505,7 +516,7 @@ export default function Users() {
     },
     {
       name: "quartz",
-      image: comp_quartz,
+      image: comp_all_quartz,
       isIc: false,
       forPro: false,
       category: "",
@@ -519,35 +530,35 @@ export default function Users() {
     },
     {
       name: "TL494",
-      image: colortov,
-      isIc: false,
+      image: comp_tl494,
+      isIc: true,
       forPro: false,
       category: "IC/PWM",
     },
     {
       name: "TDA2822",
-      image: colortov,
+      image: comp_tda2822,
       isIc: true,
       forPro: false,
       category: "IC/audio",
     },
     {
       name: "LM386",
-      image: colortov,
+      image: comp_lm386,
       isIc: true,
       forPro: false,
       category: "IC/audio",
     },
     {
       name: "TDA3886",
-      image: colortov,
+      image: comp_tda3886,
       isIc: true,
       forPro: false,
       category: "IC/audio",
     },
     {
-      name: "74HC08",
-      image: colortov,
+      name: "serie 74HCXX",
+      image: comp_74hc,
       isIc: true,
       forPro: false,
       category: "IC/TTL",
