@@ -14,7 +14,7 @@ import serieParrCapacitor from "@/public/calculator_condensatorserrieparr.png";
 import acDcPower from "@/public/calculator_puisssance_ac_dc.png";
 import deltastar from "@/public/calculator_deltastar.png";
 import ledresistor from "@/public/calculator_ledresistor.png";
-import resistanceImg from "@/public/component_resistance.png";
+import resistanceImg from "@/public/component_all_resistance.png";
 import inductor from "@/public/calculator_inducteur.png";
 import resonance from "@/public/calculator_resonance_lc.png";
 import batterytime from "@/public/calculator_batterytime.png";
@@ -35,7 +35,11 @@ import frequence from "@/public/calculator_frequence.png";
 import inductanceserieparr from "@/public/calculator_inductance_serie_parral.png";
 import comp_bobine from "@/public/component_bobine.png";
 import comp_capacitor from "@/public/component_condensateur.png";
+import comp_all_capacitor from "@/public/component_all_capacitor.png";
+import comp_all_transistor from "@/public/component_all_transistor.png";
+
 import comp_diode from "@/public/component_diode.png";
+import comp_all_diode from "@/public/component_all_diode.png";
 import comp_led from "@/public/component_led.png";
 import comp_opto from "@/public/component_opto.png";
 import comp_potentiometer from "@/public/component_potentiometre.png";
@@ -391,82 +395,34 @@ export default function Users() {
 
   const component = [
     {
-      name: "resistor",
+      name: "Resistor",
       image: resistanceImg,
       isIc: false,
       forPro: false,
       category: "",
     },
     {
-      name: "Bipolar transistor",
-      image: comp_transistor,
+      name: "Transistor",
+      image: comp_all_transistor,
       isIc: false,
       forPro: false,
       category: "transistor",
     },
     {
-      name: "electrolytic capacitor",
-      image: comp_capacitor,
+      name: "Capacitor",
+      image: comp_all_capacitor,
       isIc: false,
       forPro: false,
       category: "",
     },
     {
-      name: "no plarized capacitor",
-      image: comp_ceramic,
-      isIc: false,
-      forPro: false,
-      category: "capacitor",
-    },
-    {
-      name: "Varistor",
-      image: comp_mov,
-      isIc: false,
-      forPro: false,
-      category: "resistor",
-    },
-    {
-      name: "photo resistor",
-      image: comp_photo_resistance,
-      isIc: false,
-      forPro: false,
-      category: "sensor/resistance",
-    },
-    {
-      name: "photo transistor",
-      image: comp_photo_transistor,
-      isIc: false,
-      forPro: false,
-      category: "sensor/transistor",
-    },
-    {
-      name: "photo diode",
-      image: comp_photo_diode,
+      name: "Diode",
+      image: comp_all_diode,
       isIc: false,
       forPro: false,
       category: "sensor/diode",
     },
-    {
-      name: "diode",
-      image: comp_diode,
-      isIc: false,
-      forPro: false,
-      category: "",
-    },
-    {
-      name: "diode varicap",
-      image: comp_diode_v,
-      isIc: false,
-      forPro: false,
-      category: "diode",
-    },
-    {
-      name: "diode zener",
-      image: comp_diode_zener,
-      isIc: false,
-      forPro: false,
-      category: "diode",
-    },
+
     {
       name: "thyristor",
       image: comp_thyristor,
@@ -481,13 +437,7 @@ export default function Users() {
       forPro: false,
       category: "",
     },
-    {
-      name: "led",
-      image: comp_led,
-      isIc: false,
-      forPro: false,
-      category: "diode",
-    },
+
     {
       name: "optocoupler",
       image: comp_opto,
@@ -495,13 +445,7 @@ export default function Users() {
       forPro: false,
       category: "",
     },
-    {
-      name: "thermistance",
-      image: comp_thermistance,
-      isIc: false,
-      forPro: false,
-      category: "resistor",
-    },
+
     {
       name: "regulator",
       image: comp_reg,
@@ -509,13 +453,7 @@ export default function Users() {
       forPro: false,
       category: "IC",
     },
-    {
-      name: "potentiometer",
-      image: comp_potentiometer,
-      isIc: false,
-      forPro: false,
-      category: "resistor",
-    },
+
     {
       name: "hall effect sensor",
       image: comp_hall_effect,
@@ -877,7 +815,7 @@ export default function Users() {
                     </div>
                     <Separator className="my-5" />
 
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-1 md:gap-3">
                       {filteredDataComponent.map((data, index) => (
                         <div
                           key={index}
@@ -903,22 +841,14 @@ export default function Users() {
                           >
                             {data.name}.
                           </p>
-                          {data.category !== "" && (
-                            <p
-                              className="text-center txt-sm text-gray-600"
-                              key={index + 5}
-                            >
-                              (Category:{data.category}.)
-                            </p>
-                          )}
 
                           <div key={index + 2} className="flex justify-center">
                             <Image
                               src={data.image}
                               alt=""
                               key={index + 3}
-                              width={100}
-                              height={100}
+                              width={700}
+                              height={700}
                             />
                           </div>
                         </div>
