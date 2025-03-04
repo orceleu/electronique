@@ -1,6 +1,7 @@
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import electrorep from "../public/electrolabimglab.jpg";
+import Footer from "./clientComponent/footer";
 export default function Home() {
   const NavBar = dynamic(() => import("./clientComponent/navBar"), {
     loading: () => <p>Loading...</p>,
@@ -75,6 +76,7 @@ export default function Home() {
           </div>
         </div>
         <Select />
+        <Footer />
       </main>
       <div className="flex my-auto justify-end end-3 bg-gray-100 w-full h-[100px] fixed bottom-0">
         <GetFullaccess />

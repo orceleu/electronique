@@ -7,6 +7,7 @@ import { appName } from "@/app/constKey/constKey";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css"; // Importez le style de KaTeX
+import Footer from "@/app/clientComponent/footer";
 export default async function ElectronicsComponent({
   params,
 }: {
@@ -68,7 +69,7 @@ export default async function ElectronicsComponent({
             ),
             h2: ({ node, ...props }) => (
               <h2
-                className="text-2xl font-semibold text-gray-600 mt-10 mb-1"
+                className="text-2xl font-semibold text-green-900 mt-10 mb-1"
                 {...props}
               />
             ),
@@ -82,7 +83,7 @@ export default async function ElectronicsComponent({
               <p className=" text-gray-800 my-1" {...props} />
             ),
             ul: ({ node, ...props }) => (
-              <ul className="list-disc  text-gray-700 " {...props} />
+              <ul className="list-disc  text-gray-700 underline" {...props} />
             ),
             li: ({ node, ...props }) => <li {...props} />,
 
@@ -105,7 +106,7 @@ export default async function ElectronicsComponent({
               <img
                 src={src || ""}
                 alt={alt || "Image"}
-                className=" max-w-xl my-2 md:my-10 h-auto   mx-auto"
+                className=" w-max my-2 md:my-10 h-auto   mx-auto"
               />
             ),
             a: ({ href, children }) => (
@@ -121,6 +122,7 @@ export default async function ElectronicsComponent({
           {markdownContent}
         </ReactMarkdown>
       </div>
+      <Footer />
     </>
   );
 }

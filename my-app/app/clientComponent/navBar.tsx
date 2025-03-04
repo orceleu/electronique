@@ -15,13 +15,16 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { appName } from "../constKey/constKey";
 export default function NavBar() {
   const router = useRouter();
   return (
     <div className="fixed top-0 shadow-sm  w-full flex justify-between p-5 bg-gray-50 z-50">
-      <p>Electrolab</p>
+      <p className="font-semibold">{appName}</p>
       <div className="hidden lg:flex items-center gap-5">
-        <Button variant="link">Home</Button>
+        <a href="/" className="hover:underline">
+          Home
+        </a>
         <a href="#pricing" className="hover:underline">
           Pricing
         </a>
@@ -39,6 +42,9 @@ export default function NavBar() {
         </Button>
       </div>
       <div className="lg:hidden flex items-center gap-5">
+        <a href="/" className="hover:underline">
+          Home
+        </a>
         <Button
           className="bg-gray-600 hover:bg-gray-500"
           onClick={() => {
