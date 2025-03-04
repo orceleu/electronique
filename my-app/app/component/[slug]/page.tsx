@@ -4,7 +4,9 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import TopBar from "../TopBar";
 import { appName } from "@/app/constKey/constKey";
-
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css"; // Importez le style de KaTeX
 export default async function ElectronicsComponent({
   params,
 }: {
@@ -55,7 +57,8 @@ export default async function ElectronicsComponent({
       <br />
       <div className="max-w-3xl mx-auto p-6">
         <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
+          remarkPlugins={[remarkGfm, remarkMath]}
+          rehypePlugins={[rehypeKatex]}
           components={{
             h1: ({ node, ...props }) => (
               <h1
@@ -65,7 +68,7 @@ export default async function ElectronicsComponent({
             ),
             h2: ({ node, ...props }) => (
               <h2
-                className="text-2xl font-semibold text-gray-600 mt-5 mb-1"
+                className="text-2xl font-semibold text-gray-600 mt-10 mb-1"
                 {...props}
               />
             ),
