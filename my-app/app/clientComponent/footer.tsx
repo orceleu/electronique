@@ -29,6 +29,11 @@ const Footer: React.FC = () => {
           </div>
         </div>
       </div>
+      <br />
+      <br />
+      <br />
+      <br />
+      <br />
     </footer>
   );
 };

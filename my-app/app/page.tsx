@@ -15,6 +15,28 @@ export default function Home() {
       loading: () => <p>Loading...</p>,
     }
   );
+  const userComment = [
+    {
+      names: "James",
+      metier: "Electrical engineer",
+      text: "it's like an interactive book",
+    },
+    {
+      names: "Corpes",
+      metier: "Electronician",
+      text: "a must have! thanks.",
+    },
+    {
+      names: "Carls",
+      metier: "Electronic engineer",
+      text: "great platform,it help me a lot in my study",
+    },
+    {
+      names: "Luzia",
+      metier: "Youtuber",
+      text: "exactly what i needed to find project.",
+    },
+  ];
   return (
     <div>
       <NavBar />
@@ -35,11 +57,12 @@ export default function Home() {
           A better way to learn electronics.
         </p>
         <p className=" my-1 text-center p-4  ">
-          (Get access to a thousant of well oganized ressources, schematics, and
-          calculation)
+          (Get access to a thousant of well oganized ressources, schematics,{" "}
+          <span className="text-emerald-600">AI expert assistant</span> trained
+          on all schematics(the first One), and calculation)
         </p>
-        <div className="flex justify-center ">
-          <div className="grid gap-2 my-4 shadow-lg rounded-md w-full mx-5 md:mx-[100px] bg-slate-50 border p-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-5 md:mx-[100px]">
+          <div className="grid gap-2 my-4 shadow-lg rounded-md w-full bg-slate-50 border p-4">
             <p className="text-center p-4 font-bold">
               Votre assistant électronique pour tous vos projets. Simplifiez
               votre travail avec :
@@ -50,7 +73,7 @@ export default function Home() {
             </p>
             <p className="text-gray-700 ">
               <span className="font-bold">-Bibliothèque de schémas : </span> Une
-              collection de schémas (projets) populaires et/ou professionnels à
+              collection de schémas (projets) populaires et professionnels à
               portée de main, conçue pour les{" "}
               <span className="font-semibold text-emerald-600">amateurs</span>,{" "}
               <span className="font-semibold text-emerald-600">étudiants</span>{" "}
@@ -59,6 +82,12 @@ export default function Home() {
                 professionnels
               </span>{" "}
               .
+            </p>
+            <p className="text-gray-700 ">
+              <span className="font-bold">-AI assistant: </span> nous savont que
+              l&apos;electronique st une science dure , c&apos;est la
+              qu'intervient l&apos;assistant AI ,specialement pour
+              l&apos;apprehension des schemas.
             </p>
             <p className="text-gray-700 ">
               <span className="font-bold">
@@ -74,13 +103,34 @@ export default function Home() {
               Accédez à vos ressources hors ligne.
             </p>
           </div>
+          <div className="">
+            <p className="text-gray-700 text-center font-bold my-5 text-xl">
+              WHATS PRO USER SAY.
+            </p>
+            <div className="grid grid-cols-2 gap-1">
+              {userComment.map((data, i) => (
+                <div key={i} className="border">
+                  <div key={i + 1} className="p-5 grid gap-2">
+                    <p key={i + 2} className="font-bold">
+                      {data.names}.
+                      <span key={i + 3} className="text-gray-500">
+                        ({data.metier})
+                      </span>
+                    </p>
+                    <p key={i + 3} className="text-center text-gray-700 p-5">
+                      {data.text}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
         <Select />
         <Footer />
       </main>
-      <div className="flex my-auto justify-end end-3 bg-gray-100 w-full h-[100px] fixed bottom-0">
-        <GetFullaccess />
-      </div>
+
+      <GetFullaccess />
     </div>
   );
 }

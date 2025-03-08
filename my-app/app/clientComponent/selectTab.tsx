@@ -14,62 +14,241 @@ import ohmslaw from "../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { CircuitBoardIcon, Download, File, Share2Icon } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import dropVoltage from "@/public/calculator_drop_voltage.png";
+import serieParrCapacitor from "@/public/calculator_condensatorserrieparr.png";
+import acDcPower from "@/public/calculator_puisssance_ac_dc.png";
+import deltastar from "@/public/calculator_deltastar.png";
+import ledresistor from "@/public/calculator_ledresistor.png";
+import resistanceImg from "@/public/component_all_resistance.png";
+import inductor from "@/public/calculator_inducteur.png";
+import resonance from "@/public/calculator_resonance_lc.png";
+import batterytime from "@/public/calculator_batterytime.png";
+import highlowpassfilter from "@/public/calculator_filtre.png";
+import ceramicvalue from "@/public/calculator_ceramic_cap.png";
+import ne555calc from "@/public/calculator_555.png";
+import lcImp from "@/public/calculator_xlc.png";
+import rlcImp from "@/public/calculator_xrlc.png";
+import transfo from "@/public/calculator_tranfo.png";
+import rctime from "@/public/calculator_time_c.png";
+import rms from "@/public/calculator_tension_rms.png";
+import electroniqueImg from "@/public/electrolabimglab.jpg";
+import piattenuator from "@/public/calculateur_attenuateur_pi.png";
+import capacitorconception from "@/public/calculator_condensator_concp.png";
+import dbcalculator from "@/public/calculator_db.png";
+import startodelta from "@/public/calculator_stardelta.png";
+import frequence from "@/public/calculator_frequence.png";
+import comp_all_reg from "@/public/component_all_regulator.png";
+import comp_all_quartz from "@/public/component_all_quartz.png";
+import comp_all_resonator from "@/public/component_all_ceramic_resonator.png";
+import comp_all_diac from "@/public/component_all_diac.png";
+import comp_all_bobine from "@/public/component_all_inductor.png";
+import comp_all_opto from "@/public/component_all_optocoupler.png";
+import comp_hall_effect from "@/public/componentt_effet_hall.png";
+import comp_tl494 from "@/public/tl494.png";
+import comp_tda2822 from "@/public/tda2822.png";
+import comp_lm386 from "@/public/lm386.png";
+import comp_tda3886 from "@/public/tda3886.png";
+import comp_74hc from "@/public/74hcxx.png";
+import comp_diac from "@/public/component_diac.png";
+import comp_tranformer from "@/public/component_transfo.png";
+import comp_fuse from "@/public/component_fusible.png";
+import comp_relay from "@/public/component_relais.png";
+import comp_micro from "@/public/component_micro.png";
+import comp_quartz from "@/public/component_quartz.png";
+import comp_ceramic from "@/public/component_ceramique.png";
+import comp_diode_v from "@/public/component_diode_varicaap.png";
+import comp_ne555 from "@/public/component_ne555.png";
+import comp_photo_diode from "@/public/component_photo_diode.png";
+import comp_photo_transistor from "@/public/component_photo_transistor.png";
+import comp_photo_resistance from "@/public/component_photo_resistance.png";
+import comp_diode_zener from "@/public/component_diode_zener.png";
+import comp_thyristor from "@/public/component_thyristor.png";
+import comp_mov from "@/public/component_mov.png";
+import comp_all_capacitor from "@/public/component_all_capacitor.png";
+import comp_all_transistor from "@/public/component_all_transistor.png";
 
+import comp_diode from "@/public/component_diode.png";
+import comp_all_diode from "@/public/component_all_diode.png";
+
+import inductanceserieparr from "@/public/calculator_inductance_serie_parral.png";
 export default function SelectTab() {
   const router = useRouter();
 
   const [searchQuery, setSearchQuery] = useState("");
-
+  const [categorySelected, setCategorySelected] = useState("");
   const calculationList = [
     {
+      id: 1,
       icon: colortov,
-      name: "resistor code color",
+      name: "Resistor code color",
       description: "calculation of value from code color",
     },
     {
+      id: 2,
       icon: rtocolor,
-      name: "resistor code color",
-      description: "calculation of code color from value",
+      name: "Resistor code color.",
+      description: "calculation of code color from value.",
     },
     {
+      id: 3,
       icon: resistancemontage,
-      name: "resistance serie/parallel",
+      name: "Resistance serie/parallel.",
       description: "calculation of resistance serie/perallel.",
     },
     {
+      id: 4,
       icon: resistivity,
-      name: "resistivity",
+      name: "Resistivity.",
       description: "calculation of resistance conductor.",
     },
     {
+      id: 5,
       icon: diviseurtension,
-      name: "diviseur de tension",
+      name: "Voltage divider.",
       description: "calculation of vout resitanse divider.",
     },
     {
+      id: 6,
       icon: ohmslaw,
-      name: "Ohms law",
+      name: "Ohms law.",
       description: "calculation of ohms law.",
     },
     {
-      icon: resistancemontage,
-      name: "resistance serie/parallel",
-      description: "calculation of resistance serie/perallel.",
+      id: 7,
+      icon: dropVoltage,
+      name: "Drop voltage.",
+      description: "calculation drop voltage in conductor.",
     },
     {
-      icon: resistancemontage,
-      name: "resistance serie/parallel",
-      description: "calculation of resistance serie/perallel.",
+      id: 8,
+      icon: ledresistor,
+      name: "LED resistor.",
+      description: "LED resistor calculation.",
     },
     {
-      icon: resistancemontage,
-      name: "resistance serie/parallel",
-      description: "calculation of resistance serie/perallel.",
+      id: 9,
+      icon: serieParrCapacitor,
+      name: "Serie paralelle capacitor",
+      description: "serie parallele capacitor equivalence.",
     },
     {
-      icon: resistancemontage,
-      name: "resistance serie/parallel",
-      description: "calculation of resistance serie/perallel.",
+      id: 10,
+      icon: ceramicvalue,
+      name: "Ceramic capacitor value",
+      description: "compute ceramic value capacitance. ",
+    },
+    {
+      id: 11,
+      icon: capacitorconception,
+      name: "Capacitor conception",
+      description: "compute RMS voltage. ",
+    },
+    {
+      id: 12,
+      icon: deltastar,
+      name: "Delta -> star converter",
+      description: "convert delta to star.",
+    },
+    {
+      id: 13,
+      icon: startodelta,
+      name: "Star delta converter",
+      description: "convert star to delta. ",
+    },
+    {
+      id: 14,
+      icon: inductor,
+      name: "Inductor conception.",
+      description: "conception of inductance.",
+    },
+    {
+      id: 15,
+      icon: inductanceserieparr,
+      name: "Inductor serie parr.",
+      description: "serie parr inductance montage.",
+    },
+
+    {
+      id: 16,
+      icon: resonance,
+      name: "LC resonance.",
+      description: "compute LC resonant frequency. ",
+    },
+
+    {
+      id: 17,
+      icon: highlowpassfilter,
+      name: "High/low pass filter.",
+      description: "compute cuttoff frequency/decibel & out voltage. ",
+    },
+    {
+      id: 18,
+      icon: piattenuator,
+      name: "Pi attenuator",
+      description: "compute Pi filter. ",
+    },
+    {
+      id: 19,
+      icon: lcImp,
+      name: "Impedance L/C",
+      description: "compute xc/xl. ",
+    },
+
+    {
+      id: 20,
+      icon: rlcImp,
+      name: "Impedance RLC",
+      description: "compute XRl/XRC. ",
+    },
+    {
+      id: 21,
+      icon: transfo,
+      name: "transformer Parameter",
+      description: "compute transformer parameter. ",
+    },
+    {
+      id: 22,
+      icon: ne555calc,
+      name: "Ne555",
+      description: "compute R/C Ne555. ",
+    },
+
+    {
+      id: 23,
+      icon: rctime,
+      name: "RC time const",
+      description: "compute charging time C. ",
+    },
+    {
+      id: 24,
+      icon: frequence,
+      name: "frequency",
+      description: "frequency calculator.",
+    },
+    {
+      id: 25,
+      icon: rms,
+      name: "RMS calculator",
+      description: "compute RMS voltage. ",
+    },
+
+    {
+      id: 26,
+      icon: batterytime,
+      name: "time battery.",
+      description: "compute remaining time of battery. ",
+    },
+    {
+      id: 27,
+      icon: dbcalculator,
+      name: "decibel calculator",
+      description: "compute DB. ",
+    },
+    {
+      id: 28,
+      icon: acDcPower,
+      name: "AC DC power.",
+      description: "compute ac dc power.",
     },
   ];
 
@@ -91,7 +270,7 @@ export default function SelectTab() {
     {
       name: "voltage divider",
       section: "main",
-      category: "voltage regulator",
+      category: "amplifier",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/3fbf7ae6-deaf-4b87-b9d5-e90a9f52c5c7",
     },
@@ -120,145 +299,164 @@ export default function SelectTab() {
 
   const component = [
     {
-      name: "resistance",
-      image: colortov,
+      name: "Resistor",
+      image: resistanceImg,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
-      name: "transistor",
-      image: colortov,
+      name: "Transistor",
+      image: comp_all_transistor,
       isIc: false,
       forPro: false,
+      category: "transistor",
     },
     {
-      name: "capacitor",
-      image: colortov,
+      name: "Capacitor",
+      image: comp_all_capacitor,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
-      name: "diode",
-      image: colortov,
+      name: "Diode",
+      image: comp_all_diode,
       isIc: false,
       forPro: false,
+      category: "sensor/diode",
+    },
+
+    {
+      name: "thyristor",
+      image: comp_thyristor,
+      isIc: false,
+      forPro: false,
+      category: "",
     },
     {
       name: "inductor",
-      image: colortov,
+      image: comp_all_bobine,
       isIc: false,
       forPro: false,
+      category: "",
     },
-    {
-      name: "led",
-      image: colortov,
-      isIc: false,
-      forPro: false,
-    },
+
     {
       name: "optocoupler",
-      image: colortov,
+      image: comp_all_opto,
       isIc: false,
       forPro: false,
+      category: "",
     },
-    {
-      name: "photoTransistor",
-      image: colortov,
-      isIc: false,
-      forPro: false,
-    },
+
     {
       name: "regulator",
-      image: colortov,
+      image: comp_all_reg,
       isIc: false,
       forPro: false,
+      category: "IC",
     },
+
     {
-      name: "effect hall sensor",
-      image: colortov,
+      name: "hall effect sensor",
+      image: comp_hall_effect,
       isIc: false,
       forPro: false,
+      category: "sensor",
     },
     {
       name: "diac",
-      image: colortov,
+      image: comp_all_diac,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "transformer",
-      image: colortov,
+      image: comp_tranformer,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "ceramic resonator",
-      image: colortov,
+      image: comp_all_resonator,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "relay",
-      image: colortov,
+      image: comp_relay,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "fuse",
-      image: colortov,
+      image: comp_fuse,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "micro electret",
-      image: colortov,
+      image: comp_micro,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "quartz",
-      image: colortov,
+      image: comp_all_quartz,
       isIc: false,
       forPro: false,
+      category: "",
     },
     {
       name: "NE555",
-      image: colortov,
+      image: comp_ne555,
       isIc: true,
       forPro: false,
+      category: "IC",
     },
     {
       name: "TL494",
-      image: colortov,
-      isIc: false,
+      image: comp_tl494,
+      isIc: true,
       forPro: false,
+      category: "IC/PWM",
     },
     {
       name: "TDA2822",
-      image: colortov,
+      image: comp_tda2822,
       isIc: true,
       forPro: false,
+      category: "IC/audio",
     },
     {
       name: "LM386",
-      image: colortov,
+      image: comp_lm386,
       isIc: true,
       forPro: false,
+      category: "IC/audio",
     },
     {
       name: "TDA3886",
-      image: colortov,
+      image: comp_tda3886,
       isIc: true,
       forPro: false,
+      category: "IC/audio",
     },
     {
-      name: "74HC08",
-      image: colortov,
+      name: "serie 74HCXX",
+      image: comp_74hc,
       isIc: true,
       forPro: false,
+      category: "IC/TTL",
     },
   ];
-
   const openCalculation = (calc: number) => {
     switch (calc) {
       case 0:
@@ -275,10 +473,76 @@ export default function SelectTab() {
         router.push("/calc/resistivity");
         break;
       case 4:
-        router.push("/calc/ohms-law");
+        router.push("/calc/voltage-divider");
         break;
       case 5:
         router.push("/calc/ohms-law");
+        break;
+      case 6:
+        router.push("/calc/drop-voltage");
+        break;
+      case 7:
+        router.push("/calc/led-resistor");
+        break;
+      case 8:
+        router.push("/calc/serie-parr-eq-capacitor");
+        break;
+      case 9:
+        router.push("/calc/ceramic-capacitor");
+        break;
+      case 10:
+        router.push("/calc/capacitor-conception");
+        break;
+      case 11:
+        router.push("/calc/delta-star-converter");
+        break;
+      case 12:
+        router.push("/calc/star-delta-converter");
+        break;
+      case 13:
+        router.push("/calc/inductor-conception");
+        break;
+      case 14:
+        router.push("/calc/inductor-serie-parr");
+        break;
+      case 15:
+        router.push("/calc/lcresonance");
+        break;
+      case 16:
+        router.push("/calc/highlowpass-filter");
+        break;
+      case 17:
+        router.push("/calc/pi-attenuator");
+        break;
+      case 18:
+        router.push("/calc/impedance-lc");
+        break;
+      case 19:
+        router.push("/calc/impedance-rlc");
+        break;
+      case 20:
+        router.push("/calc/transformerParr");
+        break;
+      case 21:
+        router.push("/calc/ne555-calculator");
+        break;
+      case 22:
+        router.push("/calc/rcrltime-const");
+        break;
+      case 23:
+        router.push("/calc/frequency-calc");
+        break;
+      case 24:
+        router.push("/calc/rms-calculator");
+        break;
+      case 25:
+        router.push("/calc/time-battery");
+        break;
+      case 26:
+        router.push("/calc/db-calc");
+        break;
+      case 27:
+        router.push("/calc/ac-dc-power");
         break;
 
       default:
@@ -313,11 +577,23 @@ export default function SelectTab() {
     link.click();
     document.body.removeChild(link);
   };
+
+  const categoryFunc = (value: string) => {
+    if (!categorySelected) {
+      setCategorySelected(value);
+    } else {
+      setCategorySelected("");
+    }
+  };
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  const filteredDataSchematics = schematicsFree.filter((data) =>
+
+  const filteredSelection = schematicsFree.filter((data) =>
+    data.category.toLowerCase().includes(categorySelected.toLowerCase())
+  );
+  const filteredDataSchematics = filteredSelection.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
   const filteredDataComponent = component.filter((data) =>
@@ -343,43 +619,46 @@ export default function SelectTab() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <Separator className="mt-5" />
-          {filteredDataCalculation.map((data, index) => (
-            <div key={index} className="grid   w-full">
-              <div
-                className="flex bg-slate-500 my-2 justify-between rounded-md w-full"
-                onClick={() => {
-                  openCalculation(index);
-                  console.log(index);
-                }}
-                key={index + 1}
-              >
-                {" "}
-                <Image
-                  src={data.icon}
-                  width={100}
-                  height={100}
-                  alt=""
-                  className="rounded-md"
-                  key={index + 2}
-                />
-                <div className="flex  mx-auto my-auto p-2" key={index + 3}>
-                  <div>
-                    {" "}
-                    <p
-                      className="text-white font-semibold md:text-xl"
-                      key={index + 4}
-                    >
-                      {data.name}
-                    </p>
-                    <p className="text-white sm:text-sm" key={index + 5}>
-                      {data.description}
-                    </p>
+          <Separator className="my-5" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
+            {filteredDataCalculation.map((data, index) => (
+              <div key={index} className="grid   w-full">
+                <div
+                  className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
+                  onClick={() => {
+                    openCalculation(index);
+                    console.log(index);
+                  }}
+                  key={index + 1}
+                >
+                  {" "}
+                  <Image
+                    src={data.icon}
+                    width={100}
+                    height={100}
+                    alt=""
+                    className="rounded-md"
+                    key={index + 2}
+                  />
+                  <div className="flex  mx-auto my-auto p-2" key={index + 3}>
+                    <div>
+                      {" "}
+                      <p
+                        className="text-white font-semibold md:text-xl"
+                        key={index + 4}
+                      >
+                        {data.name}
+                      </p>
+                      <p className="text-white sm:text-sm" key={index + 5}>
+                        {data.description}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}{" "}
+            ))}
+          </div>
+
           <br />
           <br />
           <br />
@@ -421,8 +700,20 @@ export default function SelectTab() {
               <div className="flex items-center gap-1 md:gap-3 my-3">
                 <p className="text-gray-600 font-semibold">Category:</p>
                 <ToggleGroup type="single" className="grid grid-cols-4 gap-3">
-                  <ToggleGroupItem value="a">Charger</ToggleGroupItem>
-                  <ToggleGroupItem value="b">amplifier</ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="a"
+                    onClick={() => categoryFunc("charger")}
+                  >
+                    Charger
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="b"
+                    onClick={() => {
+                      categoryFunc("amplifier");
+                    }}
+                  >
+                    amplifier
+                  </ToggleGroupItem>
                   <ToggleGroupItem value="c">detector</ToggleGroupItem>
                   <ToggleGroupItem value="d">alimentation</ToggleGroupItem>
                   <ToggleGroupItem value="e">oscillator</ToggleGroupItem>
@@ -433,12 +724,15 @@ export default function SelectTab() {
               </div>
             </div>
           </div>
-          <Separator className="mt-5" />
+          <Separator className="my-5" />
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
             {filteredDataSchematics.map((data, index) => (
               <div key={index} className="shadow-sm rounded-md">
-                <div className="flex justify-center p-1 " key={index + 1}>
+                <div
+                  className="shadow-sm hover:border-[2px] rounded-md"
+                  key={index + 1}
+                >
                   <Image
                     src={data.imageUrl}
                     alt=""
@@ -486,13 +780,13 @@ export default function SelectTab() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <Separator className="mt-5" />
+          <Separator className="my-5" />
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 ">
             {filteredDataComponent.map((data, index) => (
               <div
                 key={index}
-                className="grid gap-2 shadow-md rounded-md w-full"
+                className="grid gap-2 shadow-md rounded-md w-full  hover:border-[2px]"
                 onClick={() => {
                   openComponent(index);
                 }}
@@ -525,51 +819,3 @@ export default function SelectTab() {
     </div>
   );
 }
-/*
-import { GetServerSideProps } from 'next';
-import { initializeApp } from "firebase/app";
-import { getFirestore, collection, getDocs, query, where } from "firebase/firestore";
-// ... your Firebase config (same as above) ...
-
-interface DocumentData {
-  // Define the structure of your documents here
-  name: string;
-  description: string;
-  // ... other fields
-}
-
-export const getServerSideProps: GetServerSideProps = async () => {
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const documentsRef = collection(db, 'yourCollectionName'); // Replace 'yourCollectionName'
-
-  //Optionally add a query to filter your documents
-  const q = query(documentsRef, where("status", "==", "active"));
-
-  const querySnapshot = await getDocs(q);
-  const documents: DocumentData[] = querySnapshot.docs.map((doc) => ({
-    id: doc.id,
-    ...doc.data() as DocumentData, //Type assertion to ensure data matches your DocumentData interface
-  }));
-
-  return {
-    props: {
-      documents,
-    },
-  };
-};
-
-export default function MyComponent({ documents }: { documents: DocumentData[] }) {
-  return (
-    <ul>
-      {documents.map((doc) => (
-        <li key={doc.id}>
-          <h3>{doc.name}</h3>
-          <p>{doc.description}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-*/
