@@ -13,13 +13,14 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { LoaderIcon } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/components/hooks/use-toast";
 
 export default function Auth() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [repassword, setRePassword] = useState("");
   const [isLoginLoading, setIsLoginLoading] = useState(false);
-  //const { toast } = useToast();
+  const { toast } = useToast();
   const navigate = useRouter();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
@@ -56,10 +57,10 @@ export default function Auth() {
       }
     } else {
       console.log("password must be identique!");
-      /*toast({
-          variant: "destructive",
-          title: "password must be identique!",
-        });*/
+      toast({
+        variant: "destructive",
+        title: "password must be identique!",
+      });
     }
   };
   const HandleSubmit = async (e: any) => {
@@ -77,6 +78,11 @@ export default function Auth() {
     } catch (error) {
       console.log(error);
       setIsLoginLoading(false);
+
+      toast({
+        variant: "destructive",
+        title: `${error}`,
+      });
     }
   };
   return (

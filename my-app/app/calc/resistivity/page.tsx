@@ -8,18 +8,18 @@ import { useState } from "react";
 import resistivityimg from "@/public/resistivite.png";
 import Image from "next/image";
 const materials = [
-  { name: "Argent", resistivity: 0.0000000159 },
-  { name: "Cuivre", resistivity: 0.0000000168 },
-  { name: "Or", resistivity: 0.0000000172 },
+  { name: "Silver", resistivity: 0.0000000159 },
+  { name: "Copper", resistivity: 0.0000000168 },
+  { name: "Gold", resistivity: 0.0000000172 },
   { name: "Aluminium", resistivity: 0.0000000244 },
   { name: "Calcium", resistivity: 0.0000000282 },
-  { name: "Tungstene", resistivity: 0.0000000336 },
+  { name: "Tungsten", resistivity: 0.0000000336 },
   { name: "Zinc", resistivity: 0.000000056 },
   { name: "Nickel", resistivity: 0.000000059 },
   { name: "Lithium", resistivity: 0.0000000699 },
-  { name: "Fer", resistivity: 0.0000000928 },
-  { name: "Platine", resistivity: 0.0000001 },
-  { name: "Etain", resistivity: 0.000000106 },
+  { name: "Iron", resistivity: 0.0000000928 },
+  { name: "Platinum", resistivity: 0.0000001 },
+  { name: "Tin", resistivity: 0.000000106 },
 ];
 
 const lengthUnits = ["cm", "dm", "m", "dam", "hm", "km"];
@@ -58,12 +58,12 @@ export default function ResistivityCalculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Resistitvity calculation.
+          {appName}: Conductor resistance calculation.
         </pre>
       </div>
       <div className="p-6 max-w-md mx-auto bg-gray-100 mt-[100px] rounded-md shadow-md space-y-4">
         <h2 className="text-xl font-semibold text-center">
-          Resistivity calculator.
+          Conductor resistance calculator.
         </h2>
 
         <div>
@@ -141,9 +141,7 @@ export default function ResistivityCalculator() {
           Reset
         </Button>
         <div className="my-4 p-4 bg-white border rounded-md text-center">
-          <pre className="text-center text-lg font-bold">
-            Resistance: {result || ""}
-          </pre>
+          <pre className="text-center text-lg font-bold">{result || "-"}</pre>
         </div>
         <Image src={resistivityimg} alt="" className="rounded-md my-3" />
       </div>

@@ -2,24 +2,24 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import chutetension from "@/public/chute_de_tension.png";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { appName } from "@/app/constKey/constKey";
 const resistivityValues: Record<string, number> = {
-  Argent: 0.0000000159,
-  Cuivre: 0.0000000168,
-  Or: 0.0000000172,
+  Silver: 0.0000000159,
+  Copper: 0.0000000168,
+  Gold: 0.0000000172,
   Aluminium: 0.0000000244,
   Calcium: 0.0000000282,
-  Tungstene: 0.0000000336,
+  Tungsten: 0.0000000336,
   Zinc: 0.000000056,
   Nickel: 0.000000059,
   Lithium: 0.0000000699,
-  Fer: 0.0000000928,
+  Iron: 0.0000000928,
   Platine: 0.0000001,
-  Etain: 0.000000106,
+  Tin: 0.000000106,
 };
 
 const lengthConversions: Record<string, number> = {
@@ -60,6 +60,9 @@ export default function VoltageDropCalculator() {
     setVoltageDrop(result);
   };
 
+  useEffect(() => {
+    computeVoltageDrop();
+  }, [lengthUnit, sectionUnit, material]);
   return (
     <>
       {" "}
@@ -97,19 +100,20 @@ export default function VoltageDropCalculator() {
             className="w-full p-2 border rounded"
             value={length}
             onChange={(e) => setLength(e.target.value)}
-          />
+          />{" "}
+          <select
+            className="w-full p-2 border rounded mt-1"
+            value={lengthUnit}
+            onChange={(e) => setLengthUnit(e.target.value)}
+          >
+            {Object.keys(lengthConversions).map((unit) => (
+              <option key={unit} value={unit}>
+                {unit}
+              </option>
+            ))}
+          </select>
         </label>
-        <select
-          className="w-full p-2 border rounded mt-1"
-          value={lengthUnit}
-          onChange={(e) => setLengthUnit(e.target.value)}
-        >
-          {Object.keys(lengthConversions).map((unit) => (
-            <option key={unit} value={unit}>
-              {unit}
-            </option>
-          ))}
-        </select>
+
         <label className="block mt-2">
           Diameter: ({sectionUnit}):
           <Input
@@ -131,7 +135,7 @@ export default function VoltageDropCalculator() {
           ))}
         </select>
         <label className="block mt-2">
-          Courant (A):
+          Current (A):
           <Input
             type="number"
             className="w-full p-2 border rounded"
@@ -158,7 +162,7 @@ export default function VoltageDropCalculator() {
         </Button>
         <div className="my-4 p-4 bg-white border rounded-md text-center">
           <pre className="whitespace-pre-wrap font-bold text-center">
-            Result: {voltageDrop?.toFixed(4) || "-"} Volt(s)
+            {voltageDrop || "-"} Volt(s)
           </pre>
         </div>
         <div className="flex justify-center my-5">

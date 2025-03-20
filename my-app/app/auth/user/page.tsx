@@ -1,6 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { auth, db } from "../../auth/firebase/config";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -37,6 +37,7 @@ import comp_bobine from "@/public/component_bobine.png";
 import comp_capacitor from "@/public/component_condensateur.png";
 import comp_all_capacitor from "@/public/component_all_capacitor.png";
 import comp_all_transistor from "@/public/component_all_transistor.png";
+import axios from "axios";
 
 import comp_diode from "@/public/component_diode.png";
 import comp_all_diode from "@/public/component_all_diode.png";
@@ -92,7 +93,9 @@ import {
   LogOutIcon,
   Share2Icon,
 } from "lucide-react";
-import { appName } from "@/app/constKey/constKey";
+import { appName, textUpgrade } from "@/app/constKey/constKey";
+import { useAuth } from "../context/AuthContext";
+import { useToast } from "@/components/hooks/use-toast";
 
 interface Document {
   name: string;
@@ -103,7 +106,11 @@ interface Document {
 
 export default function Users() {
   const router = useRouter();
+  const { toast } = useToast();
   const [user, setUser] = useState<User | null>(null);
+  const stripe_price_Id = "price_1R43cTHMq3uIqhfs2oidEReo";
+  const userId = useRef<string | null>("");
+  const userEmail = useRef<string | null>("");
   const [isUserPro, setUserPro] = useState("pro");
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(false);
@@ -596,6 +603,8 @@ export default function Users() {
       if (user !== null && user !== undefined) {
         console.log(user.uid);
         getCustomerdata(user.uid);
+        userId.current = user.uid;
+        userEmail.current = user.email;
       }
     });
     return () => unsubscribe();
@@ -606,17 +615,31 @@ export default function Users() {
       router.replace("/auth");
     }
   };
+  const { isPro } = useAuth();
+  if (isPro) {
+    console.log("user pro!!!");
+  }
 
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
-    const response = await fetch(imageUrl);
-    const blob = await response.blob();
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "electroLab.jpg"; // Nom du fichier à télécharger
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+
+    if (isUserPro == "pro") {
+      console.log("user pro!!!");
+
+      const response = await fetch(imageUrl);
+      const blob = await response.blob();
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "electroLab.jpg"; // Nom du fichier à télécharger
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else {
+      toast({
+        variant: "default",
+        title: `${textUpgrade}`,
+      });
+    }
   };
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
@@ -628,12 +651,36 @@ export default function Users() {
   const filteredDataComponent = component.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
+  async function selectPlan(
+    price_id: string,
+
+    stripeCustomerEmail: string | null,
+    userId: string | null
+  ) {
+    console.log(price_id);
+
+    await axios
+      .post("/api/checkout", {
+        price_Id: price_id,
+        user_Id: userId,
+        customer_Email: stripeCustomerEmail,
+        credits: 1000,
+      })
+      .then((res) => {
+        console.log(res.data);
+
+        router.push(`${res.data.session}`);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }
 
   return (
     <div>
       <div className="flex justify-between shadow-sm">
         <p className="text-center text-xl p-3 text-slate-700 font-bold">
-          ElectroLab.
+          {appName}
         </p>
         <Button onClick={logOut} variant="ghost" className="my-auto">
           <LogOutIcon />
@@ -881,7 +928,7 @@ export default function Users() {
         2020 - 2025 {appName}
       </p>
 
-      {isUserPro !== "free" ? (
+      {isUserPro == "free" ? (
         <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
           <div className="flex items-center gap-2 p-2">
             <div className="grid gap-1">
@@ -895,7 +942,13 @@ export default function Users() {
               </p>
             </div>
 
-            <Button>Get Pro(7$)</Button>
+            <Button
+              onClick={() => {
+                selectPlan(stripe_price_Id, userEmail.current, userId.current);
+              }}
+            >
+              Get Pro(9$)
+            </Button>
           </div>
         </div>
       ) : null}

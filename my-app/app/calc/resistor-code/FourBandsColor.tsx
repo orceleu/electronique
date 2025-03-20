@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button";
 import React, { useEffect, useRef, useState } from "react";
+import { isResistanceValueValid } from "../resistance-to-color/CkeckResistor";
+import { AlertTriangleIcon, CheckCheck } from "lucide-react";
 
 const FourBandsColor: React.FC = () => {
   const [band1, setBand1] = useState<string>("#4C1A0B");
@@ -14,6 +16,8 @@ const FourBandsColor: React.FC = () => {
   const [tolerance, setTolerance] = useState<string>("#B18603");
   const [valueTol, setvalueTol] = useState("+-5%");
   const setValueTolDetail = useRef(5);
+  const [isvalid, setIsValid] = useState(true);
+  const serie = useRef("E24");
   const [showTolMinMax, setShowTolMinMax] = useState("");
   useEffect(() => {
     let res = `${multiplierArgent}${value1}${multiplierOr}${value2}${multiplierDetail}`;
@@ -26,6 +30,7 @@ const FourBandsColor: React.FC = () => {
         numbFromRes - (setValueTolDetail.current * numbFromRes) / 100
       } Ω `
     );
+    setIsValid(isResistanceValueValid(numbFromRes, serie.current));
   }, [
     band1,
     band2,
@@ -40,6 +45,31 @@ const FourBandsColor: React.FC = () => {
       <h2 className="text-xl font-bold mb-4 text-center my-4">
         Four Bands Resistor Calculator
       </h2>
+      <div className="flex justify-center">
+        <div className="flex items-center gap-2">
+          <p>
+            serie:<span className="font-semibold">{serie.current}</span>
+          </p>
+          <p>isValid:</p>{" "}
+          <p>
+            {isvalid ? (
+              <CheckCheck
+                className="text-emerald-500"
+                onClick={() => {
+                  alert(`This is a standard  (${serie.current}) value `);
+                }}
+              />
+            ) : (
+              <AlertTriangleIcon
+                className="text-yellow-600"
+                onClick={() => {
+                  alert(`This is a NON standard  (${serie.current}) value `);
+                }}
+              />
+            )}
+          </p>
+        </div>
+      </div>
       <div className="flex justify-center">
         <div className="grid grid-cols-4 gap-5 my-5 w-[300px] border border-gray-500 rounded-md">
           <div
@@ -463,6 +493,7 @@ const FourBandsColor: React.FC = () => {
                 setTolerance("#B18603");
                 setvalueTol("+-5%");
                 setValueTolDetail.current = 5;
+                serie.current = "E24";
               }}
             >
               +-5%
@@ -473,6 +504,7 @@ const FourBandsColor: React.FC = () => {
                 setTolerance("#8A8989");
                 setvalueTol("+-10%");
                 setValueTolDetail.current = 10;
+                serie.current = "E12";
               }}
             >
               +-10%
@@ -481,6 +513,7 @@ const FourBandsColor: React.FC = () => {
               onClick={() => {
                 setTolerance("");
                 setvalueTol("+-20%");
+                serie.current = "E6";
                 setValueTolDetail.current = 20;
               }}
             >

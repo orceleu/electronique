@@ -1,0 +1,107 @@
+"use client";
+import { appName } from "@/app/constKey/constKey";
+import { Button } from "@/components/ui/button";
+import { ArrowLeftIcon } from "lucide-react";
+import Image from "next/image";
+import { useRouter, useSearchParams } from "next/navigation";
+import React, { useEffect, useRef, useState } from "react";
+import testImage from "@/public/impedance_l_c.png";
+import { collection, getDocs, query, where } from "firebase/firestore";
+import { db } from "@/app/auth/firebase/config";
+export default function Schematics({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const [text, setText] = useState("");
+  const searchParams = useSearchParams();
+  const data = searchParams.get("data");
+  const aiDescription = useRef("");
+  const route = useRouter();
+
+  const desc = [
+    `A DC-DC converter allows elevation of an input dc voltage making it twice on its output. This is a useful innovation for devices that use DC power supply that is made twice as its input dc voltage.
+
+
+This circuit is a DC-DC Converter that converts 6 volt source into 12 volt DC source. Basically it is an electronic circuit that increases the DC voltage from lower to a higher value. The simplicity of its innovation is a leap towards multiplying DC power by a source half its output. It is applied to simple but useful everyday used electronics like radios, lights, relays, and other automotive accessories that needs 12 volt direct current.
+
+ 
+
+dc-dc.jpg
+
+DC-DC Converter
+This class of switched-mode power supply found its way to the real world in 1950’s, however it was it innovated during the late 1960’s when it was used in the Aerospace industry where switches had become available. Now it has found its way deeper into the electronic era as more semiconductors are developed everyday. The main operating procedure of a DC-DC converter or Boost converter is to step up the voltage to provide elevation for a DC input voltage (6 volt DC is used in this circuit).
+
+6-12conv.jpg
+
+DC-DC Converter circuit diagram
+The transistor in this circuit acts as a switch that makes the smaller current switch to a larger one as current is being charged in the inductor. A Zener diode allows the current to flow in one direction as well as in reverse when a voltage is above a certain breakdown voltage. The rectifier diode is used to handle higher current flow and has high capacitance under reverse bias conditions, current also flow in only one direction during the switching of the transistor. In this process the inductor charges up and release current as the transistor switches on and off, thus making the input DC voltage from 6 volts to 12 volts DC. This DC-DC Converter circuit is useful as an invention and as it is in a real world. We can use this circuit connecting a solar panel to a 6 volt battery allowing it to supply voltage to the circuit thus having a 12 volt output which you can connect devices that require 12 volts to run. There are many types of developed converters and this is one of many unique converters that is used every time and everywhere.
+
+ `,
+    "fgtrdfghijkjhg",
+  ];
+  const showSlugText = async () => {
+    setText((await params).slug);
+    aiDescriptionToUse((await params).slug);
+  };
+
+  const searchDocInDataBase = async (key: string): Promise<string> => {
+    try {
+      const q = query(
+        collection(db, "component_texts"),
+        where("title", "==", key)
+      );
+      const querySnapshot = await getDocs(q);
+      return querySnapshot.docs.map((doc) => doc.data().content)[0] || "";
+    } catch (error) {
+      console.error("Erreur lors de la récupération des données :", error);
+      return "Erreur lors du chargement du contenu.";
+    }
+  };
+  const aiDescriptionToUse = (txt: string) => {
+    switch (txt) {
+      case "6-to-12v-boost-converter":
+        aiDescription.current = desc[0];
+        console.log(aiDescription.current);
+        break;
+
+      default: //vas chercher dans la base de donnee
+        break;
+    }
+  };
+  useEffect(() => {
+    showSlugText();
+  }, []);
+  return (
+    <div>
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: {text}.
+        </pre>
+      </div>
+      <br />
+      <br />
+      <br />
+      <div className="flex justify-center w-full">
+        <div className="grid gap-10">
+          <Image
+            src={data || ""}
+            alt="circuit"
+            className="w-full rounded-md"
+            width={1024}
+            height={512}
+          />
+          <p className="text-center">schematics page</p>
+          <p>
+            {" "}
+            {text}
+            {data}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

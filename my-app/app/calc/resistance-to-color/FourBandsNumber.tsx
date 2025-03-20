@@ -317,9 +317,19 @@ export default function FourBandsNumber() {
           <p>isValid:</p>{" "}
           <p>
             {isValid ? (
-              <CheckCheck className="text-emerald-500" />
+              <CheckCheck
+                className="text-emerald-500"
+                onClick={() => {
+                  alert(`This is a standard  (${serie}) value `);
+                }}
+              />
             ) : (
-              <AlertTriangleIcon className="text-yellow-600" />
+              <AlertTriangleIcon
+                className="text-yellow-600"
+                onClick={() => {
+                  alert(`This is a NON standard  (${serie}) value `);
+                }}
+              />
             )}
           </p>
         </div>

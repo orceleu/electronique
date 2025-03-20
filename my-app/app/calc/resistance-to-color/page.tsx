@@ -36,12 +36,12 @@ const ResistorNumberColor = () => {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Resistance color code.
+          {appName}: Resistor color from value.
         </pre>
       </div>
       <div className="container mx-auto p-3">
         <h1 className="text-2xl font-bold mb-4 text-center">
-          Resistor Number to color Calculator.
+          Resistor color from value.
         </h1>
         <select
           className="border p-2 rounded"

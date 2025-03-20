@@ -12,7 +12,13 @@ import resistivity from "../../public/calculator_resistivite.png";
 import diviseurtension from "../../public/calculator_diviseur_de_tension.png";
 import ohmslaw from "../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { CircuitBoardIcon, Download, File, Share2Icon } from "lucide-react";
+import {
+  CircuitBoardIcon,
+  Download,
+  DownloadIcon,
+  File,
+  Share2Icon,
+} from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import dropVoltage from "@/public/calculator_drop_voltage.png";
 import serieParrCapacitor from "@/public/calculator_condensatorserrieparr.png";
@@ -71,9 +77,10 @@ import comp_diode from "@/public/component_diode.png";
 import comp_all_diode from "@/public/component_all_diode.png";
 
 import inductanceserieparr from "@/public/calculator_inductance_serie_parral.png";
+import { useToast } from "@/components/hooks/use-toast";
 export default function SelectTab() {
   const router = useRouter();
-
+  const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [categorySelected, setCategorySelected] = useState("");
   const calculationList = [
@@ -549,6 +556,27 @@ export default function SelectTab() {
         break;
     }
   };
+  const openSchematics = (calc: number, imgUrl: string) => {
+    switch (calc) {
+      case 0:
+        router.push(
+          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
+            imgUrl
+          )}`
+        );
+
+        break;
+      case 1:
+        router.push("/calc/resistance-to-color");
+        break;
+      case 2:
+        router.push("/calc/resistance-serie-parr");
+        break;
+
+      default:
+        break;
+    }
+  };
   const openComponent = (calc: number) => {
     switch (calc) {
       case 0:
@@ -619,7 +647,21 @@ export default function SelectTab() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <Separator className="my-5" />
+          <div className="flex items-center gap-3 my-5 w-full">
+            <Separator />
+            <Button
+              variant="ghost"
+              onClick={() => {
+                toast({
+                  variant: "destructive",
+                  title: `Get full access to download`,
+                });
+              }}
+            >
+              <DownloadIcon />
+            </Button>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
             {filteredDataCalculation.map((data, index) => (
               <div key={index} className="grid   w-full">
@@ -732,6 +774,9 @@ export default function SelectTab() {
                 <div
                   className="shadow-sm hover:border-[2px] rounded-md"
                   key={index + 1}
+                  onClick={() => {
+                    openSchematics(index, data.imageUrl);
+                  }}
                 >
                   <Image
                     src={data.imageUrl}
