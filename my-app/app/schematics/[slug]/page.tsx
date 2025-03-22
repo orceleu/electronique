@@ -1,24 +1,71 @@
 "use client";
 import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  Clock1,
+  MessageCircle,
+  ReplyAllIcon,
+  Send,
+  SendIcon,
+  SquarePenIcon,
+  UserIcon,
+} from "lucide-react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 import testImage from "@/public/impedance_l_c.png";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "@/app/auth/firebase/config";
+import { fal } from "@fal-ai/client";
+
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Message, useChat } from "@ai-sdk/react";
+
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import FormattedText from "@/app/clientComponent/formattedText";
 export default function Schematics({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const {
+    messages,
+    setMessages,
+    input,
+    handleInputChange,
+    handleSubmit,
+    isLoading,
+    error,
+    reload,
+    stop,
+    append,
+  } = useChat({
+    api: "/api/aichat",
+    streamProtocol: "text",
+    onResponse(response) {
+      console.log("generating response");
+    },
+    onFinish(message, options) {
+      // updateChatAiUsedQuery();
+      console.log(message);
+    },
+  });
   const [text, setText] = useState("");
   const searchParams = useSearchParams();
   const data = searchParams.get("data");
   const aiDescription = useRef("");
   const route = useRouter();
-
+  fal.config({
+    credentials:
+      "b19ed43f-36d5-4fd1-8e42-4a1afc4f7e5f:f174631ca8e3dacef92fd49efa709e0e",
+  });
   const desc = [
     `A DC-DC converter allows elevation of an input dc voltage making it twice on its output. This is a useful innovation for devices that use DC power supply that is made twice as its input dc voltage.
 
@@ -102,6 +149,98 @@ The transistor in this circuit acts as a switch that makes the smaller current s
           </p>
         </div>
       </div>
+
+      <Dialog>
+        <DialogTrigger asChild className="fixed bottom-5 end-5">
+          <Button>
+            {" "}
+            <MessageCircle />
+          </Button>
+        </DialogTrigger>
+        <DialogContent className="h-[500px] my-10">
+          <DialogTitle className="text-center">AI Query </DialogTitle>
+          <ScrollArea className="h-[500px]">
+            <div>
+              {messages.map((m) => (
+                <div key={m.id} className="whitespace-pre-wrap">
+                  {m.role == "user" ? (
+                    <div className="flex justify-end">
+                      <div className="grid gap-1 mr-5">
+                        <div className="flex justify-end">
+                          <UserIcon className="size-[30px] text-blue-500" />
+                        </div>
+                        <div className="flex items-center p-3  bg-gray-200 rounded-[30px] ">
+                          {m.content}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="grid gap-1">
+                      <MessageCircle className="size-[30px] text-violet-500" />
+                      <div className="flex items-center p-3  ">
+                        <FormattedText text={m.content} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ))}
+              {isLoading && (
+                <div className="grid gap-1 mt-5">
+                  <div className="flex justify-center">
+                    <SquarePenIcon className="animate-spin" />
+                  </div>
+                  <Button variant="ghost" type="button" onClick={() => stop()}>
+                    <Clock1 />
+                  </Button>
+                </div>
+              )}
+              {error && (
+                <>
+                  <p className="text-red-500 text-center">An error occurred.</p>
+                  <Button
+                    variant="ghost"
+                    type="button"
+                    onClick={() => reload()}
+                  >
+                    <ReplyAllIcon />
+                  </Button>
+                </>
+              )}
+              <form
+                onSubmit={(event) => {
+                  handleSubmit(event, {
+                    body: {
+                      customKey: "ok",
+                    },
+                  });
+                }}
+              >
+                <div className="bg-gray-200 fixed bottom-5  rounded-lg p-2">
+                  <div className="end-10 flex items-center gap-2 ">
+                    <Input
+                      value={input}
+                      placeholder="ask AI something..."
+                      onChange={handleInputChange}
+                      disabled={isLoading}
+                    />
+                    <Button disabled={isLoading} variant="ghost" type="submit">
+                      <SendIcon className="text-violet-500" />
+                    </Button>
+                  </div>
+                </div>
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+                <br />
+              </form>
+            </div>
+          </ScrollArea>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

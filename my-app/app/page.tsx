@@ -64,48 +64,43 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-5 md:mx-[100px]">
           <div className="grid gap-2 my-4 shadow-lg rounded-md w-full bg-slate-50 border p-4">
             <p className="text-center p-4 font-bold">
-              Votre assistant électronique pour tous vos projets. Simplifiez
-              votre travail avec :
+              Your electronic assistant for all your projects. Simplify your
+              work with:
             </p>{" "}
             <p className="text-gray-700">
-              <span className="font-bold">-Calculs et conversions :</span> Des
-              outils essentiels pour vos besoins quotidiens.
+              <span className="font-bold">-Calculations and conversions:</span>{" "}
+              : Essential tools for your daily needs.
             </p>
             <p className="text-gray-700 ">
-              <span className="font-bold">-Bibliothèque de schémas : </span> Une
-              collection de schémas (projets) populaires et professionnels à
-              portée de main, conçue pour les{" "}
-              <span className="font-semibold text-emerald-600">amateurs</span>,{" "}
-              <span className="font-semibold text-emerald-600">étudiants</span>{" "}
-              et les{" "}
+              <span className="font-bold">-Schematic library: </span> A
+              collection of popular and professional schematics (projects) at
+              your fingertips, designed for
+              <span className="font-semibold text-emerald-600"> hobbyists</span>
+              ,{" "}
+              <span className="font-semibold text-emerald-600"> students</span>{" "}
+              and
               <span className="font-semibold text-emerald-600">
-                professionnels
+                professionals
               </span>{" "}
               .
             </p>
             <p className="text-gray-700 ">
-              <span className="font-bold">-AI assistant: </span> nous savont que
-              l&apos;electronique st une science dure , c&apos;est la
-              qu'intervient l&apos;assistant AI ,specialement pour
-              l&apos;apprehension des schemas.
+              <span className="font-bold">-AI Assistant: </span> We know that
+              electronics is a complex science—that's where the AI assistant
+              comes in, specifically designed to help you understand schematics.
             </p>
             <p className="text-gray-700 ">
-              <span className="font-bold">
-                -Base de données de composants :{" "}
-              </span>{" "}
-              Les composants de base et circuits intégrés populaires pour vos
-              projets.
+              <span className="font-bold">-Component database: </span> Basic
+              components and popular integrated circuits for your projects.
             </p>
             <p className="text-gray-700 ">
-              <span className="font-bold">
-                -Téléchargement de schémas PDF :
-              </span>{" "}
-              Accédez à vos ressources hors ligne.
+              <span className="font-bold">-PDF,schematic downloads:</span>{" "}
+              Access your resources offline.
             </p>
           </div>
           <div className="">
             <p className="text-gray-700 text-center font-bold my-5 text-xl">
-              WHATS PRO USER SAY.
+              WHAT USERS SAY.
             </p>
             <div className="grid grid-cols-2 gap-1">
               {userComment.map((data, i) => (

@@ -88,6 +88,7 @@ import SelectTab from "@/app/clientComponent/selectTab";
 import {
   CircuitBoardIcon,
   Download,
+  DownloadIcon,
   Files,
   LoaderIcon,
   LogOutIcon,
@@ -619,7 +620,27 @@ export default function Users() {
   if (isPro) {
     console.log("user pro!!!");
   }
+  const openSchematics = (calc: number, imgUrl: string) => {
+    switch (calc) {
+      case 0:
+        router.push(
+          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
+            imgUrl
+          )}`
+        );
 
+        break;
+      case 1:
+        router.push("/calc/resistance-to-color");
+        break;
+      case 2:
+        router.push("/calc/resistance-serie-parr");
+        break;
+
+      default:
+        break;
+    }
+  };
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
 
@@ -717,7 +738,28 @@ export default function Users() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </div>
-                    <Separator className="mt-5 mb-2" />
+                    <Separator />
+                    <div className="flex justify-center gap-3 my-5 ">
+                      <Button
+                        className="w-full"
+                        variant="ghost"
+                        onClick={() => {
+                          if (isPro) {
+                            toast({
+                              variant: "default",
+                              title: `all formula must be download`,
+                            });
+                          } else {
+                            toast({
+                              variant: "default",
+                              title: `Get full access to download`,
+                            });
+                          }
+                        }}
+                      >
+                        <DownloadIcon /> Download all formula in PDF
+                      </Button>
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
                       {filteredDataCalculation.map((data, index) => (
                         <div key={index} className="grid  w-full">
@@ -823,6 +865,9 @@ export default function Users() {
                         <div
                           key={index}
                           className="shadow-sm hover:border-[2px] rounded-md"
+                          onClick={() => {
+                            openSchematics(index, data.imageUrl);
+                          }}
                         >
                           <div className="flex justify-center p-1">
                             <Image

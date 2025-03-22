@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
@@ -78,9 +78,11 @@ import comp_all_diode from "@/public/component_all_diode.png";
 
 import inductanceserieparr from "@/public/calculator_inductance_serie_parral.png";
 import { useToast } from "@/components/hooks/use-toast";
+import { useAuth } from "../auth/context/AuthContext";
 export default function SelectTab() {
   const router = useRouter();
   const { toast } = useToast();
+  const { isPro } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [categorySelected, setCategorySelected] = useState("");
   const calculationList = [
@@ -556,6 +558,7 @@ export default function SelectTab() {
         break;
     }
   };
+
   const openSchematics = (calc: number, imgUrl: string) => {
     switch (calc) {
       case 0:
@@ -596,6 +599,7 @@ export default function SelectTab() {
   };
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
+
     const response = await fetch(imageUrl);
     const blob = await response.blob();
     const link = document.createElement("a");
@@ -604,7 +608,13 @@ export default function SelectTab() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
+  }; /* else {
+      toast({
+        variant: "default",
+        title: `Get full access to download`,
+      });
+    
+  };*/
 
   const categoryFunc = (value: string) => {
     if (!categorySelected) {
@@ -647,18 +657,26 @@ export default function SelectTab() {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <div className="flex items-center gap-3 my-5 w-full">
-            <Separator />
+          <Separator />
+          <div className="flex justify-center gap-3 my-5 ">
             <Button
+              className="w-full"
               variant="ghost"
               onClick={() => {
-                toast({
-                  variant: "destructive",
-                  title: `Get full access to download`,
-                });
+                if (isPro) {
+                  toast({
+                    variant: "default",
+                    title: `all formula must be download`,
+                  });
+                } else {
+                  toast({
+                    variant: "default",
+                    title: `Get full access to download`,
+                  });
+                }
               }}
             >
-              <DownloadIcon />
+              <DownloadIcon /> Download all formula in PDF
             </Button>
           </div>
 
@@ -799,7 +817,14 @@ export default function SelectTab() {
                     <Button
                       variant="ghost"
                       onClick={() => {
-                        downloadImage(data.imageUrl);
+                        if (isPro) {
+                          downloadImage(data.imageUrl);
+                        } else {
+                          toast({
+                            variant: "default",
+                            title: `Get full access to download`,
+                          });
+                        }
                       }}
                     >
                       <Download className="text-gray-500" />
