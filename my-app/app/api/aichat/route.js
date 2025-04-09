@@ -18,8 +18,8 @@ export async function POST(req) {
 
   const systemInstruction = `You are a polite, friendly, and helpful assistant designed 
     to answer questions accurately and concisely`;
-
-  const result = await fal.subscribe("fal-ai/any-llm", {
+  const systemInstructionSchematicExpert = `You are an expert in electronique! respond with much details as you can! you must always respond in the same language of the query question!`;
+  /* const result = await fal.subscribe("fal-ai/any-llm", {
     input: {
       model: "google/gemini-flash-1.5-8b",
       prompt: lastMessage,
@@ -33,9 +33,24 @@ export async function POST(req) {
     },
   });
   console.log(result.data);
-  console.log(result.requestId);
+  console.log(result.requestId);*/
+  const resultVision = await fal.subscribe("fal-ai/any-llm/vision", {
+    input: {
+      model: "google/gemini-flash-1.5-8b",
+      prompt: lastMessage,
+      image_url: customKey,
+      system_prompt: systemInstructionSchematicExpert,
+    },
+    logs: true,
+    onQueueUpdate: (update) => {
+      if (update.status === "IN_PROGRESS") {
+        update.logs.map((log) => log.message).forEach(console.log);
+      }
+    },
+  });
+  console.log(`customkey:${customKey}`);
   //return NextResponse.json({ text: result.response.text() });
-  return new Response(result.data.output, {
+  return new Response(resultVision.data.output, {
     status: 200,
     headers: {
       "Content-Type": "text/plain",

@@ -38,6 +38,9 @@ import comp_capacitor from "@/public/component_condensateur.png";
 import comp_all_capacitor from "@/public/component_all_capacitor.png";
 import comp_all_transistor from "@/public/component_all_transistor.png";
 import axios from "axios";
+import { IoLogoFacebook } from "react-icons/io5";
+import { IoLogoInstagram } from "react-icons/io";
+import { FaThreads } from "react-icons/fa6";
 
 import comp_diode from "@/public/component_diode.png";
 import comp_all_diode from "@/public/component_all_diode.png";
@@ -89,7 +92,9 @@ import {
   CircuitBoardIcon,
   Download,
   DownloadIcon,
+  FacebookIcon,
   Files,
+  InstagramIcon,
   LoaderIcon,
   LogOutIcon,
   Share2Icon,
@@ -97,6 +102,13 @@ import {
 import { appName, textUpgrade } from "@/app/constKey/constKey";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "@/components/hooks/use-toast";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import Footer from "@/app/clientComponent/footer";
 
 interface Document {
   name: string;
@@ -631,10 +643,30 @@ export default function Users() {
 
         break;
       case 1:
-        router.push("/calc/resistance-to-color");
+        router.push(
+          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
+            imgUrl
+          )}`
+        );
         break;
       case 2:
-        router.push("/calc/resistance-serie-parr");
+        router.push(
+          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
+            imgUrl
+          )}`
+        );
+      case 3:
+        router.push(
+          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
+            imgUrl
+          )}`
+        );
+      case 4:
+        router.push(
+          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
+            imgUrl
+          )}`
+        );
         break;
 
       default:
@@ -709,7 +741,21 @@ export default function Users() {
       </div>
 
       <Image src={electroniqueImg} alt="" />
-
+      <div className="flex justify-between p-5">
+        <p className=" font-thin">Created by Ing Euler.</p>
+        <div className="flex items-center gap-3">
+          <p>Follow us on:</p>
+          <a href="/">
+            <IoLogoFacebook className="md:size-11 text-blue-500" />
+          </a>
+          <a href="">
+            <IoLogoInstagram className="md:size-11 " />
+          </a>
+          <a href="">
+            <FaThreads className="md:size-11" />
+          </a>
+        </div>
+      </div>
       {loading ? (
         <div className="flex justify-center">
           <LoaderIcon className="animate-spin mt-[100px]" />
@@ -916,6 +962,46 @@ export default function Users() {
                         onChange={(e) => setSearchQuery(e.target.value)}
                       />
                     </div>
+
+                    <Dialog>
+                      <DialogTrigger asChild className="w-full">
+                        <Button variant="ghost" className="w-full">
+                          {" "}
+                          Download PDF.
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogTitle className="text-center">
+                          get access{" "}
+                        </DialogTitle>
+                        <div>
+                          <h2 className="text-2xl font-bold text-center">
+                            Choose PDF.
+                          </h2>
+                          <div className="flex justify-center gap-3 my-5 ">
+                            <Button
+                              className="w-full"
+                              variant="ghost"
+                              onClick={() => {
+                                if (isPro) {
+                                  toast({
+                                    variant: "default",
+                                    title: `all formula must be download`,
+                                  });
+                                } else {
+                                  toast({
+                                    variant: "default",
+                                    title: `Get full access to download`,
+                                  });
+                                }
+                              }}
+                            >
+                              <DownloadIcon /> Download PDF Doc.
+                            </Button>
+                          </div>
+                        </div>
+                      </DialogContent>
+                    </Dialog>
                     <Separator className="my-5" />
 
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-1 md:gap-3">
@@ -969,10 +1055,7 @@ export default function Users() {
         </div>
       )}
 
-      <p className="font-bold text-xl text-center mb-[100px]">
-        2020 - 2025 {appName}
-      </p>
-
+      <Footer />
       {isUserPro == "free" ? (
         <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
           <div className="flex items-center gap-2 p-2">

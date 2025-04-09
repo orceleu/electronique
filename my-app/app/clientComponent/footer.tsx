@@ -2,6 +2,8 @@
 import React from "react";
 import Link from "next/link";
 import { appName } from "../constKey/constKey";
+import { IoLogoFacebook, IoLogoInstagram } from "react-icons/io5";
+import { FaThreads } from "react-icons/fa6";
 
 const Footer: React.FC = () => {
   return (
@@ -26,6 +28,21 @@ const Footer: React.FC = () => {
             <p className="text-sm">
               &copy; {new Date().getFullYear()} {appName}. All right reserved.
             </p>
+          </div>
+        </div>
+        <div className="flex justify-between p-5">
+          <p className=" font-thin">Created by Ing Euler.</p>
+          <div className="flex items-center gap-3">
+            <p>Follow us on:</p>
+            <a href="/">
+              <IoLogoFacebook className="md:size-11 text-blue-500" />
+            </a>
+            <a href="">
+              <IoLogoInstagram className="md:size-11 " />
+            </a>
+            <a href="">
+              <FaThreads className="md:size-11" />
+            </a>
           </div>
         </div>
       </div>

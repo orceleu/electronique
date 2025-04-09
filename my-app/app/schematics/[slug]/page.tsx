@@ -3,33 +3,27 @@ import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import {
   ArrowLeftIcon,
-  Clock1,
-  MessageCircle,
+  LoaderIcon,
   ReplyAllIcon,
-  Send,
   SendIcon,
-  SquarePenIcon,
   UserIcon,
 } from "lucide-react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
-import testImage from "@/public/impedance_l_c.png";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "@/app/auth/firebase/config";
 import { fal } from "@fal-ai/client";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Message, useChat } from "@ai-sdk/react";
+import { useChat } from "@ai-sdk/react";
 
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import FormattedText from "@/app/clientComponent/formattedText";
+import Footer from "@/app/clientComponent/footer";
+import { FaRobot } from "react-icons/fa6";
+import { IoClose } from "react-icons/io5";
+import { useAuth } from "@/app/auth/context/AuthContext";
 export default function Schematics({
   params,
 }: {
@@ -37,7 +31,6 @@ export default function Schematics({
 }) {
   const {
     messages,
-    setMessages,
     input,
     handleInputChange,
     handleSubmit,
@@ -45,7 +38,6 @@ export default function Schematics({
     error,
     reload,
     stop,
-    append,
   } = useChat({
     api: "/api/aichat",
     streamProtocol: "text",
@@ -62,6 +54,7 @@ export default function Schematics({
   const data = searchParams.get("data");
   const aiDescription = useRef("");
   const route = useRouter();
+  const { isPro } = useAuth();
   fal.config({
     credentials:
       "b19ed43f-36d5-4fd1-8e42-4a1afc4f7e5f:f174631ca8e3dacef92fd49efa709e0e",
@@ -121,7 +114,7 @@ The transistor in this circuit acts as a switch that makes the smaller current s
   }, []);
   return (
     <div>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+      <div className=" flex w-full justify-start fixed top-0 z-10 shadow-md bg-white">
         <Button variant="ghost" className="m-2" onClick={() => route.back()}>
           <ArrowLeftIcon />
         </Button>
@@ -132,7 +125,7 @@ The transistor in this circuit acts as a switch that makes the smaller current s
       <br />
       <br />
       <br />
-      <div className="flex justify-center w-full">
+      <div className="flex justify-center w-full p-3 md:p-[100px]">
         <div className="grid gap-10">
           <Image
             src={data || ""}
@@ -141,26 +134,25 @@ The transistor in this circuit acts as a switch that makes the smaller current s
             width={1024}
             height={512}
           />
-          <p className="text-center">schematics page</p>
-          <p>
-            {" "}
-            {text}
-            {data}
+          <p className="text-center text-gray-700">
+            Un convertisseur boost est un convertisseur DC-DC qui augmente la
+            tension d&apos;entrée continue en une tension de sortie continue
+            plus élevée. Il utilise un composant de stockage d&apos;énergie
+            (généralement une inductance) pour stocker l&apos;énergie pendant
+            une partie du cycle de commutation, et la libérer ensuite dans la
+            sortie à une tension plus élevée. Il nécessite un interrupteur
+            électronique (typiquement un transistor MOSFET ou IGBT) pour
+            contrôler le flux d&apos;énergie. En résumé, il transforme une
+            tension plus faible en une tension plus élevée, tout en conservant
+            une certaine valeur de puissance.
           </p>
-        </div>
-      </div>
-
-      <Dialog>
-        <DialogTrigger asChild className="fixed bottom-5 end-5">
-          <Button>
-            {" "}
-            <MessageCircle />
-          </Button>
-        </DialogTrigger>
-        <DialogContent className="h-[500px] my-10">
-          <DialogTitle className="text-center">AI Query </DialogTitle>
-          <ScrollArea className="h-[500px]">
+          <p>{text}</p>
+          <p>{data}</p>
+          <ScrollArea className="h-[500px] w-full border rounded-sm p-5">
             <div>
+              <p className="text-gray-500 font-thin text-center">
+                Start a converssation with AI tutor.
+              </p>
               {messages.map((m) => (
                 <div key={m.id} className="whitespace-pre-wrap">
                   {m.role == "user" ? (
@@ -176,7 +168,7 @@ The transistor in this circuit acts as a switch that makes the smaller current s
                     </div>
                   ) : (
                     <div className="grid gap-1">
-                      <MessageCircle className="size-[30px] text-violet-500" />
+                      <FaRobot className="size-[30px] text-violet-500" />
                       <div className="flex items-center p-3  ">
                         <FormattedText text={m.content} />
                       </div>
@@ -187,10 +179,10 @@ The transistor in this circuit acts as a switch that makes the smaller current s
               {isLoading && (
                 <div className="grid gap-1 mt-5">
                   <div className="flex justify-center">
-                    <SquarePenIcon className="animate-spin" />
+                    <LoaderIcon className="animate-spin" />
                   </div>
                   <Button variant="ghost" type="button" onClick={() => stop()}>
-                    <Clock1 />
+                    <IoClose className="text-red-500" />
                   </Button>
                 </div>
               )}
@@ -208,15 +200,19 @@ The transistor in this circuit acts as a switch that makes the smaller current s
               )}
               <form
                 onSubmit={(event) => {
-                  handleSubmit(event, {
-                    body: {
-                      customKey: "ok",
-                    },
-                  });
+                  if (isPro) {
+                    handleSubmit(event, {
+                      body: {
+                        customKey: data,
+                      },
+                    });
+                  } else {
+                    alert("user not pro!!");
+                  }
                 }}
               >
-                <div className="bg-gray-200 fixed bottom-5  rounded-lg p-2">
-                  <div className="end-10 flex items-center gap-2 ">
+                <div className="bg-gray-200  w-full rounded-lg p-2">
+                  <div className=" flex items-center gap-2 ">
                     <Input
                       value={input}
                       placeholder="ask AI something..."
@@ -228,19 +224,20 @@ The transistor in this circuit acts as a switch that makes the smaller current s
                     </Button>
                   </div>
                 </div>
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
-                <br />
               </form>
             </div>
-          </ScrollArea>
-        </DialogContent>
-      </Dialog>
+          </ScrollArea>{" "}
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+          <br />
+        </div>
+      </div>
+      <Footer />
     </div>
   );
 }

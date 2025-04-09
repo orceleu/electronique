@@ -2,6 +2,9 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import electrorep from "../public/electrolabimglab.jpg";
 import Footer from "./clientComponent/footer";
+import { IoLogoFacebook } from "react-icons/io5";
+import { IoLogoInstagram } from "react-icons/io";
+import { FaThreads } from "react-icons/fa6";
 export default function Home() {
   const NavBar = dynamic(() => import("./clientComponent/navBar"), {
     loading: () => <p>Loading...</p>,
@@ -52,7 +55,21 @@ export default function Home() {
             className="  brightness-50" // Met l'image en arrière-plan
           />
         </div>
-        <div className=" p-5 font-thin">Created by Ing Euler.</div>
+        <div className="flex justify-between p-5">
+          <p className=" font-thin">Created by Ing Euler.</p>
+          <div className="flex items-center gap-3">
+            <p>Follow us on:</p>
+            <a href="/">
+              <IoLogoFacebook className="md:size-11 text-blue-500" />
+            </a>
+            <a href="">
+              <IoLogoInstagram className="md:size-11" />
+            </a>
+            <a href="">
+              <FaThreads className="md:size-11" />
+            </a>
+          </div>
+        </div>
         <p className="text-4xl font-bold text-center  mt-[30px] md:mt-[50px] p-4">
           A better way to learn electronics.
         </p>
@@ -78,7 +95,7 @@ export default function Home() {
               <span className="font-semibold text-emerald-600"> hobbyists</span>
               ,{" "}
               <span className="font-semibold text-emerald-600"> students</span>{" "}
-              and
+              and{""}
               <span className="font-semibold text-emerald-600">
                 professionals
               </span>{" "}
