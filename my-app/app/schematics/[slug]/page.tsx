@@ -51,8 +51,10 @@ export default function Schematics({
   });
   const [text, setText] = useState("");
   const searchParams = useSearchParams();
-  const data = searchParams.get("data");
+  const schematicUrl = searchParams.get("data");
   const aiDescription = useRef("");
+  const [responsePro, setResponsePro] = useState(false);
+
   const route = useRouter();
   const { isPro } = useAuth();
   fal.config({
@@ -128,12 +130,13 @@ The transistor in this circuit acts as a switch that makes the smaller current s
       <div className="flex justify-center w-full p-3 md:p-[100px]">
         <div className="grid gap-10">
           <Image
-            src={data || ""}
+            src={schematicUrl || ""}
             alt="circuit"
             className="w-full rounded-md"
             width={1024}
             height={512}
           />
+          <p className="font-bold mb-2">Description:</p>
           <p className="text-center text-gray-700">
             Un convertisseur boost est un convertisseur DC-DC qui augmente la
             tension d&apos;entrée continue en une tension de sortie continue
@@ -146,13 +149,33 @@ The transistor in this circuit acts as a switch that makes the smaller current s
             tension plus faible en une tension plus élevée, tout en conservant
             une certaine valeur de puissance.
           </p>
-          <p>{text}</p>
-          <p>{data}</p>
           <ScrollArea className="h-[500px] w-full border rounded-sm p-5">
             <div>
               <p className="text-gray-500 font-thin text-center">
                 Start a converssation with AI tutor.
               </p>
+              <div className="flex space-x-4">
+                <button
+                  className={`px-4 py-2 border rounded ${
+                    responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
+                  }`}
+                  onClick={() => setResponsePro(true)}
+                >
+                  professionnel
+                </button>
+                <button
+                  className={`px-4 py-2 border rounded ${
+                    !responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
+                  }`}
+                  onClick={() => setResponsePro(false)}
+                >
+                  debutant
+                </button>
+              </div>
+              <div className="grid gap-2 my-5">
+                <FaRobot className="size-[30px] text-violet-500" />
+                <p>Hi! How can i assist you?</p>
+              </div>
               {messages.map((m) => (
                 <div key={m.id} className="whitespace-pre-wrap">
                   {m.role == "user" ? (
@@ -203,7 +226,8 @@ The transistor in this circuit acts as a switch that makes the smaller current s
                   if (isPro) {
                     handleSubmit(event, {
                       body: {
-                        customKey: data,
+                        customKey: schematicUrl,
+                        responsePro: responsePro,
                       },
                     });
                   } else {
@@ -211,7 +235,7 @@ The transistor in this circuit acts as a switch that makes the smaller current s
                   }
                 }}
               >
-                <div className="bg-gray-200  w-full rounded-lg p-2">
+                <div className="sticky bottom-0 bg-gray-200  w-full rounded-lg p-2">
                   <div className=" flex items-center gap-2 ">
                     <Input
                       value={input}
