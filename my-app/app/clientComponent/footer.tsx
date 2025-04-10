@@ -1,7 +1,12 @@
 "use client";
 import React from "react";
 import Link from "next/link";
-import { appName } from "../constKey/constKey";
+import {
+  appName,
+  facebookPageLink,
+  instagramPageLink,
+  threadPageLink,
+} from "../constKey/constKey";
 import { IoLogoFacebook, IoLogoInstagram } from "react-icons/io5";
 import { FaThreads } from "react-icons/fa6";
 
@@ -34,14 +39,14 @@ const Footer: React.FC = () => {
           <p className=" font-thin">Created by Ing Euler.</p>
           <div className="flex items-center gap-3">
             <p>Follow us on:</p>
-            <a href="/">
-              <IoLogoFacebook className="md:size-11 text-blue-500" />
+            <a href={facebookPageLink}>
+              <IoLogoFacebook className="md:size-11 text-blue-500 hover:bg-gray-50 rounded-md" />
             </a>
-            <a href="">
-              <IoLogoInstagram className="md:size-11 " />
+            <a href={instagramPageLink}>
+              <IoLogoInstagram className="md:size-11 hover:bg-gray-50 rounded-md" />
             </a>
-            <a href="">
-              <FaThreads className="md:size-11" />
+            <a href={threadPageLink}>
+              <FaThreads className="md:size-11 hover:bg-gray-50 rounded-md" />
             </a>
           </div>
         </div>

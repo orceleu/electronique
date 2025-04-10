@@ -5,6 +5,11 @@ import Footer from "./clientComponent/footer";
 import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
 import { FaThreads } from "react-icons/fa6";
+import {
+  facebookPageLink,
+  instagramPageLink,
+  threadPageLink,
+} from "./constKey/constKey";
 export default function Home() {
   const NavBar = dynamic(() => import("./clientComponent/navBar"), {
     loading: () => <p>Loading...</p>,
@@ -59,13 +64,13 @@ export default function Home() {
           <p className=" font-thin">Created by Ing Euler.</p>
           <div className="flex items-center gap-3">
             <p>Follow us on:</p>
-            <a href="/">
+            <a href={facebookPageLink} className="hover:bg-gray-200">
               <IoLogoFacebook className="md:size-11 text-blue-500" />
             </a>
-            <a href="">
+            <a href={instagramPageLink} className="hover:bg-gray-200">
               <IoLogoInstagram className="md:size-11" />
             </a>
-            <a href="">
+            <a href={threadPageLink} className="hover:bg-gray-200">
               <FaThreads className="md:size-11" />
             </a>
           </div>

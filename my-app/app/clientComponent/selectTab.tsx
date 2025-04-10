@@ -559,26 +559,8 @@ export default function SelectTab() {
     }
   };
 
-  const openSchematics = (calc: number, imgUrl: string) => {
-    switch (calc) {
-      case 0:
-        router.push(
-          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
-            imgUrl
-          )}`
-        );
-
-        break;
-      case 1:
-        router.push("/calc/resistance-to-color");
-        break;
-      case 2:
-        router.push("/calc/resistance-serie-parr");
-        break;
-
-      default:
-        break;
-    }
+  const openSchematics = (name: string, imgUrl: string) => {
+    router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const openComponent = (calc: number) => {
     switch (calc) {
@@ -641,7 +623,7 @@ export default function SelectTab() {
     <div className="flex justify-center">
       <Tabs
         defaultValue="Schematics"
-        className="w-full mx-5 md:mx-[100px] my-5 md:my-[50px]"
+        className="w-full mx-5 md:mx-[100px] md:my-[50px]"
       >
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="Calculator">Calculator</TabsTrigger>
@@ -651,7 +633,7 @@ export default function SelectTab() {
         <TabsContent value="Calculator">
           <div className="flex justify-center">
             <Input
-              className="max-w-[500px] my-[50px]"
+              className="max-w-[500px] my-5 md:my-[50px]"
               placeholder="search by name "
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -793,7 +775,7 @@ export default function SelectTab() {
                   className="shadow-sm hover:border-[2px] rounded-md"
                   key={index + 1}
                   onClick={() => {
-                    openSchematics(index, data.imageUrl);
+                    openSchematics(data.name, data.imageUrl);
                   }}
                 >
                   <Image

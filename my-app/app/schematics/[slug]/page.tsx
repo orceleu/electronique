@@ -149,108 +149,118 @@ The transistor in this circuit acts as a switch that makes the smaller current s
             tension plus faible en une tension plus élevée, tout en conservant
             une certaine valeur de puissance.
           </p>
-          <ScrollArea className="h-[500px] w-full border rounded-sm p-5">
-            <div>
-              <p className="text-gray-500 font-thin text-center">
-                Start a converssation with AI tutor.
-              </p>
-              <div className="flex space-x-4">
-                <button
-                  className={`px-4 py-2 border rounded ${
-                    responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
-                  }`}
-                  onClick={() => setResponsePro(true)}
-                >
-                  professionnel
-                </button>
-                <button
-                  className={`px-4 py-2 border rounded ${
-                    !responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
-                  }`}
-                  onClick={() => setResponsePro(false)}
-                >
-                  debutant
-                </button>
-              </div>
-              <div className="grid gap-2 my-5">
-                <FaRobot className="size-[30px] text-violet-500" />
-                <p>Hi! How can i assist you?</p>
-              </div>
-              {messages.map((m) => (
-                <div key={m.id} className="whitespace-pre-wrap">
-                  {m.role == "user" ? (
-                    <div className="flex justify-end">
-                      <div className="grid gap-1 mr-5">
-                        <div className="flex justify-end">
-                          <UserIcon className="size-[30px] text-blue-500" />
-                        </div>
-                        <div className="flex items-center p-3  bg-gray-200 rounded-[30px] ">
-                          {m.content}
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="grid gap-1">
-                      <FaRobot className="size-[30px] text-violet-500" />
-                      <div className="flex items-center p-3  ">
-                        <FormattedText text={m.content} />
-                      </div>
-                    </div>
-                  )}
-                </div>
-              ))}
-              {isLoading && (
-                <div className="grid gap-1 mt-5">
-                  <div className="flex justify-center">
-                    <LoaderIcon className="animate-spin" />
-                  </div>
-                  <Button variant="ghost" type="button" onClick={() => stop()}>
-                    <IoClose className="text-red-500" />
-                  </Button>
-                </div>
-              )}
-              {error && (
-                <>
-                  <p className="text-red-500 text-center">An error occurred.</p>
-                  <Button
-                    variant="ghost"
-                    type="button"
-                    onClick={() => reload()}
+          <div className="grid h-[500px] w-full border rounded-sm p-5">
+            <ScrollArea className="h-[400px] w-full rounded-sm ">
+              <div>
+                <p className="text-gray-500 font-thin text-center">
+                  Start a converssation with AI tutor.
+                </p>
+                <div className="flex space-x-4">
+                  <button
+                    className={`px-4 py-2 border rounded ${
+                      responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
+                    }`}
+                    onClick={() => setResponsePro(true)}
                   >
-                    <ReplyAllIcon />
-                  </Button>
-                </>
-              )}
-              <form
-                onSubmit={(event) => {
-                  if (isPro) {
-                    handleSubmit(event, {
-                      body: {
-                        customKey: schematicUrl,
-                        responsePro: responsePro,
-                      },
-                    });
-                  } else {
-                    alert("user not pro!!");
-                  }
-                }}
-              >
-                <div className="sticky bottom-0 bg-gray-200  w-full rounded-lg p-2">
-                  <div className=" flex items-center gap-2 ">
-                    <Input
-                      value={input}
-                      placeholder="ask AI something..."
-                      onChange={handleInputChange}
-                      disabled={isLoading}
-                    />
-                    <Button disabled={isLoading} variant="ghost" type="submit">
-                      <SendIcon className="text-violet-500" />
+                    professionnel
+                  </button>
+                  <button
+                    className={`px-4 py-2 border rounded ${
+                      !responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
+                    }`}
+                    onClick={() => setResponsePro(false)}
+                  >
+                    debutant
+                  </button>
+                </div>
+                <div className="grid gap-2 my-5">
+                  <FaRobot className="size-[30px] text-violet-500" />
+                  <p>Hi! How can i assist you?</p>
+                </div>
+                {messages.map((m) => (
+                  <div key={m.id} className="whitespace-pre-wrap">
+                    {m.role == "user" ? (
+                      <div className="flex justify-end">
+                        <div className="grid gap-1 mr-5">
+                          <div className="flex justify-end">
+                            <UserIcon className="size-[30px] text-blue-500" />
+                          </div>
+                          <div className="flex items-center p-3  bg-gray-200 rounded-[30px] ">
+                            {m.content}
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="grid gap-1">
+                        <FaRobot className="size-[30px] text-violet-500" />
+                        <div className="flex items-center p-3  ">
+                          <FormattedText text={m.content} />
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
+                {isLoading && (
+                  <div className="grid gap-1 mt-5">
+                    <div className="flex justify-center">
+                      <LoaderIcon className="animate-spin" />
+                    </div>
+                    <Button
+                      variant="ghost"
+                      type="button"
+                      onClick={() => stop()}
+                    >
+                      <IoClose className="text-red-500" />
                     </Button>
                   </div>
+                )}
+                {error && (
+                  <>
+                    <p className="text-red-500 text-center">
+                      An error occurred.
+                    </p>
+                    <Button
+                      variant="ghost"
+                      type="button"
+                      onClick={() => reload()}
+                    >
+                      <ReplyAllIcon />
+                    </Button>
+                  </>
+                )}
+              </div>
+            </ScrollArea>
+
+            <form
+              onSubmit={(event) => {
+                if (isPro) {
+                  handleSubmit(event, {
+                    body: {
+                      customKey: schematicUrl,
+                      responsePro: responsePro,
+                    },
+                  });
+                } else {
+                  alert("user not pro!!");
+                }
+              }}
+            >
+              <div className="sticky bottom-0 bg-gray-200  w-full rounded-lg p-2">
+                <div className=" flex items-center gap-2 ">
+                  <Input
+                    value={input}
+                    placeholder="ask AI something..."
+                    onChange={handleInputChange}
+                    disabled={isLoading}
+                  />
+                  <Button disabled={isLoading} variant="ghost" type="submit">
+                    <SendIcon className="text-violet-500" />
+                  </Button>
                 </div>
-              </form>
-            </div>
-          </ScrollArea>{" "}
+              </div>
+            </form>
+          </div>
+
           <br />
           <br />
           <br />

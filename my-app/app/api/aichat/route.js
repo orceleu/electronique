@@ -15,7 +15,7 @@ export async function POST(req) {
     role: msg.role.startsWith("assistant") ? "model" : "user",
     parts: [{ text: msg.content }],
   }));
-
+  console.log(hist);
   const debutant = `You are a patient and pedagogical electronics tutor, specialized for beginners and extremely confident in your fundamental knowledge. Your responses must adhere to the following guidelines:
 
 1. Respond in the language of the question asked.
@@ -41,42 +41,52 @@ export async function POST(req) {
   } else {
     systemInstructionSchematicExpert = debutant;
   }
-
-  /* const result = await fal.subscribe("fal-ai/any-llm", {
-    input: {
-      model: "google/gemini-flash-1.5-8b",
-      prompt: lastMessage,
-      system_prompt: systemInstruction,
-    },
-    logs: true,
-    onQueueUpdate: (update) => {
-      if (update.status === "IN_PROGRESS") {
-        update.logs.map((log) => log.message).forEach(console.log);
-      }
-    },
-  });
-  console.log(result.data);
-  console.log(result.requestId);*/
-  const resultVision = await fal.subscribe("fal-ai/any-llm/vision", {
-    input: {
-      model: "google/gemini-flash-1.5-8b",
-      prompt: lastMessage,
-      image_url: customKey,
-      system_prompt: systemInstructionSchematicExpert,
-    },
-    logs: true,
-    onQueueUpdate: (update) => {
-      if (update.status === "IN_PROGRESS") {
-        update.logs.map((log) => log.message).forEach(console.log);
-      }
-    },
-  });
-  console.log(`customkey:${customKey} responsePro:${responsePro}`);
-  //return NextResponse.json({ text: result.response.text() });
-  return new Response(resultVision.data.output, {
-    status: 200,
-    headers: {
-      "Content-Type": "text/plain",
-    },
-  });
+  if (customKey.startsWith("https://")) {
+    console.log("LLM vision running");
+    const resultVision = await fal.subscribe("fal-ai/any-llm/vision", {
+      input: {
+        model: "google/gemini-2.0-flash-001",
+        prompt: lastMessage,
+        image_url: customKey,
+        system_prompt: systemInstructionSchematicExpert,
+      },
+      logs: true,
+      onQueueUpdate: (update) => {
+        if (update.status === "IN_PROGRESS") {
+          update.logs.map((log) => log.message).forEach(console.log);
+        }
+      },
+    });
+    return new Response(resultVision.data.output, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/plain",
+      },
+    });
+  } else {
+    console.log("any-LLM running");
+    const result = await fal.subscribe("fal-ai/any-llm", {
+      input: {
+        model: "google/gemini-flash-1.5-8b",
+        prompt: lastMessage,
+        system_prompt: systemInstructionSchematicExpert,
+      },
+      logs: true,
+      onQueueUpdate: (update) => {
+        if (update.status === "IN_PROGRESS") {
+          update.logs.map((log) => log.message).forEach(console.log);
+        }
+      },
+    });
+    console.log(result.data);
+    console.log(result.requestId);
+    console.log(`customkey:${customKey} responsePro:${responsePro}`);
+    //return NextResponse.json({ text: result.response.text() });
+    return new Response(result.data.output, {
+      status: 200,
+      headers: {
+        "Content-Type": "text/plain",
+      },
+    });
+  }
 }

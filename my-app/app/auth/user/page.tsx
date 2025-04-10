@@ -99,7 +99,13 @@ import {
   LogOutIcon,
   Share2Icon,
 } from "lucide-react";
-import { appName, textUpgrade } from "@/app/constKey/constKey";
+import {
+  appName,
+  facebookPageLink,
+  instagramPageLink,
+  textUpgrade,
+  threadPageLink,
+} from "@/app/constKey/constKey";
 import { useAuth } from "../context/AuthContext";
 import { useToast } from "@/components/hooks/use-toast";
 import {
@@ -632,46 +638,8 @@ export default function Users() {
   if (isPro) {
     console.log("user pro!!!");
   }
-  const openSchematics = (calc: number, imgUrl: string) => {
-    switch (calc) {
-      case 0:
-        router.push(
-          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
-            imgUrl
-          )}`
-        );
-
-        break;
-      case 1:
-        router.push(
-          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
-            imgUrl
-          )}`
-        );
-        break;
-      case 2:
-        router.push(
-          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
-            imgUrl
-          )}`
-        );
-      case 3:
-        router.push(
-          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
-            imgUrl
-          )}`
-        );
-      case 4:
-        router.push(
-          `/schematics/6-to-12v-boost-converter?data=${encodeURIComponent(
-            imgUrl
-          )}`
-        );
-        break;
-
-      default:
-        break;
-    }
+  const openSchematics = (name: string, imgUrl: string) => {
+    router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
@@ -745,13 +713,13 @@ export default function Users() {
         <p className=" font-thin">Created by Ing Euler.</p>
         <div className="flex items-center gap-3">
           <p>Follow us on:</p>
-          <a href="/">
+          <a href={facebookPageLink} className="hover:bg-gray-200">
             <IoLogoFacebook className="md:size-11 text-blue-500" />
           </a>
-          <a href="">
+          <a href={instagramPageLink} className="hover:bg-gray-200">
             <IoLogoInstagram className="md:size-11 " />
           </a>
-          <a href="">
+          <a href={threadPageLink} className="hover:bg-gray-200">
             <FaThreads className="md:size-11" />
           </a>
         </div>
@@ -768,7 +736,7 @@ export default function Users() {
               <div className="flex justify-center">
                 <Tabs
                   defaultValue="Schematics"
-                  className="w-full mx-5 md:mx-[100px] my-[50px]"
+                  className="w-full mx-5 md:mx-[100px] my-5 md:my-[50px]"
                 >
                   <TabsList className="grid w-full grid-cols-3">
                     <TabsTrigger value="Calculator">Calculator</TabsTrigger>
@@ -912,7 +880,7 @@ export default function Users() {
                           key={index}
                           className="shadow-sm hover:border-[2px] rounded-md"
                           onClick={() => {
-                            openSchematics(index, data.imageUrl);
+                            openSchematics(data.name, data.imageUrl);
                           }}
                         >
                           <div className="flex justify-center p-1">

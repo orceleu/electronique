@@ -8,6 +8,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css"; // Importez le style de KaTeX
 import Footer from "@/app/clientComponent/footer";
+import AiSidechat from "@/app/clientComponent/aiSidechat";
 export default async function ElectronicsComponent({
   params,
 }: {
@@ -122,6 +123,7 @@ export default async function ElectronicsComponent({
           {markdownContent}
         </ReactMarkdown>
       </div>
+      <AiSidechat />
       <Footer />
     </>
   );
