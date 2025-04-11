@@ -628,9 +628,9 @@ export default function Users() {
 
         userId.current = user.uid;
         userEmail.current = user.email;
-      } else {
-        router.replace("/auth");
-      }
+      } /*else {
+        router.replace("/auth"); bug aller retour entre auth et user/auth
+      }*/
     });
     return () => unsubscribe();
   }, [user]);
