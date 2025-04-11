@@ -11,8 +11,16 @@ import {
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
-import { collection, getDocs, query, where } from "firebase/firestore";
-import { db } from "@/app/auth/firebase/config";
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  updateDoc,
+  where,
+} from "firebase/firestore";
+import { auth, db } from "@/app/auth/firebase/config";
 import { fal } from "@fal-ai/client";
 
 import { useChat } from "@ai-sdk/react";
@@ -24,6 +32,7 @@ import Footer from "@/app/clientComponent/footer";
 import { FaRobot } from "react-icons/fa6";
 import { IoClose } from "react-icons/io5";
 import { useAuth } from "@/app/auth/context/AuthContext";
+import { onAuthStateChanged, User } from "firebase/auth";
 export default function Schematics({
   params,
 }: {
@@ -45,7 +54,7 @@ export default function Schematics({
       console.log("generating response");
     },
     onFinish(message, options) {
-      // updateChatAiUsedQuery();
+      updateChatAiUsedQuery();
       console.log(message);
     },
   });
@@ -53,9 +62,12 @@ export default function Schematics({
   const searchParams = useSearchParams();
   const schematicUrl = searchParams.get("data");
   const aiDescription = useRef("");
-  const [responsePro, setResponsePro] = useState(false);
 
+  const [responsePro, setResponsePro] = useState(false);
+  const [credits, setCredits] = useState(0);
   const route = useRouter();
+  const userEmail = useRef<string | null>("");
+  const [user, setUser] = useState<User | null>(null);
   const { isPro } = useAuth();
   fal.config({
     credentials:
@@ -86,6 +98,49 @@ The transistor in this circuit acts as a switch that makes the smaller current s
     setText((await params).slug);
     aiDescriptionToUse((await params).slug);
   };
+  const updateChatAiUsedQuery = async () => {
+    let crd = credits - 10;
+    if (user?.email) {
+      try {
+        await updateDoc(doc(db, "users", user.email), {
+          credits: crd,
+        });
+        console.log("inserted to userPlan!.");
+        setCredits(crd);
+      } catch (e) {
+        console.error("Error:", e);
+      }
+    }
+  };
+  const getCustomerdata = async (email: string) => {
+    const docRef = doc(db, "users", email); // replace with customerID
+    const docSnap = await getDoc(docRef);
+    if (docSnap) {
+      //setLoading(false);
+    }
+    if (docSnap.exists()) {
+      if (docSnap.data().ispro) {
+        setCredits(docSnap.data().credits);
+      } else {
+        console.log(`user is Pro?`);
+      }
+    } else {
+      console.log(`user is Pro?`);
+    }
+  };
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
+
+      if (user !== null && user !== undefined) {
+        if (user.email !== null) {
+          userEmail.current = user.email;
+          getCustomerdata(user.email);
+        }
+      }
+    });
+    return () => unsubscribe();
+  }, [user]);
 
   const searchDocInDataBase = async (key: string): Promise<string> => {
     try {
@@ -148,6 +203,9 @@ The transistor in this circuit acts as a switch that makes the smaller current s
             contrôler le flux d&apos;énergie. En résumé, il transforme une
             tension plus faible en une tension plus élevée, tout en conservant
             une certaine valeur de puissance.
+          </p>
+          <p className="text-end text-gray-300 font-bold">
+            AIcredits:<span className="text-slate-400">{credits}</span>
           </p>
           <div className="grid h-[500px] w-full border rounded-sm p-5">
             <ScrollArea className="h-[400px] w-full rounded-sm ">

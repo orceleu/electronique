@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { SendIcon, UserIcon } from "lucide-react";
@@ -21,6 +21,9 @@ import { Input } from "@/components/ui/input";
 import FormattedText from "@/app/clientComponent/formattedText";
 import { IoCloseCircleOutline, IoReloadCircleOutline } from "react-icons/io5";
 import { useAuth } from "@/app/auth/context/AuthContext";
+import { onAuthStateChanged, User } from "firebase/auth";
+import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { auth, db } from "../auth/firebase/config";
 export default function AiSidechat() {
   const {
     messages,
@@ -38,24 +41,71 @@ export default function AiSidechat() {
       console.log("generating response");
     },
     onFinish(message, options) {
-      // updateChatAiUsedQuery();
+      updateChatAiUsedQuery();
       console.log(message);
     },
   });
+
+  const userEmail = useRef<string | null>("");
+  const [user, setUser] = useState<User | null>(null);
+  const [credits, setCredits] = useState(0);
+
   const { isPro } = useAuth();
   fal.config({
     credentials:
       "b19ed43f-36d5-4fd1-8e42-4a1afc4f7e5f:f174631ca8e3dacef92fd49efa709e0e",
   });
+  const updateChatAiUsedQuery = async () => {
+    let crd = credits - 1;
+    if (user?.email) {
+      try {
+        await updateDoc(doc(db, "users", user.email), {
+          credits: crd,
+        });
+        console.log("inserted to userPlan!.");
+        setCredits(crd);
+      } catch (e) {
+        console.error("Error:", e);
+      }
+    }
+  };
+  const getCustomerdata = async (email: string) => {
+    const docRef = doc(db, "users", email); // replace with customerID
+    const docSnap = await getDoc(docRef);
+    if (docSnap) {
+      //setLoading(false);
+    }
+    if (docSnap.exists()) {
+      if (docSnap.data().ispro) {
+        setCredits(docSnap.data().credits);
+      } else {
+        console.log(`user is Pro?`);
+      }
+    } else {
+      console.log(`user is Pro?`);
+    }
+  };
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      setUser(currentUser);
 
+      if (user !== null && user !== undefined) {
+        if (user.email !== null) {
+          userEmail.current = user.email;
+          getCustomerdata(user.email);
+        }
+      }
+    });
+    return () => unsubscribe();
+  }, [user]);
   return (
     <>
       <div className="flex flex-col w-full fixed bottom-0">
         <div className="flex justify-end">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="lg" className="mb-5 mr-5">
-                <FaRobot className="text-violet-500 size-[40px]" />
+              <Button variant="ghost" size="icon" className="mb-5 mr-5">
+                <FaRobot className="text-green-500 size-11" />
               </Button>
             </SheetTrigger>
             <SheetContent>
@@ -63,6 +113,7 @@ export default function AiSidechat() {
                 <SheetTitle className="text-center">
                   Ai query.
                   <span className="text-sm text-amber-200 ">-1/req</span>
+                  Remaining:<span>{credits}</span>
                 </SheetTitle>
                 <SheetDescription className="text-center">
                   Ask ai

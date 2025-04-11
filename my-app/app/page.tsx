@@ -5,6 +5,9 @@ import Footer from "./clientComponent/footer";
 import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
 import { FaThreads } from "react-icons/fa6";
+import fluxLogo from "../public/logo/captureflux.jpg";
+import snapMagic from "../public/logo/capturesnapmagic.jpg";
+
 import {
   facebookPageLink,
   instagramPageLink,
@@ -83,6 +86,15 @@ export default function Home() {
           <span className="text-emerald-600">AI expert assistant</span> trained
           on all schematics(the first One), and calculation)
         </p>
+        <p className="text-center my-3 text-gray-400 font-serif">
+          Inspired by:
+        </p>
+        <div className="flex justify-center">
+          <div className="flex items-center gap-5">
+            <Image src={fluxLogo} alt="flux logo" className="shadow-lg" />
+            <Image src={snapMagic} alt="snapmagic logo" className="shadow-lg" />
+          </div>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-5 md:mx-[100px]">
           <div className="grid gap-2 my-4 shadow-lg rounded-md w-full bg-slate-50 border p-4">
             <p className="text-center p-4 font-bold">
@@ -143,6 +155,7 @@ export default function Home() {
             </div>
           </div>
         </div>
+        <br />
         <Select />
         <Footer />
       </main>

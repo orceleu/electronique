@@ -131,6 +131,7 @@ export default function Users() {
   const userId = useRef<string | null>("");
   const userEmail = useRef<string | null>("");
   const [isUserPro, setUserPro] = useState("pro");
+  const [credits, setCredits] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
@@ -590,8 +591,8 @@ export default function Users() {
       category: "IC/TTL",
     },
   ];
-  const getCustomerdata = async (userId: string) => {
-    const docRef = doc(db, "users", userId); // replace with customerID
+  const getCustomerdata = async (email: string) => {
+    const docRef = doc(db, "users", email); // replace with customerID
     const docSnap = await getDoc(docRef);
     if (docSnap) {
       setLoading(false);
@@ -600,6 +601,7 @@ export default function Users() {
       if (docSnap.data().ispro) {
         listSchematicsPro(docSnap.data().ispro);
         setUserPro("pro");
+        setCredits(docSnap.data().credits);
 
         console.log(`user is Pro?:${docSnap.data().ispro}`);
         console.log(`user is Pro?:${isUserPro}`);
@@ -620,10 +622,14 @@ export default function Users() {
       setUser(currentUser);
 
       if (user !== null && user !== undefined) {
-        console.log(user.uid);
-        getCustomerdata(user.uid);
+        if (user.email !== null) {
+          getCustomerdata(user.email);
+        }
+
         userId.current = user.uid;
         userEmail.current = user.email;
+      } else {
+        router.replace("/auth");
       }
     });
     return () => unsubscribe();
@@ -703,9 +709,14 @@ export default function Users() {
         <p className="text-center text-xl p-3 text-slate-700 font-bold">
           {appName}
         </p>
-        <Button onClick={logOut} variant="ghost" className="my-auto">
-          <LogOutIcon />
-        </Button>
+        <div className="flex items-center gap-3">
+          <p>
+            AI credit:<span>{credits}</span>
+          </p>
+          <Button onClick={logOut} variant="ghost" className="my-auto">
+            <LogOutIcon />
+          </Button>
+        </div>
       </div>
 
       <Image src={electroniqueImg} alt="" />
