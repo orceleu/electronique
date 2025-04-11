@@ -5,8 +5,8 @@ import Footer from "./clientComponent/footer";
 import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
 import { FaThreads } from "react-icons/fa6";
-import fluxLogo from "../public/logo/captureflux.jpg";
-import snapMagic from "../public/logo/capturesnapmagic.jpg";
+import fluxLogo from "../public/logo/captureflux.png";
+import snapMagic from "../public/logo/capturesnapmagic.png";
 
 import {
   facebookPageLink,
