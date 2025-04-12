@@ -1,5 +1,3 @@
-import { collection, getDocs, query, where } from "firebase/firestore";
-import { db } from "@/app/auth/firebase/config";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import TopBar from "../TopBar";
@@ -9,46 +7,122 @@ import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css"; // Importez le style de KaTeX
 import Footer from "@/app/clientComponent/footer";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
+import {
+  capacitor,
+  diode,
+  inductor,
+  optocoupler,
+  regulator,
+  resistor,
+  thyristor,
+  transistor,
+} from "../text/markdown";
 export default async function ElectronicsComponent({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const searchDocInDataBase = async (key: string): Promise<string> => {
-    try {
-      const q = query(
-        collection(db, "component_texts"),
-        where("title", "==", key)
-      );
-      const querySnapshot = await getDocs(q);
-      return querySnapshot.docs.map((doc) => doc.data().content)[0] || "";
-    } catch (error) {
-      console.error("Erreur lors de la récupération des données :", error);
-      return "Erreur lors du chargement du contenu.";
+  let markdownContent = "";
+  /*const markdownContent = splitTextByLinesAndAddDoubleNewLines(
+    await searchDocInDataBase((await params).slug)
+  );*/
+  const selectMarkdownText = (key: string) => {
+    switch (key) {
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "transistor":
+        markdownContent = transistor;
+
+        break;
+      case "capacitor":
+        markdownContent = capacitor;
+
+        break;
+      case "thyristor":
+        markdownContent = thyristor;
+
+        break;
+      case "inductor":
+        markdownContent = inductor;
+
+        break;
+      case "optoCoupler":
+        markdownContent = optocoupler;
+
+        break;
+      case "regulator":
+        markdownContent = regulator;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+      case "resistance":
+        markdownContent = resistor;
+
+        break;
+
+      default:
+        break;
     }
   };
-  function reformatTextWithLineBreaks(text: string): string {
-    return text
-      .replace(/"\n\n"/g, "\n\n\n") // Double saut de ligne -> Triple saut de ligne
-      .replace(/"\n"/g, "\n\n"); // Simple saut de ligne -> Double saut de ligne
-  }
-  function splitTextByLinesAndAddDoubleNewLines(text: string): string {
-    // Split le texte en un tableau en utilisant les sauts de ligne comme séparateur
-    const linesArray: string[] = text.split("&");
+  selectMarkdownText((await params).slug);
 
-    // Ajoute 2 sauts de ligne supplémentaires à chaque élément du tableau
-    const linesWithDoubleNewLines: string[] = linesArray.map(
-      (line) => line + "\n\n"
-    );
-
-    // Convertit le tableau en une chaîne de caractères
-    const resultString: string = linesWithDoubleNewLines.join("");
-
-    return resultString;
-  }
-  const markdownContent = splitTextByLinesAndAddDoubleNewLines(
-    await searchDocInDataBase((await params).slug)
-  );
   console.log(markdownContent);
 
   return (

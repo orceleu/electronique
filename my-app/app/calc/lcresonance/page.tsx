@@ -102,7 +102,6 @@ const LCResonanceCalculator: React.FC = () => {
 
   return (
     <>
-      <AuthProtection />
       <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
         <Button variant="ghost" className="m-2" onClick={() => route.back()}>
           <ArrowLeftIcon />

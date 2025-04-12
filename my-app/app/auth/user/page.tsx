@@ -410,10 +410,67 @@ export default function Users() {
 
         break;
       case 1:
-        router.push("/component/bipolar-transistor");
+        router.push("/component/transistor");
         break;
       case 2:
         router.push("/component/capacitor");
+        break;
+      case 3:
+        router.push("/component/diode");
+        break;
+      case 4:
+        router.push("/component/tyristor");
+        break;
+      case 5:
+        router.push("/component/inductor");
+        break;
+      case 6:
+        router.push("/component/optoCoupler");
+        break;
+      case 7:
+        router.push("/component/regulator");
+        break;
+      case 8:
+        router.push("/component/hallSensor");
+        break;
+      case 9:
+        router.push("/component/diac");
+        break;
+      case 10:
+        router.push("/component/transformer");
+        break;
+      case 11:
+        router.push("/component/ceramicResonator");
+        break;
+      case 12:
+        router.push("/component/relay");
+        break;
+      case 13:
+        router.push("/component/fuse");
+        break;
+      case 14:
+        router.push("/component/microElectret");
+        break;
+      case 15:
+        router.push("/component/quartz");
+        break;
+      case 16:
+        router.push("/component/NE555");
+        break;
+      case 17:
+        router.push("/component/tl494");
+        break;
+      case 18:
+        router.push("/component/tda2822");
+        break;
+      case 19:
+        router.push("/component/lm386");
+        break;
+      case 20:
+        router.push("/component/tda3886");
+        break;
+      case 21:
+        router.push("/component/74hcxx");
         break;
 
       default:

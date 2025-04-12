@@ -112,10 +112,10 @@ export default function Home() {
               <span className="font-semibold text-emerald-600"> hobbyists</span>
               ,{" "}
               <span className="font-semibold text-emerald-600"> students</span>{" "}
-              and{""}
+              and{" "}
               <span className="font-semibold text-emerald-600">
                 professionals
-              </span>{" "}
+              </span>
               .
             </p>
             <p className="text-gray-700 ">

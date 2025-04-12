@@ -112,146 +112,156 @@ export default function GetFullAccess() {
             more avanced calculation
           </p>
         </div>
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button> get full access(9$)</Button>
-          </DialogTrigger>
-          <DialogContent>
-            <DialogTitle className="text-center">get access </DialogTitle>
-            <div>
-              <div className="w-full   bg-white ">
-                <Tabs defaultValue="createAccount" className="w-full">
-                  <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="login">Login</TabsTrigger>
-                    <TabsTrigger value="createAccount">Register</TabsTrigger>
-                  </TabsList>
-                  <TabsContent value="login" className="p-6 space-y-4">
-                    <h2 className="text-2xl font-bold text-center">Login</h2>
+        <div>
+          <p className="text-gray-500 font-semibold text-center line-through">
+            get full access 30$
+          </p>
 
-                    <form className=" space-y-2" onSubmit={HandleSubmit}>
-                      <div className="p-2">
-                        <label className="block text-sm font-medium mb-1">
-                          Email
-                        </label>
-                        <Input
-                          type="email"
-                          placeholder="Enter your email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="w-full"
-                          required
-                        />
-                      </div>
-                      <div className="p-2">
-                        <label className="block text-sm font-medium mb-1">
-                          Password
-                        </label>
-                        <Input
-                          type="password"
-                          placeholder="Enter your password"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          className="w-full"
-                          required
-                        />
-                      </div>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button> get full access(15$)</Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogTitle className="text-center">get access </DialogTitle>
+              <div>
+                <div className="w-full   bg-white ">
+                  <Tabs defaultValue="createAccount" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2">
+                      <TabsTrigger value="login">Login</TabsTrigger>
+                      <TabsTrigger value="createAccount">Register</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="login" className="p-6 space-y-4">
+                      <h2 className="text-2xl font-bold text-center">Login</h2>
 
-                      <Button
-                        type="submit"
-                        className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
-                      >
-                        {isLoginLoading ? (
-                          <>
-                            <LoaderIcon className="animate-spin" />
-                          </>
-                        ) : (
-                          <p>Login</p>
-                        )}
-                      </Button>
-                    </form>
-                  </TabsContent>
-                  <TabsContent value="createAccount" className="p-6 space-y-4">
-                    <h2 className="text-2xl font-bold text-center">
-                      Create your Account and get access to:
-                    </h2>
-                    <div className="flex justify-center">
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <CircuitBoardIcon />
-                          <p>all pro schematics</p>
+                      <form className=" space-y-2" onSubmit={HandleSubmit}>
+                        <div className="p-2">
+                          <label className="block text-sm font-medium mb-1">
+                            Email
+                          </label>
+                          <Input
+                            type="email"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full"
+                            required
+                          />
                         </div>
-                        <div className="flex items-center gap-2">
-                          {" "}
-                          <MessageCircleCodeIcon />
-                          <p>AI schematics assistant expert</p>
+                        <div className="p-2">
+                          <label className="block text-sm font-medium mb-1">
+                            Password
+                          </label>
+                          <Input
+                            type="password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="w-full"
+                            required
+                          />
                         </div>
-                        <div>1000 credits(for AI query)</div>
-                        <div>2 pdf books</div>
-                        <div>Quiz</div>
-                        <div>all formula</div>
-                      </div>
-                    </div>
 
-                    <form className=" space-y-4" onSubmit={handleSignUp}>
-                      {" "}
-                      <div className="p-2">
-                        <label className="block text-sm font-medium mb-1">
-                          Email
-                        </label>
-                        <Input
-                          type="email"
-                          placeholder="Enter your email"
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          className="w-full"
-                          required
-                        />
+                        <Button
+                          type="submit"
+                          className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
+                        >
+                          {isLoginLoading ? (
+                            <>
+                              <LoaderIcon className="animate-spin" />
+                            </>
+                          ) : (
+                            <p>Login</p>
+                          )}
+                        </Button>
+                      </form>
+                    </TabsContent>
+                    <TabsContent
+                      value="createAccount"
+                      className="p-6 space-y-4"
+                    >
+                      <h2 className="text-2xl font-bold text-center">
+                        Create your Account and get access to:
+                      </h2>
+                      <div className="flex justify-center">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <CircuitBoardIcon />
+                            <p>all pro schematics</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            {" "}
+                            <MessageCircleCodeIcon />
+                            <p>AI schematics assistant expert</p>
+                          </div>
+                          <div>1000 credits(for AI query)</div>
+                          <div>2 pdf books</div>
+                          <div>Quiz</div>
+                          <div>all formula</div>
+                        </div>
                       </div>
-                      <div className="p-2">
-                        <label className="block text-sm font-medium mb-1">
-                          Password
-                        </label>
-                        <Input
-                          type="password"
-                          placeholder="Enter your password"
-                          value={password}
-                          onChange={(e) => setPassword(e.target.value)}
-                          className="w-full"
-                          required
-                        />
-                      </div>
-                      <div className="p-2">
-                        <label className="block text-sm font-medium mb-1">
-                          Re-type password
-                        </label>
-                        <Input
-                          type="password"
-                          placeholder="Enter your password"
-                          value={repassword}
-                          onChange={(e) => setRePassword(e.target.value)}
-                          className="w-full"
-                          required
-                        />
-                      </div>
-                      <Button
-                        type="submit"
-                        className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
-                      >
-                        {isLoginLoading ? (
-                          <>
-                            <LoaderIcon className="animate-spin" />
-                          </>
-                        ) : (
-                          <p>Register</p>
-                        )}
-                      </Button>
-                    </form>
-                  </TabsContent>
-                </Tabs>
+
+                      <form className=" space-y-4" onSubmit={handleSignUp}>
+                        {" "}
+                        <div className="p-2">
+                          <label className="block text-sm font-medium mb-1">
+                            Email
+                          </label>
+                          <Input
+                            type="email"
+                            placeholder="Enter your email"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="w-full"
+                            required
+                          />
+                        </div>
+                        <div className="p-2">
+                          <label className="block text-sm font-medium mb-1">
+                            Password
+                          </label>
+                          <Input
+                            type="password"
+                            placeholder="Enter your password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            className="w-full"
+                            required
+                          />
+                        </div>
+                        <div className="p-2">
+                          <label className="block text-sm font-medium mb-1">
+                            Re-type password
+                          </label>
+                          <Input
+                            type="password"
+                            placeholder="Enter your password"
+                            value={repassword}
+                            onChange={(e) => setRePassword(e.target.value)}
+                            className="w-full"
+                            required
+                          />
+                        </div>
+                        <Button
+                          type="submit"
+                          className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
+                        >
+                          {isLoginLoading ? (
+                            <>
+                              <LoaderIcon className="animate-spin" />
+                            </>
+                          ) : (
+                            <p>Register</p>
+                          )}
+                        </Button>
+                      </form>
+                    </TabsContent>
+                  </Tabs>
+                </div>
               </div>
-            </div>
-          </DialogContent>
-        </Dialog>
+            </DialogContent>
+          </Dialog>
+          <p className="text-center text-gray-400">Limited offer.</p>
+        </div>
       </div>
     </div>
   );
