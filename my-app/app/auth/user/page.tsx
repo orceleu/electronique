@@ -453,7 +453,7 @@ export default function Users() {
         router.push("/component/diode");
         break;
       case 4:
-        router.push("/component/tyristor");
+        router.push("/component/tHyristor");
         break;
       case 5:
         router.push("/component/inductor");
@@ -474,7 +474,7 @@ export default function Users() {
         router.push("/component/transformer");
         break;
       case 11:
-        router.push("/component/ceramicResonator");
+        router.push("/component/ceramic-resonator");
         break;
       case 12:
         router.push("/component/relay");

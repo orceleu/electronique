@@ -72,6 +72,8 @@ import comp_thyristor from "@/public/component_thyristor.png";
 import comp_mov from "@/public/component_mov.png";
 import comp_all_capacitor from "@/public/component_all_capacitor.png";
 import comp_all_transistor from "@/public/component_all_transistor.png";
+import power_electronic from "@/public/bookCover/power_electronics.png";
+import make_electronic from "@/public/bookCover/make_electronics.png";
 
 import comp_diode from "@/public/component_diode.png";
 import comp_all_diode from "@/public/component_all_diode.png";
@@ -95,34 +97,46 @@ export default function SelectTab() {
 
   const books = [
     {
-      name: "apprendre l'electronique by Orcel euler.",
-      cover: comp_diode,
+      name: "Power electronics Basics by Yuriy Rozanov.",
+      cover: power_electronic,
       namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "478 pages",
+      mb: "9.78MB",
+    },
+    {
+      name: "Make Electronics Learning by Discovery.",
+      cover: make_electronic,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "552 pages",
+      mb: "10.9MB",
     },
     {
       name: "apprendre l'electronique by Orcel euler.",
-      cover: comp_diode,
+      cover: power_electronic,
       namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "",
+      mb: "",
     },
     {
       name: "apprendre l'electronique by Orcel euler.",
-      cover: comp_diode,
+      cover: power_electronic,
       namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "",
+      mb: "",
     },
     {
       name: "apprendre l'electronique by Orcel euler.",
-      cover: comp_diode,
+      cover: power_electronic,
       namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "",
+      mb: "",
     },
     {
       name: "apprendre l'electronique by Orcel euler.",
-      cover: comp_diode,
+      cover: power_electronic,
       namePath: "APPRENDRE LELECTRONIQUE.pdf",
-    },
-    {
-      name: "apprendre l'electronique by Orcel euler.",
-      cover: comp_diode,
-      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "",
+      mb: "",
     },
   ];
   const calculationList = [
@@ -618,7 +632,7 @@ export default function SelectTab() {
         router.push("/component/diode");
         break;
       case 4:
-        router.push("/component/tyristor");
+        router.push("/component/thyristor");
         break;
       case 5:
         router.push("/component/inductor");
@@ -639,7 +653,7 @@ export default function SelectTab() {
         router.push("/component/transformer");
         break;
       case 11:
-        router.push("/component/ceramicResonator");
+        router.push("/component/ceramic-resonator");
         break;
       case 12:
         router.push("/component/relay");
@@ -919,9 +933,17 @@ export default function SelectTab() {
             ))}
           </div>
           <br />{" "}
-          <Button variant="ghost" className="underline">
-            SEE 100+ FOCUS,DIAGRAMM & PROFESSIONNAL SCHEMATICS.
-          </Button>
+          <p
+            className="text-center underline text-blue-600 "
+            onClick={() => {
+              toast({
+                variant: "default",
+                title: `Login to Get access`,
+              });
+            }}
+          >
+            SEE 100+ FOCUS, DIAGRAMMS AND PROFESSIONNAL SCHEMATICS.
+          </p>
           <br />
           <br />
           <br />
@@ -945,9 +967,7 @@ export default function SelectTab() {
               </Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogTitle className="text-center">
-                Download 2 exclusive PDF.
-              </DialogTitle>
+              <DialogTitle className="text-center">Download 6 PDF.</DialogTitle>
               <div>
                 <h2 className="text-2xl font-bold text-center">Choose PDF.</h2>
                 <ScrollArea className="h-[400px]">
@@ -960,12 +980,7 @@ export default function SelectTab() {
                             <p className="text-center" key={i + 3}>
                               {data.name}
                             </p>
-                            <Image
-                              src={data.cover}
-                              alt=""
-                              className="size-[80px] md:size-[120px]"
-                              key={i + 4}
-                            />
+                            <Image src={data.cover} alt="" key={i + 4} />
                           </div>
                         </div>
                         <Button
@@ -983,7 +998,8 @@ export default function SelectTab() {
                             }
                           }}
                         >
-                          <DownloadIcon key={i + 6} /> Download.
+                          <DownloadIcon key={i + 6} /> {data.pagesNumber}{" "}
+                          {data.mb}.
                         </Button>{" "}
                       </div>
                     ))}

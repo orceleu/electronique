@@ -29,7 +29,7 @@ export default function TopBar({ title }: RouteType) {
 
   return (
     <>
-      {showTopBarLoggedIn ? (
+      {!showTopBarLoggedIn ? (
         <div className="fixed top-0 w-full  bg-slate-100 shadow-md">
           <div className="p-2 flex items-center">
             <Button

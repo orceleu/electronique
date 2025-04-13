@@ -292,12 +292,16 @@ The transistor in this circuit acts as a switch that makes the smaller current s
             <form
               onSubmit={(event) => {
                 if (isPro) {
-                  handleSubmit(event, {
-                    body: {
-                      customKey: schematicUrl,
-                      responsePro: responsePro,
-                    },
-                  });
+                  if (credits >= 0) {
+                    handleSubmit(event, {
+                      body: {
+                        customKey: schematicUrl,
+                        responsePro: responsePro,
+                      },
+                    });
+                  } else {
+                    alert("you are out of credits");
+                  }
                 } else {
                   alert("user not pro!!");
                 }

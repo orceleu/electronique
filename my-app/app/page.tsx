@@ -139,7 +139,7 @@ export default function Home() {
             <p className="text-gray-700 text-center font-bold my-5 text-xl">
               WHAT {appName} Lovers SAY.
             </p>
-            <div className="grid grid-cols-2 gap-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
               {userComment.map((data, i) => (
                 <div key={i} className="border ">
                   <div key={i + 1} className="p-5 grid gap-2">
@@ -149,7 +149,10 @@ export default function Home() {
                         ({data.metier})
                       </span>
                     </p>
-                    <p key={i + 3} className="text-center text-gray-700 ">
+                    <p
+                      key={i + 3}
+                      className="text-center text-sm md:text-md text-gray-700 "
+                    >
                       {data.text}
                     </p>
                   </div>

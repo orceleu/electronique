@@ -1,3 +1,5 @@
+import { WEBSITE_URL } from "@/app/constKey/constKey";
+
 const resistor = `# Concept of Resistance
 Resistance is the opposition of a circuit to the flow of electric current. It limits the current flow: the higher the resistance, the more difficult it is for the current (measured in amperes, A) to circulate. This principle is perfectly illustrated by Ohm's Law (V = R × I). The concept can be understood as follows: the greater the resistance (R), the higher the voltage (V) required to allow a given current (I) to flow.
   ![Image simple](/componentOpen/Cartoon-Volt-Amp-Ohm.jpg)
@@ -105,11 +107,28 @@ An MOV is a nonlinear component whose resistance varies depending on the applied
 Once the surge is dissipated, the MOV returns to its initial state, provided the surge did not exceed its capacity limits.
 
 ### *See other component:*
-- [Capacitor.](https://electronique.vercel.app/component/capacitor)
-- [Transistor.](https://electronique.vercel.app/component/transistor)
-- [Diode.](https://electronique.vercel.app/component/diode)`;
+- [Capacitor.](${WEBSITE_URL}/component/capacitor)
+- [Transistor.](${WEBSITE_URL}/component/transistor)
+- [Diode.](${WEBSITE_URL}/component/diode)
+- [Thyristor.](${WEBSITE_URL}/component/thyristor)
+- [Inductor.](${WEBSITE_URL}/component/inductor)
+- [Opto-coupler.](${WEBSITE_URL}/component/optoCoupler)
+- [Regulator.](${WEBSITE_URL}/component/regulator)
+- [Hall effect sensor.](${WEBSITE_URL}/component/hallSensor)
+- [Diac-Triac.](${WEBSITE_URL}/component/diac)
+- [Transformer.](${WEBSITE_URL}/component/transformer)
+- [Ceramic resonator.](${WEBSITE_URL}/component/ceramic-resonator)
+- [Relay.](${WEBSITE_URL}/component/relay)
+- [Fuse.](${WEBSITE_URL}/component/fuse)
+- [Electret micro.](${WEBSITE_URL}/component/electret-micro)
+- [Quartz.](${WEBSITE_URL}/component/quartz)
+- [NE555(IC timer).](${WEBSITE_URL}/component/NE555)
+- [TL494(IC PWM).](${WEBSITE_URL}/component/TL494)
+- [TDA2822(IC audio).](${WEBSITE_URL}/component/TDA2822)
+- [LM386(IC audio).](${WEBSITE_URL}/component/LM386)
+- [TDA3886(IC audio).](${WEBSITE_URL}/component/ceramic-resonator)
+`;
 const transistor = `
- ![Image simple](/component_all_transistor.png)
 # Transistor  
 
 A transistor is a fundamental electronic component that plays a key role in amplifying and switching electrical signals. It is widely used in numerous electronic devices such as computers, televisions, mobile phones, radios, etc. (a processor can contain billions of them at nanometer-scale dimensions). The transistor is composed of three layers of semiconductor materials: N-type (negative), P-type (positive), and again N-type (negative) or vice versa, thus forming two PN junctions. Transistors can be divided into two main types: the **bipolar junction transistor (BJT)** and the **field-effect transistor (FET)**.  
@@ -122,7 +141,7 @@ Refer to the corresponding images and symbols below:
 ## **Bipolar (BJT - Bipolar Junction Transistor)**  
 A bipolar transistor is an electronic component with three terminals (emitter, base, collector) consisting of three doped semiconductor layers (NPN or PNP). It functions as a switch or current amplifier, where a small current applied to the **base** controls a larger current between the **emitter** and **collector**. There are two main types: **NPN** and **PNP**, which differ in voltage polarity and current direction.  
 
-#### **The Concept of Gain**  
+### **The Concept of Gain**  
 Refers to its ability to amplify an electrical signal, whether in current, voltage, or power. It is a fundamental parameter that quantifies the transistor's efficiency in increasing the amplitude (height/voltage) of a signal.  
 
 There are primarily two types of gain for a bipolar transistor, commonly used in the **common-emitter configuration**, which is the most typical setup for amplification:  
@@ -141,6 +160,7 @@ In summary, the **gain** of a bipolar transistor is a factor that indicates how 
 
 ---  
 ![Image simple](/componentOpen/fet_vs_bjt.png)
+
 ## **Field-Effect (FET - Field-Effect Transistor)**  
 A field-effect transistor is an electronic component with three terminals (**source, drain, gate**) where the current between the source and drain is controlled by an **electric field** applied to the gate. Unlike bipolar transistors, which are current-controlled, FETs are **voltage-controlled**, giving them a very high input impedance. There are two main types: **JFET (Junction FET)** and **MOSFET (Metal-Oxide-Semiconductor FET)**, each with subcategories (N-channel or P-channel, enhancement or depletion mode for MOSFETs). In short, it is a switch or amplifier controlled by voltage.  
 
@@ -199,14 +219,37 @@ The IGBT is a hybrid transistor combining a **MOSFET (input)** and a **bipolar t
 | **LDMOS**      | Voltage (Gate)    | Optimized for RF/high power          | Cellular base stations, radar        |  
 | **IGBT**       | Voltage (Gate)    | High power efficiency                | Motor drives, inverters, EVs         |  
 
+### *See other components:*
+- [Resistor.](${WEBSITE_URL}/component/resistance)
+- [Capacitor.](${WEBSITE_URL}/component/capacitor)
+- [Diode.](${WEBSITE_URL}/component/diode)
+- [Thyristor.](${WEBSITE_URL}/component/thyristor)
+- [Inductor.](${WEBSITE_URL}/component/inductor)
+- [Opto-coupler.](${WEBSITE_URL}/component/optoCoupler)
+- [Regulator.](${WEBSITE_URL}/component/regulator)
+- [Hall effect sensor.](${WEBSITE_URL}/component/hallSensor)
+- [Diac-Triac.](${WEBSITE_URL}/component/diac)
+- [Transformer.](${WEBSITE_URL}/component/transformer)
+- [Ceramic resonator.](${WEBSITE_URL}/component/ceramic-resonator)
+- [Relay.](${WEBSITE_URL}/component/relay)
+- [Fuse.](${WEBSITE_URL}/component/fuse)
+- [Electret micro.](${WEBSITE_URL}/component/electret-micro)
+- [Quartz.](${WEBSITE_URL}/component/quartz)
+- [NE555(IC timer).](${WEBSITE_URL}/component/NE555)
+- [TL494(IC PWM).](${WEBSITE_URL}/component/TL494)
+- [TDA2822(IC audio).](${WEBSITE_URL}/component/TDA2822)
+- [LM386(IC audio).](${WEBSITE_URL}/component/LM386)
+- [TDA3886(IC audio).](${WEBSITE_URL}/component/ceramic-resonator)
+
 `;
 const capacitor = `
-# Capacitor  
-![Image simple](/component_all_capacitor.png)
+# Capacitor
+
 A capacitor is a passive electronic component used to store electrical energy in an electric field. It acts as an electricity reservoir and consists of two conductive plates (called electrodes) separated by an insulating material (called a dielectric). When a voltage is applied across the two plates, opposite electric charges accumulate on each, creating an electric field.  
 
 There are various types of capacitors, differing in composition and operation. Observe the different types along with their corresponding symbols.  
 ![Image simple](/componentOpen/types_of_capacitors.png)
+
 **Operation:**  
 *Charging:* When a voltage is applied, electrons accumulate on one plate, creating a negative charge, while the other plate loses electrons, creating a positive charge.  
 *Discharging:* When the voltage is removed, the capacitor can release the stored energy.  
@@ -223,9 +266,11 @@ There are various types of capacitors, differing in composition and operation. O
 
 # Types:  
 
-## Polarized:  
- *Electrolytic Capacitor*
+## Polarized:
+
+### **Electrolytic Capacitor**
 ![Image simple](/componentOpen/electrolytic_cap.png)
+
 An electrolytic capacitor is a type of polarized capacitor that uses an electrolyte (liquid or solid) as one of its electrodes to achieve high capacitance in a compact size. It is one of the most commonly used capacitors in electronics, especially in circuits requiring large capacitance values. They offer high capacitance (ranging from microfarads (µF) to farads (F)) but have a limited rated voltage.  
 
 *Applications:*  
@@ -242,27 +287,30 @@ An electrolytic capacitor is a type of polarized capacitor that uses an electrol
 
 ## Non-Polarized:  
 
-*1.Ceramic Capacitor*
+### **1.Ceramic Capacitor**
 
  
   - The dielectric is made of ceramic, a non-conductive material.  
-  - They are typically small and inexpensive.  
-*Characteristics:*  
-   Non-polarized: Can be connected in any direction.  
-   Low capacitance: Typically in the picofarad (pF) to microfarad (µF) range.  
-   High-frequency performance: Excellent for high frequencies due to low inductance.  
-   Thermal stability: Relatively stable performance across temperature ranges.  
+  - They are typically small and inexpensive.
+  
+**Characteristics:**
+
+  - *Non-polarized:* Can be connected in any direction.  
+  - *Low capacitance:* Typically in the picofarad (pF) to microfarad (µF) range.  
+  - *High-frequency performance:* Excellent for high frequencies due to low inductance.  
+  - *Thermal stability:* Relatively stable performance across temperature ranges.
+    
  **Applications:**  
-   Decoupling in digital circuits.  
-   High-frequency filtering.  
-   RF (radio frequency) circuits.  
+  - Decoupling in digital circuits.  
+  - High-frequency filtering.  
+  - RF (radio frequency) circuits.  
 *Drawbacks:*
   - Low capacitance compared to electrolytic capacitors.  
   - Sensitive to voltage variations (piezoelectric effect).  
 
 ---  
 
-### 2. Film Capacitor
+### **2. Film Capacitor**
 
 *Description:* 
    The dielectric is a plastic film (polyester, polypropylene, polycarbonate, etc.).  
@@ -272,17 +320,17 @@ An electrolytic capacitor is a type of polarized capacitor that uses an electrol
   - Moderate capacitance: Ranging from nanofarads (nF) to microfarads (µF).  
   - Low losses: Excellent stability and low energy dissipation.  
   - Long lifespan: Highly reliable and durable.  
-- **Applications:**  
+ **Applications:**  
   - Audio filtering (high sound quality).  
   - Coupling and decoupling in analog circuits.  
   - Power circuits (polypropylene for high voltage).  
-- **Drawbacks:**  
+ **Drawbacks:**  
   - Bulkier than ceramic capacitors for similar capacitance values.  
   - More expensive than ceramic capacitors.  
 
 ---  
 
-##### **3. Variable Capacitor**  
+### **3. Variable Capacitor**  
 - **Description:**  
   - These capacitors have adjustable capacitance, either manually or electronically.  
   - They often consist of movable metal plates (rotor) and fixed plates (stator) separated by a dielectric (air, ceramic, etc.).  
@@ -300,59 +348,109 @@ An electrolytic capacitor is a type of polarized capacitor that uses an electrol
 ---  
 
 ### **Value Decoding**
-![Image simple](/componentOpen/capacitor_decodage.png)
-**Ceramic Capacitors:**  
+
+**Ceramic Capacitors:**
+ ![Image simple](/componentOpen/capacitor_decodage.png)
 Value decoding → use a **calculator**.
-
-
+### *See other components:*
+- [Resistor.](${WEBSITE_URL}/component/resistance)
+- [Transistor.](${WEBSITE_URL}/component/transistor)
+- [Diode.](${WEBSITE_URL}/component/diode)
+- [Thyristor.](${WEBSITE_URL}/component/thyristor)
+- [Inductor.](${WEBSITE_URL}/component/inductor)
+- [Opto-coupler.](${WEBSITE_URL}/component/optoCoupler)
+- [Regulator.](${WEBSITE_URL}/component/regulator)
+- [Hall effect sensor.](${WEBSITE_URL}/component/hallSensor)
+- [Diac-Triac.](${WEBSITE_URL}/component/diac)
+- [Transformer.](${WEBSITE_URL}/component/transformer)
+- [Ceramic resonator.](${WEBSITE_URL}/component/ceramic-resonator)
+- [Relay.](${WEBSITE_URL}/component/relay)
+- [Fuse.](${WEBSITE_URL}/component/fuse)
+- [Electret micro.](${WEBSITE_URL}/component/electret-micro)
+- [Quartz.](${WEBSITE_URL}/component/quartz)
+- [NE555(IC timer).](${WEBSITE_URL}/component/NE555)
+- [TL494(IC PWM).](${WEBSITE_URL}/component/TL494)
+- [TDA2822(IC audio).](${WEBSITE_URL}/component/TDA2822)
+- [LM386(IC audio).](${WEBSITE_URL}/component/LM386)
+- [TDA3886(IC audio).](${WEBSITE_URL}/component/ceramic-resonator)
 
 `;
-const diode = ` # Diode 
+const diode = `
+# Diode
 
-A diode is an electronic component that allows current to flow in only one direction. It acts like a valve: it lets electricity pass in one direction but blocks it in the other. It consists of two terminals: the **anode** (positive side) and the **cathode** (negative side).  
-
-That said, there are several types of diodes. Observe the different types along with their corresponding symbols:  
+A diode is an electronic component that allows current
+ to flow in only one direction. It acts like a valve:
+ it lets electricity pass in one direction but blocks
+ it in the other. It consists of two terminals: the **anode** (positive side)
+  and the **cathode** (negative side).
 
 ![Image simple](/componentOpen/diode_junctionpn.png)
 
-## Types of Diodes:  
-1. **Standard (Silicon) Diode**  
+That said, there are several types of diodes. Observe the different types along with their corresponding symbols:  
+
+![Image simple](/componentOpen/types_of_diodes.png)
+
+## *Types of Diodes:*
+
+### **1)- Standard (Silicon) Diode.**  
    - Used for **rectifying current** (e.g., in power supplies).
    ![Image simple](/componentOpen/diodebridge.png)
  
    - Example: **Diode bridge circuit** (converts AC to DC).  
 
-2. **Zener Diode**  
+ ### **2)- Zener Diode.**  
    - Allows current to flow in reverse once a certain voltage is exceeded → used for **voltage regulation**.  
-   - Example: **Simple Zener-based voltage regulator circuit**.  
-
-3. **LED (Light Emitting Diode)**  
+    **Example:** *Simple Zener-based voltage regulator circuit*.  
+  ![Image simple](/componentOpen/zener_reg_schema.png)
+ ### **3)- LED (Light Emitting Diode).**  
    - Emits light when current passes through it.  
 
-4. **Schottky Diode**  
+ ### **4)- Schottky Diode.**  
    - Very low forward voltage drop (~0.15V to 0.4V).  
    - Extremely fast switching → ideal for high-speed circuits.  
 
-5. **Varicap (Varactor Diode)**  
+ ### **5)- Varicap (Varactor Diode).**  
    - A diode whose capacitance changes based on the applied reverse voltage.  
    - **Operation:**  
      - Acts like a **variable capacitor**.  
      - The reverse voltage adjusts the depletion region width, altering capacitance.  
-   - **Main Uses:**  
+    *Main Uses:*  
      - Tuning circuits in radios & TVs.  
      - Voltage-controlled oscillators (VCOs).  
      - Has largely replaced mechanical variable capacitors.  
 
-6. **Photodiode**  
+ ### **6)- Photodiode.**  
    - A semiconductor component that converts **light into electric current**.  
 
-7. **Tunnel Diode (Esaki Diode)**  
+ ### **7)- Tunnel Diode (Esaki Diode)**  
    - A unique semiconductor device that uses **quantum tunneling** to exhibit **negative resistance**.  
-   - **Key Features:**  
+    *Key Features:*
+
      - **Negative resistance** → Useful in oscillators & amplifiers.  
      - **Extremely fast switching** → Suitable for high-frequency applications.  
-     - **Low power consumption**.  
-
+     - **Low power consumption**.
+     
+  ### *See other components:*
+- [Resistor.](${WEBSITE_URL}/component/resistance)
+- [Capacitor.](${WEBSITE_URL}/component/capacitor)
+- [Transistor.](${WEBSITE_URL}/component/transistor)
+- [Thyristor.](${WEBSITE_URL}/component/thyristor)
+- [Inductor.](${WEBSITE_URL}/component/inductor)
+- [Opto-coupler.](${WEBSITE_URL}/component/optoCoupler)
+- [Regulator.](${WEBSITE_URL}/component/regulator)
+- [Hall effect sensor.](${WEBSITE_URL}/component/hallSensor)
+- [Diac-Triac.](${WEBSITE_URL}/component/diac)
+- [Transformer.](${WEBSITE_URL}/component/transformer)
+- [Ceramic resonator.](${WEBSITE_URL}/component/ceramic-resonator)
+- [Relay.](${WEBSITE_URL}/component/relay)
+- [Fuse.](${WEBSITE_URL}/component/fuse)
+- [Electret micro.](${WEBSITE_URL}/component/electret-micro)
+- [Quartz.](${WEBSITE_URL}/component/quartz)
+- [NE555(IC timer).](${WEBSITE_URL}/component/NE555)
+- [TL494(IC PWM).](${WEBSITE_URL}/component/TL494)
+- [TDA2822(IC audio).](${WEBSITE_URL}/component/TDA2822)
+- [LM386(IC audio).](${WEBSITE_URL}/component/LM386)
+- [TDA3886(IC audio).](${WEBSITE_URL}/component/ceramic-resonator)
 `;
 const thyristor = ` `;
 const inductor = ` `;

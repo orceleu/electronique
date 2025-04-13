@@ -149,13 +149,13 @@ export default async function ElectronicsComponent({
             ),
             h2: ({ node, ...props }) => (
               <h2
-                className="text-2xl font-semibold text-green-900 mt-10 mb-1"
+                className="text-2xl font-semibold text-green-900 mt-10 mb-3"
                 {...props}
               />
             ),
             h3: ({ node, ...props }) => (
               <h2
-                className="text-xl font-semibold text-gray-600 mt-5 mb-1"
+                className="text-xl font-semibold text-gray-600 mt-5 mb-3"
                 {...props}
               />
             ),
@@ -189,7 +189,7 @@ export default async function ElectronicsComponent({
               <img
                 src={src || ""}
                 alt={alt || "Image"}
-                className=" w-max my-2 md:my-10 h-auto   mx-auto"
+                className=" w-max my-3 md:my-10 h-auto   mx-auto"
               />
             ),
             a: ({ href, children }) => (
