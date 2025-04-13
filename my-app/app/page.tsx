@@ -9,6 +9,7 @@ import fluxLogo from "../public/logo/captureflux.png";
 import snapMagic from "../public/logo/capturesnapmagic.png";
 
 import {
+  appName,
   facebookPageLink,
   instagramPageLink,
   threadPageLink,
@@ -30,7 +31,7 @@ export default function Home() {
     {
       names: "James",
       metier: "Electrical engineer",
-      text: "it's like an interactive book",
+      text: "It's absolutely brilliant, can't fault this website one bit, helps me out a lot,specially the AI tutor.",
     },
     {
       names: "Corpes",
@@ -40,20 +41,18 @@ export default function Home() {
     {
       names: "Carls",
       metier: "Electronic engineer",
-      text: "great platform,it help me a lot in my study",
+      text: "Crazy shiz.. well finally.. The ever time consuming sea of apps and sites quite nearly bereffed of decent schematics may just end here.. ..just seems to be the most difficult part of electronics these days.this site will give that edge the others CANNOT.",
     },
     {
       names: "Luzia",
       metier: "Youtuber",
-      text: "exactly what i needed to find project.",
+      text: "Well designed reference tool covering a wide range of electronic circuitry and application. Ui is excellent.",
     },
   ];
   return (
     <div>
       <NavBar />
       <main>
-        <br />
-        <br />
         <br />
         <br />{" "}
         <div className=" w-full ">
@@ -81,10 +80,10 @@ export default function Home() {
         <p className="text-4xl font-bold text-center  mt-[30px] md:mt-[50px] p-4">
           A better way to learn electronics.
         </p>
-        <p className=" my-1 text-center p-4  ">
-          (Get access to a thousant of well oganized ressources, schematics,{" "}
+        <p className=" my-1 text-center p-4  text-gray-700">
+          Get access to a thousant of well oganized ressources, schematics,{" "}
           <span className="text-emerald-600">AI expert assistant</span> trained
-          on all schematics(the first One), and calculation)
+          on all schematics(the first One), and calculation
         </p>
         <p className="text-center my-3 text-gray-400 font-serif">
           Inspired by:
@@ -95,7 +94,7 @@ export default function Home() {
             <Image src={snapMagic} alt="snapmagic logo" className="shadow-lg" />
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-5 md:mx-[100px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mx-5 md:mx-[100px] md:my-[50px]">
           <div className="grid gap-2 my-4 shadow-lg rounded-md w-full bg-slate-50 border p-4">
             <p className="text-center p-4 font-bold">
               Your electronic assistant for all your projects. Simplify your
@@ -131,14 +130,18 @@ export default function Home() {
               <span className="font-bold">-PDF,schematic downloads:</span>{" "}
               Access your resources offline.
             </p>
+            <p className="text-gray-700 underline">
+              <span className="font-bold">-Upload circuit:</span> (Comming
+              soon).
+            </p>
           </div>
-          <div className="">
+          <div>
             <p className="text-gray-700 text-center font-bold my-5 text-xl">
-              WHAT USERS SAY.
+              WHAT {appName} Lovers SAY.
             </p>
             <div className="grid grid-cols-2 gap-1">
               {userComment.map((data, i) => (
-                <div key={i} className="border">
+                <div key={i} className="border ">
                   <div key={i + 1} className="p-5 grid gap-2">
                     <p key={i + 2} className="font-bold">
                       {data.names}.
@@ -146,7 +149,7 @@ export default function Home() {
                         ({data.metier})
                       </span>
                     </p>
-                    <p key={i + 3} className="text-center text-gray-700 p-5">
+                    <p key={i + 3} className="text-center text-gray-700 ">
                       {data.text}
                     </p>
                   </div>

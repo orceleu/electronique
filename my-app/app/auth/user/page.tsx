@@ -115,6 +115,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import Footer from "@/app/clientComponent/footer";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface Document {
   name: string;
@@ -135,6 +136,39 @@ export default function Users() {
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
+
+  const books = [
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+  ];
   const calculationList = [
     {
       id: 1,
@@ -759,6 +793,12 @@ export default function Users() {
         console.log(error);
       });
   }
+  const handleDownload = (pdfName: string) => {
+    const link = document.createElement("a");
+    link.href = `/pdf/${pdfName}`; // Le fichier doit être dans /public
+    link.download = `${pdfName}`; // Nom du fichier à télécharger
+    link.click();
+  };
 
   return (
     <div>
@@ -1002,39 +1042,59 @@ export default function Users() {
                     <Dialog>
                       <DialogTrigger asChild className="w-full">
                         <Button variant="ghost" className="w-full">
-                          {" "}
-                          Download PDF.
+                          Download 6 exclusives PDF.
                         </Button>
                       </DialogTrigger>
                       <DialogContent>
                         <DialogTitle className="text-center">
-                          get access{" "}
+                          Choose PDF.
                         </DialogTitle>
                         <div>
                           <h2 className="text-2xl font-bold text-center">
                             Choose PDF.
                           </h2>
-                          <div className="flex justify-center gap-3 my-5 ">
-                            <Button
-                              className="w-full"
-                              variant="ghost"
-                              onClick={() => {
-                                if (isPro) {
-                                  toast({
-                                    variant: "default",
-                                    title: `all formula must be download`,
-                                  });
-                                } else {
-                                  toast({
-                                    variant: "default",
-                                    title: `Get full access to download`,
-                                  });
-                                }
-                              }}
-                            >
-                              <DownloadIcon /> Download PDF Doc.
-                            </Button>
-                          </div>
+                          <ScrollArea className="h-[400px]">
+                            <div className="grid grid-cols-2 gap-3 my-5 ">
+                              {books.map((data, i) => (
+                                <div key={i}>
+                                  {" "}
+                                  <div
+                                    className="flex justify-center"
+                                    key={i + 1}
+                                  >
+                                    <div key={i + 2}>
+                                      <p className="text-center" key={i + 3}>
+                                        {data.name}
+                                      </p>
+                                      <Image
+                                        src={data.cover}
+                                        alt=""
+                                        className="size-[80px] md:size-[120px]"
+                                        key={i + 4}
+                                      />
+                                    </div>
+                                  </div>
+                                  <Button
+                                    key={i + 5}
+                                    className="w-full bg-green-100"
+                                    variant="ghost"
+                                    onClick={() => {
+                                      if (isPro) {
+                                        handleDownload(`${data.namePath}`);
+                                      } else {
+                                        toast({
+                                          variant: "default",
+                                          title: `Get full access to download`,
+                                        });
+                                      }
+                                    }}
+                                  >
+                                    <DownloadIcon key={i + 6} /> Download.
+                                  </Button>{" "}
+                                </div>
+                              ))}
+                            </div>
+                          </ScrollArea>
                         </div>
                       </DialogContent>
                     </Dialog>

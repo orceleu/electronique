@@ -19,7 +19,7 @@ import { appName } from "../constKey/constKey";
 export default function NavBar() {
   const router = useRouter();
   return (
-    <div className="fixed top-0 shadow-sm  w-full flex justify-between p-5 bg-gray-50 z-50">
+    <div className="fixed top-0 shadow-sm  w-full flex justify-between p-3 bg-gray-50 z-50">
       <p className="font-semibold">{appName}</p>
       <div className="hidden lg:flex items-center gap-5">
         <a href="/" className="hover:underline">

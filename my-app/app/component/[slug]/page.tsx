@@ -17,6 +17,7 @@ import {
   thyristor,
   transistor,
 } from "../text/markdown";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 export default async function ElectronicsComponent({
   params,
 }: {
@@ -38,6 +39,9 @@ export default async function ElectronicsComponent({
         break;
       case "capacitor":
         markdownContent = capacitor;
+        break;
+      case "diode":
+        markdownContent = diode;
 
         break;
       case "thyristor":
@@ -121,14 +125,15 @@ export default async function ElectronicsComponent({
         break;
     }
   };
-  selectMarkdownText((await params).slug);
+  const slug = (await params).slug;
+  selectMarkdownText(slug);
 
   console.log(markdownContent);
 
   return (
     <>
       {" "}
-      <TopBar title={`${appName}/component`} />
+      <TopBar title={`${appName}/${slug}`} />
       <br />
       <br />
       <div className="max-w-3xl mx-auto p-6">
@@ -158,15 +163,18 @@ export default async function ElectronicsComponent({
               <p className=" text-gray-800 my-1" {...props} />
             ),
             ul: ({ node, ...props }) => (
-              <ul className="list-disc  text-gray-700 underline" {...props} />
+              <ul className="list-disc  text-gray-700" {...props} />
             ),
             li: ({ node, ...props }) => <li {...props} />,
 
             table: ({ node, ...props }) => (
-              <table
-                className="table-auto w-full border-collapse border my-5 border-gray-300"
-                {...props}
-              />
+              <ScrollArea className="w-screen">
+                <table
+                  className="table-auto w-auto border-collapse border my-5 border-gray-300"
+                  {...props}
+                />{" "}
+                <ScrollBar orientation="horizontal" />
+              </ScrollArea>
             ),
             th: ({ node, ...props }) => (
               <th

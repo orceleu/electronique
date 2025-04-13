@@ -85,12 +85,46 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 export default function SelectTab() {
   const router = useRouter();
   const { toast } = useToast();
   const { isPro } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [categorySelected, setCategorySelected] = useState("");
+
+  const books = [
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+    {
+      name: "apprendre l'electronique by Orcel euler.",
+      cover: comp_diode,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+    },
+  ];
   const calculationList = [
     {
       id: 1,
@@ -682,6 +716,12 @@ export default function SelectTab() {
   const filteredDataComponent = component.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
+  const handleDownload = (pdfName: string) => {
+    const link = document.createElement("a");
+    link.href = `/pdf/${pdfName}`; // Le fichier doit être dans /public
+    link.download = `${pdfName}`; // Nom du fichier à télécharger
+    link.click();
+  };
   return (
     <div className="flex justify-center">
       <Tabs
@@ -705,7 +745,7 @@ export default function SelectTab() {
           <Separator />
           <div className="flex justify-center gap-3 my-5 ">
             <Button
-              className="w-full"
+              className="w-full underline"
               variant="ghost"
               onClick={() => {
                 if (isPro) {
@@ -830,7 +870,6 @@ export default function SelectTab() {
             </div>
           </div>
           <Separator className="my-5" />
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
             {filteredDataSchematics.map((data, index) => (
               <div key={index} className="shadow-sm rounded-md">
@@ -879,8 +918,10 @@ export default function SelectTab() {
               </div>
             ))}
           </div>
-
-          <br />
+          <br />{" "}
+          <Button variant="ghost" className="underline">
+            SEE 100+ FOCUS,DIAGRAMM & PROFESSIONNAL SCHEMATICS.
+          </Button>
           <br />
           <br />
           <br />
@@ -898,36 +939,56 @@ export default function SelectTab() {
           <Separator className="my-5" />
           <Dialog>
             <DialogTrigger asChild className="w-full">
-              <Button variant="ghost" className="w-full">
+              <Button variant="ghost" className="w-full underline">
                 {" "}
                 Download PDF.
               </Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogTitle className="text-center">get access </DialogTitle>
+              <DialogTitle className="text-center">
+                Download 2 exclusive PDF.
+              </DialogTitle>
               <div>
                 <h2 className="text-2xl font-bold text-center">Choose PDF.</h2>
-                <div className="flex justify-center gap-3 my-5 ">
-                  <Button
-                    className="w-full"
-                    variant="ghost"
-                    onClick={() => {
-                      if (isPro) {
-                        toast({
-                          variant: "default",
-                          title: `all formula must be download`,
-                        });
-                      } else {
-                        toast({
-                          variant: "default",
-                          title: `Get full access to download`,
-                        });
-                      }
-                    }}
-                  >
-                    <DownloadIcon /> Download PDF Doc.
-                  </Button>
-                </div>
+                <ScrollArea className="h-[400px]">
+                  <div className="grid grid-cols-2 gap-3 my-5 ">
+                    {books.map((data, i) => (
+                      <div key={i}>
+                        {" "}
+                        <div className="flex justify-center" key={i + 1}>
+                          <div key={i + 2}>
+                            <p className="text-center" key={i + 3}>
+                              {data.name}
+                            </p>
+                            <Image
+                              src={data.cover}
+                              alt=""
+                              className="size-[80px] md:size-[120px]"
+                              key={i + 4}
+                            />
+                          </div>
+                        </div>
+                        <Button
+                          key={i + 5}
+                          className="w-full bg-green-100"
+                          variant="ghost"
+                          onClick={() => {
+                            if (isPro) {
+                              handleDownload(`${data.namePath}`);
+                            } else {
+                              toast({
+                                variant: "default",
+                                title: `Get full access to download`,
+                              });
+                            }
+                          }}
+                        >
+                          <DownloadIcon key={i + 6} /> Download.
+                        </Button>{" "}
+                      </div>
+                    ))}
+                  </div>
+                </ScrollArea>
               </div>
             </DialogContent>
           </Dialog>

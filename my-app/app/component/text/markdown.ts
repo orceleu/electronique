@@ -108,96 +108,252 @@ Once the surge is dissipated, the MOV returns to its initial state, provided the
 - [Capacitor.](https://electronique.vercel.app/component/capacitor)
 - [Transistor.](https://electronique.vercel.app/component/transistor)
 - [Diode.](https://electronique.vercel.app/component/diode)`;
-const transistor = ``;
-const capacitor = `Un condensateur est un composant électronique passif utilisé pour stocker de l'énergie électrique dans un champ électrique. C’est un reservoir d’electricite ,Il est constitué de deux plaques conductrices (appelées armatures) séparées par un matériau isolant (appelé diélectrique). Lorsqu'une tension est appliquée entre les deux armatures, des charges électriques opposées s'accumulent sur chacune d'elles, créant ainsi un champ électrique.
-Il existe diverses variétés de condensateur, qui diffèrent selon leur composition et leur fonctionnement. Observez les différents types ainsi que leurs symboles correspondants.
- 
-Fonctionnement :
-•	Charge : Lorsqu'une tension est appliquée, les électrons s'accumulent sur une armature, créant une charge négative, tandis que l'autre armature perd des électrons, créant une charge positive.
-•	Décharge : Lorsque la tension est supprimée, le condensateur peut restituer l'énergie stockée.
-Caractéristiques principales :
-•	Capacité (C) : Mesurée en farads (F), elle indique la quantité de charge que le condensateur peut stocker pour une tension donnée. La capacité dépend de la surface des armatures, de la distance entre elles et de la nature du diélectrique.
-•	Tension de service : La tension maximale que le condensateur peut supporter sans risque de claquage (défaillance du diélectrique).
-Applications :
-•	Filtrage : Dans les alimentations électriques pour lisser la tension.
-•	Stockage d'énergie : Dans les circuits électroniques pour fournir une puissance instantanée.
-•	Couplage et découplage : Pour bloquer le courant continu tout en laissant passer le courant alternatif.
-•	Timing : Dans les circuits de temporisation (comme les oscillateurs).
-                                Types:
-Polarisé:
-Electrolytique
- 
-Un condensateur électrolytique est un type de condensateur polarisé qui utilise un électrolyte (liquide ou solide) comme l'une de ses armatures pour obtenir une capacité élevée dans un volume réduit. C'est l'un des condensateurs les plus couramment utilisés en électronique, notamment dans les circuits où des valeurs de capacité importantes sont nécessaires. Ils offrent des capacités élevées (de l'ordre du microfarad (µF) au farad (F)) mais ont une tension de service limitée.
-Applications :
-•	Filtrage dans les alimentations : Pour lisser la tension continue après redressement. C1.
- 
+const transistor = `
+ ![Image simple](/component_all_transistor.png)
+# Transistor  
 
-•	Couplage en courant continu : Dans les circuits audio pour bloquer le courant continu tout en laissant passer le signal alternatif.
-•	Stockage d'énergie : Dans les circuits nécessitant des capacités élevées.
-Attention :
-•	Inversion de polarité : Une inversion de polarité peut endommager gravement le condensateur, provoquer une fuite d'électrolyte ou même une explosion.
-•	Durée de vie : Les condensateurs électrolytiques ont une durée de vie limitée, surtout s'ils sont exposés à des températures élevées.
+A transistor is a fundamental electronic component that plays a key role in amplifying and switching electrical signals. It is widely used in numerous electronic devices such as computers, televisions, mobile phones, radios, etc. (a processor can contain billions of them at nanometer-scale dimensions). The transistor is composed of three layers of semiconductor materials: N-type (negative), P-type (positive), and again N-type (negative) or vice versa, thus forming two PN junctions. Transistors can be divided into two main types: the **bipolar junction transistor (BJT)** and the **field-effect transistor (FET)**.  
 
-Non polariser
+Refer to the corresponding images and symbols below:  
 
-1. Condensateur céramique
-•	Description :
-o	Le diélectrique est en céramique, un matériau non conducteur.
-o	Ils sont généralement de petite taille et peu coûteux.
-•	Caractéristiques :
-o	Non polarisés : Peuvent être branchés dans n'importe quel sens.
-o	Faible capacité : Typiquement de l'ordre du picofarad (pF) au microfarad (µF).
-o	Fréquence élevée : Excellents pour les hautes fréquences grâce à leur faible inductance.
-o	Stabilité thermique : Performances relativement stables sur une plage de températures.
-•	Applications :
-o	Découplage dans les circuits numériques.
-o	Filtrage haute fréquence.
-o	Circuits RF (radiofréquence).
-•	Inconvénients :
-o	Faible capacité par rapport aux électrolytiques.
-o	Sensibles aux variations de tension (effet piézoélectrique).
+---
+   ![Image simple](/componentOpen/transistors_types.png)
 
-________________________________________
-2. Condensateur à film
-•	Description :
-o	Le diélectrique est un film plastique (polyester, polypropylène, polycarbonate, etc.).
-o	Les armatures sont souvent en métal déposé sur le film.
-•	Caractéristiques :
-o	Non polarisés : Peuvent être utilisés dans les circuits AC ou DC.
-o	Capacité moyenne : De l'ordre du nanofarad (nF) au microfarad (µF).
-o	Faibles pertes : Excellente stabilité et faible dissipation d'énergie.
-o	Longue durée de vie : Très fiables et durables.
-•	Applications :
-o	Filtrage audio (qualité sonore élevée).
-o	Couplage et découplage dans les circuits analogiques.
-o	Circuits de puissance (polypropylène pour les hautes tensions).
-•	Inconvénients :
-o	Plus volumineux que les condensateurs céramiques pour des capacités similaires.
-o	Coût plus élevé que les céramiques.
-________________________________________
-3. Condensateur variable
-•	Description :
-o	Ce sont des condensateurs dont la capacité peut être ajustée manuellement ou électroniquement.
-o	Ils sont souvent constitués de plaques métalliques mobiles (rotor) et fixes (stator) séparées par un diélectrique (air, céramique, etc.).
-•	Caractéristiques :
-o	Capacité ajustable : La capacité varie en fonction de la position des plaques.
-o	Plage de capacité : Typiquement de quelques picofarads (pF) à quelques centaines de pF.
-o	Non polarisés : Peuvent être utilisés en AC ou DC.
-•	Applications :
-o	Réglage de fréquence dans les radios (anciens postes à galène ou transistors).
-o	Circuits d'accord (tuning) en électronique RF.
-•	Inconvénients :
-o	Fragiles mécaniquement (pour les modèles manuels).
-o	Capacité limitée par rapport aux autres types.
-Décodage
+## **Bipolar (BJT - Bipolar Junction Transistor)**  
+A bipolar transistor is an electronic component with three terminals (emitter, base, collector) consisting of three doped semiconductor layers (NPN or PNP). It functions as a switch or current amplifier, where a small current applied to the **base** controls a larger current between the **emitter** and **collector**. There are two main types: **NPN** and **PNP**, which differ in voltage polarity and current direction.  
+
+#### **The Concept of Gain**  
+Refers to its ability to amplify an electrical signal, whether in current, voltage, or power. It is a fundamental parameter that quantifies the transistor's efficiency in increasing the amplitude (height/voltage) of a signal.  
+
+There are primarily two types of gain for a bipolar transistor, commonly used in the **common-emitter configuration**, which is the most typical setup for amplification:  
+
+1. **Current Gain (β or hFE)**  
+   - This is the ratio between the **collector current (Ic)**, the output current, and the **base current (Ib)**, the input current.  
+   - It indicates how many times the transistor amplifies the current injected into its base to produce a larger current in the collector.  
+   - A typical β value ranges between **50 and 300** for small-signal transistors but may differ for power transistors or specific configurations like Darlington pairs.  
+   - **Formula:** β = Ic / Ib  
+
+2. **Voltage Gain (Av)**  
+   - In an amplifier circuit using a bipolar transistor, the voltage gain is the ratio between the **output voltage (at the collector)** and the **input voltage (at the base)**.  
+   - The value of this gain depends on the circuit configuration (resistors used, etc.) and the transistor's characteristics.  
+
+In summary, the **gain** of a bipolar transistor is a factor that indicates how many times the input signal is multiplied to obtain the output signal. A high gain means greater amplification. This parameter is crucial for determining the performance of an amplifier circuit based on a bipolar transistor. It is important to note that a transistor's gain is not constant and can vary depending on the collector current, collector-emitter voltage, temperature, and signal frequency.  
+
+---  
+![Image simple](/componentOpen/fet_vs_bjt.png)
+## **Field-Effect (FET - Field-Effect Transistor)**  
+A field-effect transistor is an electronic component with three terminals (**source, drain, gate**) where the current between the source and drain is controlled by an **electric field** applied to the gate. Unlike bipolar transistors, which are current-controlled, FETs are **voltage-controlled**, giving them a very high input impedance. There are two main types: **JFET (Junction FET)** and **MOSFET (Metal-Oxide-Semiconductor FET)**, each with subcategories (N-channel or P-channel, enhancement or depletion mode for MOSFETs). In short, it is a switch or amplifier controlled by voltage.  
+
+### **1. JFET (Junction Field-Effect Transistor)**  
+A JFET is a type of field-effect transistor where conduction between the source and drain is controlled by a voltage applied to the gate.  
+
+**Key Points:**  
+- **Operation by electric field:** Unlike current-controlled bipolar transistors, the JFET uses an electric field to modulate the width of a conductive channel between the source and drain.  
+- **PN junction:** The gate is formed by a PN junction with the conductive channel. Applying a reverse voltage to this junction creates a depletion region that narrows the channel, reducing current flow between the source and drain.  
+- **Voltage control:** A small variation in gate voltage can cause a large variation in drain-source current.  
+- **High input impedance:** Due to the reverse-biased PN junction, the JFET exhibits very high input impedance at the gate, meaning it draws minimal current from the control circuit.  
+- **Two types:** N-channel and P-channel JFETs, depending on the semiconductor type used for the conductive channel.  
+- **Applications:** Used in amplifiers, switches, and high-input-impedance circuits.  
+
+### **2. MOSFET (Metal-Oxide-Semiconductor FET)**  
+A MOSFET is another type of field-effect transistor, but it differs from the JFET in how the gate controls current.  
+
+**Key Points:**  
+- **Insulated gate:** The defining feature of a MOSFET is that its gate is insulated from the conductive channel by a thin oxide layer (typically silicon dioxide, SiO₂). This insulation gives it the name "Metal-Oxide-Semiconductor."  
+- **Electric field control (no gate current):** Applying a voltage to the gate creates an electric field across the oxide. This field induces (or repels) charge carriers (electrons or holes) in the underlying channel, modulating its conductivity and thus the current between the source and drain. Thanks to the gate insulation, the gate current is practically zero.  
+- **Two operating modes:**  
+  - **Enhancement Mode:** No channel exists at zero gate voltage. Applying an appropriate gate voltage creates a conductive channel. This is the most common type used as a switch.  
+  - **Depletion Mode:** A channel already exists at zero gate voltage. Applying an appropriate gate voltage (of opposite polarity) reduces the channel's conductivity by repelling charge carriers.  
+- **Two channel types:** Like JFETs, MOSFETs come in **N-channel (NMOS)** and **P-channel (PMOS)** varieties, depending on the majority charge carriers in the channel.  
+- **Extremely high input impedance:** The gate's oxide insulation gives MOSFETs even higher input impedance than JFETs, typically in the range of several gigaohms.  
+- **Applications:** MOSFETs are ubiquitous in digital electronics (microprocessors, memory), power supplies, amplification, and power switching.  
+
+### **RF Power FET (LDMOS - Laterally Diffused MOSFET)**  
+An LDMOS is a specialized **high-power RF MOSFET** with a **lateral structure** for better voltage handling.  
+
+**Key Points:**  
+- **Lateral structure:** Unlike conventional power MOSFETs with vertical structures, LDMOS transistors have a planar (lateral) design. This configuration optimizes electric field distribution and improves voltage tolerance.  
+- **Double diffusion:** The channel is formed through two impurity diffusion steps, allowing precise control of its length and doping, optimizing RF performance and breakdown voltage.  
+- **Primary applications:** RF power amplifiers for cellular base stations, radar, radio/TV broadcasting, industrial RF/microwave heating, and some high-power audio applications.  
+
+## **Hybrid (IGBT - Insulated Gate Bipolar Transistor)**  
+The IGBT is a hybrid transistor combining a **MOSFET (input)** and a **bipolar transistor (output)**. It is controlled by the gate-emitter voltage (like a MOSFET) but has the conduction characteristics (between collector and emitter) of a bipolar transistor.  
+
+**Advantages:**  
+- Low gate drive power (MOSFET-like).  
+- Lower conduction losses (for a given chip size) than bipolar transistors.  
+- Can handle much higher voltages than MOSFETs.  
+
+**Applications:**  
+- Power electronics (inverters, motor drives, electric vehicles).  
+
+---  
+
+### **Summary Table**  
+
+| **Type**       | **Control Method** | **Key Features**                     | **Applications**                     |  
+|----------------|-------------------|--------------------------------------|--------------------------------------|  
+| **BJT (NPN/PNP)** | Current (Base)   | High current gain, fast switching    | Amplifiers, analog circuits          |  
+| **JFET**       | Voltage (Gate)    | High input impedance, simple design  | Low-noise amps, analog switches      |  
+| **MOSFET**     | Voltage (Gate)    | Ultra-high input impedance, scalable | Digital logic, power electronics     |  
+| **LDMOS**      | Voltage (Gate)    | Optimized for RF/high power          | Cellular base stations, radar        |  
+| **IGBT**       | Voltage (Gate)    | High power efficiency                | Motor drives, inverters, EVs         |  
+
+`;
+const capacitor = `
+# Capacitor  
+![Image simple](/component_all_capacitor.png)
+A capacitor is a passive electronic component used to store electrical energy in an electric field. It acts as an electricity reservoir and consists of two conductive plates (called electrodes) separated by an insulating material (called a dielectric). When a voltage is applied across the two plates, opposite electric charges accumulate on each, creating an electric field.  
+
+There are various types of capacitors, differing in composition and operation. Observe the different types along with their corresponding symbols.  
+![Image simple](/componentOpen/types_of_capacitors.png)
+**Operation:**  
+*Charging:* When a voltage is applied, electrons accumulate on one plate, creating a negative charge, while the other plate loses electrons, creating a positive charge.  
+*Discharging:* When the voltage is removed, the capacitor can release the stored energy.  
+
+## Key Characteristics: 
+*Capacitance (C):* Measured in farads (F), it indicates the amount of charge the capacitor can store for a given voltage. Capacitance depends on the surface area of the plates, the distance between them, and the nature of the dielectric.  
+*Rated Voltage:* The maximum voltage the capacitor can withstand without risk of breakdown (dielectric failure).  
+
+**Applications:**  
+- **Filtering:** In power supplies to smooth voltage.  
+- **Energy Storage:** In electronic circuits to provide instant power.  
+- **Coupling & Decoupling:** To block direct current (DC) while allowing alternating current (AC) to pass.  
+- **Timing:** In timing circuits (such as oscillators).  
+
+# Types:  
+
+## Polarized:  
+ *Electrolytic Capacitor*
+![Image simple](/componentOpen/electrolytic_cap.png)
+An electrolytic capacitor is a type of polarized capacitor that uses an electrolyte (liquid or solid) as one of its electrodes to achieve high capacitance in a compact size. It is one of the most commonly used capacitors in electronics, especially in circuits requiring large capacitance values. They offer high capacitance (ranging from microfarads (µF) to farads (F)) but have a limited rated voltage.  
+
+*Applications:*  
+ *Power supply filtering:* To smooth DC voltage after rectification (e.g., C1).
+ ![Image simple](/componentOpen/diodebridge.png)
+ *DC coupling:* In audio circuits to block DC while allowing AC signals to pass.  
+ *Energy storage:* In circuits requiring high capacitance.  
+
+**Caution:**  
+*Polarity reversal:* Reversing polarity can severely damage the capacitor, cause electrolyte leakage, or even lead to an explosion.  
+*Lifespan:* Electrolytic capacitors have a limited lifespan, especially when exposed to high temperatures.  
+
+---  
+
+## Non-Polarized:  
+
+*1.Ceramic Capacitor*
+
  
-Céramique :
-Decodage de valeur-> calculator
+  - The dielectric is made of ceramic, a non-conductive material.  
+  - They are typically small and inexpensive.  
+*Characteristics:*  
+   Non-polarized: Can be connected in any direction.  
+   Low capacitance: Typically in the picofarad (pF) to microfarad (µF) range.  
+   High-frequency performance: Excellent for high frequencies due to low inductance.  
+   Thermal stability: Relatively stable performance across temperature ranges.  
+ **Applications:**  
+   Decoupling in digital circuits.  
+   High-frequency filtering.  
+   RF (radio frequency) circuits.  
+*Drawbacks:*
+  - Low capacitance compared to electrolytic capacitors.  
+  - Sensitive to voltage variations (piezoelectric effect).  
+
+---  
+
+### 2. Film Capacitor
+
+*Description:* 
+   The dielectric is a plastic film (polyester, polypropylene, polycarbonate, etc.).  
+   The electrodes are often metal deposited on the film.  
+*Characteristics:*  
+  - Non-polarized: Can be used in AC or DC circuits.  
+  - Moderate capacitance: Ranging from nanofarads (nF) to microfarads (µF).  
+  - Low losses: Excellent stability and low energy dissipation.  
+  - Long lifespan: Highly reliable and durable.  
+- **Applications:**  
+  - Audio filtering (high sound quality).  
+  - Coupling and decoupling in analog circuits.  
+  - Power circuits (polypropylene for high voltage).  
+- **Drawbacks:**  
+  - Bulkier than ceramic capacitors for similar capacitance values.  
+  - More expensive than ceramic capacitors.  
+
+---  
+
+##### **3. Variable Capacitor**  
+- **Description:**  
+  - These capacitors have adjustable capacitance, either manually or electronically.  
+  - They often consist of movable metal plates (rotor) and fixed plates (stator) separated by a dielectric (air, ceramic, etc.).  
+- **Characteristics:**  
+  - Adjustable capacitance: Varies based on plate positioning.  
+  - Capacitance range: Typically from a few picofarads (pF) to a few hundred pF.  
+  - Non-polarized: Can be used in AC or DC circuits.  
+- **Applications:**  
+  - Frequency tuning in radios (old crystal or transistor radios).  
+  - RF tuning circuits in electronics.  
+- **Drawbacks:**  
+  - Mechanically fragile (for manual models).  
+  - Limited capacitance compared to other types.  
+
+---  
+
+### **Value Decoding**
+![Image simple](/componentOpen/capacitor_decodage.png)
+**Ceramic Capacitors:**  
+Value decoding → use a **calculator**.
 
 
 
 `;
-const diode = ` `;
+const diode = ` # Diode 
+
+A diode is an electronic component that allows current to flow in only one direction. It acts like a valve: it lets electricity pass in one direction but blocks it in the other. It consists of two terminals: the **anode** (positive side) and the **cathode** (negative side).  
+
+That said, there are several types of diodes. Observe the different types along with their corresponding symbols:  
+
+![Image simple](/componentOpen/diode_junctionpn.png)
+
+## Types of Diodes:  
+1. **Standard (Silicon) Diode**  
+   - Used for **rectifying current** (e.g., in power supplies).
+   ![Image simple](/componentOpen/diodebridge.png)
+ 
+   - Example: **Diode bridge circuit** (converts AC to DC).  
+
+2. **Zener Diode**  
+   - Allows current to flow in reverse once a certain voltage is exceeded → used for **voltage regulation**.  
+   - Example: **Simple Zener-based voltage regulator circuit**.  
+
+3. **LED (Light Emitting Diode)**  
+   - Emits light when current passes through it.  
+
+4. **Schottky Diode**  
+   - Very low forward voltage drop (~0.15V to 0.4V).  
+   - Extremely fast switching → ideal for high-speed circuits.  
+
+5. **Varicap (Varactor Diode)**  
+   - A diode whose capacitance changes based on the applied reverse voltage.  
+   - **Operation:**  
+     - Acts like a **variable capacitor**.  
+     - The reverse voltage adjusts the depletion region width, altering capacitance.  
+   - **Main Uses:**  
+     - Tuning circuits in radios & TVs.  
+     - Voltage-controlled oscillators (VCOs).  
+     - Has largely replaced mechanical variable capacitors.  
+
+6. **Photodiode**  
+   - A semiconductor component that converts **light into electric current**.  
+
+7. **Tunnel Diode (Esaki Diode)**  
+   - A unique semiconductor device that uses **quantum tunneling** to exhibit **negative resistance**.  
+   - **Key Features:**  
+     - **Negative resistance** → Useful in oscillators & amplifiers.  
+     - **Extremely fast switching** → Suitable for high-frequency applications.  
+     - **Low power consumption**.  
+
+`;
 const thyristor = ` `;
 const inductor = ` `;
 const optocoupler = ` `;
