@@ -662,7 +662,7 @@ export default function SelectTab() {
         router.push("/component/fuse");
         break;
       case 14:
-        router.push("/component/microElectret");
+        router.push("/component/electret-micro");
         break;
       case 15:
         router.push("/component/quartz");
@@ -963,7 +963,7 @@ export default function SelectTab() {
             <DialogTrigger asChild className="w-full">
               <Button variant="ghost" className="w-full underline">
                 {" "}
-                Download PDF.
+                Download eBooks.
               </Button>
             </DialogTrigger>
             <DialogContent>
@@ -1008,7 +1008,7 @@ export default function SelectTab() {
               </div>
             </DialogContent>
           </Dialog>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 ">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-5">
             {filteredDataComponent.map((data, index) => (
               <div
                 key={index}

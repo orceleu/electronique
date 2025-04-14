@@ -14,6 +14,8 @@ import {
   instagramPageLink,
   threadPageLink,
 } from "./constKey/constKey";
+import { Button } from "@/components/ui/button";
+import EBooksPub from "./clientComponent/eBooksPub";
 export default function Home() {
   const NavBar = dynamic(() => import("./clientComponent/navBar"), {
     loading: () => <p>Loading...</p>,
@@ -78,17 +80,22 @@ export default function Home() {
           </div>
         </div>
         <p className="text-4xl font-bold text-center  mt-[30px] md:mt-[50px] p-4">
-          A better way to learn electronics.
+          The ultimate den for those who live, breathe, and build electronics.
         </p>
-        <p className=" my-1 text-center p-4  text-gray-700">
-          Get access to a thousant of well oganized ressources, schematics,{" "}
-          <span className="text-emerald-600">AI expert assistant</span> trained
-          on all schematics(the first One), and calculation
+        <p className=" my-1 text-center font-semibold  p-4  text-gray-700 mx-[150px]">
+          Whether you're just starting out or a confirmed electronics
+          enthusiast, master circuit design with a wealth of resources—including{" "}
+          <span className="text-emerald-600">AI trained</span> on every
+          schematic and component. Get access to{" "}
+          <span className="text-emerald-600">calculators</span>,
+          <span className="text-emerald-600"> downloadable eBooks</span>, and an{" "}
+          <span className="text-emerald-600">extensive parts library</span>. All
+          in one platform built for fast learning, building, and progress.
         </p>
         <p className="text-center my-3 text-gray-400 font-serif">
           Inspired by:
         </p>
-        <div className="flex justify-center">
+        <div className="flex justify-center md:mt-5">
           <div className="flex items-center gap-5">
             <Image src={fluxLogo} alt="flux logo" className="shadow-lg" />
             <Image src={snapMagic} alt="snapmagic logo" className="shadow-lg" />
@@ -127,9 +134,10 @@ export default function Home() {
               components and popular integrated circuits for your projects.
             </p>
             <p className="text-gray-700 ">
-              <span className="font-bold">-PDF,schematic downloads:</span>{" "}
+              <span className="font-bold">-eBooks,schematics downloads:</span>{" "}
               Access your resources offline.
             </p>
+            <EBooksPub />
             <p className="text-gray-700 underline">
               <span className="font-bold">-Upload circuit:</span> (Comming
               soon).
@@ -161,7 +169,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <br />
+        <br id="tab" />
         <Select />
         <Footer />
       </main>

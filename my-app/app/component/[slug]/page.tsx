@@ -9,12 +9,26 @@ import Footer from "@/app/clientComponent/footer";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
 import {
   capacitor,
+  ceramicresonator,
+  diac,
   diode,
+  fuse,
+  halleffectsensor,
   inductor,
+  lm386,
+  microelectret,
+  ne555,
   optocoupler,
+  quartz,
   regulator,
+  relay,
   resistor,
+  serie74hcxx,
+  tda2822,
+  tda3886,
   thyristor,
+  tl494,
+  transformer,
   transistor,
 } from "../text/markdown";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
@@ -60,64 +74,62 @@ export default async function ElectronicsComponent({
         markdownContent = regulator;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "hallSensor":
+        markdownContent = halleffectsensor;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "diac":
+        markdownContent = diac;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "transformer":
+        markdownContent = transformer;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "ceramic-resonator":
+        markdownContent = ceramicresonator;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "relay":
+        markdownContent = relay;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "fuse":
+        markdownContent = fuse;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "electret-micro":
+        markdownContent = microelectret;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "quartz":
+        markdownContent = quartz;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "NE555":
+        markdownContent = ne555;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "tl494":
+        markdownContent = tl494;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "tda2822":
+        markdownContent = tda2822;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "lm386":
+        markdownContent = lm386;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "tda3886":
+        markdownContent = tda3886;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
+      case "serie74hcxx":
+        markdownContent = serie74hcxx;
 
         break;
-      case "resistance":
-        markdownContent = resistor;
 
         break;
 

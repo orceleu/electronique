@@ -114,12 +114,12 @@ export default function GetFullAccess() {
         </div>
         <div>
           <p className="text-gray-500 font-semibold text-center line-through">
-            get full access 30$
+            get full access 70$
           </p>
 
           <Dialog>
             <DialogTrigger asChild>
-              <Button> get full access(15$)</Button>
+              <Button> get full access (29$)</Button>
             </DialogTrigger>
             <DialogContent>
               <DialogTitle className="text-center">get access </DialogTitle>

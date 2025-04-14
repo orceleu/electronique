@@ -1041,8 +1041,8 @@ export default function Users() {
 
                     <Dialog>
                       <DialogTrigger asChild className="w-full">
-                        <Button variant="ghost" className="w-full">
-                          Download 6 exclusives PDF.
+                        <Button variant="ghost" className="w-full my-5">
+                          Download eBooks.
                         </Button>
                       </DialogTrigger>
                       <DialogContent>
