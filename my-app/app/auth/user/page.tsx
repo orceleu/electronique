@@ -847,9 +847,21 @@ export default function Users() {
                   className="w-full mx-5 md:mx-[100px] my-5 md:my-[50px]"
                 >
                   <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="Calculator">Calculator</TabsTrigger>
-                    <TabsTrigger value="Schematics">Schematics</TabsTrigger>
-                    <TabsTrigger value="Component">Component</TabsTrigger>
+                    <TabsTrigger
+                      value="Calculator"
+                      className="text-emerald-600"
+                    >
+                      Calculator
+                    </TabsTrigger>
+                    <TabsTrigger
+                      value="Schematics"
+                      className="text-emerald-600"
+                    >
+                      Schematics
+                    </TabsTrigger>
+                    <TabsTrigger value="Component" className="text-emerald-600">
+                      Component
+                    </TabsTrigger>
                   </TabsList>
                   <TabsContent value="Calculator">
                     <div className="flex justify-center">
