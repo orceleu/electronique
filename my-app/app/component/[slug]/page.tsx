@@ -140,7 +140,7 @@ export default async function ElectronicsComponent({
   const slug = (await params).slug;
   selectMarkdownText(slug);
 
-  console.log(markdownContent);
+  //console.log(markdownContent);
 
   return (
     <>

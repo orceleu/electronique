@@ -88,6 +88,10 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.png";
+import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
+import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
+
 export default function SelectTab() {
   const router = useRouter();
   const { toast } = useToast();
@@ -99,37 +103,38 @@ export default function SelectTab() {
     {
       name: "Power electronics Basics by Yuriy Rozanov.",
       cover: power_electronic,
-      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      namePath: "Power Electronics Basics.pdf",
       pagesNumber: "478 pages",
-      mb: "9.78MB",
+      mb: "9.8MB",
     },
     {
       name: "Make Electronics Learning by Discovery.",
       cover: make_electronic,
-      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      namePath: "Make Electronics Learning by Discovery by Charles Platt.pdf",
       pagesNumber: "552 pages",
       mb: "10.9MB",
     },
     {
-      name: "apprendre l'electronique by Orcel euler.",
-      cover: power_electronic,
-      namePath: "APPRENDRE LELECTRONIQUE.pdf",
-      pagesNumber: "",
-      mb: "",
+      name: "Electronics Projects for Dummies by Earl Boysen and Nancy Muir.",
+      cover: electronic_for_dummies,
+      namePath:
+        "Electronics Projects for Dummies by Earl Boysen and Nancy Muir.pdf",
+      pagesNumber: "443 pages",
+      mb: "13.1MB",
     },
     {
-      name: "apprendre l'electronique by Orcel euler.",
-      cover: power_electronic,
-      namePath: "APPRENDRE LELECTRONIQUE.pdf",
-      pagesNumber: "",
-      mb: "",
+      name: "Simple Projects, You Can Make At Home",
+      cover: simple_project_at_home,
+      namePath: "Simple Projects, You Can Make At Home.pdf",
+      pagesNumber: "302 pages",
+      mb: "20.5MB",
     },
     {
-      name: "apprendre l'electronique by Orcel euler.",
-      cover: power_electronic,
-      namePath: "APPRENDRE LELECTRONIQUE.pdf",
-      pagesNumber: "",
-      mb: "",
+      name: "Build Your Own Low-Power Transmitters Projects for the Electronics Experimenter by Rudolf F. Graf and William Sheets.",
+      cover: low_power_transmitter,
+      namePath: "Build Your Own Low-Power Transmitters.pdf",
+      pagesNumber: "305 pages",
+      mb: "9.9MB",
     },
     {
       name: "apprendre l'electronique by Orcel euler.",
@@ -962,8 +967,7 @@ export default function SelectTab() {
           <Dialog>
             <DialogTrigger asChild className="w-full">
               <Button variant="ghost" className="w-full underline">
-                {" "}
-                Download eBooks.
+                <DownloadIcon /> Download eBooks.
               </Button>
             </DialogTrigger>
             <DialogContent>

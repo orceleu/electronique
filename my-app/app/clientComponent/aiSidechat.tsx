@@ -11,7 +11,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { FaRobot, FaSpinner } from "react-icons/fa6";
+import { FaSpinner } from "react-icons/fa6";
+import { RiRobot3Fill } from "react-icons/ri";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { fal } from "@fal-ai/client";
 
@@ -49,6 +50,7 @@ export default function AiSidechat() {
   const userEmail = useRef<string | null>("");
   const [user, setUser] = useState<User | null>(null);
   const [credits, setCredits] = useState(0);
+  const [responsePro, setResponsePro] = useState(false);
 
   const { isPro } = useAuth();
   fal.config({
@@ -100,24 +102,39 @@ export default function AiSidechat() {
   }, [user]);
   return (
     <>
-      <div className="flex flex-col w-full fixed bottom-0">
+      <div className="flex flex-col w-full fixed bottom-10 end-7 ">
         <div className="flex justify-end">
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="mb-5 mr-5">
-                <FaRobot className="text-green-500 size-11" />
-              </Button>
+              <RiRobot3Fill className="text-green-500 size-16 hover:bg-slate-100 rounded-md" />
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>
                 <SheetTitle className="text-center">
                   Ai query.
                   <span className="text-sm text-amber-200 ">-1/req</span>
-                  Remaining:<span>{credits}</span>
                 </SheetTitle>
                 <SheetDescription className="text-center">
-                  Ask ai
+                  Ask aiRemaining:<span>{credits}</span>
                 </SheetDescription>
+                <div className="flex space-x-4">
+                  <button
+                    className={`px-4 py-2 border rounded ${
+                      responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
+                    }`}
+                    onClick={() => setResponsePro(true)}
+                  >
+                    professionnel
+                  </button>
+                  <button
+                    className={`px-4 py-2 border rounded ${
+                      !responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
+                    }`}
+                    onClick={() => setResponsePro(false)}
+                  >
+                    debutant
+                  </button>
+                </div>
               </SheetHeader>
               <ScrollArea className="h-screen">
                 <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
@@ -136,7 +153,7 @@ export default function AiSidechat() {
                         </div>
                       ) : (
                         <div className="grid gap-1 mt-2">
-                          <FaRobot className="size-[30px] text-violet-500" />
+                          <RiRobot3Fill className="size-[30px] text-violet-500" />
 
                           <div className="flex items-center  p-3  ">
                             <FormattedText text={m.content} />
@@ -179,7 +196,7 @@ export default function AiSidechat() {
                         handleSubmit(event, {
                           body: {
                             customKey: "text that not begin by https//",
-                            responsePro: true,
+                            responsePro: responsePro,
                           },
                         });
                       } else {
