@@ -102,9 +102,7 @@ export default function GetFullAccess() {
     <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
       <div className="flex items-center gap-2 p-2">
         <div className="grid gap-1">
-          <p className="text-gray-700 text-sm font-bold">
-            BUY LIFETIME ACCESS.
-          </p>
+          <p className="text-white text-sm font-bold">BUY LIFETIME ACCESS.</p>
           <p className=" text-sm">
             Access to <span className="text-emerald-500  font-bold">50+</span>{" "}
             pro schematics,
@@ -113,7 +111,7 @@ export default function GetFullAccess() {
           </p>
         </div>
         <div>
-          <p className="text-gray-500 font-semibold text-center line-through">
+          <p className="text-gray-300 font-semibold text-center line-through">
             get full access 70$
           </p>
 
@@ -260,7 +258,7 @@ export default function GetFullAccess() {
               </div>
             </DialogContent>
           </Dialog>
-          <p className="text-center text-gray-400">Limited offer.</p>
+          <p className="text-center text-gray-300">Limited offer.</p>
         </div>
       </div>
     </div>
