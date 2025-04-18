@@ -33,8 +33,6 @@ import dbcalculator from "@/public/calculator_db.png";
 import startodelta from "@/public/calculator_stardelta.png";
 import frequence from "@/public/calculator_frequence.png";
 import inductanceserieparr from "@/public/calculator_inductance_serie_parral.png";
-import comp_bobine from "@/public/component_bobine.png";
-import comp_capacitor from "@/public/component_condensateur.png";
 import comp_all_capacitor from "@/public/component_all_capacitor.png";
 import comp_all_transistor from "@/public/component_all_transistor.png";
 import axios from "axios";
@@ -42,14 +40,7 @@ import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
 import { FaThreads } from "react-icons/fa6";
 
-import comp_diode from "@/public/component_diode.png";
 import comp_all_diode from "@/public/component_all_diode.png";
-import comp_led from "@/public/component_led.png";
-import comp_opto from "@/public/component_opto.png";
-import comp_potentiometer from "@/public/component_potentiometre.png";
-import comp_thermistance from "@/public/component_thermistance.png";
-import comp_transistor from "@/public/component_transistorr.png";
-import comp_reg from "@/public/component_regulateur78.png";
 import comp_all_reg from "@/public/component_all_regulator.png";
 import comp_all_quartz from "@/public/component_all_quartz.png";
 import comp_all_resonator from "@/public/component_all_ceramic_resonator.png";
@@ -62,22 +53,12 @@ import comp_tda2822 from "@/public/tda2822.png";
 import comp_lm386 from "@/public/lm386.png";
 import comp_tda3886 from "@/public/tda3886.png";
 import comp_74hc from "@/public/74hcxx.png";
-import comp_diac from "@/public/component_diac.png";
 import comp_tranformer from "@/public/component_transfo.png";
-import comp_resonator from "@/public/component_resonator.png";
 import comp_fuse from "@/public/component_fusible.png";
 import comp_relay from "@/public/component_relais.png";
 import comp_micro from "@/public/component_micro.png";
-import comp_quartz from "@/public/component_quartz.png";
-import comp_ceramic from "@/public/component_ceramique.png";
-import comp_diode_v from "@/public/component_diode_varicaap.png";
 import comp_ne555 from "@/public/component_ne555.png";
-import comp_photo_diode from "@/public/component_photo_diode.png";
-import comp_photo_transistor from "@/public/component_photo_transistor.png";
-import comp_photo_resistance from "@/public/component_photo_resistance.png";
-import comp_diode_zener from "@/public/component_diode_zener.png";
 import comp_thyristor from "@/public/component_thyristor.png";
-import comp_mov from "@/public/component_mov.png";
 
 import ohmslaw from "../../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -92,12 +73,8 @@ import {
   CircuitBoardIcon,
   Download,
   DownloadIcon,
-  FacebookIcon,
-  Files,
-  InstagramIcon,
   LoaderIcon,
   LogOutIcon,
-  Share2Icon,
 } from "lucide-react";
 import {
   appName,
@@ -127,6 +104,7 @@ interface Document {
   section: string;
   category: string;
   imageUrl: string;
+  desc: string;
 }
 
 export default function Users() {
@@ -141,6 +119,7 @@ export default function Users() {
   const [searchQuery, setSearchQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
+  const [categorySelected, setCategorySelected] = useState("");
 
   const books = [
     {
@@ -753,7 +732,8 @@ export default function Users() {
   if (isPro) {
     console.log("user pro!!!");
   }
-  const openSchematics = (name: string, imgUrl: string) => {
+  const openSchematics = (name: string, imgUrl: string, desc: string) => {
+    sessionStorage.setItem("transferredText", `${desc}`);
     router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const downloadImage = async (imageUrl: string) => {
@@ -777,11 +757,22 @@ export default function Users() {
       });
     }
   };
+
+  const categoryFunc = (value: string) => {
+    if (!categorySelected) {
+      setCategorySelected(value);
+    } else {
+      setCategorySelected("");
+    }
+  };
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  const filteredDataSchematics = schematicsDataPro.filter((data) =>
+  const filteredSelection = schematicsDataPro.filter((data) =>
+    data.category.toLowerCase().includes(categorySelected.toLowerCase())
+  );
+  const filteredDataSchematics = filteredSelection.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
   const filteredDataComponent = component.filter((data) =>
@@ -988,8 +979,16 @@ export default function Users() {
                             type="single"
                             className="grid grid-cols-4 gap-3"
                           >
-                            <ToggleGroupItem value="a">Charger</ToggleGroupItem>
-                            <ToggleGroupItem value="b">
+                            <ToggleGroupItem
+                              value="a"
+                              onClick={() => categoryFunc("charger")}
+                            >
+                              Charger
+                            </ToggleGroupItem>
+                            <ToggleGroupItem
+                              value="b"
+                              onClick={() => categoryFunc("charger")}
+                            >
                               amplifier
                             </ToggleGroupItem>
                             <ToggleGroupItem value="c">
@@ -1002,7 +1001,10 @@ export default function Users() {
                               oscillator
                             </ToggleGroupItem>
                             <ToggleGroupItem value="f">Led</ToggleGroupItem>
-                            <ToggleGroupItem value="g">
+                            <ToggleGroupItem
+                              value="g"
+                              onClick={() => categoryFunc("inverter")}
+                            >
                               converter
                             </ToggleGroupItem>
                             <ToggleGroupItem value="h">radio</ToggleGroupItem>
@@ -1018,36 +1020,31 @@ export default function Users() {
                           key={index}
                           className="shadow-sm hover:border-[2px] rounded-md"
                           onClick={() => {
-                            openSchematics(data.name, data.imageUrl);
+                            openSchematics(data.name, data.imageUrl, data.desc);
                           }}
                         >
+                          <p className="text-center font-semibold text-gray-700 my-2 underline">
+                            {data.name}
+                          </p>
                           <div className="flex justify-center p-1">
                             <Image
                               src={data.imageUrl}
                               alt=""
                               className="w-full max-h-[500px]"
-                              width={500}
-                              height={500}
+                              width={2024}
+                              height={1512}
                             />
                           </div>
                           <div className="flex justify-end ">
-                            <div className="flex items-center gap-3 p-2">
-                              <Button variant="ghost">
-                                <Share2Icon className="text-gray-500" />
-                              </Button>
-
-                              <Button variant="ghost">
-                                <Files className="text-gray-500" />
-                              </Button>
-                              <Button
-                                variant="ghost"
-                                onClick={() => {
-                                  downloadImage(data.imageUrl);
-                                }}
-                              >
-                                <Download className="text-gray-500" />
-                              </Button>
-                            </div>
+                            <Button
+                              className="mr-3"
+                              variant="ghost"
+                              onClick={() => {
+                                downloadImage(data.imageUrl);
+                              }}
+                            >
+                              <Download className="text-gray-500" />
+                            </Button>
                           </div>
                         </div>
                       ))}

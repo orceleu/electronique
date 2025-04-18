@@ -327,13 +327,18 @@ export default function SelectTab() {
       category: "voltage regulator",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/a728e816-34ee-4600-86cd-b63564567989",
+
+      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
     },
+
     {
       name: "voltage divider",
       section: "main",
       category: "voltage regulator",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/03d1ac58-9ef6-4573-9f68-5220d91c3557",
+
+      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
     },
     {
       name: "voltage divider",
@@ -341,6 +346,8 @@ export default function SelectTab() {
       category: "amplifier",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/3fbf7ae6-deaf-4b87-b9d5-e90a9f52c5c7",
+
+      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
     },
     {
       name: "regulator",
@@ -348,6 +355,8 @@ export default function SelectTab() {
       category: "voltage regulator",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/73d654cb-0d51-4ede-9c7a-9b3de436730d",
+
+      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
     },
     {
       name: "converter",
@@ -355,6 +364,7 @@ export default function SelectTab() {
       category: "voltage regulator",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/532c1a2b-c989-407c-9f74-dabb963a46e9",
+      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
     },
     {
       name: "divider",
@@ -362,6 +372,7 @@ export default function SelectTab() {
       category: "voltage regulator",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/b9c66ba4-5325-430a-970e-fd4e4cf68fb6",
+      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
     },
   ];
 
@@ -618,7 +629,8 @@ export default function SelectTab() {
     }
   };
 
-  const openSchematics = (name: string, imgUrl: string) => {
+  const openSchematics = (name: string, imgUrl: string, desc: string) => {
+    sessionStorage.setItem("transferredText", `${desc}`);
     router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const openComponent = (calc: number) => {
@@ -891,12 +903,17 @@ export default function SelectTab() {
           <Separator className="my-5" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
             {filteredDataSchematics.map((data, index) => (
-              <div key={index} className="shadow-sm rounded-md">
+              <div
+                key={index}
+                className="shadow-sm rounded-md hover:border-[2px]"
+              >
+                <p className="text-center text-gray-700 font-semibold underline">
+                  {data.name}
+                </p>
                 <div
-                  className="shadow-sm hover:border-[2px] rounded-md"
                   key={index + 1}
                   onClick={() => {
-                    openSchematics(data.name, data.imageUrl);
+                    openSchematics(data.name, data.imageUrl, data.desc);
                   }}
                 >
                   <Image
@@ -909,30 +926,22 @@ export default function SelectTab() {
                   />
                 </div>
                 <div className="flex justify-end ">
-                  <div className="flex items-center gap-3 p-2">
-                    <Button variant="ghost">
-                      <Share2Icon className="text-gray-500" />
-                    </Button>
-
-                    <Button variant="ghost">
-                      <File className="text-gray-500" />
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      onClick={() => {
-                        if (isPro) {
-                          downloadImage(data.imageUrl);
-                        } else {
-                          toast({
-                            variant: "default",
-                            title: `Get full access to download`,
-                          });
-                        }
-                      }}
-                    >
-                      <Download className="text-gray-500" />
-                    </Button>
-                  </div>
+                  <Button
+                    className="mr-4"
+                    variant="ghost"
+                    onClick={() => {
+                      if (isPro) {
+                        downloadImage(data.imageUrl);
+                      } else {
+                        toast({
+                          variant: "default",
+                          title: `Get full access to download`,
+                        });
+                      }
+                    }}
+                  >
+                    <Download className="text-gray-500" />
+                  </Button>
                 </div>
               </div>
             ))}
