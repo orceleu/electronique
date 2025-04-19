@@ -58,7 +58,7 @@ export default function GetFullAccess() {
         setEmail("");
         setPassword("");
         // createCustomerId(email);
-
+        sessionStorage.setItem("firstSignUp", "yes");
         router.replace("/auth/user");
       } catch (error) {
         console.log("your password length must be up 6 ");
@@ -258,7 +258,7 @@ export default function GetFullAccess() {
               </div>
             </DialogContent>
           </Dialog>
-          <p className="text-center text-gray-300">Limited offer.</p>
+          <p className="text-center text-gray-300">Limited time offer.</p>
         </div>
       </div>
     </div>

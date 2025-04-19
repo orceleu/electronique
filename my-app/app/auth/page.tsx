@@ -39,27 +39,37 @@ export default function Auth() {
   const handleSignUp = async (e: any) => {
     e.preventDefault();
     console.log({ email, password });
-
-    if (password == repassword) {
-      setIsLoginLoading(true);
-      try {
-        const res = await createUserWithEmailAndPassword(auth, email, password);
-        console.log({ res });
-        setEmail("");
-        setPassword("");
-        // createCustomerId(email);
-
-        router.replace("/auth/user");
-      } catch (error) {
-        console.log("your password length must be up 6 ");
-        console.error(error);
-        setIsLoginLoading(false);
+    try {
+      if (password == repassword) {
+        setIsLoginLoading(true);
+        try {
+          const res = await createUserWithEmailAndPassword(
+            auth,
+            email,
+            password
+          );
+          console.log({ res });
+          setEmail("");
+          setPassword("");
+          // createCustomerId(email);
+          sessionStorage.setItem("firstSignUp", "yes");
+          router.replace("/auth/user");
+        } catch (error) {
+          console.log("your password length must be up 6 ");
+          console.error(error);
+          setIsLoginLoading(false);
+        }
+      } else {
+        console.log("password must be identique!");
+        toast({
+          variant: "destructive",
+          title: "password must be identique!",
+        });
       }
-    } else {
-      console.log("password must be identique!");
+    } catch (error) {
       toast({
         variant: "destructive",
-        title: "password must be identique!",
+        title: `${error}`,
       });
     }
   };

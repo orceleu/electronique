@@ -106,33 +106,33 @@ export default function AiSidechat() {
         <div className="flex justify-end">
           <Sheet>
             <SheetTrigger asChild>
-              <RiRobot3Fill className="text-green-500 size-16 hover:bg-slate-100 rounded-md" />
+              <RiRobot3Fill className="text-green-600 size-16 hover:bg-slate-100 rounded-md" />
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>
                 <SheetTitle className="text-center">
                   Ai query.
-                  <span className="text-sm text-amber-200 ">-1/req</span>
+                  <span className="text-sm text-amber-200">-1/req</span>
                 </SheetTitle>
                 <SheetDescription className="text-center">
-                  Ask aiRemaining:<span>{credits}</span>
+                  Remaining:<span>{credits}</span>
                 </SheetDescription>
                 <div className="flex space-x-4">
                   <button
                     className={`px-4 py-2 border rounded ${
-                      responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
+                      responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
                     }`}
                     onClick={() => setResponsePro(true)}
                   >
-                    professionnel
+                    professionnal
                   </button>
                   <button
                     className={`px-4 py-2 border rounded ${
-                      !responsePro ? "bg-blue-500 text-white" : "bg-gray-200"
+                      !responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
                     }`}
                     onClick={() => setResponsePro(false)}
                   >
-                    debutant
+                    beginner
                   </button>
                 </div>
               </SheetHeader>
@@ -144,7 +144,7 @@ export default function AiSidechat() {
                         <div className="flex justify-end">
                           <div className="grid gap-1 mr-5">
                             <div className="flex justify-end">
-                              <UserIcon className="size-[30px] text-blue-500" />
+                              <UserIcon className="size-[30px] text-gray-500" />
                             </div>
                             <div className="flex items-center p-3  bg-gray-200 rounded-[30px] ">
                               <p className="text-sm">{m.content}</p>
@@ -153,7 +153,7 @@ export default function AiSidechat() {
                         </div>
                       ) : (
                         <div className="grid gap-1 mt-2">
-                          <RiRobot3Fill className="size-[30px] text-violet-500" />
+                          <RiRobot3Fill className="size-[30px] text-emerald-500" />
 
                           <div className="flex items-center  p-3  ">
                             <FormattedText text={m.content} />
@@ -218,7 +218,7 @@ export default function AiSidechat() {
                           variant="ghost"
                           type="submit"
                         >
-                          <SendIcon className="text-violet-500" />
+                          <SendIcon className="text-emerald-600" />
                         </Button>
                       </div>
                     </div>
