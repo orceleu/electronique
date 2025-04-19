@@ -91,6 +91,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.png";
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
+import arduino_project from "@/public/bookCover/arduino_project.png";
 
 export default function SelectTab() {
   const router = useRouter();
@@ -99,7 +100,7 @@ export default function SelectTab() {
   const [searchQuery, setSearchQuery] = useState("");
   const [categorySelected, setCategorySelected] = useState("");
   const [selectionType, setSelectionType] = useState("");
-  const [tableSelection, setTableSelection] = useState("Schematics");
+  const [tableSelection, setTableSelection] = useState("");
   const books = [
     {
       name: "Power electronics Basics by Yuriy Rozanov.",
@@ -138,11 +139,11 @@ export default function SelectTab() {
       mb: "9.9MB",
     },
     {
-      name: "apprendre l'electronique by Orcel euler.",
-      cover: power_electronic,
+      name: "Arduino Project Handbook 25 Practical Projects To Get You Started.",
+      cover: arduino_project,
       namePath: "APPRENDRE LELECTRONIQUE.pdf",
-      pagesNumber: "",
-      mb: "",
+      pagesNumber: "275 pages",
+      mb: "13.8MB",
     },
   ];
   const calculationList = [
@@ -744,7 +745,10 @@ export default function SelectTab() {
   };
   useEffect(() => {
     const selectedTabSaved = sessionStorage.getItem("tab");
-    setTableSelection(selectedTabSaved || "Schematics");
+    if (!selectedTabSaved) {
+      sessionStorage.setItem("tab", "Schematics");
+    }
+    setTableSelection(selectedTabSaved || "");
     console.log(selectedTabSaved);
   }, []);
   // Fonction pour filtrer les données

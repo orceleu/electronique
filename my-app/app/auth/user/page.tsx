@@ -99,6 +99,7 @@ import make_electronic from "@/public/bookCover/make_electronics.png";
 import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.png";
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
+import arduino_project from "@/public/bookCover/arduino_project.png";
 
 interface Document {
   name: string;
@@ -122,7 +123,7 @@ export default function Users() {
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const [categorySelected, setCategorySelected] = useState("");
   const [selectionType, setSelectionType] = useState("");
-  const [tableSelection, setTableSelection] = useState("Schematics"); //Calculator Component
+  const [tableSelection, setTableSelection] = useState(""); //Calculator Component
   const { isPro } = useAuth();
   const checkFirstSignUp = () => {
     const isFirstSignUp = sessionStorage.getItem("firstSignUp");
@@ -173,11 +174,11 @@ export default function Users() {
       mb: "9.9MB",
     },
     {
-      name: "apprendre l'electronique by Orcel euler.",
-      cover: power_electronic,
+      name: "Arduino Project Handbook 25 Practical Projects To Get You Started.",
+      cover: arduino_project,
       namePath: "APPRENDRE LELECTRONIQUE.pdf",
-      pagesNumber: "",
-      mb: "",
+      pagesNumber: "275 pages",
+      mb: "13.8MB",
     },
   ];
   const calculationList = [
@@ -720,7 +721,10 @@ export default function Users() {
   };
   useEffect(() => {
     const selectedTabSaved = sessionStorage.getItem("tab");
-    setTableSelection(selectedTabSaved || "Schematics");
+    if (!selectedTabSaved) {
+      sessionStorage.setItem("tab", "Schematics");
+    }
+    setTableSelection(selectedTabSaved || "");
     console.log(selectedTabSaved);
   }, []);
   useEffect(() => {

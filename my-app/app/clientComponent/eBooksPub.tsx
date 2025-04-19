@@ -17,6 +17,7 @@ import make_electronic from "@/public/bookCover/make_electronics.png";
 import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.png";
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
+import arduino_project from "@/public/bookCover/arduino_project.png";
 
 export default function EBooksPub() {
   const { toast } = useToast();
@@ -58,11 +59,11 @@ export default function EBooksPub() {
       mb: "9.9MB",
     },
     {
-      name: "apprendre l'electronique by Orcel euler.",
-      cover: power_electronic,
+      name: "Arduino Project Handbook 25 Practical Projects To Get You Started.",
+      cover: arduino_project,
       namePath: "APPRENDRE LELECTRONIQUE.pdf",
-      pagesNumber: "",
-      mb: "",
+      pagesNumber: "275 pages",
+      mb: "13.8MB",
     },
   ];
   const handleDownload = (pdfName: string) => {
