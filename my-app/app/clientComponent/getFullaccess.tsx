@@ -103,11 +103,12 @@ export default function GetFullAccess() {
       <div className="flex items-center gap-2 p-2">
         <div className="grid gap-1">
           <p className="text-white text-sm font-bold">BUY LIFETIME ACCESS.</p>
-          <p className=" text-sm">
-            Access to <span className="text-emerald-500  font-bold">50+</span>{" "}
+          <p className=" text-sm text-gray-100">
+            Access to <span className="text-emerald-500  font-bold">100+</span>{" "}
             pro schematics,
-            <span className="text-emerald-500">AI specialist tutor</span> ,and
-            more avanced calculation
+            <span className="text-emerald-500">AI tutor</span>,
+            <span className="text-emerald-500">ebooks</span>,and more advanced
+            calculations
           </p>
         </div>
         <div>

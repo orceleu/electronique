@@ -703,7 +703,7 @@ export default function SelectTab() {
         router.push("/component/tda3886");
         break;
       case 21:
-        router.push("/component/74hcxx");
+        router.push("/component/serie74hcxx");
         break;
 
       default:
@@ -1042,11 +1042,11 @@ export default function SelectTab() {
             </div>
             <br />{" "}
             <p
-              className="text-center underline text-blue-600 "
+              className="text-center underline text-emerald-600 "
               onClick={() => {
                 toast({
                   variant: "default",
-                  title: `Login to Get access`,
+                  title: `Get full access ?`,
                 });
               }}
             >

@@ -176,7 +176,8 @@ export default function Users() {
     {
       name: "Arduino Project Handbook 25 Practical Projects To Get You Started.",
       cover: arduino_project,
-      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      namePath:
+        "Arduino Project Handbook 25 Practical Projects To Get You Started By Mark Geddes.pdf",
       pagesNumber: "275 pages",
       mb: "13.8MB",
     },
@@ -465,7 +466,7 @@ export default function Users() {
         router.push("/component/diode");
         break;
       case 4:
-        router.push("/component/tHyristor");
+        router.push("/component/thyristor");
         break;
       case 5:
         router.push("/component/inductor");
@@ -516,7 +517,7 @@ export default function Users() {
         router.push("/component/tda3886");
         break;
       case 21:
-        router.push("/component/74hcxx");
+        router.push("/component/serie74hcxx");
         break;
 
       default:
@@ -1278,14 +1279,13 @@ export default function Users() {
               <p className="text-white text-sm font-bold">
                 BUY LIFETIME ACCESS.
               </p>
-              <p className=" text-sm">
+              <p className=" text-sm text-gray-100">
                 Access to{" "}
-                <span className="text-emerald-500  font-bold">50+</span> pro
+                <span className="text-emerald-500  font-bold">100+</span> pro
                 schematics,
-                <span className="text-emerald-500">
-                  AI specialist tutor
-                </span>{" "}
-                ,and more avanced calculation
+                <span className="text-emerald-500">AI tutor,</span>{" "}
+                <span className="text-emerald-500">ebooks</span> ,and more
+                advanced calculations.
               </p>
             </div>
             <div>
