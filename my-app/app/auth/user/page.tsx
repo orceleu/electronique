@@ -122,7 +122,7 @@ export default function Users() {
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const [categorySelected, setCategorySelected] = useState("");
   const [selectionType, setSelectionType] = useState("");
-  const [tableSelection, setTableSelection] = useState(""); //Calculator Component
+  const [tableSelection, setTableSelection] = useState("Schematics"); //Calculator Component
   const { isPro } = useAuth();
   const checkFirstSignUp = () => {
     const isFirstSignUp = sessionStorage.getItem("firstSignUp");
@@ -720,7 +720,7 @@ export default function Users() {
   };
   useEffect(() => {
     const selectedTabSaved = sessionStorage.getItem("tab");
-    setTableSelection(selectedTabSaved || "");
+    setTableSelection(selectedTabSaved || "Schematics");
     console.log(selectedTabSaved);
   }, []);
   useEffect(() => {

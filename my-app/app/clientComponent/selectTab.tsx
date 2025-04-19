@@ -99,7 +99,7 @@ export default function SelectTab() {
   const [searchQuery, setSearchQuery] = useState("");
   const [categorySelected, setCategorySelected] = useState("");
   const [selectionType, setSelectionType] = useState("");
-  const [tableSelection, setTableSelection] = useState("");
+  const [tableSelection, setTableSelection] = useState("Schematics");
   const books = [
     {
       name: "Power electronics Basics by Yuriy Rozanov.",
@@ -744,7 +744,7 @@ export default function SelectTab() {
   };
   useEffect(() => {
     const selectedTabSaved = sessionStorage.getItem("tab");
-    setTableSelection(selectedTabSaved || "");
+    setTableSelection(selectedTabSaved || "Schematics");
     console.log(selectedTabSaved);
   }, []);
   // Fonction pour filtrer les données
