@@ -120,6 +120,7 @@ export default function Users() {
   const [loading, setLoading] = useState(false);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const [categorySelected, setCategorySelected] = useState("");
+  const [selectionType, setSelectionType] = useState("");
 
   const books = [
     {
@@ -734,6 +735,7 @@ export default function Users() {
   }
   const openSchematics = (name: string, imgUrl: string, desc: string) => {
     sessionStorage.setItem("transferredText", `${desc}`);
+    sessionStorage.setItem("transferredTextName", `${name}`);
     router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const downloadImage = async (imageUrl: string) => {
@@ -765,11 +767,22 @@ export default function Users() {
       setCategorySelected("");
     }
   };
+  const selectionTypeFunc = (value: string) => {
+    if (!selectionType) {
+      setSelectionType(value);
+    } else {
+      setSelectionType("");
+    }
+  };
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
-  const filteredSelection = schematicsDataPro.filter((data) =>
+  const filteredSelectionType = schematicsDataPro.filter((data) =>
+    data.section.toLowerCase().includes(selectionType.toLowerCase())
+  );
+
+  const filteredSelection = filteredSelectionType.filter((data) =>
     data.category.toLowerCase().includes(categorySelected.toLowerCase())
   );
   const filteredDataSchematics = filteredSelection.filter((data) =>
@@ -959,16 +972,28 @@ export default function Users() {
                           <ToggleGroup type="single">
                             <ToggleGroupItem
                               value="a"
-                              onClick={(e) => {
-                                console.log(` selection: ${e}`);
+                              onClick={() => {
+                                selectionTypeFunc("Main");
                               }}
                             >
                               Main circuit
                             </ToggleGroupItem>
-                            <ToggleGroupItem value="b">
+                            <ToggleGroupItem
+                              value="b"
+                              onClick={() => {
+                                selectionTypeFunc("Application");
+                              }}
+                            >
                               application
                             </ToggleGroupItem>
-                            <ToggleGroupItem value="c">focus</ToggleGroupItem>
+                            <ToggleGroupItem
+                              value="c"
+                              onClick={() => {
+                                selectionTypeFunc("Focus");
+                              }}
+                            >
+                              focus
+                            </ToggleGroupItem>
                           </ToggleGroup>
                         </div>
                         <div className="flex items-center gap-1 md:gap-3 my-3">
@@ -987,27 +1012,46 @@ export default function Users() {
                             </ToggleGroupItem>
                             <ToggleGroupItem
                               value="b"
-                              onClick={() => categoryFunc("charger")}
+                              onClick={() => categoryFunc("amplifier")}
                             >
                               amplifier
                             </ToggleGroupItem>
-                            <ToggleGroupItem value="c">
+                            <ToggleGroupItem
+                              value="c"
+                              onClick={() => categoryFunc("detector")}
+                            >
                               detector
                             </ToggleGroupItem>
-                            <ToggleGroupItem value="d">
+                            <ToggleGroupItem
+                              value="d"
+                              onClick={() => categoryFunc("alimentation")}
+                            >
                               alimentation
                             </ToggleGroupItem>
-                            <ToggleGroupItem value="e">
+                            <ToggleGroupItem
+                              value="e"
+                              onClick={() => categoryFunc("oscillator")}
+                            >
                               oscillator
                             </ToggleGroupItem>
-                            <ToggleGroupItem value="f">Led</ToggleGroupItem>
+                            <ToggleGroupItem
+                              value="f"
+                              onClick={() => categoryFunc("led")}
+                            >
+                              Led
+                            </ToggleGroupItem>
                             <ToggleGroupItem
                               value="g"
-                              onClick={() => categoryFunc("inverter")}
+                              onClick={() => categoryFunc("converter")}
                             >
                               converter
                             </ToggleGroupItem>
-                            <ToggleGroupItem value="h">radio</ToggleGroupItem>
+                            <ToggleGroupItem
+                              value="h"
+                              onClick={() => categoryFunc("radio")}
+                            >
+                              radio
+                            </ToggleGroupItem>
                           </ToggleGroup>
                         </div>
                       </div>

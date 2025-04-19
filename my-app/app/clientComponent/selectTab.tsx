@@ -98,6 +98,7 @@ export default function SelectTab() {
   const { isPro } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const [categorySelected, setCategorySelected] = useState("");
+  const [selectionType, setSelectionType] = useState("");
 
   const books = [
     {
@@ -323,7 +324,7 @@ export default function SelectTab() {
   const schematicsFree = [
     {
       name: "voltage divider",
-      section: "main",
+      section: "Main",
       category: "voltage regulator",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/a728e816-34ee-4600-86cd-b63564567989",
@@ -333,7 +334,7 @@ export default function SelectTab() {
 
     {
       name: "voltage divider",
-      section: "main",
+      section: "Application",
       category: "voltage regulator",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/03d1ac58-9ef6-4573-9f68-5220d91c3557",
@@ -342,7 +343,7 @@ export default function SelectTab() {
     },
     {
       name: "voltage divider",
-      section: "main",
+      section: "Focus",
       category: "amplifier",
       imageUrl:
         "https://superb-caterpillar-664.convex.cloud/api/storage/3fbf7ae6-deaf-4b87-b9d5-e90a9f52c5c7",
@@ -631,6 +632,7 @@ export default function SelectTab() {
 
   const openSchematics = (name: string, imgUrl: string, desc: string) => {
     sessionStorage.setItem("transferredText", `${desc}`);
+    sessionStorage.setItem("transferredTextName", `${name}`);
     router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const openComponent = (calc: number) => {
@@ -733,12 +735,23 @@ export default function SelectTab() {
       setCategorySelected("");
     }
   };
+  const selectionTypeFunc = (value: string) => {
+    if (!selectionType) {
+      setSelectionType(value);
+    } else {
+      setSelectionType("");
+    }
+  };
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const filteredSelection = schematicsFree.filter((data) =>
+  const filteredSelectionType = schematicsFree.filter((data) =>
+    data.section.toLowerCase().includes(selectionType.toLowerCase())
+  );
+
+  const filteredSelection = filteredSelectionType.filter((data) =>
     data.category.toLowerCase().includes(categorySelected.toLowerCase())
   );
   const filteredDataSchematics = filteredSelection.filter((data) =>
@@ -854,23 +867,31 @@ export default function SelectTab() {
             <div className="grid gap-2">
               <div className="flex items-center gap-5 my-3">
                 <p className="text-gray-600 font-semibold">Type:</p>
-                <ToggleGroup
-                  type="single"
-                  onChange={(e) => {
-                    console.log(` selection: ${e}`);
-                  }}
-                >
+                <ToggleGroup type="single">
                   <ToggleGroupItem
                     value="a"
-                    onChange={(e) => {
-                      console.log(` selection: ${e}`);
+                    onClick={() => {
+                      selectionTypeFunc("Main");
                     }}
-                    onClick={() => console.log("click")}
                   >
                     Main circuit
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="b">application</ToggleGroupItem>
-                  <ToggleGroupItem value="c">focus</ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="b"
+                    onClick={() => {
+                      selectionTypeFunc("Application");
+                    }}
+                  >
+                    application
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="c"
+                    onClick={() => {
+                      selectionTypeFunc("Focus");
+                    }}
+                  >
+                    focus
+                  </ToggleGroupItem>
                 </ToggleGroup>
               </div>
               <div className="flex items-center gap-1 md:gap-3 my-3">
@@ -890,12 +911,54 @@ export default function SelectTab() {
                   >
                     amplifier
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="c">detector</ToggleGroupItem>
-                  <ToggleGroupItem value="d">alimentation</ToggleGroupItem>
-                  <ToggleGroupItem value="e">oscillator</ToggleGroupItem>
-                  <ToggleGroupItem value="f">Led</ToggleGroupItem>
-                  <ToggleGroupItem value="g">converter</ToggleGroupItem>
-                  <ToggleGroupItem value="h">radio</ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="c"
+                    onClick={() => {
+                      categoryFunc("detector");
+                    }}
+                  >
+                    detector
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="d"
+                    onClick={() => {
+                      categoryFunc("alimentation");
+                    }}
+                  >
+                    alimentation
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="e"
+                    onClick={() => {
+                      categoryFunc("oscillator");
+                    }}
+                  >
+                    oscillator
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="f"
+                    onClick={() => {
+                      categoryFunc("led");
+                    }}
+                  >
+                    Led
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="g"
+                    onClick={() => {
+                      categoryFunc("converter");
+                    }}
+                  >
+                    converter
+                  </ToggleGroupItem>
+                  <ToggleGroupItem
+                    value="h"
+                    onClick={() => {
+                      categoryFunc("radio");
+                    }}
+                  >
+                    radio
+                  </ToggleGroupItem>
                 </ToggleGroup>
               </div>
             </div>

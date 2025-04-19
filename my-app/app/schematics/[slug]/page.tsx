@@ -1,5 +1,4 @@
 "use client";
-import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import {
   ArrowLeftIcon,
@@ -77,11 +76,16 @@ export default function Schematics({
   });
 
   const showSlugText = async () => {
-    setText((await params).slug);
+    //setText((await params).slug);
     const stored = sessionStorage.getItem("transferredText");
+    const storedName = sessionStorage.getItem("transferredTextName");
     if (stored) {
       setDesc(stored);
       sessionStorage.removeItem("transferredText"); // Optionnel si one-time
+    }
+    if (storedName) {
+      setText(storedName);
+      sessionStorage.removeItem("transferredTextName"); // Optionnel si one-time
     }
   };
   const updateChatAiUsedQuery = async () => {
@@ -147,12 +151,12 @@ export default function Schematics({
   }, []);
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 z-10 shadow-md bg-white">
+      <div className=" flex w-full fixed top-0 z-10 shadow-md bg-white">
         <Button variant="ghost" className="m-2" onClick={() => route.back()}>
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: {text}.
+          {text}.
         </pre>
       </div>
       <br />
@@ -172,29 +176,29 @@ export default function Schematics({
           />
           <div className="flex justify-between">
             <p className="font-bold text-gray-700 text-xl">Any Question?</p>
-            <div className="flex space-x-4">
-              <button
-                className={`px-4 py-2 border rounded ${
-                  responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
-                }`}
-                onClick={() => setResponsePro(true)}
-              >
-                professionnel
-              </button>
-              <button
-                className={`px-4 py-2 border rounded ${
-                  !responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
-                }`}
-                onClick={() => setResponsePro(false)}
-              >
-                debutant
-              </button>
-            </div>{" "}
+
             <p className=" text-gray-300 font-bold">
               AIcredits:<span className="text-slate-400">{credits}</span>
             </p>
           </div>
-
+          <div className="flex space-x-4">
+            <button
+              className={`px-4 py-2 border rounded ${
+                responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
+              }`}
+              onClick={() => setResponsePro(true)}
+            >
+              professionnal
+            </button>
+            <button
+              className={`px-4 py-2 border rounded ${
+                !responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
+              }`}
+              onClick={() => setResponsePro(false)}
+            >
+              beginner
+            </button>
+          </div>{" "}
           <div className="grid h-[500px] w-full border rounded-sm p-5">
             <ScrollArea className="h-[400px] w-full rounded-sm ">
               <div>
@@ -203,7 +207,7 @@ export default function Schematics({
                 </p>
 
                 <div className="grid gap-2 my-5">
-                  <FaRobot className="size-[30px] text-violet-500" />
+                  <FaRobot className="size-[30px] text-emerald-500" />
                   <p>Hi! How can i assist you?</p>
                 </div>
                 {messages.map((m) => (
@@ -212,7 +216,7 @@ export default function Schematics({
                       <div className="flex justify-end">
                         <div className="grid gap-1 mr-5">
                           <div className="flex justify-end">
-                            <UserIcon className="size-[30px] text-blue-500" />
+                            <UserIcon className="size-[30px] text-gray-500" />
                           </div>
                           <div className="flex items-center p-3  bg-gray-200 rounded-[30px] ">
                             {m.content}
@@ -221,7 +225,7 @@ export default function Schematics({
                       </div>
                     ) : (
                       <div className="grid gap-1">
-                        <FaRobot className="size-[30px] text-violet-500" />
+                        <FaRobot className="size-[30px] text-emerald-500" />
                         <div className="flex items-center p-3  ">
                           <FormattedText text={m.content} />
                         </div>
@@ -287,13 +291,12 @@ export default function Schematics({
                     disabled={isLoading}
                   />
                   <Button disabled={isLoading} variant="ghost" type="submit">
-                    <SendIcon className="text-violet-500" />
+                    <SendIcon className="text-emerald-600" />
                   </Button>
                 </div>
               </div>
             </form>
           </div>
-
           <br />
           <br />
           <br />
