@@ -100,7 +100,7 @@ import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.pn
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
-
+import logo from "@/public/logo/logo_circuit_skill.jpg";
 interface Document {
   name: string;
   section: string;
@@ -724,9 +724,11 @@ export default function Users() {
     const selectedTabSaved = sessionStorage.getItem("tab");
     if (!selectedTabSaved) {
       sessionStorage.setItem("tab", "Schematics");
+      setTableSelection("Schematics");
+    } else {
+      setTableSelection(selectedTabSaved);
+      // console.log(selectedTabSaved);
     }
-    setTableSelection(selectedTabSaved || "");
-    console.log(selectedTabSaved);
   }, []);
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -846,9 +848,15 @@ export default function Users() {
   return (
     <div>
       <div className="flex justify-between shadow-sm">
-        <p className="text-center text-xl p-3 text-slate-700 font-bold">
-          {appName}
-        </p>
+        <div className="flex items-center gap-2 p-2">
+          <Image
+            src={logo}
+            alt="logo"
+            className="size-[30px] md:size-[50px] rounded-full"
+          />
+          <p className="font-semibold">{appName}</p>
+        </div>
+
         <div className="flex items-center gap-3">
           <Button variant="outline">
             <ArrowUp />
@@ -1276,18 +1284,19 @@ export default function Users() {
         <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
           <div className="flex items-center gap-2 p-2">
             <div className="grid gap-1">
-              <p className="text-white text-sm font-bold">
+              <p className="text-white text-sm font-bold underline">
                 BUY LIFETIME ACCESS.
               </p>
               <p className=" text-sm text-gray-100">
                 Access to{" "}
-                <span className="text-emerald-500  font-bold">100+</span> pro
+                <span className="text-emerald-500  font-bold">50+</span> pro
                 schematics,
                 <span className="text-emerald-500">AI tutor,</span>{" "}
                 <span className="text-emerald-500">ebooks</span> ,and more
                 advanced calculations.
               </p>
             </div>
+            <Separator orientation="vertical" />
             <div>
               <p className="text-gray-300 font-semibold text-center line-through">
                 get full access 70$

@@ -108,7 +108,7 @@ export default function Auth() {
               <TabsTrigger value="createAccount">Register</TabsTrigger>
             </TabsList>
             <TabsContent value="login" className="p-6 space-y-4">
-              <h2 className="text-2xl font-bold text-center">Login</h2>
+              <h2 className="text-2xl font-bold text-center"> Welcome back!</h2>
 
               <form className=" space-y-4" onSubmit={HandleSubmit}>
                 <div className="p-2">

@@ -43,7 +43,10 @@ export default function AiSidechat() {
     },
     onFinish(message, options) {
       updateChatAiUsedQuery();
-      console.log(message);
+      //console.log(message);
+      messages.map((m, i) => {
+        console.log(`content: ${m.content}\n${m.createdAt}`);
+      });
     },
   });
 
@@ -64,7 +67,7 @@ export default function AiSidechat() {
         await updateDoc(doc(db, "users", user.email), {
           credits: crd,
         });
-        console.log("inserted to userPlan!.");
+        console.log("used query updated!.");
         setCredits(crd);
       } catch (e) {
         console.error("Error:", e);
@@ -193,14 +196,18 @@ export default function AiSidechat() {
                   <form
                     onSubmit={(event) => {
                       if (isPro) {
-                        handleSubmit(event, {
-                          body: {
-                            customKey: "text that not begin by https//",
-                            responsePro: responsePro,
-                          },
-                        });
+                        if (credits >= 1) {
+                          handleSubmit(event, {
+                            body: {
+                              customKey: "text that not begin by https//",
+                              responsePro: responsePro,
+                            },
+                          });
+                        } else {
+                          alert("You are out of credits");
+                        }
                       } else {
-                        alert("user not pro!!");
+                        alert("Get full access to use this feature...");
                       }
                     }}
                   >

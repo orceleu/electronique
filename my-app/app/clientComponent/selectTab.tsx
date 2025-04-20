@@ -747,9 +747,11 @@ export default function SelectTab() {
     const selectedTabSaved = sessionStorage.getItem("tab");
     if (!selectedTabSaved) {
       sessionStorage.setItem("tab", "Schematics");
+      setTableSelection("Schematics");
+    } else {
+      setTableSelection(selectedTabSaved);
+      console.log(selectedTabSaved);
     }
-    setTableSelection(selectedTabSaved || "");
-    console.log(selectedTabSaved);
   }, []);
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>

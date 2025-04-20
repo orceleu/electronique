@@ -24,6 +24,7 @@ import {
   MessageCircleCodeIcon,
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Separator } from "@/components/ui/separator";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -102,15 +103,18 @@ export default function GetFullAccess() {
     <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
       <div className="flex items-center gap-2 p-2">
         <div className="grid gap-1">
-          <p className="text-white text-sm font-bold">BUY LIFETIME ACCESS.</p>
+          <p className="text-white text-sm font-bold underline">
+            BUY LIFETIME ACCESS.
+          </p>
           <p className=" text-sm text-gray-100">
-            Access to <span className="text-emerald-500  font-bold">100+</span>{" "}
+            Access to <span className="text-emerald-500  font-bold">50+</span>{" "}
             pro schematics,
             <span className="text-emerald-500">AI tutor</span>,
             <span className="text-emerald-500">ebooks</span>,and more advanced
             calculations
           </p>
         </div>
+        <Separator orientation="vertical" />
         <div>
           <p className="text-gray-300 font-semibold text-center line-through">
             get full access 70$
@@ -130,7 +134,9 @@ export default function GetFullAccess() {
                       <TabsTrigger value="createAccount">Register</TabsTrigger>
                     </TabsList>
                     <TabsContent value="login" className="p-6 space-y-4">
-                      <h2 className="text-2xl font-bold text-center">Login</h2>
+                      <h2 className="text-2xl font-bold text-center">
+                        Welcome back!
+                      </h2>
 
                       <form className=" space-y-2" onSubmit={HandleSubmit}>
                         <div className="p-2">
@@ -182,20 +188,38 @@ export default function GetFullAccess() {
                         Create your Account and get access to:
                       </h2>
                       <div className="flex justify-center">
-                        <div>
+                        <div className="bg-white shadow-md rounded-md p-1 w-full max-w-md space-y-1">
                           <div className="flex items-center gap-2">
-                            <CircuitBoardIcon />
-                            <p>all pro schematics</p>
+                            <div>
+                              <div className="flex items-center gap-2 text-sm font-semibold">
+                                <CircuitBoardIcon className="text-emerald-600" />
+                                <span>All Schematics.</span>
+                              </div>
+                              <div className="flex items-center gap-2 text-sm font-semibold">
+                                <MessageCircleCodeIcon className="text-emerald-600" />
+                                <span>AI Tutor.</span>
+                              </div>{" "}
+                              <div className="text-gray-700 font-medium text-sm">
+                                <span className="font-semibold text-black">
+                                  1000 credits
+                                </span>{" "}
+                                (for AI queries).
+                              </div>
+                            </div>
+                            <div>
+                              <div className="text-gray-700 font-medium text-sm">
+                                <span className="font-semibold text-black">
+                                  6 eBooks.
+                                </span>
+                              </div>
+
+                              <div className="text-gray-700 font-medium text-sm">
+                                <span className="font-semibold text-black">
+                                  All Formulas.
+                                </span>
+                              </div>
+                            </div>
                           </div>
-                          <div className="flex items-center gap-2">
-                            {" "}
-                            <MessageCircleCodeIcon />
-                            <p>AI schematics assistant expert</p>
-                          </div>
-                          <div>1000 credits(for AI query)</div>
-                          <div>2 pdf books</div>
-                          <div>Quiz</div>
-                          <div>all formula</div>
                         </div>
                       </div>
 

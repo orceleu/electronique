@@ -16,18 +16,26 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { appName } from "../constKey/constKey";
+import Image from "next/image";
+import logo from "@/public/logo/logo_circuit_skill.jpg";
 export default function NavBar() {
   const router = useRouter();
   return (
     <div className="fixed top-0 shadow-sm  w-full flex justify-between p-3 bg-gray-50 z-50">
-      <p className="font-semibold">{appName}</p>
+      <div className="flex items-center gap-2">
+        <Image
+          src={logo}
+          alt="logo"
+          className="size-[30px] md:size-[50px] rounded-full"
+        />
+        <p className="font-semibold">{appName}</p>
+      </div>
+
       <div className="hidden lg:flex items-center gap-5">
         <a href="/" className="hover:underline">
           Home
         </a>
-        <a href="#pricing" className="hover:underline">
-          Pricing
-        </a>
+
         <a href="#blog" className="hover:underline">
           Blog
         </a>
@@ -35,7 +43,7 @@ export default function NavBar() {
         <Button
           variant="outline"
           onClick={() => {
-            router.push("/login");
+            router.push("/auth");
           }}
         >
           Sign up
@@ -48,7 +56,7 @@ export default function NavBar() {
         <Button
           className="bg-gray-600 hover:bg-gray-500"
           onClick={() => {
-            router.push("/login");
+            router.push("/auth");
           }}
         >
           Login
@@ -65,7 +73,7 @@ export default function NavBar() {
             <DropdownMenuGroup>
               <DropdownMenuItem
                 onClick={() => {
-                  router.push("/login");
+                  router.push("/auth");
                 }}
               >
                 <UserIcon className="mr-2 h-4 w-4" />

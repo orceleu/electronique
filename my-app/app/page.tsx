@@ -139,7 +139,7 @@ export default function Home() {
             </p>
             <EBooksPub />
             <p className="text-gray-700 underline">
-              <span className="font-bold">-Upload circuit:</span> (Comming
+              <span className="font-bold">-Upload circuits:</span> (Comming
               soon).
             </p>
           </div>

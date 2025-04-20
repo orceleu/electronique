@@ -175,7 +175,7 @@ export default function Schematics({
             height={1512}
           />
           <div className="flex justify-between">
-            <p className="font-bold text-gray-700 text-xl">Any Question?</p>
+            <p className="font-bold text-gray-700 text-xl">Any Questions?</p>
 
             <p className=" text-gray-300 font-bold">
               AIcredits:<span className="text-slate-400">{credits}</span>
@@ -203,7 +203,7 @@ export default function Schematics({
             <ScrollArea className="h-[400px] w-full rounded-sm ">
               <div>
                 <p className="text-gray-500 font-thin text-center">
-                  Start a converssation with AI tutor.
+                  Start a conversation with AI tutor.
                 </p>
 
                 <div className="grid gap-2 my-5">
@@ -267,7 +267,7 @@ export default function Schematics({
             <form
               onSubmit={(event) => {
                 if (isPro) {
-                  if (credits >= 0) {
+                  if (credits >= 10) {
                     handleSubmit(event, {
                       body: {
                         customKey: schematicUrl,
@@ -278,7 +278,7 @@ export default function Schematics({
                     alert("you are out of credits");
                   }
                 } else {
-                  alert("user not pro!!");
+                  alert("Get full access to use this feature...");
                 }
               }}
             >
