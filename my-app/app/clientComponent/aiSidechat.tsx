@@ -15,9 +15,7 @@ import { FaSpinner } from "react-icons/fa6";
 import { RiRobot3Fill } from "react-icons/ri";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { fal } from "@fal-ai/client";
-
 import { useChat } from "@ai-sdk/react";
-
 import { Input } from "@/components/ui/input";
 import FormattedText from "@/app/clientComponent/formattedText";
 import { IoCloseCircleOutline, IoReloadCircleOutline } from "react-icons/io5";
@@ -25,6 +23,8 @@ import { useAuth } from "@/app/auth/context/AuthContext";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { doc, getDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "../auth/firebase/config";
+import { useToast } from "@/components/hooks/use-toast";
+import { BiBrain } from "react-icons/bi";
 export default function AiSidechat() {
   const {
     messages,
@@ -43,23 +43,20 @@ export default function AiSidechat() {
     },
     onFinish(message, options) {
       updateChatAiUsedQuery();
-      //console.log(message);
-      messages.map((m, i) => {
-        console.log(`content: ${m.content}\n${m.createdAt}`);
-      });
     },
   });
-
   const userEmail = useRef<string | null>("");
   const [user, setUser] = useState<User | null>(null);
   const [credits, setCredits] = useState(0);
   const [responsePro, setResponsePro] = useState(false);
+  const { toast } = useToast();
 
   const { isPro } = useAuth();
   fal.config({
     credentials:
       "b19ed43f-36d5-4fd1-8e42-4a1afc4f7e5f:f174631ca8e3dacef92fd49efa709e0e",
   });
+
   const updateChatAiUsedQuery = async () => {
     let crd = credits - 1;
     if (user?.email) {
@@ -109,13 +106,13 @@ export default function AiSidechat() {
         <div className="flex justify-end">
           <Sheet>
             <SheetTrigger asChild>
-              <RiRobot3Fill className="text-green-600 size-16 hover:bg-slate-100 rounded-md" />
+              <BiBrain className="text-green-600 size-16 hover:bg-slate-100 rounded-md" />
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>
                 <SheetTitle className="text-center">
                   Ai query.
-                  <span className="text-sm text-amber-200">-1/req</span>
+                  <span className="text-sm text-gray-500">-1/req</span>
                 </SheetTitle>
                 <SheetDescription className="text-center">
                   Remaining:<span>{credits}</span>
@@ -195,6 +192,7 @@ export default function AiSidechat() {
                   )}
                   <form
                     onSubmit={(event) => {
+                      event.preventDefault();
                       if (isPro) {
                         if (credits >= 1) {
                           handleSubmit(event, {
@@ -204,10 +202,16 @@ export default function AiSidechat() {
                             },
                           });
                         } else {
-                          alert("You are out of credits");
+                          toast({
+                            variant: "default",
+                            title: `increase your credit to continue using this feature.`,
+                          });
                         }
                       } else {
-                        alert("Get full access to use this feature...");
+                        toast({
+                          variant: "default",
+                          title: `Get full access to use this feature...`,
+                        });
                       }
                     }}
                   >

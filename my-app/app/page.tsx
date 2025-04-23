@@ -16,6 +16,7 @@ import {
 } from "./constKey/constKey";
 import { Button } from "@/components/ui/button";
 import EBooksPub from "./clientComponent/eBooksPub";
+import AiSidechat from "./clientComponent/aiSidechat";
 export default function Home() {
   const NavBar = dynamic(() => import("./clientComponent/navBar"), {
     loading: () => <p>Loading...</p>,
@@ -171,6 +172,7 @@ export default function Home() {
         </div>
         <br id="tab" />
         <Select />
+        <AiSidechat />
         <Footer />
       </main>
 

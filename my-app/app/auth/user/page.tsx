@@ -101,6 +101,7 @@ import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
 import logo from "@/public/logo/logo_circuit_skill.jpg";
+import AiSidechat from "@/app/clientComponent/aiSidechat";
 interface Document {
   name: string;
   section: string;
@@ -1278,7 +1279,7 @@ export default function Users() {
           )}
         </div>
       )}
-
+      <AiSidechat />
       <Footer />
       {isUserPro == "free" ? (
         <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
