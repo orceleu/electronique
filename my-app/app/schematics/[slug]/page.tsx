@@ -43,7 +43,7 @@ type MessageEntry = {
   created_at: string;
 };
 // ChatMessage attendu par useChat
-export function parseMessages(input: string): Message[] {
+function parseMessages(input: string): Message[] {
   const messages: Message[] = [];
 
   // Nettoyage des ; orphelins
