@@ -76,6 +76,8 @@ import {
   DownloadIcon,
   LoaderIcon,
   LogOutIcon,
+  Star,
+  ThumbsUp,
 } from "lucide-react";
 import {
   appName,
@@ -102,6 +104,7 @@ import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png"
 import arduino_project from "@/public/bookCover/arduino_project.png";
 import logo from "@/public/logo/logo_circuit_skill.jpg";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
+import { RiStarFill, RiStarHalfFill } from "react-icons/ri";
 interface Document {
   name: string;
   section: string;
@@ -875,6 +878,19 @@ export default function Users() {
       <Image src={electroniqueImg} alt="" />
       <div className="flex justify-between p-5">
         <p className=" font-thin">Welcome to the Lab.</p>
+        <div className=" grig gap-1">
+          <div className="flex justify-center gap-3 ">
+            <RiStarFill className="text-yellow-500 my-auto" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto" />{" "}
+            <RiStarHalfFill className="text-yellow-500 my-auto" />
+          </div>
+          <p className="text-center text-gray-700">
+            142: <ThumbsUp />
+          </p>
+        </div>
+
         <div className="flex items-center gap-3">
           <p>Follow us on:</p>
           <a href={facebookPageLink} className="hover:bg-gray-200">

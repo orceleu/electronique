@@ -17,6 +17,8 @@ import {
 import { Button } from "@/components/ui/button";
 import EBooksPub from "./clientComponent/eBooksPub";
 import AiSidechat from "./clientComponent/aiSidechat";
+import { RiStarFill, RiStarHalfFill } from "react-icons/ri";
+import { ThumbsUp } from "lucide-react";
 export default function Home() {
   const NavBar = dynamic(() => import("./clientComponent/navBar"), {
     loading: () => <p>Loading...</p>,
@@ -67,6 +69,18 @@ export default function Home() {
         </div>
         <div className="flex justify-between p-5">
           <p className=" font-thin">Created by Ing Euler.</p>
+          <div className=" grig gap-1">
+            <div className="flex justify-center gap-3 ">
+              <RiStarFill className="text-yellow-500 my-auto" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto" />{" "}
+              <RiStarHalfFill className="text-yellow-500 my-auto" />
+            </div>
+            <p className="text-center text-gray-700">
+              142: <ThumbsUp />
+            </p>
+          </div>
           <div className="flex items-center gap-3">
             <p>Follow us on:</p>
             <a href={facebookPageLink} className="hover:bg-gray-200">

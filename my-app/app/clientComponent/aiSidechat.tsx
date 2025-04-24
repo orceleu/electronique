@@ -15,19 +15,83 @@ import { FaSpinner } from "react-icons/fa6";
 import { RiRobot3Fill } from "react-icons/ri";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { fal } from "@fal-ai/client";
-import { useChat } from "@ai-sdk/react";
+import { Message, useChat } from "@ai-sdk/react";
 import { Input } from "@/components/ui/input";
 import FormattedText from "@/app/clientComponent/formattedText";
 import { IoCloseCircleOutline, IoReloadCircleOutline } from "react-icons/io5";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { onAuthStateChanged, User } from "firebase/auth";
-import { doc, getDoc, updateDoc } from "firebase/firestore";
+import { collection, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "../auth/firebase/config";
 import { useToast } from "@/components/hooks/use-toast";
 import { BiBrain } from "react-icons/bi";
+function parseMessages(input: string): Message[] {
+  const messages: Message[] = [];
+
+  // Nettoyage des ; orphelins
+  const fixed = input
+    .split("\n")
+    .map((line, index, arr) => {
+      if (line.trim() === ";" && index > 0) {
+        arr[index - 1] += ";";
+        return null;
+      }
+      return line;
+    })
+    .filter(Boolean)
+    .join("\n");
+
+  // Séparation par messages terminés par un `;`
+  const rawMessages = fixed
+    .split(/;\s*\n/)
+    .map((msg) => msg.trim())
+    .filter((msg) => msg.length > 0);
+
+  for (const raw of rawMessages) {
+    const parts = raw
+      .split(";")
+      .map((p) => p.trim())
+      .filter(Boolean);
+    const obj: Record<string, string> = {};
+
+    for (const part of parts) {
+      const [key, value] = part.split("&");
+      if (key && value !== undefined) {
+        obj[key] = value;
+      }
+    }
+
+    if (!obj.id || !obj.role || !obj.content) {
+      throw new Error("Message incomplet");
+    }
+
+    messages.push({
+      id: obj.id,
+      role: obj.role as "user" | "assistant",
+      content: obj.content,
+    });
+  }
+
+  return messages;
+}
+const formatMessages = (messages: Message[]): string => {
+  return messages
+    .map((msg) => `id&${msg.id};role&${msg.role};content&${msg.content};`)
+    .join("\n\n"); // Deux sauts de ligne entre chaque message
+};
+
 export default function AiSidechat() {
+  const docKey = useRef("globalKey");
+  const userEmail = useRef<string | null>("");
+  const [user, setUser] = useState<User | null>(null);
+  const [credits, setCredits] = useState(0);
+  const [responsePro, setResponsePro] = useState(false);
+  const { toast } = useToast();
+
+  const { isPro } = useAuth();
   const {
     messages,
+    setMessages,
     input,
     handleInputChange,
     handleSubmit,
@@ -43,20 +107,66 @@ export default function AiSidechat() {
     },
     onFinish(message, options) {
       updateChatAiUsedQuery();
+      createOrUpdateChatDocument(
+        userEmail.current,
+        formatMessages(messages),
+        docKey.current
+      );
     },
   });
-  const userEmail = useRef<string | null>("");
-  const [user, setUser] = useState<User | null>(null);
-  const [credits, setCredits] = useState(0);
-  const [responsePro, setResponsePro] = useState(false);
-  const { toast } = useToast();
 
-  const { isPro } = useAuth();
   fal.config({
     credentials:
       "b19ed43f-36d5-4fd1-8e42-4a1afc4f7e5f:f174631ca8e3dacef92fd49efa709e0e",
   });
+  async function createOrUpdateChatDocument(
+    userEmail: string | null,
+    data: any,
+    docName: string
+  ) {
+    console.log(data);
+    try {
+      // Référence à la collection `schematics`
+      const schematicsCollection = collection(
+        db,
+        `AiChat/${userEmail}/AiGlobal`
+      );
 
+      // Création d'un document avec ID auto
+      const newSchematicDocRef = doc(schematicsCollection, docName);
+
+      // Chemin complet vers le sous-document `doc`
+      //const nestedDocRef = doc(newSchematicDocRef, "doc", crypto.randomUUID());
+
+      const snapshot = await getDoc(newSchematicDocRef);
+
+      if (snapshot.exists()) {
+        console.log("Document exists. Updating...");
+        await updateChatDocument(newSchematicDocRef, { data: data });
+      } else {
+        console.log("Document does not exist. Creating...");
+        await setDoc(newSchematicDocRef, { data: data });
+      }
+    } catch (error) {
+      console.error(
+        "Erreur lors de la création/mise à jour du document :",
+        error
+      );
+    }
+  }
+  async function updateChatDocument(docRef: ReturnType<typeof doc>, data: any) {
+    try {
+      await setDoc(
+        docRef,
+
+        data,
+        { merge: true }
+      );
+      console.log("Document mis à jour avec succès !");
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour :", error);
+    }
+  }
   const updateChatAiUsedQuery = async () => {
     let crd = credits - 1;
     if (user?.email) {
@@ -87,6 +197,30 @@ export default function AiSidechat() {
       console.log(`user is Pro?`);
     }
   };
+  const getMessages = async (docName: string) => {
+    if (userEmail.current !== null && userEmail.current !== "") {
+      // Référence à la collection `schematics`
+      const schematicsCollection = collection(
+        db,
+        `AiChat/${userEmail.current}/AiGlobal`
+      );
+
+      // Création d'un document avec ID auto
+      const newSchematicDocRef = doc(schematicsCollection, docName);
+
+      // Chemin complet vers le sous-document `doc`
+      //const nestedDocRef = doc(newSchematicDocRef, "doc", crypto.randomUUID());
+
+      const snapshot = await getDoc(newSchematicDocRef);
+
+      const messages = snapshot.get("data");
+
+      console.log(messages);
+      // setUserChat(messages);
+      setMessages(parseMessages(messages));
+    }
+  };
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -95,6 +229,7 @@ export default function AiSidechat() {
         if (user.email !== null) {
           userEmail.current = user.email;
           getCustomerdata(user.email);
+          getMessages(docKey.current);
         }
       }
     });

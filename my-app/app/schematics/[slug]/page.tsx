@@ -137,7 +137,7 @@ export default function Schematics({
   const searchParams = useSearchParams();
   const schematicUrl = searchParams.get("data");
   const { toast } = useToast();
-  const [responsePro, setResponsePro] = useState(false);
+  const [responsePro, setResponsePro] = useState(true);
   const [credits, setCredits] = useState(0);
   const route = useRouter();
   const userEmail = useRef<string | null>("");
@@ -392,7 +392,7 @@ role
             >
               beginner
             </button>
-          </div>{" "}
+          </div>
           <div className="grid h-[500px] w-full border rounded-sm p-5">
             <ScrollArea className="h-[400px] w-full rounded-sm ">
               <div>
@@ -403,7 +403,7 @@ role
                   Be as direct and precise as possible.
                 </p>
                 <p className="text-sm text-gray-500 font-thin text-center">
-                  (What is the role of the x component in the circuit? )
+                  (Ex: What is the role of the x component in the circuit? )
                 </p>
                 <div className="grid gap-2 my-5">
                   <FaRobot className="size-[30px] text-emerald-500" />
@@ -472,6 +472,7 @@ role
                       body: {
                         customKey: schematicUrl,
                         responsePro: responsePro,
+                        helpData: desc,
                       },
                     });
                   } else {
