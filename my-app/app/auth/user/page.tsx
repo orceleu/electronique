@@ -102,7 +102,7 @@ import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.pn
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
-import logo from "@/public/logo/logo_circuit_skill.jpg";
+import logo from "@/public/logo/circuit_skills_logo.jpg";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
 import { RiStarFill, RiStarHalfFill } from "react-icons/ri";
 interface Document {
@@ -760,9 +760,15 @@ export default function Users() {
     }
   };
 
-  const openSchematics = (name: string, imgUrl: string, desc: string) => {
+  const openSchematics = (
+    name: string,
+    imgUrl: string,
+    desc: string,
+    category: string
+  ) => {
     sessionStorage.setItem("transferredText", `${desc}`);
     sessionStorage.setItem("transferredTextName", `${name}`);
+    sessionStorage.setItem("transferredCategory", `${category}`);
     router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const downloadImage = async (imageUrl: string) => {
@@ -877,22 +883,27 @@ export default function Users() {
 
       <Image src={electroniqueImg} alt="" />
       <div className="flex justify-between p-5">
-        <p className=" font-thin">Welcome to the Lab.</p>
+        <p className=" font-thin text-sm md:text-[16px]">Welcome to the Lab.</p>
         <div className=" grig gap-1">
-          <div className="flex justify-center gap-3 ">
-            <RiStarFill className="text-yellow-500 my-auto" />{" "}
-            <RiStarFill className="text-yellow-500 my-auto" />{" "}
-            <RiStarFill className="text-yellow-500 my-auto" />{" "}
-            <RiStarFill className="text-yellow-500 my-auto" />{" "}
-            <RiStarHalfFill className="text-yellow-500 my-auto" />
+          <div className="flex justify-center md:gap-3 ">
+            <RiStarFill className="text-yellow-500 my-auto text-sm" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+            <RiStarHalfFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />
           </div>
-          <p className="text-center text-gray-700">
-            142: <ThumbsUp />
-          </p>
+          <div className="flex justify-center md:my-2 ">
+            <div className="flex items-center">
+              <p className="text-center text-gray-700 gap-2">
+                <ThumbsUp />
+              </p>
+              <p className="text-sm md:text-[16px]">142</p>
+            </div>
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
-          <p>Follow us on:</p>
+          <p className="text-sm md:text-[16px]">Follow us on:</p>
           <a href={facebookPageLink} className="hover:bg-gray-200">
             <IoLogoFacebook className="md:size-11 text-blue-500" />
           </a>
@@ -1130,7 +1141,8 @@ export default function Users() {
                               openSchematics(
                                 data.name,
                                 data.imageUrl,
-                                data.desc
+                                data.desc,
+                                data.category
                               );
                             }}
                           >
@@ -1145,17 +1157,6 @@ export default function Users() {
                                 width={2024}
                                 height={1512}
                               />
-                            </div>
-                            <div className="flex justify-end ">
-                              <Button
-                                className="mr-3"
-                                variant="ghost"
-                                onClick={() => {
-                                  downloadImage(data.imageUrl);
-                                }}
-                              >
-                                <Download className="text-gray-500" />
-                              </Button>
                             </div>
                           </div>
                         ))}

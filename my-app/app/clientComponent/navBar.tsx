@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { appName } from "../constKey/constKey";
 import Image from "next/image";
-import logo from "@/public/logo/logo_circuit_skill.jpg";
+import logo from "@/public/logo/circuit_skills_logo.jpg";
 export default function NavBar() {
   const router = useRouter();
   return (

@@ -2,6 +2,7 @@
 import { Button } from "@/components/ui/button";
 import {
   ArrowLeftIcon,
+  Download,
   LoaderIcon,
   ReplyAllIcon,
   SendIcon,
@@ -35,6 +36,7 @@ import { IoClose, IoReload } from "react-icons/io5";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { useToast } from "@/components/hooks/use-toast";
+import { appName, textUpgrade } from "@/app/constKey/constKey";
 
 type MessageEntry = {
   role: string;
@@ -98,35 +100,13 @@ const formatMessages = (messages: Message[]): string => {
     .join("\n\n"); // Deux sauts de ligne entre chaque message
 };
 
-/*const parseMessages = (str: string): Message[] => {
-  return str
-    .split(/\n{2,}/)
-    .filter((block) => block.trim() !== "")
-    .map((block) => {
-      const fields = block
-        .split(";")
-        .filter((field) => field.includes("&"))
-        .reduce((acc, field) => {
-          const [key, ...rest] = field.split("&");
-          const value = rest.join("&").trim();
-          if (
-            key === "role" &&
-            !["user", "assistant", "system"].includes(value)
-          ) {
-            throw new Error(`Rôle invalide : ${value}`);
-          }
-          acc[key.trim() as keyof Message] = value as any;
-          return acc;
-        }, {} as Partial<Message>);
-
-      if (!fields.id || !fields.role || !fields.content) {
-        throw new Error("Message incomplet");
-      }
-
-      return fields as Message;
-    });
-};
-*/
+interface Document {
+  name: string;
+  section: string;
+  category: string;
+  imageUrl: string;
+  desc: string;
+}
 export default function Schematics({
   params,
 }: {
@@ -144,6 +124,8 @@ export default function Schematics({
   const [user, setUser] = useState<User | null>(null);
   const { isPro } = useAuth();
   const [desc, setDesc] = useState("");
+  const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
+  const storedDesc = useRef("");
   fal.config({
     credentials:
       "b19ed43f-36d5-4fd1-8e42-4a1afc4f7e5f:f174631ca8e3dacef92fd49efa709e0e",
@@ -266,6 +248,11 @@ role
     }
   }
 
+  const openSchematics = (name: string, imgUrl: string, desc: string) => {
+    sessionStorage.setItem("transferredText", `${desc}`);
+    sessionStorage.setItem("transferredTextName", `${name}`);
+    route.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
+  };
   async function updateChatDocument(docRef: ReturnType<typeof doc>, data: any) {
     try {
       await setDoc(
@@ -283,15 +270,37 @@ role
     docKey.current = (await params).slug;
     const stored = sessionStorage.getItem("transferredText");
     const storedName = sessionStorage.getItem("transferredTextName");
+    const storedDescs = sessionStorage.getItem("transferredCategory");
     if (stored) {
       setDesc(stored);
-      sessionStorage.removeItem("transferredText"); // Optionnel si one-time
+      // sessionStorage.removeItem("transferredText"); // Optionnel si one-time
     }
     if (storedName) {
       setText(storedName);
-      sessionStorage.removeItem("transferredTextName"); // Optionnel si one-time
+
+      //sessionStorage.removeItem("transferredTextName"); // Optionnel si one-time
+    }
+    if (storedDescs) {
+      storedDesc.current = storedDescs;
+      //sessionStorage.removeItem("transferredTextName"); // Optionnel si one-time
     }
   };
+  const filteredDataSchematics = schematicsDataPro.filter((data) =>
+    data.category.toLowerCase().includes(storedDesc.current)
+  );
+  const downloadImage = async (imageUrl: string) => {
+    if (!imageUrl) return;
+    // console.log(imageUrl);
+    const response = await fetch(imageUrl);
+    const blob = await response.blob();
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = `${appName.toLocaleLowerCase()}_${text.toLocaleLowerCase()}.jpg`; // Nom du fichier à télécharger
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   const updateChatAiUsedQuery = async () => {
     let crd = credits - 10;
     if (user?.email) {
@@ -336,9 +345,20 @@ role
     });
     return () => unsubscribe();
   }, [user]);
-
+  const listSchematicsPro = async (isPro: boolean) => {
+    console.log("related content runining...");
+    if (isPro) {
+      const querySnapshot = await getDocs(collection(db, "schema"));
+      const docs = querySnapshot.docs.map((doc) => doc.data() as Document);
+      setSchematicsDataPro(docs);
+      console.log(docs);
+    } else {
+      //no need to list pro data
+    }
+  };
   useEffect(() => {
     showSlugText();
+    listSchematicsPro(true);
   }, []);
   return (
     <>
@@ -355,15 +375,37 @@ role
 
       <div className="flex justify-center  p-3 lg:mx-[250px] md:p-[50px]">
         <div className="grid gap-10">
-          <p className="text-center text-gray-700 bg-slate-50 p-10 rounded-s-md">
+          <p className="text-center text-gray-700 bg-slate-50 p-2 md:p-10 rounded-s-md">
             {desc}
           </p>
+          <div className="flex justify-end"></div>
+          <Button
+            variant="ghost"
+            onClick={() => {
+              if (isPro) {
+                if (schematicUrl) {
+                  downloadImage(schematicUrl);
+                } else {
+                  console.log("url Image not found!");
+                }
+              } else {
+                toast({
+                  variant: "default",
+                  title: `${textUpgrade}`,
+                });
+              }
+            }}
+          >
+            {" "}
+            <Download className="text-gray-500" />
+          </Button>
           <Image
             src={schematicUrl || ""}
             alt="circuit"
             className="w-full rounded-md "
             width={2024}
             height={1512}
+            priority
           />
           <div className="flex justify-between">
             <p className="font-bold text-gray-700 text-xl">
@@ -503,6 +545,36 @@ role
                 </div>
               </div>
             </form>
+          </div>
+
+          <div>
+            <p className="text-center gap-4 text-xl font-semibold">
+              Related content.
+            </p>
+            <div className="grid grid-cols-2  lg:grid-cols-3 gap-3 mt-10 w-full">
+              {filteredDataSchematics.map((data, index) => (
+                <div
+                  key={index}
+                  className="shadow-sm hover:border-[2px] rounded-md"
+                  onClick={() => {
+                    openSchematics(data.name, data.imageUrl, data.desc);
+                  }}
+                >
+                  <p className="text-center font-semibold text-gray-700 my-2 underline">
+                    {data.name}
+                  </p>
+                  <div className="flex justify-center p-1">
+                    <Image
+                      src={data.imageUrl}
+                      alt=""
+                      className="w-full max-h-[500px]"
+                      width={2024}
+                      height={1512}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
           <br />
           <br />

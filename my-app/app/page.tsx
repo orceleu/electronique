@@ -68,21 +68,24 @@ export default function Home() {
           />
         </div>
         <div className="flex justify-between p-5">
-          <p className=" font-thin">Created by Ing Euler.</p>
+          <p className=" font-thin text-sm md:text-[16px]">
+            Created by Ing Euler.
+          </p>
           <div className=" grig gap-1">
-            <div className="flex justify-center gap-3 ">
-              <RiStarFill className="text-yellow-500 my-auto" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto" />{" "}
-              <RiStarHalfFill className="text-yellow-500 my-auto" />
+            <div className="flex justify-center md:gap-3 ">
+              <RiStarFill className="text-yellow-500 my-auto text-sm" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+              <RiStarHalfFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />
             </div>
             <p className="text-center text-gray-700">
-              142: <ThumbsUp />
+              <ThumbsUp />
+              <span className="text-sm md:text-[16px]">142</span>
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <p>Follow us on:</p>
+            <p className="text-sm md:text-[16px]">Follow us on:</p>
             <a href={facebookPageLink} className="hover:bg-gray-200">
               <IoLogoFacebook className="md:size-11 text-blue-500" />
             </a>

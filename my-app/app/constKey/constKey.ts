@@ -1,4 +1,4 @@
-const appName = "CircuitSkill.";
+const appName = "CircuitSkills";
 const textUpgrade = "Upgrade to pro to access this feature.";
 const facebookPageLink =
   "https://www.facebook.com/profile.php?id=100085541012699";
