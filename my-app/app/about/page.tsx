@@ -1,7 +1,21 @@
 import React from "react";
 import NavBar from "../clientComponent/navBar";
 import Footer from "../clientComponent/footer";
-
+import { PREVIEW_IMG_META } from "../constKey/constKey";
+import { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "About",
+  openGraph: {
+    description: "About circuitskills.",
+    siteName: "Circuitskills",
+    type: "website",
+    images: [
+      {
+        url: PREVIEW_IMG_META,
+      },
+    ],
+  },
+};
 export default function About() {
   return (
     <div>
@@ -14,7 +28,7 @@ export default function About() {
       </p>
 
       <p className="text-gray-700 text-center">
-        circuit-skill is a science, tech, engineering-based website. we publish
+        circuitskills is a science, tech, engineering-based website. we publish
         contents that include electronics, facts latest technologies various
         electronic circuits for your project. you can build and concrete your
         knowledge about electronics circuit, difficult concepts of electronics.

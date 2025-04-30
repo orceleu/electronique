@@ -845,7 +845,10 @@ export default function SelectTab() {
               <div className="grid gap-2">
                 <div className="flex items-center gap-5 my-3">
                   <p className="text-gray-600 font-semibold">Type:</p>
-                  <ToggleGroup type="single" className="bg-gray-300 p-2">
+                  <ToggleGroup
+                    type="single"
+                    className="bg-gray-200 p-2 rounded-sm"
+                  >
                     <ToggleGroupItem
                       value="a"
                       onClick={() => {
@@ -876,7 +879,7 @@ export default function SelectTab() {
                   <p className="text-gray-600 font-semibold">Category:</p>
                   <ToggleGroup
                     type="single"
-                    className="grid grid-cols-4 gap-3 bg-gray-300 p-2"
+                    className="grid grid-cols-4 gap-3 bg-gray-200 p-2 rounded-sm"
                   >
                     <ToggleGroupItem
                       value="a"
@@ -906,7 +909,7 @@ export default function SelectTab() {
                         categoryFunc("alimentation");
                       }}
                     >
-                      alimentation
+                      alim
                     </ToggleGroupItem>
                     <ToggleGroupItem
                       value="e"

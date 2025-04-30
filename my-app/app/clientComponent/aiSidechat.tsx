@@ -25,6 +25,8 @@ import { collection, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "../auth/firebase/config";
 import { useToast } from "@/components/hooks/use-toast";
 import { BiBrain } from "react-icons/bi";
+import Image from "next/image";
+import logo from "@/public/logo/circuit_skills_logo.jpg";
 function parseMessages(input: string): Message[] {
   const messages: Message[] = [];
 
@@ -288,7 +290,11 @@ export default function AiSidechat() {
                         </div>
                       ) : (
                         <div className="grid gap-1 mt-2">
-                          <RiRobot3Fill className="size-[30px] text-emerald-500" />
+                          <Image
+                            src={logo}
+                            alt="ai logo"
+                            className="size-[30px] rounded-full"
+                          />
 
                           <div className="flex items-center  p-3  ">
                             <FormattedText text={m.content} />

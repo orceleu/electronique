@@ -37,7 +37,7 @@ import { useAuth } from "@/app/auth/context/AuthContext";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { useToast } from "@/components/hooks/use-toast";
 import { appName, schematicsFree, textUpgrade } from "@/app/constKey/constKey";
-
+import logo from "@/public/logo/circuit_skills_logo.jpg";
 type MessageEntry = {
   role: string;
   message: string;
@@ -441,7 +441,11 @@ role
                   (Ex: What is the role of the x component in the circuit? )
                 </p>
                 <div className="grid gap-2 my-5">
-                  <FaRobot className="size-[30px] text-emerald-500" />
+                  <Image
+                    src={logo}
+                    alt="ai logo"
+                    className="size-[30px]  rounded-full"
+                  />
                   <p className="text-sm">Hi! How can i assist you?</p>
                 </div>
                 {messages.map((m) => (
@@ -459,7 +463,11 @@ role
                       </div>
                     ) : (
                       <div className="grid gap-1">
-                        <FaRobot className="size-[30px] text-emerald-500" />
+                        <Image
+                          src={logo}
+                          alt="ai logo"
+                          className="size-[30px] text-emerald-500 rounded-full"
+                        />
                         <div className="flex items-center p-3  ">
                           <FormattedText text={m.content} />
                         </div>

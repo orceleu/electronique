@@ -6,6 +6,8 @@ const instagramPageLink =
   "https://www.instagram.com/circuit_skill?igsh=MTEwNDdqcWN2emx2aw==";
 const threadPageLink = "https://www.threads.net/@circuit_skill";
 const WEBSITE_URL = "https://electronique.vercel.app";
+const PREVIEW_IMG_META =
+  "https://superb-caterpillar-664.convex.cloud/api/storage/6912b1b3-1bc8-4694-8c83-b5049d898ac7";
 const schematicsFree = [
   {
     name: "voltage divider",
@@ -70,4 +72,5 @@ export {
   threadPageLink,
   WEBSITE_URL,
   schematicsFree,
+  PREVIEW_IMG_META,
 };

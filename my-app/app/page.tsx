@@ -55,7 +55,6 @@ export default function Home() {
     },
   ];
 
-
   /*
 <div className=" grig gap-1">
             <div className="flex justify-center md:gap-3 ">
@@ -75,7 +74,7 @@ export default function Home() {
   return (
     <div>
       <NavBar />
-      <main>
+      <main className="bg-gray-100">
         <br />
         <br />{" "}
         <div className=" w-full ">
@@ -89,7 +88,7 @@ export default function Home() {
           <p className=" font-thin text-sm md:text-[16px]">
             Created by Ing Euler.
           </p>
-          
+
           <div className="flex items-center gap-3">
             <p className="text-sm md:text-[16px]">Follow us on:</p>
             <a href={facebookPageLink} className="hover:bg-gray-200">

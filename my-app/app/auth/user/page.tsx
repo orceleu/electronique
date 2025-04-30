@@ -1049,7 +1049,7 @@ export default function Users() {
                             <p className="text-gray-600 font-semibold">Type:</p>
                             <ToggleGroup
                               type="single"
-                              className="bg-gray-300 p-2 rounded-sm"
+                              className="bg-gray-200 p-2 rounded-sm"
                             >
                               <ToggleGroupItem
                                 value="a"
@@ -1083,7 +1083,7 @@ export default function Users() {
                             </p>
                             <ToggleGroup
                               type="single"
-                              className="grid grid-cols-4 gap-3 bg-gray-300 p-2 rounded-sm"
+                              className="grid grid-cols-4 gap-3 bg-gray-200 p-2 rounded-sm"
                             >
                               <ToggleGroupItem
                                 value="a"
@@ -1107,7 +1107,7 @@ export default function Users() {
                                 value="d"
                                 onClick={() => categoryFunc("alimentation")}
                               >
-                                alimentation
+                                alim
                               </ToggleGroupItem>
                               <ToggleGroupItem
                                 value="e"
