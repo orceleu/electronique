@@ -36,7 +36,7 @@ import { IoClose, IoReload } from "react-icons/io5";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { useToast } from "@/components/hooks/use-toast";
-import { appName, textUpgrade } from "@/app/constKey/constKey";
+import { appName, schematicsFree, textUpgrade } from "@/app/constKey/constKey";
 
 type MessageEntry = {
   role: string;
@@ -361,7 +361,7 @@ role
     listSchematicsPro(true);
   }, []);
   return (
-    <>
+    <div className="bg-gray-100">
       <div className=" flex w-full fixed top-0 z-10 shadow-md bg-white">
         <Button variant="ghost" className="m-2" onClick={() => route.back()}>
           <ArrowLeftIcon />
@@ -374,39 +374,32 @@ role
       <br />
 
       <div className="flex justify-center  p-3 lg:mx-[250px] md:p-[50px]">
-        <div className="grid gap-10">
-          <p className="text-center text-gray-700 bg-slate-50 p-2 md:p-10 rounded-s-md">
+        <div className="grid ">
+          <p className="text-center text-gray-700 bg-slate-50 p-2 md:p-10 rounded-s-md my-2">
             {desc}
           </p>
           <div className="flex justify-end"></div>
+          <Image
+            src={schematicUrl || ""}
+            alt="circuit"
+            className="w-full  "
+            width={2024}
+            height={1512}
+            priority
+          />{" "}
           <Button
             variant="ghost"
             onClick={() => {
-              if (isPro) {
-                if (schematicUrl) {
-                  downloadImage(schematicUrl);
-                } else {
-                  console.log("url Image not found!");
-                }
+              if (schematicUrl) {
+                downloadImage(schematicUrl);
               } else {
-                toast({
-                  variant: "default",
-                  title: `${textUpgrade}`,
-                });
+                console.log("url Image not found!");
               }
             }}
           >
             {" "}
             <Download className="text-gray-500" />
           </Button>
-          <Image
-            src={schematicUrl || ""}
-            alt="circuit"
-            className="w-full rounded-md "
-            width={2024}
-            height={1512}
-            priority
-          />
           <div className="flex justify-between">
             <p className="font-bold text-gray-700 text-xl">
               Any Questions?{" "}
@@ -417,7 +410,7 @@ role
               AIcredits:<span className="text-slate-400">{credits}</span>
             </p>
           </div>
-          <div className="flex space-x-4">
+          <div className="flex space-x-4 my-5 md:my-10">
             <button
               className={`px-4 py-2 border rounded ${
                 responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
@@ -435,7 +428,7 @@ role
               beginner
             </button>
           </div>
-          <div className="grid h-[500px] w-full border rounded-sm p-5">
+          <div className="grid h-[500px] w-full border rounded-sm p-5 bg-white">
             <ScrollArea className="h-[400px] w-full rounded-sm ">
               <div>
                 <p className="text-gray-600 font-thin text-center underline">
@@ -546,36 +539,69 @@ role
               </div>
             </form>
           </div>
-
-          <div>
-            <p className="text-center gap-4 text-xl font-semibold">
-              Related content.
-            </p>
-            <div className="grid grid-cols-2  lg:grid-cols-3 gap-3 mt-10 w-full">
-              {filteredDataSchematics.map((data, index) => (
-                <div
-                  key={index}
-                  className="shadow-sm hover:border-[2px] rounded-md"
-                  onClick={() => {
-                    openSchematics(data.name, data.imageUrl, data.desc);
-                  }}
-                >
-                  <p className="text-center font-semibold text-gray-700 my-2 underline">
-                    {data.name}
-                  </p>
-                  <div className="flex justify-center p-1">
-                    <Image
-                      src={data.imageUrl}
-                      alt=""
-                      className="w-full max-h-[500px]"
-                      width={2024}
-                      height={1512}
-                    />
+          {isPro ? (
+            <div>
+              <p className="text-center gap-4 text-xl font-semibold my-10">
+                Related.
+              </p>
+              <div className="grid grid-cols-2  lg:grid-cols-3 gap-3 mt-10 w-full">
+                {filteredDataSchematics.map((data, index) => (
+                  <div
+                    key={index}
+                    className="shadow-sm hover:border-[2px]  bg-white"
+                    onClick={() => {
+                      openSchematics(data.name, data.imageUrl, data.desc);
+                    }}
+                  >
+                    <p className="text-center font-semibold text-gray-700 my-2 underline">
+                      {data.name}
+                    </p>
+                    <div className="flex justify-center p-1">
+                      <Image
+                        src={data.imageUrl}
+                        alt=""
+                        className="w-full max-h-[500px]"
+                        width={2024}
+                        height={1512}
+                      />
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          ) : (
+            <>
+              <div>
+                <p className="text-center gap-4 text-xl font-semibold my-10">
+                  Related.
+                </p>
+                <div className="grid grid-cols-2  lg:grid-cols-3 gap-3 mt-10 w-full">
+                  {schematicsFree.map((data, index) => (
+                    <div
+                      key={index}
+                      className="shadow-sm hover:border-[2px]  bg-white"
+                      onClick={() => {
+                        openSchematics(data.name, data.imageUrl, data.desc);
+                      }}
+                    >
+                      <p className="text-center font-semibold text-gray-700 my-2 underline">
+                        {data.name}
+                      </p>
+                      <div className="flex justify-center p-1">
+                        <Image
+                          src={data.imageUrl}
+                          alt=""
+                          className="w-full max-h-[500px]"
+                          width={2024}
+                          height={1512}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
           <br />
           <br />
           <br />
@@ -588,6 +614,6 @@ role
       </div>
 
       <Footer />
-    </>
+    </div>
   );
 }

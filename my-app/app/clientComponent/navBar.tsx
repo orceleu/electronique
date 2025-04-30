@@ -21,7 +21,7 @@ import logo from "@/public/logo/circuit_skills_logo.jpg";
 export default function NavBar() {
   const router = useRouter();
   return (
-    <div className="fixed top-0 shadow-sm  w-full flex justify-between p-3 bg-gray-50 z-50">
+    <div className="fixed top-0 shadow-sm  w-full flex justify-between p-3 bg-gray-200 z-50">
       <div className="flex items-center gap-2">
         <Image
           src={logo}

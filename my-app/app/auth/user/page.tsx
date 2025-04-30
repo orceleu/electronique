@@ -855,8 +855,29 @@ export default function Users() {
     link.click();
   };
 
+  /*
+   <div className=" grig gap-1">
+          <div className="flex justify-center md:gap-3 ">
+            <RiStarFill className="text-yellow-500 my-auto text-sm" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+            <RiStarHalfFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />
+          </div>
+          <div className="flex justify-center md:my-2 ">
+            <div className="flex items-center">
+              <p className="text-center text-gray-700 gap-2">
+                <ThumbsUp />
+              </p>
+              <p className="text-sm md:text-[16px]">142</p>
+            </div>
+          </div>
+        </div>
+
+  */
+
   return (
-    <div>
+    <div className="bg-gray-100">
       <div className="flex justify-between shadow-sm">
         <div className="flex items-center gap-2 p-2">
           <Image
@@ -884,23 +905,6 @@ export default function Users() {
       <Image src={electroniqueImg} alt="" />
       <div className="flex justify-between p-5">
         <p className=" font-thin text-sm md:text-[16px]">Welcome to the Lab.</p>
-        <div className=" grig gap-1">
-          <div className="flex justify-center md:gap-3 ">
-            <RiStarFill className="text-yellow-500 my-auto text-sm" />{" "}
-            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-            <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-            <RiStarHalfFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />
-          </div>
-          <div className="flex justify-center md:my-2 ">
-            <div className="flex items-center">
-              <p className="text-center text-gray-700 gap-2">
-                <ThumbsUp />
-              </p>
-              <p className="text-sm md:text-[16px]">142</p>
-            </div>
-          </div>
-        </div>
 
         <div className="flex items-center gap-3">
           <p className="text-sm md:text-[16px]">Follow us on:</p>
@@ -1043,7 +1047,10 @@ export default function Users() {
                         <div className="grid gap-2">
                           <div className="flex items-center gap-5 my-3">
                             <p className="text-gray-600 font-semibold">Type:</p>
-                            <ToggleGroup type="single">
+                            <ToggleGroup
+                              type="single"
+                              className="bg-gray-300 p-2 rounded-sm"
+                            >
                               <ToggleGroupItem
                                 value="a"
                                 onClick={() => {
@@ -1076,7 +1083,7 @@ export default function Users() {
                             </p>
                             <ToggleGroup
                               type="single"
-                              className="grid grid-cols-4 gap-3"
+                              className="grid grid-cols-4 gap-3 bg-gray-300 p-2 rounded-sm"
                             >
                               <ToggleGroupItem
                                 value="a"
@@ -1136,7 +1143,7 @@ export default function Users() {
                         {filteredDataSchematics.map((data, index) => (
                           <div
                             key={index}
-                            className="shadow-sm hover:border-[2px] rounded-md"
+                            className=" hover:border-[2px]  bg-white"
                             onClick={() => {
                               openSchematics(
                                 data.name,
@@ -1246,7 +1253,7 @@ export default function Users() {
                         {filteredDataComponent.map((data, index) => (
                           <div
                             key={index}
-                            className="grid gap-1 bg-gray-100 hover:border-[2px] rounded-md w-full"
+                            className="grid gap-1 bg-white hover:border-[2px]  w-full"
                             onClick={() => {
                               openComponent(index);
                             }}

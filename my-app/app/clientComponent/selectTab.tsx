@@ -92,6 +92,7 @@ import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.pn
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
+import { schematicsFree } from "../constKey/constKey";
 
 export default function SelectTab() {
   const router = useRouter();
@@ -319,62 +320,6 @@ export default function SelectTab() {
       icon: acDcPower,
       name: "AC DC power.",
       description: "compute ac dc power.",
-    },
-  ];
-
-  const schematicsFree = [
-    {
-      name: "voltage divider",
-      section: "Main",
-      category: "voltage regulator",
-      imageUrl:
-        "https://superb-caterpillar-664.convex.cloud/api/storage/a728e816-34ee-4600-86cd-b63564567989",
-
-      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
-    },
-
-    {
-      name: "voltage divider",
-      section: "Application",
-      category: "voltage regulator",
-      imageUrl:
-        "https://superb-caterpillar-664.convex.cloud/api/storage/03d1ac58-9ef6-4573-9f68-5220d91c3557",
-
-      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
-    },
-    {
-      name: "voltage divider",
-      section: "Focus",
-      category: "amplifier",
-      imageUrl:
-        "https://superb-caterpillar-664.convex.cloud/api/storage/3fbf7ae6-deaf-4b87-b9d5-e90a9f52c5c7",
-
-      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
-    },
-    {
-      name: "regulator",
-      section: "main",
-      category: "voltage regulator",
-      imageUrl:
-        "https://superb-caterpillar-664.convex.cloud/api/storage/73d654cb-0d51-4ede-9c7a-9b3de436730d",
-
-      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
-    },
-    {
-      name: "converter",
-      section: "main",
-      category: "voltage regulator",
-      imageUrl:
-        "https://superb-caterpillar-664.convex.cloud/api/storage/532c1a2b-c989-407c-9f74-dabb963a46e9",
-      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
-    },
-    {
-      name: "divider",
-      section: "main",
-      category: "voltage regulator",
-      imageUrl:
-        "https://superb-caterpillar-664.convex.cloud/api/storage/b9c66ba4-5325-430a-970e-fd4e4cf68fb6",
-      desc: "A H-Bridge is an electronic circuit that allows you to control the direction of a DC motor (or other load) using switches or transistors.",
     },
   ];
 
@@ -900,7 +845,7 @@ export default function SelectTab() {
               <div className="grid gap-2">
                 <div className="flex items-center gap-5 my-3">
                   <p className="text-gray-600 font-semibold">Type:</p>
-                  <ToggleGroup type="single">
+                  <ToggleGroup type="single" className="bg-gray-300 p-2">
                     <ToggleGroupItem
                       value="a"
                       onClick={() => {
@@ -929,7 +874,10 @@ export default function SelectTab() {
                 </div>
                 <div className="flex items-center gap-1 md:gap-3 my-3">
                   <p className="text-gray-600 font-semibold">Category:</p>
-                  <ToggleGroup type="single" className="grid grid-cols-4 gap-3">
+                  <ToggleGroup
+                    type="single"
+                    className="grid grid-cols-4 gap-3 bg-gray-300 p-2"
+                  >
                     <ToggleGroupItem
                       value="a"
                       onClick={() => categoryFunc("charger")}
@@ -1001,7 +949,7 @@ export default function SelectTab() {
               {filteredDataSchematics.map((data, index) => (
                 <div
                   key={index}
-                  className="shadow-sm rounded-md hover:border-[2px]"
+                  className="shadow-sm bg-white hover:border-[2px]"
                 >
                   <p className="text-center text-gray-700 font-semibold underline">
                     {data.name}
@@ -1026,14 +974,7 @@ export default function SelectTab() {
                       className="mr-4"
                       variant="ghost"
                       onClick={() => {
-                        if (isPro) {
-                          downloadImage(data.imageUrl);
-                        } else {
-                          toast({
-                            variant: "default",
-                            title: `Get full access to download`,
-                          });
-                        }
+                        downloadImage(data.imageUrl);
                       }}
                     >
                       <Download className="text-gray-500" />
@@ -1125,7 +1066,7 @@ export default function SelectTab() {
               {filteredDataComponent.map((data, index) => (
                 <div
                   key={index}
-                  className="grid gap-2 shadow-md rounded-md w-full  hover:border-[2px]"
+                  className="grid gap-2 shadow-md bg-white  w-full  hover:border-[2px]"
                   onClick={() => {
                     openComponent(index);
                   }}

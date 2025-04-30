@@ -54,6 +54,24 @@ export default function Home() {
       text: "Well designed reference tool covering a wide range of electronic circuitry and application. Ui is excellent.",
     },
   ];
+
+
+  /*
+<div className=" grig gap-1">
+            <div className="flex justify-center md:gap-3 ">
+              <RiStarFill className="text-yellow-500 my-auto text-sm" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
+              <RiStarHalfFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />
+            </div>
+            <p className="text-center text-gray-700">
+              <ThumbsUp />
+              <span className="text-sm md:text-[16px]">142</span>
+            </p>
+          </div>
+
+  */
   return (
     <div>
       <NavBar />
@@ -71,19 +89,7 @@ export default function Home() {
           <p className=" font-thin text-sm md:text-[16px]">
             Created by Ing Euler.
           </p>
-          <div className=" grig gap-1">
-            <div className="flex justify-center md:gap-3 ">
-              <RiStarFill className="text-yellow-500 my-auto text-sm" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-              <RiStarHalfFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />
-            </div>
-            <p className="text-center text-gray-700">
-              <ThumbsUp />
-              <span className="text-sm md:text-[16px]">142</span>
-            </p>
-          </div>
+          
           <div className="flex items-center gap-3">
             <p className="text-sm md:text-[16px]">Follow us on:</p>
             <a href={facebookPageLink} className="hover:bg-gray-200">
