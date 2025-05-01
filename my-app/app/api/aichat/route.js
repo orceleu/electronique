@@ -47,6 +47,7 @@ export async function POST(req) {
   } else {
     systemInstructionSchematicExpert = debutant;
   }
+  //google/gemini-2.0-flash-001
   if (customKey.startsWith("https://")) {
     console.log("LLM vision running");
     const resultVision = await fal.subscribe("fal-ai/any-llm/vision", {

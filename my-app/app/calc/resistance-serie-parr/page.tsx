@@ -94,7 +94,7 @@ const ResistanceCalculator = () => {
         <div className="flex space-x-4">
           <button
             className={`px-4 py-2 border rounded ${
-              isSerie ? "bg-blue-500 text-white" : "bg-gray-200"
+              isSerie ? "bg-emerald-600 text-white" : "bg-gray-200"
             }`}
             onClick={() => setIsSerie(true)}
           >
@@ -102,7 +102,7 @@ const ResistanceCalculator = () => {
           </button>
           <button
             className={`px-4 py-2 border rounded ${
-              !isSerie ? "bg-blue-500 text-white" : "bg-gray-200"
+              !isSerie ? "bg-emerald-600 text-white" : "bg-gray-200"
             }`}
             onClick={() => setIsSerie(false)}
           >

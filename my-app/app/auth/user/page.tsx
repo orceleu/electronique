@@ -112,7 +112,34 @@ interface Document {
   imageUrl: string;
   desc: string;
 }
-
+const options = [
+  { price: 5, credits: 2000, stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo" },
+  {
+    price: 10,
+    credits: 4000,
+    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+  },
+  {
+    price: 20,
+    credits: 8000,
+    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+  },
+  {
+    price: 30,
+    credits: 15000,
+    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+  },
+  {
+    price: 40,
+    credits: 20000,
+    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+  },
+  {
+    price: 50,
+    credits: 25000,
+    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+  },
+];
 export default function Users() {
   const router = useRouter();
   const { toast } = useToast();
@@ -129,11 +156,31 @@ export default function Users() {
   const [selectionType, setSelectionType] = useState("");
   const [tableSelection, setTableSelection] = useState(""); //Calculator Component
   const { isPro } = useAuth();
+  const price = useRef<number>(0);
+  const credit = useRef<number>(0);
+  const price_id_stripe_selected = useRef("");
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const handleClick = (index: number) => {
+    const { price: p, credits: c, stripe_priceId: d } = options[index];
+    price.current = p;
+    credit.current = c;
+    price_id_stripe_selected.current = d;
+    setSelectedIndex(index);
+    console.log(credit.current);
+  };
+
   const checkFirstSignUp = () => {
     const isFirstSignUp = sessionStorage.getItem("firstSignUp");
     console.log(`session: ${isFirstSignUp}`);
     if (isFirstSignUp == "yes") {
-      selectPlan(stripe_price_Id, userEmail.current, userId.current);
+      selectPlan(
+        stripe_price_Id,
+        userEmail.current,
+        userId.current,
+        2000,
+        false
+      );
       if (isFirstSignUp) {
         sessionStorage.removeItem("firstSignUp"); // Optionnel si one-time
       }
@@ -828,7 +875,9 @@ export default function Users() {
     price_id: string,
 
     stripeCustomerEmail: string | null,
-    userId: string | null
+    userId: string | null,
+    credit: number,
+    isUpdate: boolean
   ) {
     console.log(price_id);
 
@@ -837,7 +886,8 @@ export default function Users() {
         price_Id: price_id,
         user_Id: userId,
         customer_Email: stripeCustomerEmail,
-        credits: 1000,
+        credits: credit,
+        isUpdate: isUpdate,
       })
       .then((res) => {
         console.log(res.data);
@@ -889,9 +939,68 @@ export default function Users() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Button variant="outline">
-            <ArrowUp />
-          </Button>
+          {isPro && (
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline">
+                  {" "}
+                  <ArrowUp />
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogTitle className="text-center">Add credits </DialogTitle>
+                <div>
+                  {" "}
+                  <div className="grid grid-cols-3 gap-4">
+                    {options.map((option, index) => (
+                      <button
+                        key={index}
+                        onClick={() => handleClick(index)}
+                        className={`py-2 px-2 rounded-lg shadow-md transition-colors text-sm text-center
+              ${
+                selectedIndex === index
+                  ? "bg-emerald-600 text-white"
+                  : "bg-gray-500 text-white hover:bg-gray-600"
+              }`}
+                      >
+                        {option.credits} credits
+                      </button>
+                    ))}
+                  </div>
+                  <Button
+                    className="w-full mt-5"
+                    variant="outline"
+                    onClick={() => {
+                      if (credit.current != 0) {
+                        selectPlan(
+                          price_id_stripe_selected.current,
+                          userEmail.current,
+                          userId.current,
+                          credit.current + Number(credits),
+                          true
+                        );
+                      } else {
+                        console.log("current credit = 0!");
+                      }
+                    }}
+                  >
+                    <span className="text-emerald-600 font-semibold">Add:</span>
+                    {selectedIndex !== null && (
+                      <p className="text-center text-lg font-semibold">
+                        <span className="text-emerald-600 mx-1">
+                          {credit.current}
+                        </span>
+                        <span className="text-emerald-600">
+                          credits - {price.current}$
+                        </span>
+                      </p>
+                    )}
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+          )}
+
           <p>
             AI credit:{" "}
             <span className="text-gray-700 font-bold">{credits}</span>
@@ -1332,7 +1441,9 @@ export default function Users() {
                   selectPlan(
                     stripe_price_Id,
                     userEmail.current,
-                    userId.current
+                    userId.current,
+                    2000,
+                    false
                   );
                 }}
               >

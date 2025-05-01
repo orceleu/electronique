@@ -84,7 +84,7 @@ export default function Condensator() {
           <button
             onClick={() => setMode("serie")}
             className={`px-4 py-2 rounded ${
-              mode === "serie" ? "bg-blue-500 text-white" : "bg-gray-200"
+              mode === "serie" ? "bg-emerald-600 text-white" : "bg-gray-200"
             }`}
           >
             Serie
@@ -92,7 +92,7 @@ export default function Condensator() {
           <button
             onClick={() => setMode("parallele")}
             className={`px-4 py-2 rounded ${
-              mode === "parallele" ? "bg-blue-500 text-white" : "bg-gray-200"
+              mode === "parallele" ? "bg-emerald-600 text-white" : "bg-gray-200"
             }`}
           >
             Parallel
