@@ -1,5 +1,6 @@
 "use client";
 
+import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
@@ -74,7 +75,7 @@ export default function Ne555Calculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: Ne 555.
+          {appName}: Ne 555.
         </pre>
       </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 mt-[100px] shadow-md rounded-md">
@@ -85,7 +86,7 @@ export default function Ne555Calculator() {
         <div className="w-full flex  items-center gap-2">
           <Input
             type="number"
-            placeholder="Fréquence (Hz)"
+            placeholder="Frequency (Hz)"
             value={frequency}
             onChange={(e) => setFrequency(e.target.value)}
             className="w-full mb-2"
@@ -96,7 +97,7 @@ export default function Ne555Calculator() {
         <div className="w-full flex  items-center gap-2">
           <Input
             type="number"
-            placeholder="Résistance (Ω)"
+            placeholder="Resistor (Ω)"
             value={resistance}
             onChange={(e) => setResistance(e.target.value)}
             className="w-full  mb-2 "
@@ -107,7 +108,7 @@ export default function Ne555Calculator() {
         <div className="w-full flex  items-center gap-2">
           <Input
             type="number"
-            placeholder="Capacité (F)"
+            placeholder="Capacitor (F)"
             value={capacitance}
             onChange={(e) => setCapacitance(e.target.value)}
             className=" w-full mb-4 "

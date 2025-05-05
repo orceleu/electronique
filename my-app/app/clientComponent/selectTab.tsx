@@ -93,6 +93,8 @@ import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
 import { schematicsFree } from "../constKey/constKey";
+import { FaChessKing } from "react-icons/fa6";
+import { MdWorkspacePremium } from "react-icons/md";
 
 export default function SelectTab() {
   const router = useRouter();
@@ -153,90 +155,105 @@ export default function SelectTab() {
       icon: colortov,
       name: "Resistor code color",
       description: "calculation of value from code color",
+      pro: false,
     },
     {
       id: 2,
       icon: rtocolor,
       name: "Resistor code color.",
       description: "calculation of code color from value.",
+      pro: false,
     },
     {
       id: 3,
       icon: resistancemontage,
       name: "Resistance serie/parallel.",
       description: "calculation of resistance serie/perallel.",
+      pro: false,
     },
     {
       id: 4,
       icon: resistivity,
       name: "Resistivity.",
       description: "calculation of resistance conductor.",
+      pro: false,
     },
     {
       id: 5,
       icon: diviseurtension,
       name: "Voltage divider.",
       description: "calculation of vout resitanse divider.",
+      pro: false,
     },
     {
       id: 6,
       icon: ohmslaw,
       name: "Ohms law.",
       description: "calculation of ohms law.",
+      pro: false,
     },
     {
       id: 7,
       icon: dropVoltage,
       name: "Drop voltage.",
       description: "calculation drop voltage in conductor.",
+      pro: false,
     },
     {
       id: 8,
       icon: ledresistor,
       name: "LED resistor.",
       description: "LED resistor calculation.",
+      pro: false,
     },
     {
       id: 9,
       icon: serieParrCapacitor,
       name: "Serie paralelle capacitor",
       description: "serie parallele capacitor equivalence.",
+      pro: false,
     },
     {
       id: 10,
       icon: ceramicvalue,
       name: "Ceramic capacitor value",
       description: "compute ceramic value capacitance. ",
+      pro: false,
     },
     {
       id: 11,
       icon: capacitorconception,
       name: "Capacitor conception",
       description: "compute RMS voltage. ",
+      pro: false,
     },
     {
       id: 12,
       icon: deltastar,
       name: "Delta -> star converter",
       description: "convert delta to star.",
+      pro: false,
     },
     {
       id: 13,
       icon: startodelta,
       name: "Star delta converter",
       description: "convert star to delta. ",
+      pro: false,
     },
     {
       id: 14,
       icon: inductor,
       name: "Inductor conception.",
       description: "conception of inductance.",
+      pro: false,
     },
     {
       id: 15,
       icon: inductanceserieparr,
       name: "Inductor serie parr.",
       description: "serie parr inductance montage.",
+      pro: false,
     },
 
     {
@@ -244,6 +261,7 @@ export default function SelectTab() {
       icon: resonance,
       name: "LC resonance.",
       description: "compute LC resonant frequency. ",
+      pro: false,
     },
 
     {
@@ -251,18 +269,21 @@ export default function SelectTab() {
       icon: highlowpassfilter,
       name: "High/low pass filter.",
       description: "compute cuttoff frequency/decibel & out voltage. ",
+      pro: false,
     },
     {
       id: 18,
       icon: piattenuator,
-      name: "Pi attenuator",
-      description: "compute Pi filter. ",
+      name: "FILTER",
+      description: "compute Pi,T,pass band RC,RL filter. ",
+      pro: true,
     },
     {
       id: 19,
       icon: lcImp,
       name: "Impedance L/C",
       description: "compute xc/xl. ",
+      pro: false,
     },
 
     {
@@ -270,18 +291,21 @@ export default function SelectTab() {
       icon: rlcImp,
       name: "Impedance RLC",
       description: "compute XRl/XRC. ",
+      pro: false,
     },
     {
       id: 21,
       icon: transfo,
       name: "transformer Parameter",
       description: "compute transformer parameter. ",
+      pro: false,
     },
     {
       id: 22,
       icon: ne555calc,
       name: "Ne555",
       description: "compute R/C Ne555. ",
+      pro: false,
     },
 
     {
@@ -289,18 +313,21 @@ export default function SelectTab() {
       icon: rctime,
       name: "RC time const",
       description: "compute charging time C. ",
+      pro: false,
     },
     {
       id: 24,
       icon: frequence,
       name: "frequency",
       description: "frequency calculator.",
+      pro: false,
     },
     {
       id: 25,
       icon: rms,
       name: "RMS calculator",
       description: "compute RMS voltage. ",
+      pro: false,
     },
 
     {
@@ -308,18 +335,21 @@ export default function SelectTab() {
       icon: batterytime,
       name: "time battery.",
       description: "compute remaining time of battery. ",
+      pro: false,
     },
     {
       id: 27,
       icon: dbcalculator,
       name: "decibel calculator",
       description: "compute DB. ",
+      pro: false,
     },
     {
       id: 28,
       icon: acDcPower,
       name: "AC DC power.",
       description: "compute ac dc power.",
+      pro: false,
     },
   ];
 
@@ -765,27 +795,6 @@ export default function SelectTab() {
               />
             </div>
             <Separator />
-            <div className="flex justify-center gap-3 my-5 ">
-              <Button
-                className="w-full underline"
-                variant="ghost"
-                onClick={() => {
-                  if (isPro) {
-                    toast({
-                      variant: "default",
-                      title: `all formula must be download`,
-                    });
-                  } else {
-                    toast({
-                      variant: "default",
-                      title: `Get full access to download`,
-                    });
-                  }
-                }}
-              >
-                <DownloadIcon /> Download all formula in PDF
-              </Button>
-            </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
               {filteredDataCalculation.map((data, index) => (
@@ -821,6 +830,13 @@ export default function SelectTab() {
                         </p>
                       </div>
                     </div>
+                    {data.pro && (
+                      <>
+                        {!isPro && (
+                          <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+                        )}
+                      </>
+                    )}
                   </div>
                 </div>
               ))}
@@ -1103,3 +1119,28 @@ export default function SelectTab() {
     </div>
   );
 }
+
+/*
+ <div className="flex justify-center gap-3 my-5 ">
+              <Button
+                className="w-full underline"
+                variant="ghost"
+                onClick={() => {
+                  if (isPro) {
+                    toast({
+                      variant: "default",
+                      title: `all formula must be download`,
+                    });
+                  } else {
+                    toast({
+                      variant: "default",
+                      title: `Get full access to download`,
+                    });
+                  }
+                }}
+              >
+                <DownloadIcon /> Download all formula in PDF
+              </Button>
+            </div>
+
+*/

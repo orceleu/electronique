@@ -41,14 +41,14 @@ function PuissanceDC() {
       <div className="flex flex-col gap-3">
         <Input
           type="number"
-          placeholder="Tension (V)"
+          placeholder="Voltage (V)"
           value={tension}
           onChange={(e) => setTension(e.target.value)}
           className="p-2 border rounded-md"
         />
         <Input
           type="number"
-          placeholder="Intensité (A)"
+          placeholder="Current (A)"
           value={intensite}
           onChange={(e) => setIntensite(e.target.value)}
           className="p-2 border rounded-md"

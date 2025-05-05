@@ -238,7 +238,7 @@ const HighLowPassFilter: React.FC = () => {
           </div>
         </div>
 
-        <div className="flex">
+        <div className="grid gap-3">
           <Button
             onClick={computeResult}
             className="bg-gray-600  text-white font-bold py-2 px-4 rounded mr-2"
@@ -247,7 +247,7 @@ const HighLowPassFilter: React.FC = () => {
           </Button>
           <Button
             onClick={clear}
-            className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
+            className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded"
           >
             Clear
           </Button>

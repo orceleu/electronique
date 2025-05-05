@@ -1,87 +1,78 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import LC from "./LC";
+import RC from "./RC";
+import RL from "./RL";
+import { Button } from "@/components/ui/button";
+import { ArrowLeftIcon } from "lucide-react";
+import { appName } from "@/app/constKey/constKey";
+import { useRouter } from "next/navigation";
+import RCBandPass from "./RCbandPass";
+import LCBandPass from "./LCBandPass";
 
-const FilterCalculator = () => {
-  const [filterType, setFilterType] = useState("Pi");
-  const [values, setValues] = useState({
-    R: "",
-    L: "",
-    C: "",
-    F: "",
-  });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setValues({ ...values, [e.target.name]: e.target.value });
-  };
-
-  const calculateMissingValue = () => {
-    let { R, L, C, F } = values;
-    const frequency = F ? parseFloat(F) : 0;
-
-    if (!R && L && C) {
-      setValues({
-        ...values,
-        R: Math.sqrt(parseFloat(L) / parseFloat(C)).toFixed(3),
-      });
-    } else if (!L && R && C) {
-      setValues({
-        ...values,
-        L: (Math.pow(parseFloat(R), 2) * parseFloat(C)).toFixed(3),
-      });
-    } else if (!C && R && L) {
-      setValues({
-        ...values,
-        C: (parseFloat(L) / Math.pow(parseFloat(R), 2)).toFixed(9),
-      });
-    } else if (!F && L && C) {
-      setValues({
-        ...values,
-        F: (
-          1 /
-          (2 * Math.PI * Math.sqrt(parseFloat(L) * parseFloat(C)))
-        ).toFixed(3),
-      });
-    }
-  };
-
-  useEffect(() => {
-    calculateMissingValue();
-  }, [values]);
+const FilterSelector = () => {
+  const [selectedFilter, setSelectedFilter] = useState<string>("LC");
+  const route = useRouter();
+  const filters = [
+    { value: "LC", label: " LC Filter" },
+    { value: "RC", label: " RC Filter" },
+    { value: "RL", label: "RL Filter" },
+    { value: "RC band pass", label: "RC band Pass Filter" },
+    { value: "LC band pass (PI)", label: "LC band pass Filter" },
+    { value: "LC band pass (T)", label: "LC band pass Filter" },
+  ];
 
   return (
-    <div className="p-4 bg-gray-100 rounded-lg shadow-lg max-w-md mx-auto">
-      <h2 className="text-xl font-bold mb-4">
-        Calculateur de filtre {filterType}
-      </h2>
-      <select
-        className="mb-4 p-2 border rounded"
-        value={filterType}
-        onChange={(e) => setFilterType(e.target.value)}
-      >
-        <option value="Pi">Filtre Pi</option>
-        <option value="LC">Filtre LC</option>
-        <option value="RC">Filtre RC</option>
-      </select>
-      <div className="grid gap-2">
-        {Object.keys(values).map((key) => (
-          <div key={key}>
-            <label className="block text-sm font-medium">
-              {key} (
-              {key === "F" ? "Hz" : key === "L" ? "H" : key === "C" ? "F" : "Ω"}
-              )
-            </label>
-            <input
-              type="number"
-              name={key}
-              onChange={handleChange}
-              className="w-full p-2 border rounded"
-              placeholder={`Entrez ${key}`}
-            />
-          </div>
-        ))}
+    <>
+      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
+        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
+          <ArrowLeftIcon />
+        </Button>
+        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
+          {appName}: Filter calculator.
+        </pre>
       </div>
-    </div>
+      <br />
+      <br />
+      <div className="p-2">
+        <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-sm mt-[100px]">
+          <p className="text-center my-5 font-bold md:text-xl">
+            Leave a field blank to calculate its value.
+          </p>
+          <div className="mb-6">
+            <label
+              htmlFor="filter-select"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
+              Select a filter type:
+            </label>
+            <select
+              id="filter-select"
+              value={selectedFilter}
+              onChange={(e) => setSelectedFilter(e.target.value)}
+              className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+            >
+              {filters.map((filter) => (
+                <option key={filter.value} value={filter.value}>
+                  {filter.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {selectedFilter === "LC" && <LC />}
+          {selectedFilter === "RC" && <RC />}
+          {selectedFilter === "RL" && <RL />}
+          {selectedFilter === "RC band pass" && <RCBandPass />}
+          {selectedFilter === "LC band pass" && <LCBandPass />}
+        </div>{" "}
+      </div>
+      <br />
+      <br />
+      <br />
+      <br />
+    </>
   );
 };
 
-export default FilterCalculator;
+export default FilterSelector;
