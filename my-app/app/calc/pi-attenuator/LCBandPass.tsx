@@ -1,14 +1,15 @@
+import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
 const unitOptions = [
-  { value: "H", label: "H (Henrys)" },
-  { value: "mH", label: "mH (milliHenrys)" },
-  { value: "µH", label: "µH (microHenrys)" },
-  { value: "F", label: "F (Farads)" },
-  { value: "mF", label: "mF (milliFarads)" },
-  { value: "µF", label: "µF (microFarads)" },
-  { value: "nF", label: "nF (nanoFarads)" },
-  { value: "pF", label: "pF (picoFarads)" },
+  { value: "H", label: "H" },
+  { value: "mH", label: "mH" },
+  { value: "µH", label: "µH" },
+  { value: "F", label: "F" },
+  { value: "mF", label: "mF" },
+  { value: "µF", label: "µF" },
+  { value: "nF", label: "nF" },
+  { value: "pF", label: "pF" },
 ];
 
 const frequencyUnitOptions = [
@@ -18,20 +19,21 @@ const frequencyUnitOptions = [
 ];
 
 const LCBandPass = () => {
-  const [config, setConfig] = useState<"pi" | "t">("pi");
+  // États pour les composants High-Pass
+  const [hpL, setHpL] = useState<string>("");
+  const [hpC, setHpC] = useState<string>("");
+  const [hpFc, setHpFc] = useState<string>("");
 
-  // États pour les composants
-  const [l1, setL1] = useState<string>("");
-  const [l2, setL2] = useState<string>("");
-  const [c1, setC1] = useState<string>("");
-  const [c2, setC2] = useState<string>("");
-  const [frequency, setFrequency] = useState<string>("");
+  // États pour les composants Low-Pass
+  const [lpL, setLpL] = useState<string>("");
+  const [lpC, setLpC] = useState<string>("");
+  const [lpFc, setLpFc] = useState<string>("");
 
   // États pour les unités
-  const [l1Unit, setL1Unit] = useState<string>("µH");
-  const [l2Unit, setL2Unit] = useState<string>("µH");
-  const [c1Unit, setC1Unit] = useState<string>("nF");
-  const [c2Unit, setC2Unit] = useState<string>("nF");
+  const [hpLUnit, setHpLUnit] = useState<string>("µH");
+  const [hpCUnit, setHpCUnit] = useState<string>("µF");
+  const [lpLUnit, setLpLUnit] = useState<string>("µH");
+  const [lpCUnit, setLpCUnit] = useState<string>("µF");
   const [frequencyUnit, setFrequencyUnit] = useState<string>("kHz");
 
   // Conversion des unités
@@ -99,112 +101,154 @@ const LCBandPass = () => {
     return `${f.toFixed(6)} Hz`;
   };
 
-  // Calcul de la fréquence centrale pour configuration PI
-  const calculatePiCenterFrequency = (): string | null => {
-    if (!l1 || !c1) return null;
+  // Calculs pour la section High-Pass
+  const calculateHpFrequency = (): string | null => {
+    if (!hpL || !hpC) return null;
 
-    const L1 = parseFloat(l1) * getInductanceMultiplier(l1Unit);
-    const C1 = parseFloat(c1) * getCapacitanceMultiplier(c1Unit);
+    const L = parseFloat(hpL) * getInductanceMultiplier(hpLUnit);
+    const C = parseFloat(hpC) * getCapacitanceMultiplier(hpCUnit);
 
-    if (L1 <= 0 || C1 <= 0) return null;
+    if (L <= 0 || C <= 0) return null;
 
-    const fc = 1 / (2 * Math.PI * Math.sqrt(L1 * C1));
+    const fc = 1 / (2 * Math.PI * Math.sqrt(L * C));
     return convertFrequency(fc);
   };
 
-  // Calcul de la fréquence centrale pour configuration T
-  const calculateTCenterFrequency = (): string | null => {
-    if (!l2 || !c2) return null;
+  const calculateHpInductance = (): string | null => {
+    if (!hpFc || !hpC) return null;
 
-    const L2 = parseFloat(l2) * getInductanceMultiplier(l2Unit);
-    const C2 = parseFloat(c2) * getCapacitanceMultiplier(c2Unit);
+    const fc = parseFloat(hpFc) * getFrequencyMultiplier(frequencyUnit);
+    const C = parseFloat(hpC) * getCapacitanceMultiplier(hpCUnit);
 
-    if (L2 <= 0 || C2 <= 0) return null;
+    if (fc <= 0 || C <= 0) return null;
 
-    const fc = 1 / (2 * Math.PI * Math.sqrt(L2 * C2));
+    const L = 1 / (Math.pow(2 * Math.PI * fc, 2) * C);
+    return convertInductance(L);
+  };
+
+  const calculateHpCapacitance = (): string | null => {
+    if (!hpFc || !hpL) return null;
+
+    const fc = parseFloat(hpFc) * getFrequencyMultiplier(frequencyUnit);
+    const L = parseFloat(hpL) * getInductanceMultiplier(hpLUnit);
+
+    if (fc <= 0 || L <= 0) return null;
+
+    const C = 1 / (Math.pow(2 * Math.PI * fc, 2) * L);
+    return convertCapacitance(C);
+  };
+
+  // Calculs pour la section Low-Pass
+  const calculateLpFrequency = (): string | null => {
+    if (!lpL || !lpC) return null;
+
+    const L = parseFloat(lpL) * getInductanceMultiplier(lpLUnit);
+    const C = parseFloat(lpC) * getCapacitanceMultiplier(lpCUnit);
+
+    if (L <= 0 || C <= 0) return null;
+
+    const fc = 1 / (2 * Math.PI * Math.sqrt(L * C));
     return convertFrequency(fc);
   };
 
-  const calculateCenterFrequency = (): string | null => {
-    return config === "pi"
-      ? calculatePiCenterFrequency()
-      : calculateTCenterFrequency();
+  const calculateLpInductance = (): string | null => {
+    if (!lpFc || !lpC) return null;
+
+    const fc = parseFloat(lpFc) * getFrequencyMultiplier(frequencyUnit);
+    const C = parseFloat(lpC) * getCapacitanceMultiplier(lpCUnit);
+
+    if (fc <= 0 || C <= 0) return null;
+
+    const L = 1 / (Math.pow(2 * Math.PI * fc, 2) * C);
+    return convertInductance(L);
   };
 
-  // Calcul des composants manquants
-  const calculateMissingComponents = () => {
-    if (frequency) {
-      const fc = parseFloat(frequency) * getFrequencyMultiplier(frequencyUnit);
+  const calculateLpCapacitance = (): string | null => {
+    if (!lpFc || !lpL) return null;
 
-      if (fc <= 0) return null;
+    const fc = parseFloat(lpFc) * getFrequencyMultiplier(frequencyUnit);
+    const L = parseFloat(lpL) * getInductanceMultiplier(lpLUnit);
 
-      if (config === "pi" && !l1 && c1) {
-        const C1 = parseFloat(c1) * getCapacitanceMultiplier(c1Unit);
-        const L1 = 1 / (Math.pow(2 * Math.PI * fc, 2) * C1);
-        return { l1: convertInductance(L1) };
-      }
-      // Ajouter d'autres cas similaires pour les autres composants...
+    if (fc <= 0 || L <= 0) return null;
+
+    const C = 1 / (Math.pow(2 * Math.PI * fc, 2) * L);
+    return convertCapacitance(C);
+  };
+
+  // Calcul de la bande passante
+  const calculateBandwidth = (): string | null => {
+    const hpFcValue = hpFc
+      ? parseFloat(hpFc) * getFrequencyMultiplier(frequencyUnit)
+      : null;
+    const lpFcValue = lpFc
+      ? parseFloat(lpFc) * getFrequencyMultiplier(frequencyUnit)
+      : null;
+
+    if (hpFcValue && lpFcValue && hpFcValue < lpFcValue) {
+      const bw = lpFcValue - hpFcValue;
+      return convertFrequency(bw);
     }
     return null;
   };
 
-  const getResult = () => {
-    const missing = calculateMissingComponents();
-    const fc = calculateCenterFrequency();
-
-    let result = "";
-
-    if (missing?.l1) {
-      result = `L1 nécessaire: ${missing.l1}`;
+  // Gestion des résultats
+  const getHpResult = () => {
+    if (!hpFc && hpL && hpC) {
+      const result = calculateHpFrequency();
+      return result ? `Fc High-Pass: ${result}` : "Valeurs invalides";
+    } else if (!hpL && hpFc && hpC) {
+      const result = calculateHpInductance();
+      return result ? `L High-Pass: ${result}` : "Valeurs invalides";
+    } else if (!hpC && hpFc && hpL) {
+      const result = calculateHpCapacitance();
+      return result ? `C High-Pass: ${result}` : "Valeurs invalides";
     }
-    // Ajouter d'autres cas pour les composants manquants...
-    else if (fc) {
-      result = `Fréquence centrale (${config === "pi" ? "PI" : "T"}): ${fc}`;
-    } else {
-      result = "Laissez un champ vide pour calculer sa valeur";
-    }
+    return "Laissez un champ vide pour calculer";
+  };
 
-    return result;
+  const getLpResult = () => {
+    if (!lpFc && lpL && lpC) {
+      const result = calculateLpFrequency();
+      return result ? `Fc Low-Pass: ${result}` : "Valeurs invalides";
+    } else if (!lpL && lpFc && lpC) {
+      const result = calculateLpInductance();
+      return result ? `L Low-Pass: ${result}` : "Valeurs invalides";
+    } else if (!lpC && lpFc && lpL) {
+      const result = calculateLpCapacitance();
+      return result ? `C Low-Pass: ${result}` : "Valeurs invalides";
+    }
+    return "Laissez un champ vide pour calculer";
   };
 
   return (
-    <div>
-      <h2 className="text-lg font-semibold mb-4">Filtre Passe-Bande LC</h2>
+    <div className="space-y-8">
+      <h2 className="text-xl font-bold text-center">
+        Filtre Passe-Bande LC (High-Pass + Low-Pass)
+      </h2>
 
-      <div className="mb-4">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Configuration
-        </label>
-        <select
-          value={config}
-          onChange={(e) => setConfig(e.target.value as "pi" | "t")}
-          className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-        >
-          <option value="pi">Configuration PI (L1C1L2)</option>
-          <option value="t">Configuration T (C1L1C2)</option>
-        </select>
-      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {/* Section High-Pass */}
+        <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+          <h3 className="text-lg font-semibold mb-4 text-blue-600">
+            Section High-Pass(L1 C1)
+          </h3>
 
-      {config === "pi" ? (
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          <div className="col-span-1">
-            <h3 className="font-medium mb-2">Branche Série (L1)</h3>
-            <div className="mb-4">
+          <div className="space-y-4">
+            <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Inductance L1
+                Inductance (L1)
               </label>
-              <div className="flex">
-                <input
+              <div className="flex gap-2">
+                <Input
                   type="number"
-                  value={l1}
-                  onChange={(e) => setL1(e.target.value)}
-                  className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="L1"
+                  value={hpL}
+                  onChange={(e) => setHpL(e.target.value)}
+                  placeholder="L"
                 />
                 <select
-                  value={l1Unit}
-                  onChange={(e) => setL1Unit(e.target.value)}
-                  className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={hpLUnit}
+                  onChange={(e) => setHpLUnit(e.target.value)}
+                  className="p-2 border border-gray-300 rounded-r-md focus:ring-blue-500 focus:border-blue-500"
                 >
                   {unitOptions
                     .filter((u) => u.value.includes("H"))
@@ -216,25 +260,22 @@ const LCBandPass = () => {
                 </select>
               </div>
             </div>
-          </div>
-          <div className="col-span-1">
-            <h3 className="font-medium mb-2">Branche Parallèle (C1)</h3>
-            <div className="mb-4">
+
+            <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Condensateur C1
+                Capacité (C2)
               </label>
-              <div className="flex">
-                <input
+              <div className="flex gap-2">
+                <Input
                   type="number"
-                  value={c1}
-                  onChange={(e) => setC1(e.target.value)}
-                  className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="C1"
+                  value={hpC}
+                  onChange={(e) => setHpC(e.target.value)}
+                  placeholder="C"
                 />
                 <select
-                  value={c1Unit}
-                  onChange={(e) => setC1Unit(e.target.value)}
-                  className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={hpCUnit}
+                  onChange={(e) => setHpCUnit(e.target.value)}
+                  className="p-2 border border-gray-300 rounded-r-md focus:ring-blue-500 focus:border-blue-500"
                 >
                   {unitOptions
                     .filter((u) => u.value.includes("F"))
@@ -246,28 +287,60 @@ const LCBandPass = () => {
                 </select>
               </div>
             </div>
-          </div>
-        </div>
-      ) : (
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          <div className="col-span-1">
-            <h3 className="font-medium mb-2">Branche Parallèle (L2)</h3>
-            <div className="mb-4">
+
+            <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Inductance L2
+                Fréquence de coupure (Fc1)
               </label>
-              <div className="flex">
-                <input
+              <div className="flex gap-2">
+                <Input
                   type="number"
-                  value={l2}
-                  onChange={(e) => setL2(e.target.value)}
-                  className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="L2"
+                  value={hpFc}
+                  onChange={(e) => setHpFc(e.target.value)}
+                  placeholder="Fc"
                 />
                 <select
-                  value={l2Unit}
-                  onChange={(e) => setL2Unit(e.target.value)}
-                  className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={frequencyUnit}
+                  onChange={(e) => setFrequencyUnit(e.target.value)}
+                  className="p-2 border border-gray-300 rounded-r-md focus:ring-blue-500 focus:border-blue-500"
+                >
+                  {frequencyUnitOptions.map((unit) => (
+                    <option key={unit.value} value={unit.value}>
+                      {unit.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="p-3 bg-blue-50 rounded-md">
+              <p className="text-blue-800 text-sm">{getHpResult()}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Section Low-Pass */}
+        <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+          <h3 className="text-lg font-semibold mb-4 text-green-600">
+            Section Low-Pass(L2 C2)
+          </h3>
+
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Inductance (L2)
+              </label>
+              <div className="flex gap-2">
+                <Input
+                  type="number"
+                  value={lpL}
+                  onChange={(e) => setLpL(e.target.value)}
+                  placeholder="L"
+                />
+                <select
+                  value={lpLUnit}
+                  onChange={(e) => setLpLUnit(e.target.value)}
+                  className="p-2 border border-gray-300 rounded-r-md focus:ring-blue-500 focus:border-blue-500"
                 >
                   {unitOptions
                     .filter((u) => u.value.includes("H"))
@@ -279,25 +352,22 @@ const LCBandPass = () => {
                 </select>
               </div>
             </div>
-          </div>
-          <div className="col-span-1">
-            <h3 className="font-medium mb-2">Branche Série (C2)</h3>
-            <div className="mb-4">
+
+            <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Condensateur C2
+                Capacité (C2)
               </label>
-              <div className="flex">
-                <input
+              <div className="flex gap-2">
+                <Input
                   type="number"
-                  value={c2}
-                  onChange={(e) => setC2(e.target.value)}
-                  className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="C2"
+                  value={lpC}
+                  onChange={(e) => setLpC(e.target.value)}
+                  placeholder="C"
                 />
                 <select
-                  value={c2Unit}
-                  onChange={(e) => setC2Unit(e.target.value)}
-                  className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  value={lpCUnit}
+                  onChange={(e) => setLpCUnit(e.target.value)}
+                  className="p-2 border border-gray-300 rounded-r-md focus:ring-blue-500 focus:border-blue-500"
                 >
                   {unitOptions
                     .filter((u) => u.value.includes("F"))
@@ -309,38 +379,87 @@ const LCBandPass = () => {
                 </select>
               </div>
             </div>
-          </div>
-        </div>
-      )}
 
-      <div className="mb-6">
-        <label className="block text-sm font-medium text-gray-700 mb-1">
-          Fréquence centrale
-        </label>
-        <div className="flex">
-          <input
-            type="number"
-            value={frequency}
-            onChange={(e) => setFrequency(e.target.value)}
-            className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Fréquence"
-          />
-          <select
-            value={frequencyUnit}
-            onChange={(e) => setFrequencyUnit(e.target.value)}
-            className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-          >
-            {frequencyUnitOptions.map((unit) => (
-              <option key={unit.value} value={unit.value}>
-                {unit.label}
-              </option>
-            ))}
-          </select>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Fréquence de coupure (Fc2)
+              </label>
+              <div className="flex gap-2">
+                <Input
+                  type="number"
+                  value={lpFc}
+                  onChange={(e) => setLpFc(e.target.value)}
+                  placeholder="Fc"
+                />
+                <select
+                  value={frequencyUnit}
+                  onChange={(e) => setFrequencyUnit(e.target.value)}
+                  className="p-2 border border-gray-300 rounded-r-md focus:ring-blue-500 focus:border-blue-500"
+                >
+                  {frequencyUnitOptions.map((unit) => (
+                    <option key={unit.value} value={unit.value}>
+                      {unit.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="p-3 bg-blue-50 rounded-md">
+              <p className="text-blue-800 text-sm">{getLpResult()}</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className="p-4 bg-blue-50 rounded-md">
-        <p className="text-blue-800 font-medium">{getResult()}</p>
+      {/* Résultat global */}
+      <div className="mt-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+        <h3 className="text-lg font-semibold mb-2 text-purple-700">
+          Caractéristiques du filtre passe-bande
+        </h3>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <p className="text-sm text-gray-600">
+              Fréquence de coupure basse (High-Pass):
+            </p>
+            <p className="font-medium">
+              {hpFc ? `${hpFc} ${frequencyUnit}` : "Non calculée"}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-gray-600">
+              Fréquence de coupure haute (Low-Pass):
+            </p>
+            <p className="font-medium">
+              {lpFc ? `${lpFc} ${frequencyUnit}` : "Non calculée"}
+            </p>
+          </div>
+          <div className="md:col-span-2">
+            <p className="text-sm text-gray-600">Bande passante:</p>
+            <p className="font-medium">
+              {calculateBandwidth() ||
+                "Calcul impossible (vérifiez les fréquences)"}
+            </p>
+          </div>
+        </div>
+
+        {hpFc && lpFc && parseFloat(hpFc) >= parseFloat(lpFc) && (
+          <p className="mt-2 text-sm text-red-600">
+            Attention: La fréquence High-Pass doit être inférieure à la
+            fréquence Low-Pass
+          </p>
+        )}
+      </div>
+
+      <div className="mt-4 p-3 bg-yellow-50 rounded-md border border-yellow-200">
+        <h4 className="text-sm font-medium text-yellow-800 mb-1">Note:</h4>
+        <p className="text-xs text-yellow-700">
+          Ce filtre passe-bande est constitué d'une cascade High-Pass suivie
+          d'un Low-Pass. La fréquence de coupure du High-Pass doit être
+          inférieure à celle du Low-Pass. Laissez un champ vide dans chaque
+          section pour calculer sa valeur.
+        </p>
       </div>
     </div>
   );

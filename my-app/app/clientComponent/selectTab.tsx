@@ -351,6 +351,27 @@ export default function SelectTab() {
       description: "compute ac dc power.",
       pro: false,
     },
+    {
+      id: 29,
+      icon: acDcPower,
+      name: "Boost/buck converter calculator.",
+      description: "compute ac dc power.",
+      pro: true,
+    },
+    {
+      id: 30,
+      icon: acDcPower,
+      name: "Flyback converter",
+      description: "compute ac dc power.",
+      pro: true,
+    },
+    {
+      id: 31,
+      icon: acDcPower,
+      name: "Dipole calculator",
+      description: "compute ac dc power.",
+      pro: true,
+    },
   ];
 
   const component = [

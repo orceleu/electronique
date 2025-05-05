@@ -18,8 +18,7 @@ const FilterSelector = () => {
     { value: "RC", label: " RC Filter" },
     { value: "RL", label: "RL Filter" },
     { value: "RC band pass", label: "RC band Pass Filter" },
-    { value: "LC band pass (PI)", label: "LC band pass Filter" },
-    { value: "LC band pass (T)", label: "LC band pass Filter" },
+    { value: "LC band pass", label: "LC band pass Filter" },
   ];
 
   return (
