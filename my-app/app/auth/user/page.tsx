@@ -233,6 +233,34 @@ export default function Users() {
   ];
   const calculationList = [
     {
+      id: 18,
+      icon: piattenuator,
+      name: "All filters calculation",
+      description: "compute PI,T,RC,LC,RL filter. ",
+      pro: true,
+    },
+    {
+      id: 29,
+      icon: acDcPower,
+      name: "Boost/buck converter calculator.",
+      description: "compute ac dc power.",
+      pro: true,
+    },
+    {
+      id: 30,
+      icon: acDcPower,
+      name: "Flyback converter",
+      description: "compute ac dc power.",
+      pro: true,
+    },
+    {
+      id: 31,
+      icon: acDcPower,
+      name: "Dipole calculator",
+      description: "compute ac dc power.",
+      pro: true,
+    },
+    {
       id: 1,
       icon: colortov,
       name: "Resistor code color",
@@ -353,13 +381,7 @@ export default function Users() {
       description: "compute cuttoff frequency/decibel & out voltage. ",
       pro: false,
     },
-    {
-      id: 18,
-      icon: piattenuator,
-      name: "All filters calculation",
-      description: "compute PI,T,RC,LC,RL filter. ",
-      pro: true,
-    },
+
     {
       id: 19,
       icon: lcImp,
@@ -432,27 +454,6 @@ export default function Users() {
       name: "AC DC power.",
       description: "compute ac dc power.",
       pro: false,
-    },
-    {
-      id: 29,
-      icon: acDcPower,
-      name: "Boost/buck converter calculator.",
-      description: "compute ac dc power.",
-      pro: true,
-    },
-    {
-      id: 30,
-      icon: acDcPower,
-      name: "Flyback converter",
-      description: "compute ac dc power.",
-      pro: true,
-    },
-    {
-      id: 31,
-      icon: acDcPower,
-      name: "Dipole calculator",
-      description: "compute ac dc power.",
-      pro: true,
     },
   ];
 
@@ -1124,7 +1125,7 @@ export default function Users() {
                           onChange={(e) => setSearchQuery(e.target.value)}
                         />
                       </div>
-                      <Separator />
+                      <Separator className="my-5" />
 
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
                         {filteredDataCalculation.map((data, index) => (
@@ -1277,7 +1278,11 @@ export default function Users() {
                         </div>
                       </div>
                       <Separator className="mt-5" />
-
+                      <Image
+                        src={ohmslaw}
+                        alt="pro user capture "
+                        className="w-full h-[700px] shadow-md"
+                      />
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-10 w-full">
                         {filteredDataSchematics.map((data, index) => (
                           <div
@@ -1331,6 +1336,9 @@ export default function Users() {
                             className="w-full my-5 underline"
                           >
                             <DownloadIcon /> Download eBooks.
+                            {!isPro && (
+                              <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+                            )}
                           </Button>
                         </DialogTrigger>
                         <DialogContent>

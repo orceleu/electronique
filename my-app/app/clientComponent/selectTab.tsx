@@ -74,7 +74,7 @@ import comp_all_capacitor from "@/public/component_all_capacitor.png";
 import comp_all_transistor from "@/public/component_all_transistor.png";
 import power_electronic from "@/public/bookCover/power_electronics.png";
 import make_electronic from "@/public/bookCover/make_electronics.png";
-
+import capt from "@/public/logo/capture_schematicPro.png";
 import comp_diode from "@/public/component_diode.png";
 import comp_all_diode from "@/public/component_all_diode.png";
 
@@ -150,6 +150,41 @@ export default function SelectTab() {
     },
   ];
   const calculationList = [
+    {
+      id: 18,
+      icon: piattenuator,
+      name: "FILTER",
+      description: "compute Pi,T,pass band RC,RL filter. ",
+      pro: true,
+    },
+    {
+      id: 16,
+      icon: resonance,
+      name: "LC resonance.",
+      description: "compute LC resonant frequency. ",
+      pro: true,
+    },
+    {
+      id: 29,
+      icon: acDcPower,
+      name: "Boost/buck converter calculator.",
+      description: "compute ac dc power.",
+      pro: true,
+    },
+    {
+      id: 30,
+      icon: acDcPower,
+      name: "Flyback converter",
+      description: "compute ac dc power.",
+      pro: true,
+    },
+    {
+      id: 31,
+      icon: acDcPower,
+      name: "Dipole calculator",
+      description: "compute ac dc power.",
+      pro: true,
+    },
     {
       id: 1,
       icon: colortov,
@@ -257,27 +292,13 @@ export default function SelectTab() {
     },
 
     {
-      id: 16,
-      icon: resonance,
-      name: "LC resonance.",
-      description: "compute LC resonant frequency. ",
-      pro: false,
-    },
-
-    {
       id: 17,
       icon: highlowpassfilter,
       name: "High/low pass filter.",
       description: "compute cuttoff frequency/decibel & out voltage. ",
       pro: false,
     },
-    {
-      id: 18,
-      icon: piattenuator,
-      name: "FILTER",
-      description: "compute Pi,T,pass band RC,RL filter. ",
-      pro: true,
-    },
+
     {
       id: 19,
       icon: lcImp,
@@ -350,27 +371,6 @@ export default function SelectTab() {
       name: "AC DC power.",
       description: "compute ac dc power.",
       pro: false,
-    },
-    {
-      id: 29,
-      icon: acDcPower,
-      name: "Boost/buck converter calculator.",
-      description: "compute ac dc power.",
-      pro: true,
-    },
-    {
-      id: 30,
-      icon: acDcPower,
-      name: "Flyback converter",
-      description: "compute ac dc power.",
-      pro: true,
-    },
-    {
-      id: 31,
-      icon: acDcPower,
-      name: "Dipole calculator",
-      description: "compute ac dc power.",
-      pro: true,
     },
   ];
 
@@ -985,7 +985,20 @@ export default function SelectTab() {
               </div>
             </div>
             <Separator className="my-5" />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full">
+            <div>
+              <div className="flex justify-end m-4">
+                {!isPro && (
+                  <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+                )}
+              </div>
+
+              <Image
+                src={capt}
+                alt="pro user capture "
+                className="w-full max-w-[700px] shadow-md"
+              />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5">
               {filteredDataSchematics.map((data, index) => (
                 <div
                   key={index}
@@ -1053,7 +1066,10 @@ export default function SelectTab() {
             <Dialog>
               <DialogTrigger asChild className="w-full">
                 <Button variant="ghost" className="w-full underline">
-                  <DownloadIcon /> Download eBooks.
+                  <DownloadIcon /> Download eBooks.{" "}
+                  {!isPro && (
+                    <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+                  )}
                 </Button>
               </DialogTrigger>
               <DialogContent>
