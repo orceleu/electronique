@@ -238,13 +238,12 @@ const RC = () => {
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
             <pre className="text-center text-lg font-bold">
-              {" "}
               {isPro ? (
                 getResult()
               ) : (
-                <>
-                  <p>Update to see result</p>
-                </>
+                <span className="text-gray-500">
+                  Upgrade to PRO to see results
+                </span>
               )}
             </pre>
           </div>

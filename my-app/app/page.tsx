@@ -41,7 +41,7 @@ export default function Home() {
     {
       names: "Corpes",
       metier: "Electronician",
-      text: "a must have! thanks.",
+      text: "A must have! thanks.",
     },
     {
       names: "Carls",
@@ -108,8 +108,9 @@ export default function Home() {
         <p className=" my-1 text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
           Whether you're just starting out or a confirmed electronics
           enthusiast, master circuit design with a wealth of resources—including{" "}
-          <span className="text-emerald-600">AI trained</span> on every
-          schematic and component. Get access to{" "}
+          <span className="text-emerald-600">AI,</span>{" "}
+          <span className="text-emerald-600">schematics,</span>
+          <span className="text-emerald-600"> components,</span>
           <span className="text-emerald-600">calculators</span>,
           <span className="text-emerald-600"> downloadable eBooks</span>, and an{" "}
           <span className="text-emerald-600">extensive parts library</span>. All

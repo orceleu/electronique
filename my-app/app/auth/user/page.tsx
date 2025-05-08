@@ -233,133 +233,145 @@ export default function Users() {
   ];
   const calculationList = [
     {
-      id: 18,
+      id: 1,
       icon: piattenuator,
-      name: "All filters calculation",
-      description: "compute PI,T,RC,LC,RL filter. ",
+      name: "FILTER",
+      description:
+        "Filters—they just need a tiny bit of precision, but the result? Pure signal bliss. ",
       pro: true,
     },
     {
-      id: 29,
+      id: 2,
+      icon: resonance,
+      name: "LC resonance.",
+      description:
+        "LC isn’t just a sandwich—it’s the perfect dance between inductance and capacitance.",
+      pro: true,
+    },
+    {
+      id: 3,
       icon: acDcPower,
       name: "Boost/buck converter calculator.",
-      description: "compute ac dc power.",
+      description:
+        "Need more power or a bit less? This calculator knows when to pump it up or tone it down.",
       pro: true,
     },
     {
-      id: 30,
+      id: 4,
       icon: acDcPower,
       name: "Flyback converter",
-      description: "compute ac dc power.",
+      description:
+        "The flyback is like the ninja of power supplies—fast, efficient, and a little mysterious.",
       pro: true,
     },
     {
-      id: 31,
+      id: 5,
       icon: acDcPower,
-      name: "Dipole calculator",
-      description: "compute ac dc power.",
+      name: "Dipole antenna",
+      description:
+        "Want to be heard loud and clear? This calculator helps you stretch that antenna like a pro.",
       pro: true,
     },
     {
-      id: 1,
+      id: 6,
       icon: colortov,
       name: "Resistor code color",
       description: "calculation of value from code color",
       pro: false,
     },
     {
-      id: 2,
+      id: 7,
       icon: rtocolor,
       name: "Resistor code color.",
       description: "calculation of code color from value.",
       pro: false,
     },
     {
-      id: 3,
+      id: 8,
       icon: resistancemontage,
       name: "Resistance serie/parallel.",
       description: "calculation of resistance serie/perallel.",
       pro: false,
     },
     {
-      id: 4,
+      id: 9,
       icon: resistivity,
       name: "Resistivity.",
       description: "calculation of resistance conductor.",
       pro: false,
     },
     {
-      id: 5,
+      id: 10,
       icon: diviseurtension,
       name: "Voltage divider.",
       description: "calculation of vout resitanse divider.",
       pro: false,
     },
     {
-      id: 6,
+      id: 11,
       icon: ohmslaw,
       name: "Ohms law.",
       description: "calculation of ohms law.",
       pro: false,
     },
     {
-      id: 7,
+      id: 12,
       icon: dropVoltage,
       name: "Drop voltage.",
       description: "calculation drop voltage in conductor.",
       pro: false,
     },
     {
-      id: 8,
+      id: 13,
       icon: ledresistor,
       name: "LED resistor.",
       description: "LED resistor calculation.",
       pro: false,
     },
     {
-      id: 9,
+      id: 14,
       icon: serieParrCapacitor,
       name: "Serie paralelle capacitor",
       description: "serie parallele capacitor equivalence.",
       pro: false,
     },
     {
-      id: 10,
+      id: 15,
       icon: ceramicvalue,
       name: "Ceramic capacitor value",
       description: "compute ceramic value capacitance. ",
       pro: false,
     },
     {
-      id: 11,
+      id: 16,
       icon: capacitorconception,
       name: "Capacitor conception",
       description: "compute RMS voltage. ",
       pro: false,
     },
     {
-      id: 12,
+      id: 17,
       icon: deltastar,
       name: "Delta -> star converter",
       description: "convert delta to star.",
       pro: false,
     },
     {
-      id: 13,
+      id: 18,
       icon: startodelta,
       name: "Star delta converter",
       description: "convert star to delta. ",
       pro: false,
     },
     {
-      id: 14,
+      id: 19,
       icon: inductor,
       name: "Inductor conception.",
       description: "conception of inductance.",
       pro: false,
     },
     {
-      id: 15,
+      id: 20,
       icon: inductanceserieparr,
       name: "Inductor serie parr.",
       description: "serie parr inductance montage.",
@@ -367,23 +379,15 @@ export default function Users() {
     },
 
     {
-      id: 16,
-      icon: resonance,
-      name: "LC resonance.",
-      description: "compute LC resonant frequency. ",
-      pro: false,
-    },
-
-    {
-      id: 17,
+      id: 21,
       icon: highlowpassfilter,
-      name: "High/low pass RC filter.",
+      name: "High/low pass filter.",
       description: "compute cuttoff frequency/decibel & out voltage. ",
       pro: false,
     },
 
     {
-      id: 19,
+      id: 22,
       icon: lcImp,
       name: "Impedance L/C",
       description: "compute xc/xl. ",
@@ -391,21 +395,21 @@ export default function Users() {
     },
 
     {
-      id: 20,
+      id: 23,
       icon: rlcImp,
       name: "Impedance RLC",
       description: "compute XRl/XRC. ",
       pro: false,
     },
     {
-      id: 21,
+      id: 24,
       icon: transfo,
       name: "transformer Parameter",
       description: "compute transformer parameter. ",
       pro: false,
     },
     {
-      id: 22,
+      id: 25,
       icon: ne555calc,
       name: "Ne555",
       description: "compute R/C Ne555. ",
@@ -413,21 +417,21 @@ export default function Users() {
     },
 
     {
-      id: 23,
+      id: 26,
       icon: rctime,
       name: "RC time const",
       description: "compute charging time C. ",
       pro: false,
     },
     {
-      id: 24,
+      id: 27,
       icon: frequence,
       name: "frequency",
       description: "frequency calculator.",
       pro: false,
     },
     {
-      id: 25,
+      id: 28,
       icon: rms,
       name: "RMS calculator",
       description: "compute RMS voltage. ",
@@ -435,21 +439,21 @@ export default function Users() {
     },
 
     {
-      id: 26,
+      id: 29,
       icon: batterytime,
       name: "time battery.",
       description: "compute remaining time of battery. ",
       pro: false,
     },
     {
-      id: 27,
+      id: 30,
       icon: dbcalculator,
       name: "decibel calculator",
       description: "compute DB. ",
       pro: false,
     },
     {
-      id: 28,
+      id: 31,
       icon: acDcPower,
       name: "AC DC power.",
       description: "compute ac dc power.",
@@ -459,89 +463,100 @@ export default function Users() {
 
   const openCalculation = (calc: number) => {
     switch (calc) {
-      case 0:
+      case 1:
+        router.push("/calc/pi-attenuator");
+        break;
+      case 2:
+        router.push("/calc/lcresonance");
+        break;
+      case 3:
+        router.push("/calc/buckAndBoost");
+        break;
+      case 4:
+        router.push("/calc/flyback");
+        break;
+      case 5:
+        router.push("/calc/dipole");
+        break;
+      case 6:
         router.push("/calc/resistor-code");
 
         break;
-      case 1:
+      case 7:
         router.push("/calc/resistance-to-color");
         break;
-      case 2:
+      case 8:
         router.push("/calc/resistance-serie-parr");
         break;
-      case 3:
+      case 9:
         router.push("/calc/resistivity");
         break;
-      case 4:
+      case 10:
         router.push("/calc/voltage-divider");
         break;
-      case 5:
+      case 11:
         router.push("/calc/ohms-law");
         break;
-      case 6:
+      case 12:
         router.push("/calc/drop-voltage");
         break;
-      case 7:
+      case 13:
         router.push("/calc/led-resistor");
         break;
-      case 8:
+      case 14:
         router.push("/calc/serie-parr-eq-capacitor");
         break;
-      case 9:
+      case 15:
         router.push("/calc/ceramic-capacitor");
         break;
-      case 10:
+      case 16:
         router.push("/calc/capacitor-conception");
         break;
-      case 11:
+      case 17:
         router.push("/calc/delta-star-converter");
         break;
-      case 12:
+      case 18:
         router.push("/calc/star-delta-converter");
         break;
-      case 13:
+      case 19:
         router.push("/calc/inductor-conception");
         break;
-      case 14:
+      case 20:
         router.push("/calc/inductor-serie-parr");
         break;
-      case 15:
-        router.push("/calc/lcresonance");
-        break;
-      case 16:
+
+      case 21:
         router.push("/calc/highlowpass-filter");
         break;
-      case 17:
-        router.push("/calc/pi-attenuator");
-        break;
-      case 18:
+
+      case 22:
         router.push("/calc/impedance-lc");
         break;
-      case 19:
+      case 23:
         router.push("/calc/impedance-rlc");
         break;
-      case 20:
+      case 24:
         router.push("/calc/transformerParr");
         break;
-      case 21:
+      case 25:
         router.push("/calc/ne555-calculator");
         break;
-      case 22:
+      case 26:
         router.push("/calc/rcrltime-const");
         break;
-      case 23:
+      case 27:
         router.push("/calc/frequency-calc");
         break;
-      case 24:
+      case 28:
         router.push("/calc/rms-calculator");
         break;
-      case 25:
+      case 29:
         router.push("/calc/time-battery");
         break;
-      case 26:
+      case 30:
         router.push("/calc/db-calc");
         break;
-      case 27:
+      case 31:
         router.push("/calc/ac-dc-power");
         break;
 
@@ -1133,7 +1148,7 @@ export default function Users() {
                             <div
                               className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
                               onClick={() => {
-                                openCalculation(data.id - 1);
+                                openCalculation(data.id);
                                 console.log(index);
                               }}
                             >

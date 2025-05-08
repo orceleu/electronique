@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import resonancelc from "@/public/resonance_lc.png";
 import Image from "next/image";
 import { appName, textUpgrade } from "@/app/constKey/constKey";
+import { useAuth } from "@/app/auth/context/AuthContext";
 const LCResonanceCalculator: React.FC = () => {
   const [frequency, setFrequency] = useState("");
   const [inductance, setInductance] = useState("");
@@ -18,6 +19,8 @@ const LCResonanceCalculator: React.FC = () => {
   const [resultUnit, setResultUnit] = useState(1); // pico, nano, micro, milli, 1, Kilo, Mega, Giga
   const [resultUnitText, setResultUnitText] = useState("");
   const route = useRouter();
+  const { isPro } = useAuth();
+
   const units = {
     frequency: [
       { value: 1, label: "Hz" },
@@ -213,9 +216,13 @@ const LCResonanceCalculator: React.FC = () => {
         <div className="my-4 p-4 bg-white border rounded-md text-center">
           <div className="flex justify-center">
             <div className="flex items-center gap-2">
-              <pre className="whitespace-pre-wrap font-bold text-center">
-                {result}
-              </pre>{" "}
+              {isPro ? (
+                result
+              ) : (
+                <span className="text-gray-500">
+                  Upgrade to PRO to see results
+                </span>
+              )}
               <select
                 value={resultUnit}
                 onChange={(e) => {

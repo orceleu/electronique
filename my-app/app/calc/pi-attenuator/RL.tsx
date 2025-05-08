@@ -2,6 +2,7 @@ import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
 import RCImg from "@/public/calculateur_attenuateur_pi.png";
+import { useAuth } from "@/app/auth/context/AuthContext";
 
 const unitOptions = [
   { value: "Ω", label: "Ω (Ohms)" },
@@ -25,7 +26,7 @@ const RL = () => {
   const [resistanceUnit, setResistanceUnit] = useState<string>("kΩ");
   const [inductanceUnit, setInductanceUnit] = useState<string>("mH");
   const [frequencyUnit, setFrequencyUnit] = useState<string>("Hz");
-
+  const { isPro } = useAuth();
   const calculateFrequency = () => {
     if (!resistance || !inductance) return null;
 
@@ -226,7 +227,15 @@ const RL = () => {
       <div className="my-4 p-4 bg-white border rounded-md text-center">
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
-            <pre className="text-center text-lg font-bold">{getResult()}</pre>
+            <pre className="text-center text-lg font-bold">
+              {isPro ? (
+                getResult()
+              ) : (
+                <span className="text-gray-500">
+                  Upgrade to PRO to see results
+                </span>
+              )}
+            </pre>
           </div>
         </div>
       </div>

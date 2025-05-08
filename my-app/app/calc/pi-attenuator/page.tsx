@@ -9,6 +9,7 @@ import { appName } from "@/app/constKey/constKey";
 import { useRouter } from "next/navigation";
 import RCBandPass from "./RCbandPass";
 import LCBandPass from "./LCBandPass";
+import ActiveLowPassFilter from "./RCActif";
 
 const FilterSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("LC");
@@ -19,6 +20,7 @@ const FilterSelector = () => {
     { value: "RL", label: "RL Filter" },
     { value: "RC band pass", label: "RC band Pass Filter" },
     { value: "LC band pass", label: "LC band pass Filter" },
+    { value: "Active low pass", label: "Active low pass filter(first order)" },
   ];
 
   return (
@@ -64,6 +66,7 @@ const FilterSelector = () => {
           {selectedFilter === "RL" && <RL />}
           {selectedFilter === "RC band pass" && <RCBandPass />}
           {selectedFilter === "LC band pass" && <LCBandPass />}
+          {selectedFilter === "Active low pass" && <ActiveLowPassFilter />}
         </div>{" "}
       </div>
       <br />

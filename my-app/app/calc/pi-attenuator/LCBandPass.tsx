@@ -1,3 +1,4 @@
+import { useAuth } from "@/app/auth/context/AuthContext";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 
@@ -35,6 +36,7 @@ const LCBandPass = () => {
   const [lpLUnit, setLpLUnit] = useState<string>("µH");
   const [lpCUnit, setLpCUnit] = useState<string>("µF");
   const [frequencyUnit, setFrequencyUnit] = useState<string>("kHz");
+  const { isPro } = useAuth();
 
   // Conversion des unités
   const getInductanceMultiplier = (unit: string): number => {
@@ -313,9 +315,13 @@ const LCBandPass = () => {
               </div>
             </div>
 
-            <div className="p-3 bg-blue-50 rounded-md">
-              <p className="text-blue-800 text-sm">{getHpResult()}</p>
-            </div>
+            {isPro ? (
+              <div className="p-3 bg-blue-50 rounded-md">
+                <p className="text-blue-800 text-sm">{getHpResult()}</p>
+              </div>
+            ) : (
+              <p className="text-gray-500 text-center">-</p>
+            )}
           </div>
         </div>
 
@@ -405,9 +411,13 @@ const LCBandPass = () => {
               </div>
             </div>
 
-            <div className="p-3 bg-blue-50 rounded-md">
-              <p className="text-blue-800 text-sm">{getLpResult()}</p>
-            </div>
+            {isPro ? (
+              <div className="p-3 bg-blue-50 rounded-md">
+                <p className="text-blue-800 text-sm">{getLpResult()}</p>
+              </div>
+            ) : (
+              <p className="text-gray-500 text-center">-</p>
+            )}
           </div>
         </div>
       </div>
@@ -417,31 +427,36 @@ const LCBandPass = () => {
         <h3 className="text-lg font-semibold mb-2 text-purple-700">
           Caractéristiques du filtre passe-bande
         </h3>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <p className="text-sm text-gray-600">
-              Fréquence de coupure basse (High-Pass):
-            </p>
-            <p className="font-medium">
-              {hpFc ? `${hpFc} ${frequencyUnit}` : "Non calculée"}
-            </p>
-          </div>
-          <div>
-            <p className="text-sm text-gray-600">
-              Fréquence de coupure haute (Low-Pass):
-            </p>
-            <p className="font-medium">
-              {lpFc ? `${lpFc} ${frequencyUnit}` : "Non calculée"}
-            </p>
-          </div>
-          <div className="md:col-span-2">
-            <p className="text-sm text-gray-600">Bande passante:</p>
-            <p className="font-medium">
-              {calculateBandwidth() ||
-                "Calcul impossible (vérifiez les fréquences)"}
-            </p>
-          </div>
+        <div>
+          {isPro ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <p className="text-sm text-gray-600">
+                  Fréquence de coupure basse (High-Pass):
+                </p>
+                <p className="font-medium">
+                  {hpFc ? `${hpFc} ${frequencyUnit}` : "Non calculée"}
+                </p>
+              </div>
+              <div>
+                <p className="text-sm text-gray-600">
+                  Fréquence de coupure haute (Low-Pass):
+                </p>
+                <p className="font-medium">
+                  {lpFc ? `${lpFc} ${frequencyUnit}` : "Non calculée"}
+                </p>
+              </div>
+              <div className="md:col-span-2">
+                <p className="text-sm text-gray-600">Bande passante:</p>
+                <p className="font-medium">
+                  {calculateBandwidth() ||
+                    "Calcul impossible (vérifiez les fréquences)"}
+                </p>
+              </div>
+            </div>
+          ) : (
+            <span className="text-gray-500">Upgrade to PRO to see results</span>
+          )}
         </div>
 
         {hpFc && lpFc && parseFloat(hpFc) >= parseFloat(lpFc) && (
