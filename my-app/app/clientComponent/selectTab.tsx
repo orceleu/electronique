@@ -95,6 +95,9 @@ import arduino_project from "@/public/bookCover/arduino_project.png";
 import { schematicsFree } from "../constKey/constKey";
 import { FaChessKing } from "react-icons/fa6";
 import { MdWorkspacePremium } from "react-icons/md";
+import boost from "@/public/calc_boost_converter.png";
+import flyback from "@/public/calc_flyback_conv.png";
+import dipole from "@/public/calc_dipole.png";
 
 export default function SelectTab() {
   const router = useRouter();
@@ -168,7 +171,7 @@ export default function SelectTab() {
     },
     {
       id: 3,
-      icon: acDcPower,
+      icon: boost,
       name: "Boost/buck converter calculator.",
       description:
         "Need more power or a bit less? This calculator knows when to pump it up or tone it down.",
@@ -176,7 +179,7 @@ export default function SelectTab() {
     },
     {
       id: 4,
-      icon: acDcPower,
+      icon: flyback,
       name: "Flyback converter",
       description:
         "The flyback is like the ninja of power supplies—fast, efficient, and a little mysterious.",
@@ -184,7 +187,7 @@ export default function SelectTab() {
     },
     {
       id: 5,
-      icon: acDcPower,
+      icon: dipole,
       name: "Dipole antenna",
       description:
         "Want to be heard loud and clear? This calculator helps you stretch that antenna like a pro.",
@@ -862,7 +865,10 @@ export default function SelectTab() {
                         >
                           {data.name}
                         </p>
-                        <p className="text-white sm:text-sm" key={index + 5}>
+                        <p
+                          className="text-white text-[9px] md:text-sm"
+                          key={index + 5}
+                        >
                           {data.description}
                         </p>
                       </div>

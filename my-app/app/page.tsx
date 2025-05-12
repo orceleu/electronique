@@ -102,10 +102,10 @@ export default function Home() {
             </a>
           </div>
         </div>
-        <p className="text-4xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
+        <h1 className="text-4xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
           The ultimate den for those who live, breathe, and build electronics.
-        </p>
-        <p className=" my-1 text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
+        </h1>
+        <h2 className=" my-1 text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
           Whether you're just starting out or a confirmed electronics
           enthusiast, master circuit design with a wealth of resources—including{" "}
           <span className="text-emerald-600">AI,</span>{" "}
@@ -115,7 +115,7 @@ export default function Home() {
           <span className="text-emerald-600"> downloadable eBooks</span>, and an{" "}
           <span className="text-emerald-600">extensive parts library</span>. All
           in one platform built for fast learning, building, and progress.
-        </p>
+        </h2>
         <p className="text-center my-3 text-gray-400 font-serif">
           Inspired by:
         </p>
@@ -127,10 +127,10 @@ export default function Home() {
         </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mx-5 lg:mx-[100px] lg:my-[50px]">
           <div className="grid gap-2 my-4 shadow-lg rounded-md w-full bg-slate-50 border p-4">
-            <p className="text-center p-4 font-bold">
+            <h3 className="text-center p-4 font-bold">
               Your electronic assistant for all your projects. Simplify your
               work with:
-            </p>{" "}
+            </h3>{" "}
             <p className="text-gray-700">
               <span className="font-bold">-Calculations and conversions:</span>{" "}
               : Essential tools for your daily needs.

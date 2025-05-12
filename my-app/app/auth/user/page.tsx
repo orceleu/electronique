@@ -59,10 +59,13 @@ import comp_relay from "@/public/component_relais.png";
 import comp_micro from "@/public/component_micro.png";
 import comp_ne555 from "@/public/component_ne555.png";
 import comp_thyristor from "@/public/component_thyristor.png";
-
+import capture_pro_screen from "@/public/logo/capture_schematicPro.png";
 import ohmslaw from "../../../public/calculator_urip.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Separator } from "@/components/ui/separator";
+import boost from "@/public/calc_boost_converter.png";
+import flyback from "@/public/calc_flyback_conv.png";
+import dipole from "@/public/calc_dipole.png";
 
 import { signOut, onAuthStateChanged, User } from "firebase/auth";
 import { useRouter } from "next/navigation";
@@ -250,7 +253,7 @@ export default function Users() {
     },
     {
       id: 3,
-      icon: acDcPower,
+      icon: boost,
       name: "Boost/buck converter calculator.",
       description:
         "Need more power or a bit less? This calculator knows when to pump it up or tone it down.",
@@ -258,7 +261,7 @@ export default function Users() {
     },
     {
       id: 4,
-      icon: acDcPower,
+      icon: flyback,
       name: "Flyback converter",
       description:
         "The flyback is like the ninja of power supplies—fast, efficient, and a little mysterious.",
@@ -266,7 +269,7 @@ export default function Users() {
     },
     {
       id: 5,
-      icon: acDcPower,
+      icon: dipole,
       name: "Dipole antenna",
       description:
         "Want to be heard loud and clear? This calculator helps you stretch that antenna like a pro.",
@@ -1166,7 +1169,7 @@ export default function Users() {
                                   <p className="text-white font-semibold md:text-xl">
                                     {data.name}
                                   </p>
-                                  <p className="text-white sm:text-sm">
+                                  <p className="text-white text-[9px] md:text-sm">
                                     {data.description}
                                   </p>
                                 </div>
@@ -1293,11 +1296,21 @@ export default function Users() {
                         </div>
                       </div>
                       <Separator className="mt-5" />
-                      <Image
-                        src={ohmslaw}
-                        alt="pro user capture "
-                        className="w-full h-[700px] shadow-md"
-                      />
+                      <div>
+                        <div className="flex justify-end m-4">
+                          {!isPro && (
+                            <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+                          )}
+                        </div>
+
+                        <div className="flex justify-center">
+                          <Image
+                            src={capture_pro_screen}
+                            alt="pro user capture"
+                            className="w-full max-w-[700px] shadow-md "
+                          />
+                        </div>
+                      </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-10 w-full">
                         {filteredDataSchematics.map((data, index) => (
                           <div
