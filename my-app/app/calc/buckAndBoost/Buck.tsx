@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/app/auth/context/AuthContext";
-
+import buck from "@/public/proCalc/main_buck_converter.png";
+import Image from "next/image";
 const unitOptions = [
   { value: "V", label: "V" },
   { value: "mV", label: "mV" },
@@ -251,11 +252,15 @@ const Buck = () => {
           </div>
           <div className="p-3 bg-gray-50 rounded-md">
             <p className="font-medium">
-              Inductance (L):{" "}
+              Inductance (L1):{" "}
               <span className="font-bold">
                 {inductance ? convertInductance(inductance) : "-"}
               </span>
             </p>
+          </div>
+          <div className="mt-4 text-sm text-gray-600">
+            <p>Formula: L = (Vin - vout /) (fsw × Iripple)*D</p>
+            <p>Where D = Vout / Vin</p>
           </div>
         </div>
       ) : (
@@ -263,6 +268,7 @@ const Buck = () => {
           Upgrade to PRO to see results
         </p>
       )}
+      <Image src={buck} alt="buck converter" />
     </div>
   );
 };

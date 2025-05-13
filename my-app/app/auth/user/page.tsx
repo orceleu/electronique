@@ -1169,7 +1169,7 @@ export default function Users() {
                                   <p className="text-white font-semibold md:text-xl">
                                     {data.name}
                                   </p>
-                                  <p className="text-white text-[9px] md:text-sm">
+                                  <p className="text-white text-[12px] md:text-sm">
                                     {data.description}
                                   </p>
                                 </div>
@@ -1303,13 +1303,15 @@ export default function Users() {
                           )}
                         </div>
 
-                        <div className="flex justify-center">
-                          <Image
-                            src={capture_pro_screen}
-                            alt="pro user capture"
-                            className="w-full max-w-[700px] shadow-md "
-                          />
-                        </div>
+                        {!isPro && (
+                          <div className="flex justify-center">
+                            <Image
+                              src={capture_pro_screen}
+                              alt="pro user capture"
+                              className="w-full max-w-[700px] shadow-md "
+                            />
+                          </div>
+                        )}
                       </div>
                       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 mt-10 w-full">
                         {filteredDataSchematics.map((data, index) => (

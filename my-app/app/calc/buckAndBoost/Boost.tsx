@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/app/auth/context/AuthContext";
-
+import Image from "next/image";
+import boost from "@/public/proCalc/main_boost_converter.png";
 const unitOptions = [
   { value: "V", label: "V" },
   { value: "mV", label: "mV" },
@@ -251,11 +252,15 @@ const Boost = () => {
           </div>
           <div className="p-3 bg-gray-50 rounded-md">
             <p className="font-medium">
-              Inductance (L):{" "}
+              Inductance (L2):{" "}
               <span className="font-bold">
                 {inductance ? convertInductance(inductance) : "-"}
               </span>
             </p>
+          </div>
+          <div className="mt-4 text-sm text-gray-600">
+            <p>Formula: L = Vin × D / (fsw × Iripple)</p>
+            <p>Where D = 1 - (Vin / Vout)</p>
           </div>
         </div>
       ) : (
@@ -263,6 +268,8 @@ const Boost = () => {
           Upgrade to PRO to see results
         </p>
       )}
+
+      <Image src={boost} alt="boost converter" />
     </div>
   );
 };

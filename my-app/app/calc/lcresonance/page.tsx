@@ -243,6 +243,11 @@ const LCResonanceCalculator: React.FC = () => {
               </select>{" "}
             </div>
           </div>
+          <div className="mt-4 text-sm text-gray-600">
+            <p>Formula: F = 1/(2π√(LC))</p>
+            <p>C = 1 /((2πF)^2 × L)</p>
+            <p>L = 1 /((2πF)^2 × C)</p>
+          </div>
         </div>
 
         <Image src={resonancelc} alt="" className="rounded-md my-5" />

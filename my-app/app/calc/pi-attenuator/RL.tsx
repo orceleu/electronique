@@ -200,7 +200,7 @@ const RL = () => {
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Frequency (f)
+          -3dB cuttoff Frequency (Fc)
         </label>
         <div className="flex gap-3">
           <Input
@@ -238,6 +238,14 @@ const RL = () => {
             </pre>
           </div>
         </div>
+
+        {isPro && (
+          <>
+            <p>Formula: Fc = R/(2π × L)</p>
+            <p>L = L /(2π × Fc)</p>
+            <p>R = 2πL × Fc</p>
+          </>
+        )}
       </div>
       <Image src={RCImg} alt="" className="rounded-sm mx-auto" />
     </div>

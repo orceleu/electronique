@@ -866,7 +866,7 @@ export default function SelectTab() {
                           {data.name}
                         </p>
                         <p
-                          className="text-white text-[9px] md:text-sm"
+                          className="text-white text-[12px] md:text-sm"
                           key={index + 5}
                         >
                           {data.description}

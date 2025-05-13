@@ -1,7 +1,7 @@
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
-import RCImg from "@/public/calculateur_attenuateur_pi.png";
+import RCImg from "@/public/proCalc/calc_rc_f_low_high.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
 const unitOptions = [
   { value: "Ω", label: "Ω (Ohms)" },
@@ -210,7 +210,7 @@ const RC = () => {
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Frequency (f)
+          -3dB cuttoff Frequency (Fc)
         </label>
         <div className="flex gap-3">
           <Input
@@ -248,6 +248,13 @@ const RC = () => {
             </pre>
           </div>
         </div>
+        {isPro && (
+          <>
+            <p>Formula: Fc = 1/(2πRC))</p>
+            <p>C = 1 /(2πFC)</p>
+            <p>R = 1 /(2πFR)</p>
+          </>
+        )}
       </div>
 
       <Image src={RCImg} alt="" className="rounded-sm mx-auto" />

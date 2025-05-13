@@ -239,8 +239,15 @@ const LC = () => {
                 </span>
               )}
             </pre>
-          </div>
-        </div>
+          </div>{" "}
+        </div>{" "}
+        {isPro && (
+          <>
+            <p>Formula: Fc = 1/(2π√(LC))</p>
+            <p>C = 1 /((2πF)^2 × L)</p>
+            <p>L = 1 /((2πF)^2 × C)</p>
+          </>
+        )}
       </div>
       <Image src={RCImg} alt="" className="rounded-sm mx-auto" />
     </div>

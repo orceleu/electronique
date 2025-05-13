@@ -424,6 +424,9 @@ const RCBandPass = () => {
               </pre>
             </div>
           </div>
+          <p>Formula: Fc = FHigh-Flow</p>
+          <p>Fhigh = 1 /(2πR1 × C1)</p>
+          <p>Flow = 1 /(2πR2 × C2)</p>
         </div>
 
         <Image
