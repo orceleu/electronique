@@ -1,7 +1,8 @@
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-
+import LCimg from "@/public/proCalc/calc_lc_bandPassF.png";
+import Image from "next/image";
 const unitOptions = [
   { value: "H", label: "H" },
   { value: "mH", label: "mH" },
@@ -476,6 +477,11 @@ const LCBandPass = () => {
           section pour calculer sa valeur.
         </p>
       </div>
+      <Image
+        src={LCimg}
+        alt="LC Band-Pass Filter Diagram"
+        className="rounded-sm mx-auto"
+      />
     </div>
   );
 };

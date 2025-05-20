@@ -1,7 +1,7 @@
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import RCImg from "@/public/calculateur_attenuateur_pi.png";
+import RCImg from "@/public/proCalc/calc_rc_band_passF.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
 
 const unitOptions = [
