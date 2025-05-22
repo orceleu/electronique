@@ -65,7 +65,7 @@ const OhmLaw = () => {
         <div className="space-y-2">
           <div className="flex items-center gap-3">
             <Input
-              type="text"
+              type="number"
               placeholder="V"
               value={voltage}
               onChange={(e) => setVoltage(e.target.value)}
@@ -75,7 +75,7 @@ const OhmLaw = () => {
           </div>
           <div className="flex items-center gap-3">
             <Input
-              type="text"
+              type="number"
               placeholder="R "
               value={resistance}
               onChange={(e) => setResistance(e.target.value)}
@@ -86,7 +86,7 @@ const OhmLaw = () => {
           <div className="flex items-center gap-3">
             {" "}
             <Input
-              type="text"
+              type="number"
               placeholder="Current"
               value={current}
               onChange={(e) => setCurrent(e.target.value)}
@@ -96,7 +96,7 @@ const OhmLaw = () => {
           </div>
           <div className="flex items-center gap-3">
             <Input
-              type="text"
+              type="number"
               placeholder="Power"
               value={power}
               onChange={(e) => setPower(e.target.value)}

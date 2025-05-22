@@ -1,18 +1,18 @@
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
-import RCImg from "@/public/calculateur_attenuateur_pi.png";
+import RCImg from "@/public/proCalc/calc_lc_bandPassF.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
 
 const unitOptions = [
-  { value: "F", label: "F (Farads)" },
-  { value: "mF", label: "mF (milliFarads)" },
-  { value: "µF", label: "µF (microFarads)" },
-  { value: "nF", label: "nF (nanoFarads)" },
-  { value: "pF", label: "pF (picoFarads)" },
-  { value: "H", label: "H (Henrys)" },
-  { value: "mH", label: "mH (milliHenrys)" },
-  { value: "µH", label: "µH (microHenrys)" },
+  { value: "F", label: "F" },
+  { value: "mF", label: "mF" },
+  { value: "µF", label: "µF" },
+  { value: "nF", label: "nF" },
+  { value: "pF", label: "pF" },
+  { value: "H", label: "H" },
+  { value: "mH", label: "mH" },
+  { value: "µH", label: "µH" },
 ];
 
 const frequencyUnitOptions = [
@@ -231,23 +231,23 @@ const LC = () => {
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
             <pre className="text-center text-lg font-bold">
-              {isPro ? (
+              {!isPro ? (
                 getResult()
               ) : (
                 <span className="text-gray-500">
                   Upgrade to PRO to see results
                 </span>
+              )}{" "}
+              {!isPro && (
+                <>
+                  <p>Formula: Fc = 1/(2π√(LC))</p>
+                  <p>C = 1 /((2πF)^2 × L)</p>
+                  <p>L = 1 /((2πF)^2 × C)</p>
+                </>
               )}
             </pre>
           </div>{" "}
         </div>{" "}
-        {isPro && (
-          <>
-            <p>Formula: Fc = 1/(2π√(LC))</p>
-            <p>C = 1 /((2πF)^2 × L)</p>
-            <p>L = 1 /((2πF)^2 × C)</p>
-          </>
-        )}
       </div>
       <Image src={RCImg} alt="" className="rounded-sm mx-auto" />
     </div>

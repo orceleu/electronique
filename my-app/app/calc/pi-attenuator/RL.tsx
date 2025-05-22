@@ -1,16 +1,16 @@
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
-import RCImg from "@/public/calculateur_attenuateur_pi.png";
+import RCImg from "@/public/proCalc/calc_rl_low_high_f.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
 
 const unitOptions = [
-  { value: "Ω", label: "Ω (Ohms)" },
-  { value: "kΩ", label: "kΩ (kiloOhms)" },
-  { value: "MΩ", label: "MΩ (megaOhms)" },
-  { value: "H", label: "H (Henrys)" },
-  { value: "mH", label: "mH (milliHenrys)" },
-  { value: "µH", label: "µH (microHenrys)" },
+  { value: "Ω", label: "Ω" },
+  { value: "kΩ", label: "kΩ" },
+  { value: "MΩ", label: "MΩ" },
+  { value: "H", label: "H" },
+  { value: "mH", label: "mH" },
+  { value: "µH", label: "µH" },
 ];
 
 const frequencyUnitOptions = [
@@ -228,24 +228,23 @@ const RL = () => {
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
             <pre className="text-center text-lg font-bold">
-              {isPro ? (
+              {!isPro ? (
                 getResult()
               ) : (
                 <span className="text-gray-500">
                   Upgrade to PRO to see results
                 </span>
               )}
+              {!isPro && (
+                <>
+                  <p>Formula: Fc = R/(2π × L)</p>
+                  <p>L = R /(2π × Fc)</p>
+                  <p>R = 2πL × Fc</p>
+                </>
+              )}
             </pre>
           </div>
         </div>
-
-        {isPro && (
-          <>
-            <p>Formula: Fc = R/(2π × L)</p>
-            <p>L = L /(2π × Fc)</p>
-            <p>R = 2πL × Fc</p>
-          </>
-        )}
       </div>
       <Image src={RCImg} alt="" className="rounded-sm mx-auto" />
     </div>

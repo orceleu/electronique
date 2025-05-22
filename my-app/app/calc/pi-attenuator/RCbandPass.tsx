@@ -117,7 +117,7 @@ const RCBandPass = () => {
     const fLow = 1 / (2 * Math.PI * R1 * C1);
     const fHigh = 1 / (2 * Math.PI * R2 * C2);
 
-    if (fHigh <= fLow) {
+    if (fHigh >= fLow) {
       return null;
     }
 
@@ -140,8 +140,8 @@ const RCBandPass = () => {
     const fLow = 1 / (2 * Math.PI * R1 * C1);
     const fHigh = 1 / (2 * Math.PI * R2 * C2);
 
-    if (fHigh <= fLow) return null;
-    return convertFrequency(fHigh - fLow);
+    if (fHigh >= fLow) return null;
+    return convertFrequency(fLow - fHigh);
   };
 
   // Calcul des composants manquants
@@ -160,7 +160,7 @@ const RCBandPass = () => {
         const fLow = 1 / (2 * Math.PI * R1 * C1);
         const fHigh = 1 / (2 * Math.PI * R2 * C2);
 
-        if (fHigh <= fLow) {
+        if (fHigh >= fLow) {
           return null;
         }
         return { r1: convertResistance(R1) };
@@ -173,7 +173,7 @@ const RCBandPass = () => {
         const fLow = 1 / (2 * Math.PI * R1 * C1);
         const fHigh = 1 / (2 * Math.PI * R2 * C2);
 
-        if (fHigh <= fLow) {
+        if (fHigh >= fLow) {
           return null;
         }
         return { r2: convertResistance(R2) };
@@ -186,7 +186,7 @@ const RCBandPass = () => {
         const fLow = 1 / (2 * Math.PI * R1 * C1);
         const fHigh = 1 / (2 * Math.PI * R2 * C2);
 
-        if (fHigh <= fLow) {
+        if (fHigh >= fLow) {
           return null;
         }
         return { c1: convertCapacitance(C1) };
@@ -199,7 +199,7 @@ const RCBandPass = () => {
         const fLow = 1 / (2 * Math.PI * R1 * C1);
         const fHigh = 1 / (2 * Math.PI * R2 * C2);
 
-        if (fHigh <= fLow) {
+        if (fHigh >= fLow) {
           return null;
         }
         return { c2: convertCapacitance(C2) };
@@ -219,7 +219,9 @@ const RCBandPass = () => {
       const fLow = 1 / (2 * Math.PI * R1 * C1);
       const fHigh = 1 / (2 * Math.PI * R2 * C2);
 
-      setFrOk(fHigh > fLow);
+      setFrOk(fHigh < fLow);
+    } else {
+      setFrOk(true);
     }
   }, [r1, r2, c1, c2, r1Unit, r2Unit, c1Unit, c2Unit]);
 
@@ -252,14 +254,14 @@ const RCBandPass = () => {
       <div className="p-2 bg-white rounded-sm">
         <h2 className="text-lg font-semibold mb-4">RC Band-Pass Filter</h2>
         <p className="text-sm text-gray-600 mb-4">
-          Configuration: High-pass (R1C1) + Low-pass (R2C2)
+          Configuration: Low-pass (R1C1) + High-pass (R2C2)
         </p>
 
         <div className="grid grid-cols-2 gap-4 mb-6">
           {/* Passe-haut section */}
           <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
             <h3 className="font-semibold mb-2 text-blue-500">
-              High-pass Section (R1C1)
+              Low-pass Section (R1C1)
             </h3>
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -318,7 +320,7 @@ const RCBandPass = () => {
           {/* Passe-bas section */}
           <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
             <h3 className="font-semibold mb-2 text-emerald-500">
-              Low-pass section (R2C2)
+              High-pass section (R2C2)
             </h3>
             <div className="mb-4">
               <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -403,9 +405,9 @@ const RCBandPass = () => {
         {!isFrOk && (
           <div className="mb-4 p-3 bg-red-50 rounded-md border border-red-200">
             <p className="text-red-600">
-              For a band-pass filter to work correctly, the high cutoff
-              frequency must be greater than the low cutoff frequency.
-              Otherwise, no frequencies will be allowed to pass.
+              For a band-pass filter to work correctly, the low cutoff frequency
+              must be greater than the high cutoff frequency. Otherwise, no
+              frequencies will be allowed to pass.
             </p>
           </div>
         )}
@@ -420,13 +422,18 @@ const RCBandPass = () => {
                   <span className="text-gray-500">
                     Upgrade to PRO to see results
                   </span>
+                )}{" "}
+                {isPro && (
+                  <>
+                    {" "}
+                    <p>Formula: Fc = Flow-Fhigh</p>
+                    <p>Fhigh = 1 /(2πR1 × C1)</p>
+                    <p>Flow = 1 /(2πR2 × C2)</p>
+                  </>
                 )}
               </pre>
             </div>
           </div>
-          <p>Formula: Fc = FHigh-Flow</p>
-          <p>Fhigh = 1 /(2πR1 × C1)</p>
-          <p>Flow = 1 /(2πR2 × C2)</p>
         </div>
 
         <Image

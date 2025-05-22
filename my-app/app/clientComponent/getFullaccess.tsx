@@ -19,6 +19,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import {
+  Book,
+  CalculatorIcon,
   CircuitBoardIcon,
   LoaderIcon,
   MessageCircleCodeIcon,
@@ -185,7 +187,7 @@ export default function GetFullAccess() {
                       className="p-6 space-y-4"
                     >
                       <h2 className="text-2xl font-bold text-center">
-                        Create your Account and get access to:
+                        Sign up in seconds and get instant access to:
                       </h2>
                       <div className="flex justify-center">
                         <div className="bg-white shadow-md rounded-md p-1 w-full max-w-md space-y-1">
@@ -201,21 +203,23 @@ export default function GetFullAccess() {
                               </div>{" "}
                               <div className="text-gray-700 font-medium text-sm">
                                 <span className="font-semibold text-black">
-                                  1000 credits
+                                  2000 AI credits
                                 </span>{" "}
-                                (for AI queries).
+                                .
                               </div>
                             </div>
                             <div>
                               <div className="text-gray-700 font-medium text-sm">
+                                <Book className="text-emerald-600" />
                                 <span className="font-semibold text-black">
-                                  6 eBooks.
+                                  6 downloadable eBooks.
                                 </span>
                               </div>
 
                               <div className="text-gray-700 font-medium text-sm">
+                                <CalculatorIcon className="text-emerald-600" />
                                 <span className="font-semibold text-black">
-                                  All Formulas.
+                                  More advanced calculations.
                                 </span>
                               </div>
                             </div>

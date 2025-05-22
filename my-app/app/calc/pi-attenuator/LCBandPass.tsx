@@ -198,48 +198,48 @@ const LCBandPass = () => {
   const getHpResult = () => {
     if (!hpFc && hpL && hpC) {
       const result = calculateHpFrequency();
-      return result ? `Fc High-Pass: ${result}` : "Valeurs invalides";
+      return result ? `Fc High-Pass: ${result}` : "invalid";
     } else if (!hpL && hpFc && hpC) {
       const result = calculateHpInductance();
-      return result ? `L High-Pass: ${result}` : "Valeurs invalides";
+      return result ? `L High-Pass: ${result}` : "invalid";
     } else if (!hpC && hpFc && hpL) {
       const result = calculateHpCapacitance();
-      return result ? `C High-Pass: ${result}` : "Valeurs invalides";
+      return result ? `C High-Pass: ${result}` : "invalid";
     }
-    return "Laissez un champ vide pour calculer";
+    return "Leave one field blank to calculate";
   };
 
   const getLpResult = () => {
     if (!lpFc && lpL && lpC) {
       const result = calculateLpFrequency();
-      return result ? `Fc Low-Pass: ${result}` : "Valeurs invalides";
+      return result ? `Fc Low-Pass: ${result}` : "invalid";
     } else if (!lpL && lpFc && lpC) {
       const result = calculateLpInductance();
-      return result ? `L Low-Pass: ${result}` : "Valeurs invalides";
+      return result ? `L Low-Pass: ${result}` : "invalid";
     } else if (!lpC && lpFc && lpL) {
       const result = calculateLpCapacitance();
-      return result ? `C Low-Pass: ${result}` : "Valeurs invalides";
+      return result ? `C Low-Pass: ${result}` : "invalid";
     }
-    return "Laissez un champ vide pour calculer";
+    return "Leave one field blank to calculate";
   };
 
   return (
     <div className="space-y-8">
       <h2 className="text-xl font-bold text-center">
-        Filtre Passe-Bande LC (High-Pass + Low-Pass)
+        LC band-pass filter ( Low-Pass + High-Pass )
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Section High-Pass */}
         <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
           <h3 className="text-lg font-semibold mb-4 text-blue-600">
-            Section High-Pass(L1 C1)
+            High-Pass Section(L1 C1)
           </h3>
 
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Inductance (L1)
+                Inductor (L1)
               </label>
               <div className="flex gap-2">
                 <Input
@@ -266,7 +266,7 @@ const LCBandPass = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Capacité (C2)
+                Capacitor (C2)
               </label>
               <div className="flex gap-2">
                 <Input
@@ -293,7 +293,7 @@ const LCBandPass = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Fréquence de coupure (Fc1)
+                CutOff frequency (Fc1)
               </label>
               <div className="flex gap-2">
                 <Input
@@ -329,13 +329,13 @@ const LCBandPass = () => {
         {/* Section Low-Pass */}
         <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
           <h3 className="text-lg font-semibold mb-4 text-green-600">
-            Section Low-Pass(L2 C2)
+            Low-Pass Section(L2 C2)
           </h3>
 
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Inductance (L2)
+                Inductor (L2)
               </label>
               <div className="flex gap-2">
                 <Input
@@ -362,7 +362,7 @@ const LCBandPass = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Capacité (C2)
+                Capacitor (C2)
               </label>
               <div className="flex gap-2">
                 <Input
@@ -389,7 +389,7 @@ const LCBandPass = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Fréquence de coupure (Fc2)
+                CutOff frequency (Fc2)
               </label>
               <div className="flex gap-2">
                 <Input
@@ -426,32 +426,28 @@ const LCBandPass = () => {
       {/* Résultat global */}
       <div className="mt-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
         <h3 className="text-lg font-semibold mb-2 text-purple-700">
-          Caractéristiques du filtre passe-bande
+          Bandpass Filter Characteristics
         </h3>
         <div>
-          {isPro ? (
+          {!isPro ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-gray-600">
-                  Fréquence de coupure basse (High-Pass):
-                </p>
+                <p className="text-sm text-gray-600">Fc (High-Pass):</p>
                 <p className="font-medium">
                   {hpFc ? `${hpFc} ${frequencyUnit}` : "Non calculée"}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600">
-                  Fréquence de coupure haute (Low-Pass):
-                </p>
+                <p className="text-sm text-gray-600">Fc (Low-Pass):</p>
                 <p className="font-medium">
                   {lpFc ? `${lpFc} ${frequencyUnit}` : "Non calculée"}
                 </p>
               </div>
               <div className="md:col-span-2">
-                <p className="text-sm text-gray-600">Bande passante:</p>
+                <p className="text-sm text-gray-600">Bandwidth:</p>
                 <p className="font-medium">
                   {calculateBandwidth() ||
-                    "Calcul impossible (vérifiez les fréquences)"}
+                    "Calculation not possible (check frequencies)"}
                 </p>
               </div>
             </div>
@@ -462,8 +458,8 @@ const LCBandPass = () => {
 
         {hpFc && lpFc && parseFloat(hpFc) >= parseFloat(lpFc) && (
           <p className="mt-2 text-sm text-red-600">
-            Attention: La fréquence High-Pass doit être inférieure à la
-            fréquence Low-Pass
+            Caution: The High-Pass frequency must be lower than the Low-Pass
+            frequency.
           </p>
         )}
       </div>
@@ -471,10 +467,10 @@ const LCBandPass = () => {
       <div className="mt-4 p-3 bg-yellow-50 rounded-md border border-yellow-200">
         <h4 className="text-sm font-medium text-yellow-800 mb-1">Note:</h4>
         <p className="text-xs text-yellow-700">
-          Ce filtre passe-bande est constitué d'une cascade High-Pass suivie
-          d'un Low-Pass. La fréquence de coupure du High-Pass doit être
-          inférieure à celle du Low-Pass. Laissez un champ vide dans chaque
-          section pour calculer sa valeur.
+          This bandpass filter consists of a low-pass cascade followed by a
+          high-pass cascade. The cutoff frequency of the high-pass must be lower
+          than that of the low-pass. Leave a blank field in each section to
+          calculate its value.
         </p>
       </div>
       <Image

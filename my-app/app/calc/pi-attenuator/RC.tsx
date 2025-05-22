@@ -4,14 +4,14 @@ import { useState } from "react";
 import RCImg from "@/public/proCalc/calc_rc_f_low_high.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
 const unitOptions = [
-  { value: "Ω", label: "Ω (Ohms)" },
-  { value: "kΩ", label: "kΩ (kiloOhms)" },
-  { value: "MΩ", label: "MΩ (megaOhms)" },
-  { value: "F", label: "F (Farads)" },
-  { value: "mF", label: "mF (milliFarads)" },
-  { value: "µF", label: "µF (microFarads)" },
-  { value: "nF", label: "nF (nanoFarads)" },
-  { value: "pF", label: "pF (picoFarads)" },
+  { value: "Ω", label: "Ω" },
+  { value: "kΩ", label: "kΩ" },
+  { value: "MΩ", label: "MΩ" },
+  { value: "F", label: "F" },
+  { value: "mF", label: "mF" },
+  { value: "µF", label: "µF" },
+  { value: "nF", label: "nF" },
+  { value: "pF", label: "pF" },
 ];
 
 const frequencyUnitOptions = [
@@ -245,16 +245,16 @@ const RC = () => {
                   Upgrade to PRO to see results
                 </span>
               )}
+              {isPro && (
+                <>
+                  <p>Formula: Fc = 1/(2πRC))</p>
+                  <p>C = 1 /(2πFC)</p>
+                  <p>R = 1 /(2πFR)</p>
+                </>
+              )}
             </pre>
           </div>
         </div>
-        {isPro && (
-          <>
-            <p>Formula: Fc = 1/(2πRC))</p>
-            <p>C = 1 /(2πFC)</p>
-            <p>R = 1 /(2πFR)</p>
-          </>
-        )}
       </div>
 
       <Image src={RCImg} alt="" className="rounded-sm mx-auto" />
