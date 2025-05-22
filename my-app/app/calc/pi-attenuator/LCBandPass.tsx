@@ -424,31 +424,28 @@ const LCBandPass = () => {
       </div>
 
       {/* Résultat global */}
-      <div className="mt-6 p-4 bg-purple-50 rounded-lg border border-purple-200">
+      <div className="mt-6 p-4 bg-white-50 rounded-lg border ">
         <h3 className="text-lg font-semibold mb-2 text-purple-700">
           Bandpass Filter Characteristics
         </h3>
         <div>
-          {!isPro ? (
+          {isPro ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <p className="text-sm text-gray-600">Fc (High-Pass):</p>
                 <p className="font-medium">
-                  {hpFc ? `${hpFc} ${frequencyUnit}` : "Non calculée"}
+                  {hpFc ? `${hpFc} ${frequencyUnit}` : "-"}
                 </p>
               </div>
               <div>
                 <p className="text-sm text-gray-600">Fc (Low-Pass):</p>
                 <p className="font-medium">
-                  {lpFc ? `${lpFc} ${frequencyUnit}` : "Non calculée"}
+                  {lpFc ? `${lpFc} ${frequencyUnit}` : "-"}
                 </p>
               </div>
               <div className="md:col-span-2">
                 <p className="text-sm text-gray-600">Bandwidth:</p>
-                <p className="font-medium">
-                  {calculateBandwidth() ||
-                    "Calculation not possible (check frequencies)"}
-                </p>
+                <p className="font-medium">{calculateBandwidth() || "-"}</p>
               </div>
             </div>
           ) : (

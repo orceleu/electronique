@@ -1,7 +1,7 @@
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
-import RCImg from "@/public/proCalc/calc_lc_bandPassF.png";
+import RCImg from "@/public/proCalc/calc_lc_high_low_pass_F.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
 
 const unitOptions = [
@@ -203,7 +203,7 @@ const LC = () => {
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Frequency (f)
+          Resonance - CutOff Frequency (fc)
         </label>
         <div className="flex gap-3">
           <Input
@@ -231,14 +231,14 @@ const LC = () => {
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
             <pre className="text-center text-lg font-bold">
-              {!isPro ? (
+              {isPro ? (
                 getResult()
               ) : (
                 <span className="text-gray-500">
                   Upgrade to PRO to see results
                 </span>
               )}{" "}
-              {!isPro && (
+              {isPro && (
                 <>
                   <p>Formula: Fc = 1/(2π√(LC))</p>
                   <p>C = 1 /((2πF)^2 × L)</p>
