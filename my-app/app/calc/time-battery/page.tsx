@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import timebatt from "@/public/calculator_batterytime.png";
+import { appName } from "@/app/constKey/constKey";
 const BatteryTimeCalculator: React.FC = () => {
   const [batteryCapacity, setBatteryCapacity] = useState("");
   const [currentConsumption, setCurrentConsumption] = useState("");
@@ -50,7 +51,7 @@ const BatteryTimeCalculator: React.FC = () => {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: Battery Time Calculator.
+          {appName}: Battery Time Calculator.
         </pre>
       </div>
 
@@ -123,11 +124,13 @@ const BatteryTimeCalculator: React.FC = () => {
         {result && (
           <div className="p-2 border rounded-md bg-white my-10">
             <pre className="whitespace-pre-wrap font-bold text-center">
-              Result: {result}
+              {result}
             </pre>
           </div>
         )}
-        <Image src={timebatt} alt="" className="rounded-md my-3" />
+        <div className="flex justify-center">
+          <Image src={timebatt} alt="" className="rounded-md my-3" />
+        </div>
       </div>
 
       <br />

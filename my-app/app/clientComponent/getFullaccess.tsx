@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
+import { RiRobot2Line } from "react-icons/ri";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -202,6 +203,7 @@ export default function GetFullAccess() {
                                 <span>AI Tutor.</span>
                               </div>{" "}
                               <div className="text-gray-700 font-medium text-sm">
+                                <RiRobot2Line className="text-emerald-600" />
                                 <span className="font-semibold text-black">
                                   2000 AI credits
                                 </span>{" "}

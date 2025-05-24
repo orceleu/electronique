@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import imagetransfo from "@/public/parametre_transformateur.png";
+import { appName } from "@/app/constKey/constKey";
 export default function TransformerCalculator() {
   const [up, setUp] = useState("");
   const [us, setUs] = useState("");
@@ -60,7 +61,7 @@ export default function TransformerCalculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: Transformer parameter.
+          {appName}: Transformer parameter.
         </pre>
       </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 mt-[100px] shadow-md rounded-md">

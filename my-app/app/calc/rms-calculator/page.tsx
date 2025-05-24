@@ -114,12 +114,13 @@ export default function RmsCalculator() {
         {result && (
           <div className="mt-4 p-4 bg-white border rounded-md text-center">
             <pre className="whitespace-pre-wrap font-bold text-center">
-              Result: {result}
+              {result}
             </pre>
           </div>
         )}
-
-        <Image src={rmscalc} alt="" className="rounded-md" />
+        <div className="flex justify-center">
+          <Image src={rmscalc} alt="" className="rounded-md" />
+        </div>
       </div>
       <br />
       <br />

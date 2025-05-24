@@ -60,7 +60,7 @@ export default function LcImpedance() {
         <div className="flex gap-4 mb-4">
           <button
             className={`px-4 py-2 rounded ${
-              isInductor ? "bg-blue-500 text-white" : "bg-gray-200"
+              isInductor ? "bg-emerald-600 text-white" : "bg-gray-200"
             }`}
             onClick={() => {
               setIsInductor(true);
@@ -70,7 +70,7 @@ export default function LcImpedance() {
           </button>
           <button
             className={`px-4 py-2 rounded ${
-              !isInductor ? "bg-blue-500 text-white" : "bg-gray-200"
+              !isInductor ? "bg-emerald-600 text-white" : "bg-gray-200"
             }`}
             onClick={() => {
               setIsInductor(false);

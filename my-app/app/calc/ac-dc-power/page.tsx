@@ -16,7 +16,7 @@ function PuissanceDC() {
 
   const handleCompute = () => {
     if (!tension || !intensite) {
-      alert("Veuillez remplir tous les champs.");
+      alert("Please fill in all fields.");
       return;
     }
 
@@ -67,11 +67,9 @@ function PuissanceDC() {
           Reset
         </button>
 
-        {result && (
-          <div className="p-2 border rounded-md bg-white">
-            <pre className="whitespace-pre-wrap text-center">{result}</pre>
-          </div>
-        )}
+        <div className="p-2 border rounded-md bg-white">
+          <pre className="whitespace-pre-wrap text-center">{result || "-"}</pre>
+        </div>
       </div>
     </div>
   );
@@ -107,7 +105,7 @@ function PuissanceAC() {
 
   const handleCompute = () => {
     if (!tension || !intensite || !angle) {
-      alert("Veuillez remplir tous les champs.");
+      alert("Please fill in all fields");
       return;
     }
 
@@ -144,21 +142,21 @@ function PuissanceAC() {
       <div className="flex flex-col gap-3">
         <Input
           type="number"
-          placeholder="Tension (V)"
+          placeholder="Voltage (V)"
           value={tension}
           onChange={(e) => setTension(e.target.value)}
           className="p-2 border rounded-md"
         />
         <Input
           type="number"
-          placeholder="Intensité (A)"
+          placeholder="Current (A)"
           value={intensite}
           onChange={(e) => setIntensite(e.target.value)}
           className="p-2 border rounded-md"
         />
         <Input
           type="number"
-          placeholder="Angle de déphasage (°)"
+          placeholder="Phase shift angle (°)"
           value={angle}
           onChange={(e) => setAngle(e.target.value)}
           className="p-2 border rounded-md"
@@ -177,11 +175,9 @@ function PuissanceAC() {
           Reset
         </Button>
 
-        {result && (
-          <div className="p-2 border rounded-md bg-white">
-            <pre className="whitespace-pre-wrap text-center">{result}</pre>
-          </div>
-        )}
+        <div className="p-2 border rounded-md bg-white">
+          <pre className="whitespace-pre-wrap text-center">{result || "-"}</pre>
+        </div>
       </div>
     </div>
   );
@@ -207,8 +203,8 @@ export default function PuissanceAcDc() {
           onChange={(e) => setSelectedOption(e.target.value as "DC" | "AC")}
           className="w-full p-2 border rounded-md mb-4"
         >
-          <option value="DC">Puissance DC</option>
-          <option value="AC">Puissance AC</option>
+          <option value="DC">DC Power</option>
+          <option value="AC">AC Power</option>
         </select>
 
         <div>{selectedOption === "DC" ? <PuissanceDC /> : <PuissanceAC />}</div>

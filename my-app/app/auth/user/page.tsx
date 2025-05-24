@@ -1196,7 +1196,7 @@ export default function Users() {
                       <div className="flex justify-center">
                         <Input
                           className="max-w-[500px] my-[50px]"
-                          placeholder="search by name "
+                          placeholder="search by type and Category  "
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                         />

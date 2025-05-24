@@ -83,7 +83,14 @@ const DecibelCalculator = () => {
         >
           Reset
         </Button>
-        <p className="mt-4 text-lg font-semibold">Result: {result}</p>
+
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <div className="flex justify-center">
+            <div className="flex items-center gap-2">
+              <pre className="text-center text-lg font-bold">{result}</pre>
+            </div>
+          </div>
+        </div>
       </div>
 
       <br />

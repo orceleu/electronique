@@ -100,7 +100,7 @@ export default function ImpedanceCalculator() {
         </div>
         {circuitType === "rl" && (
           <div className="mb-4">
-            <label className="block font-semibold">Inductance:</label>
+            <label className="block font-semibold">Inductor:</label>
             <div className="flex">
               <Input
                 type="number"
@@ -122,7 +122,7 @@ export default function ImpedanceCalculator() {
         )}
         {circuitType === "rc" && (
           <div className="mb-4">
-            <label className="block font-semibold">Capacité:</label>
+            <label className="block font-semibold">Capacitor:</label>
             <div className="flex">
               <Input
                 type="number"
@@ -144,7 +144,7 @@ export default function ImpedanceCalculator() {
           </div>
         )}
         <div className="mb-4">
-          <label className="block font-semibold">Fréquence:</label>
+          <label className="block font-semibold">Frequency:</label>
           <div className="flex">
             <Input
               type="number"

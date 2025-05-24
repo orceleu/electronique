@@ -170,40 +170,14 @@ const InductorConception: React.FC = () => {
           <div className="flex">
             {" "}
             {/* Added a div for flexbox layout */}
-            <label className="mr-2">
-              {" "}
-              {/* Added margin for spacing */}
-              <Input
-                type="radio"
-                value={1}
-                checked={permeability === 1}
-                onChange={() => setPermeability(1)}
-                className="mr-2" // Added margin for spacing
-              />
-              Air
-            </label>
-            <label className="mr-2">
-              {" "}
-              {/* Added margin for spacing */}
-              <Input
-                type="radio"
-                value={330}
-                checked={permeability === 330}
-                onChange={() => setPermeability(330)}
-                className="mr-2" // Added margin for spacing
-              />
-              Solenoidal
-            </label>
-            <label>
-              <Input
-                type="radio"
-                value={500}
-                checked={permeability === 500}
-                onChange={() => setPermeability(500)}
-                className="mr-2" // Added margin for spacing
-              />
-              Toroidal
-            </label>
+            <Input
+              type="number"
+              value={permeability}
+              onChange={(e) => {
+                setPermeability(Number(e.target.value));
+              }}
+              className="mr-2" // Added margin for spacing
+            />
           </div>
         </div>
         <div className="grid gap-3 w-full">

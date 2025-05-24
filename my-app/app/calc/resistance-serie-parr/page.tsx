@@ -144,7 +144,7 @@ const ResistanceCalculator = () => {
             <div className="flex justify-center">
               <div className="flex items-center gap-2">
                 <pre className="text-center text-lg font-bold">
-                  Result: {convertresToOhm(result, convertResult)}
+                  {convertresToOhm(result, convertResult)}
                 </pre>
                 <select
                   value={convertResult}

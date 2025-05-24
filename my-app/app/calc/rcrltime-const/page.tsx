@@ -37,19 +37,17 @@ export default function RcTimeConstantCalculator() {
       const V = parseFloat(voltage);
 
       if (isNaN(R) || isNaN(C) || isNaN(V)) {
-        setResult("Veuillez entrer des valeurs valides.");
+        setResult("Entry invalid.");
         return;
       }
 
       const timeConstant = R * C;
       const energy = 0.5 * C * V * V;
       setResult(
-        `Constante de temps: ${timeConstant.toFixed(
-          6
-        )} s\nÉnergie: ${energy.toFixed(6)} Joules`
+        `T: ${timeConstant.toFixed(6)} s\nEnergie: ${energy.toFixed(6)} Joules`
       );
     } catch (error) {
-      setResult("Erreur de calcul.");
+      setResult("Error.");
     }
   };
 
@@ -68,7 +66,7 @@ export default function RcTimeConstantCalculator() {
           RC time constant.
         </h2>
         <div className="mb-2">
-          <label>Resistance:</label>
+          <label>Resistor:</label>
           <div className="flex gap-2">
             <Input
               type="number"
@@ -91,7 +89,7 @@ export default function RcTimeConstantCalculator() {
           </div>
         </div>
         <div className="mb-2">
-          <label>Capacitance:</label>
+          <label>Capacitor:</label>
           <div className="flex gap-2">
             <Input
               type="number"
@@ -114,7 +112,7 @@ export default function RcTimeConstantCalculator() {
           </div>
         </div>
         <div className="mb-2">
-          <label>Tension (V):</label>
+          <label>Voltage (V):</label>
           <Input
             type="number"
             value={voltage}
@@ -127,7 +125,7 @@ export default function RcTimeConstantCalculator() {
           onClick={calculateTimeConstant}
           className="bg-gray-600 text-white p-2 w-full rounded-md mt-2"
         >
-          Calculer
+          Compute
         </Button>
         {result && (
           <div className="mt-4 p-4 bg-white border rounded-md text-center">

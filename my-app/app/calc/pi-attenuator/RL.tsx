@@ -228,14 +228,14 @@ const RL = () => {
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
             <pre className="text-center text-lg font-bold">
-              {!isPro ? (
+              {isPro ? (
                 getResult()
               ) : (
                 <span className="text-gray-500">
                   Upgrade to PRO to see results
                 </span>
               )}
-              {!isPro && (
+              {isPro && (
                 <>
                   <p>Formula: Fc = R/(2π × L)</p>
                   <p>L = R /(2π × Fc)</p>
