@@ -1008,10 +1008,16 @@ export default function SelectTab() {
             </div>
             <Separator className="my-5" />
             <div>
-              <div className="flex justify-end m-4">
-                {!isPro && (
-                  <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
-                )}
+              <div className="flex justify-center m-4">
+                <div className="flex items-center">
+                  <p className="md:text-xl font-bold text-center text-gray-500">
+                    Unlock all features and gain access to all resources by
+                    upgrading to the full version.
+                  </p>
+                  {!isPro && (
+                    <MdWorkspacePremium className="size-9 text-yellow-500" />
+                  )}
+                </div>
               </div>
 
               <div className="flex justify-center">
@@ -1028,7 +1034,7 @@ export default function SelectTab() {
                   key={index}
                   className="shadow-sm bg-white hover:border-[2px]"
                 >
-                  <p className="text-center text-gray-700 font-semibold underline">
+                  <p className="text-center text-gray-700 font-semibold underline my-3">
                     {data.name}
                   </p>
                   <div

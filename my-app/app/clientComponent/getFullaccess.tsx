@@ -202,12 +202,9 @@ export default function GetFullAccess() {
                                 <MessageCircleCodeIcon className="text-emerald-600" />
                                 <span>AI Tutor.</span>
                               </div>{" "}
-                              <div className="text-gray-700 font-medium text-sm">
-                                <RiRobot2Line className="text-emerald-600" />
-                                <span className="font-semibold text-black">
-                                  2000 AI credits
-                                </span>{" "}
-                                .
+                              <div className="flex items-center gap-2 text-sm font-semibold">
+                                <RiRobot2Line className="text-emerald-600 size-[23px]" />
+                                <span>2000 AI credits.</span>
                               </div>
                             </div>
                             <div>

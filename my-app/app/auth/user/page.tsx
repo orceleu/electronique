@@ -1296,20 +1296,28 @@ export default function Users() {
                         </div>
                       </div>
                       <Separator className="mt-5" />
-                      <div>
-                        <div className="flex justify-end m-4">
-                          {!isPro && (
-                            <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
-                          )}
-                        </div>
 
+                      <div>
                         {!isPro && (
-                          <div className="flex justify-center">
-                            <Image
-                              src={capture_pro_screen}
-                              alt="pro user capture"
-                              className="w-full max-w-[700px] shadow-md "
-                            />
+                          <div>
+                            <div className="flex justify-center m-4">
+                              <div className="flex items-center">
+                                <p className="md:text-xl font-bold text-center text-gray-500">
+                                  Unlock all features and gain access to all
+                                  resources by upgrading to the full version.
+                                </p>
+
+                                <MdWorkspacePremium className="size-9 text-yellow-500" />
+                              </div>
+                            </div>
+
+                            <div className="flex justify-center">
+                              <Image
+                                src={capture_pro_screen}
+                                alt="pro user capture"
+                                className="w-full max-w-[700px] shadow-md "
+                              />
+                            </div>
                           </div>
                         )}
                       </div>
