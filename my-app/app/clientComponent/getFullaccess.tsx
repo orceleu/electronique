@@ -125,7 +125,10 @@ export default function GetFullAccess() {
 
           <Dialog>
             <DialogTrigger asChild>
-              <Button> get full access (29$)</Button>
+              <Button variant="outline" className="text-emerald-600 font-bold">
+                {" "}
+                get full access (29$)
+              </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogTitle className="text-center">get access </DialogTitle>
@@ -208,14 +211,14 @@ export default function GetFullAccess() {
                               </div>
                             </div>
                             <div>
-                              <div className="text-gray-700 font-medium text-sm">
+                              <div className="flex items-center gap-2 text-sm font-semibold">
                                 <Book className="text-emerald-600" />
                                 <span className="font-semibold text-black">
                                   6 downloadable eBooks.
                                 </span>
                               </div>
 
-                              <div className="text-gray-700 font-medium text-sm">
+                              <div className="flex items-center gap-2 text-sm font-semibold">
                                 <CalculatorIcon className="text-emerald-600" />
                                 <span className="font-semibold text-black">
                                   More advanced calculations.

@@ -1,5 +1,12 @@
 const appName = "CircuitSkills";
 const textUpgrade = "Upgrade to pro to access this feature.";
+const priceIdInitial = "price_1R43cTHMq3uIqhfs2oidEReo";
+const priceId1 = "price_1R43cTHMq3uIqhfs2oidEReo";
+const priceId2 = "price_1R43cTHMq3uIqhfs2oidEReo";
+const priceId3 = "price_1R43cTHMq3uIqhfs2oidEReo";
+const priceId4 = "price_1R43cTHMq3uIqhfs2oidEReo";
+const priceId5 = "price_1R43cTHMq3uIqhfs2oidEReo";
+const priceId6 = "price_1R43cTHMq3uIqhfs2oidEReo";
 const facebookPageLink =
   "https://www.facebook.com/profile.php?id=100085541012699";
 const instagramPageLink =
@@ -50,7 +57,7 @@ const schematicsFree = [
     desc: "Astable Multivibrators are free running oscillators which oscillate between two states continually producing two square wave output waveforms.",
   },
   {
-    name: "Lm317 voltage Adjustable regulator",
+    name: "Lm317 Adjustable voltage  regulator",
     section: "focus",
     category: "alimentation",
     imageUrl:
@@ -202,4 +209,11 @@ export {
   WEBSITE_URL,
   schematicsFree,
   PREVIEW_IMG_META,
+  priceIdInitial,
+  priceId1,
+  priceId2,
+  priceId3,
+  priceId4,
+  priceId5,
+  priceId6,
 };

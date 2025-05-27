@@ -83,6 +83,13 @@ import {
   appName,
   facebookPageLink,
   instagramPageLink,
+  priceId1,
+  priceId2,
+  priceId3,
+  priceId4,
+  priceId5,
+  priceId6,
+  priceIdInitial,
   textUpgrade,
   threadPageLink,
 } from "@/app/constKey/constKey";
@@ -104,7 +111,6 @@ import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png"
 import arduino_project from "@/public/bookCover/arduino_project.png";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
-import { RiStarFill, RiStarHalfFill } from "react-icons/ri";
 import { MdWorkspacePremium } from "react-icons/md";
 interface Document {
   name: string;
@@ -114,38 +120,37 @@ interface Document {
   desc: string;
 }
 const options = [
-  { price: 5, credits: 2000, stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo" },
+  { price: 5, credits: 2000, stripe_priceId: priceId1 },
   {
     price: 10,
     credits: 4000,
-    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+    stripe_priceId: priceId2,
   },
   {
     price: 20,
     credits: 8000,
-    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+    stripe_priceId: priceId3,
   },
   {
     price: 30,
     credits: 15000,
-    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+    stripe_priceId: priceId4,
   },
   {
     price: 40,
     credits: 20000,
-    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+    stripe_priceId: priceId5,
   },
   {
     price: 50,
     credits: 25000,
-    stripe_priceId: "price_1R43cTHMq3uIqhfs2oidEReo",
+    stripe_priceId: priceId6,
   },
 ];
 export default function Users() {
   const router = useRouter();
   const { toast } = useToast();
   const [user, setUser] = useState<User | null>(null);
-  const stripe_price_Id = "price_1R43cTHMq3uIqhfs2oidEReo";
   const userId = useRef<string | null>("");
   const userEmail = useRef<string | null>("");
   const [isUserPro, setUserPro] = useState("pro");
@@ -176,7 +181,7 @@ export default function Users() {
     console.log(`session: ${isFirstSignUp}`);
     if (isFirstSignUp == "yes") {
       selectPlan(
-        stripe_price_Id,
+        priceIdInitial,
         userEmail.current,
         userId.current,
         2000,
@@ -1113,7 +1118,7 @@ export default function Users() {
                           sessionStorage.setItem("tab", "Calculator");
                         }}
                       >
-                        Calculator
+                        Calculators
                       </TabsTrigger>
                       <TabsTrigger
                         value="Schematics"
@@ -1131,7 +1136,7 @@ export default function Users() {
                           sessionStorage.setItem("tab", "Component");
                         }}
                       >
-                        Component
+                        Components
                       </TabsTrigger>
                     </TabsList>
                     <TabsContent value="Calculator">
@@ -1513,9 +1518,11 @@ export default function Users() {
               </p>
 
               <Button
+                variant="outline"
+                className="font-bold text-emerald-600"
                 onClick={() => {
                   selectPlan(
-                    stripe_price_Id,
+                    priceIdInitial,
                     userEmail.current,
                     userId.current,
                     2000,

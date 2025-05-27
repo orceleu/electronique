@@ -18,6 +18,7 @@ import {
   DownloadIcon,
   File,
   Share2Icon,
+  StarIcon,
 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import dropVoltage from "@/public/calculator_drop_voltage.png";
@@ -94,7 +95,7 @@ import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png"
 import arduino_project from "@/public/bookCover/arduino_project.png";
 import { schematicsFree } from "../constKey/constKey";
 import { FaChessKing } from "react-icons/fa6";
-import { MdWorkspacePremium } from "react-icons/md";
+import { MdFavorite, MdWorkspacePremium } from "react-icons/md";
 import boost from "@/public/calc_boost_converter.png";
 import flyback from "@/public/calc_flyback_conv.png";
 import dipole from "@/public/calc_dipole.png";
@@ -806,7 +807,7 @@ export default function SelectTab() {
                 sessionStorage.setItem("tab", "Calculator");
               }}
             >
-              Calculator
+              Calculators
             </TabsTrigger>
             <TabsTrigger
               value="Schematics"
@@ -822,7 +823,7 @@ export default function SelectTab() {
                 sessionStorage.setItem("tab", "Component");
               }}
             >
-              Component
+              Components
             </TabsTrigger>
           </TabsList>
           <TabsContent value="Calculator">
@@ -1052,16 +1053,21 @@ export default function SelectTab() {
                       key={index + 2}
                     />
                   </div>
-                  <div className="flex justify-end ">
-                    <Button
-                      className="mr-4"
-                      variant="ghost"
-                      onClick={() => {
-                        downloadImage(data.imageUrl);
-                      }}
-                    >
-                      <Download className="text-gray-500" />
-                    </Button>
+                  <div className="flex justify-end mb-2">
+                    <div className="flex items-center gap-2">
+                      <Button variant="ghost">
+                        <StarIcon className="text-gray-500" />
+                      </Button>
+                      <Button
+                        className="mr-4"
+                        variant="ghost"
+                        onClick={() => {
+                          downloadImage(data.imageUrl);
+                        }}
+                      >
+                        <Download className="text-gray-500" />
+                      </Button>
+                    </div>
                   </div>
                 </div>
               ))}

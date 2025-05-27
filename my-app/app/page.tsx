@@ -41,10 +41,10 @@ export default function Home() {
     {
       names: "Corpes",
       metier: "Electronician",
-      text: "A must have! thanks.",
+      text: "it's a personalisable AI based electronics learning platform.A must have! thanks.",
     },
     {
-      names: "Carls",
+      names: "Carl",
       metier: "Electronic engineer",
       text: "Crazy shiz.. well finally.. The ever time consuming sea of apps and sites quite nearly bereffed of decent schematics may just end here.. ..just seems to be the most difficult part of electronics these days.this site will give that edge the others CANNOT.",
     },

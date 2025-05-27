@@ -15,12 +15,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "The ultimate den for those who live, breathe, and build electronics.",
+  title: "Personalisable AI based electronics learning platform",
   description:
-    "Whether you're just starting out or a confirmed electronics enthusiast, master circuit design with  AI.",
+    "The ultimate den for those who live, breathe, and build electronics",
   openGraph: {
     description:
-      "master circuit design with a wealth of resources—including AI ,schematic and component. Get access to calculators, downloadable eBooks, and an extensive parts library. All in one platform built for fast learning, building, and progress.",
+      "Master circuit design with a wealth of resources—including AI ,schematic and component. Get access to calculators, downloadable eBooks, and an extensive parts library. All in one platform built for fast learning, building, and progress.",
     siteName: "Circuitskills",
     type: "website",
     images: [

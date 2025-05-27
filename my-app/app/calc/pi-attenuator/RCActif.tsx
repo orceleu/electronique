@@ -207,28 +207,43 @@ const ActiveLowPassFilter = () => {
         </div>
       </div>
       {isPro ? (
-        <div className="p-4 bg-gray-50 rounded-md">
-          <h3 className="font-medium mb-2">Results:</h3>
-          {result && (
-            <div>
-              {result.r1 && <p>Calculated R1: {result.r1}</p>}
-              {result.r2 && <p>Calculated R2: {result.r2}</p>}
-              {result.c && <p>Calculated C: {result.c}</p>}
-              {result.gain && <p>Calculated Gain: {result.gain}</p>}
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <div className="flex justify-center">
+            <div className="flex items-center gap-2">
+              <pre className="text-center text-lg font-bold">
+                {result && (
+                  <div>
+                    {result.r1 && <p>Calculated R1: {result.r1}</p>}
+                    {result.r2 && <p>Calculated R2: {result.r2}</p>}
+                    {result.c && <p>Calculated C: {result.c}</p>}
+                    {result.gain && <p>Calculated Gain: {result.gain}</p>}
+                  </div>
+                )}
+                {calculatedFc && (
+                  <p>
+                    Cutoff Frequency:{" "}
+                    {(
+                      calculatedFc / getFrequencyMultiplier(frequencyUnit)
+                    ).toFixed(2)}{" "}
+                    {frequencyUnit}
+                  </p>
+                )}
+              </pre>
             </div>
-          )}
-          {calculatedFc && (
-            <p>
-              Cutoff Frequency:{" "}
-              {(calculatedFc / getFrequencyMultiplier(frequencyUnit)).toFixed(
-                2
-              )}{" "}
-              {frequencyUnit}
-            </p>
-          )}
+          </div>
         </div>
       ) : (
-        <span className="text-gray-500">Upgrade to PRO to see results</span>
+        <div className="my-4 p-4 bg-white border rounded-md text-center">
+          <div className="flex justify-center">
+            <div className="flex items-center gap-2">
+              <pre className="text-center text-lg font-bold">
+                <span className="text-gray-500">
+                  Upgrade to PRO to see results
+                </span>
+              </pre>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
