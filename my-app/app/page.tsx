@@ -12,6 +12,7 @@ import {
   appName,
   facebookPageLink,
   instagramPageLink,
+  staticsLike,
   threadPageLink,
 } from "./constKey/constKey";
 import { Button } from "@/components/ui/button";
@@ -90,7 +91,7 @@ export default function Home() {
               Created by Ing Euler.
             </p>
             <Button variant="ghost" className="text-gray-500 font-bold">
-              347 <ThumbsUp />
+              {staticsLike} <ThumbsUp />
             </Button>
           </div>
 

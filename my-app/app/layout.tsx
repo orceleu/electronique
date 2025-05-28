@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "./auth/context/AuthContext";
 import { PREVIEW_IMG_META } from "./constKey/constKey";
+import { GoogleAnalytics } from "@next/third-parties/google";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -46,6 +47,7 @@ export default function RootLayout({
           <Toaster />
         </AuthProvider>
       </body>
+      <GoogleAnalytics gaId="G-PGV109QGSL" />
     </html>
   );
 }

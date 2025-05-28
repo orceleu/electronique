@@ -7,6 +7,7 @@ const priceId3 = "price_1R43cTHMq3uIqhfs2oidEReo";
 const priceId4 = "price_1R43cTHMq3uIqhfs2oidEReo";
 const priceId5 = "price_1R43cTHMq3uIqhfs2oidEReo";
 const priceId6 = "price_1R43cTHMq3uIqhfs2oidEReo";
+const staticsLike = "348";
 const facebookPageLink =
   "https://www.facebook.com/profile.php?id=100085541012699";
 const instagramPageLink =
@@ -216,4 +217,5 @@ export {
   priceId4,
   priceId5,
   priceId6,
+  staticsLike,
 };

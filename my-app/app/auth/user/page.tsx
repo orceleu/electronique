@@ -91,6 +91,7 @@ import {
   priceId5,
   priceId6,
   priceIdInitial,
+  staticsLike,
   textUpgrade,
   threadPageLink,
 } from "@/app/constKey/constKey";
@@ -1086,7 +1087,7 @@ export default function Users() {
             Welcome to the Lab.
           </p>
           <Button variant="ghost" className="text-gray-500 font-bold">
-            347 <ThumbsUp />
+            {staticsLike} <ThumbsUp />
           </Button>
         </div>
         <div className="flex items-center gap-3">
