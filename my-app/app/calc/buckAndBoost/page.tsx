@@ -8,7 +8,7 @@ import { appName } from "@/app/constKey/constKey";
 import { useRouter } from "next/navigation";
 
 const BuckBoostSelector = () => {
-  const [selectedFilter, setSelectedFilter] = useState<string>("LC");
+  const [selectedFilter, setSelectedFilter] = useState<string>("Boost");
   const route = useRouter();
   const filters = [
     { value: "Buck", label: " Buck converter" },
@@ -30,7 +30,7 @@ const BuckBoostSelector = () => {
       <div className="p-2">
         <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-sm mt-[100px]">
           <p className="text-center my-5 font-bold md:text-xl">
-            Leave a field blank to calculate its value.
+            Please fill in all the fields.
           </p>
           <div className="mb-6">
             <label

@@ -15,9 +15,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Personalisable AI based electronics learning platform",
+  title: "AI-powered personalized electronics learning platform.",
   description:
-    "The ultimate den for those who live, breathe, and build electronics",
+    "The ultimate den for those who live, breathe, and build electronics. Master circuit design with a wealth of resources.",
   openGraph: {
     description:
       "Master circuit design with a wealth of resources—including AI ,schematic and component. Get access to calculators, downloadable eBooks, and an extensive parts library. All in one platform built for fast learning, building, and progress.",

@@ -41,7 +41,7 @@ export default function Home() {
     {
       names: "Corpes",
       metier: "Electronician",
-      text: "it's a personalisable AI based electronics learning platform.A must have! thanks.",
+      text: "it's a personalized AI-powered electronic learning platform.A must have! thanks.",
     },
     {
       names: "Carl",
@@ -85,9 +85,14 @@ export default function Home() {
           />
         </div>
         <div className="flex justify-between p-5">
-          <p className=" font-thin text-sm md:text-[16px]">
-            Created by Ing Euler.
-          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <p className=" font-thin text-sm md:text-[16px]">
+              Created by Ing Euler.
+            </p>
+            <Button variant="ghost" className="text-gray-500 font-bold">
+              347 <ThumbsUp />
+            </Button>
+          </div>
 
           <div className="flex items-center gap-3">
             <p className="text-sm md:text-[16px]">Follow us on:</p>

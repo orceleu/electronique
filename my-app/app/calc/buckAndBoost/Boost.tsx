@@ -97,13 +97,18 @@ const Boost = () => {
       const irippleValue =
         parseFloat(iripple) * getCurrentMultiplier(irippleUnit);
 
-      // Calcul du duty cycle (D = 1 - Vin/Vout)
-      const dc = 1 - vinValue / voutValue;
-      setDutyCycle(dc);
+      if (vinValue < voutValue) {
+        // Calcul du duty cycle (D = 1 - Vin/Vout)
+        const dc = 1 - vinValue / voutValue;
+        setDutyCycle(dc);
 
-      // Calcul de l'inductance (L = Vin.D / (fsw.Iripple))
-      const L = (vinValue * dc) / (fswValue * irippleValue);
-      setInductance(L);
+        // Calcul de l'inductance (L = Vin.D / (fsw.Iripple))
+        const L = (vinValue * dc) / (fswValue * irippleValue);
+        setInductance(L);
+      } else {
+        setDutyCycle(null);
+        setInductance(null);
+      }
     } else {
       setDutyCycle(null);
       setInductance(null);

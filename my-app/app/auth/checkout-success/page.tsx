@@ -7,7 +7,7 @@ import logo from "@/public/logo/circuit_skills_logo.jpg";
 import Image from "next/image";
 export default function ThankYouPage() {
   const router = useRouter();
-  const [secondsLeft, setSecondsLeft] = useState(5);
+  const [secondsLeft, setSecondsLeft] = useState(10);
 
   useEffect(() => {
     if (secondsLeft <= 0) {

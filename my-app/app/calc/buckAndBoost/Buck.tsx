@@ -97,13 +97,18 @@ const Buck = () => {
       const irippleValue =
         parseFloat(iripple) * getCurrentMultiplier(irippleUnit);
 
-      // Calcul du duty cycle
-      const dc = voutValue / vinValue;
-      setDutyCycle(dc);
+      if (vinValue > voutValue) {
+        // Calcul du duty cycle
+        const dc = voutValue / vinValue;
+        setDutyCycle(dc);
 
-      // Calcul de l'inductance (L = Vin.D / (fsw.Iripple))
-      const L = ((vinValue - voutValue) / (fswValue * irippleValue)) * dc;
-      setInductance(L);
+        // Calcul de l'inductance (L = Vin.D / (fsw.Iripple))
+        const L = ((vinValue - voutValue) / (fswValue * irippleValue)) * dc;
+        setInductance(L);
+      } else {
+        setDutyCycle(null);
+        setInductance(null);
+      }
     } else {
       setDutyCycle(null);
       setInductance(null);

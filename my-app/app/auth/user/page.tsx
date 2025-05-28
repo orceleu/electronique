@@ -78,6 +78,7 @@ import {
   DownloadIcon,
   LoaderIcon,
   LogOutIcon,
+  ThumbsUp,
 } from "lucide-react";
 import {
   appName,
@@ -1080,8 +1081,14 @@ export default function Users() {
 
       <Image src={electroniqueImg} alt="" />
       <div className="flex justify-between p-5">
-        <p className=" font-thin text-sm md:text-[16px]">Welcome to the Lab.</p>
-
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+          <p className=" font-thin text-sm md:text-[16px]">
+            Welcome to the Lab.
+          </p>
+          <Button variant="ghost" className="text-gray-500 font-bold">
+            347 <ThumbsUp />
+          </Button>
+        </div>
         <div className="flex items-center gap-3">
           <p className="text-sm md:text-[16px]">Follow us on:</p>
           <a href={facebookPageLink} className="hover:bg-gray-200">

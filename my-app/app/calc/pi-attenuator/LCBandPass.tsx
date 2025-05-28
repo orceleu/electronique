@@ -233,7 +233,7 @@ const LCBandPass = () => {
         {/* Section High-Pass */}
         <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
           <h3 className="text-lg font-semibold mb-4 text-blue-600">
-            High-Pass Section(L1 C1)
+            Low-Pass Section(L1 C1)
           </h3>
 
           <div className="space-y-4">
@@ -329,7 +329,7 @@ const LCBandPass = () => {
         {/* Section Low-Pass */}
         <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
           <h3 className="text-lg font-semibold mb-4 text-green-600">
-            Low-Pass Section(L2 C2)
+            High-Pass Section(L2 C2)
           </h3>
 
           <div className="space-y-4">
@@ -414,7 +414,7 @@ const LCBandPass = () => {
 
             {isPro ? (
               <div className="p-3 bg-blue-50 rounded-md">
-                <p className="text-blue-800 text-sm">{getLpResult()}</p>
+                <p className="text-green-600 text-sm">{getLpResult()}</p>
               </div>
             ) : (
               <p className="text-gray-500 text-center">-</p>
@@ -433,19 +433,19 @@ const LCBandPass = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <p className="text-sm text-gray-600">Fc (High-Pass):</p>
-                <p className="font-medium">
+                <p className="font-bold">
                   {hpFc ? `${hpFc} ${frequencyUnit}` : "-"}
                 </p>
               </div>
               <div>
                 <p className="text-sm text-gray-600">Fc (Low-Pass):</p>
-                <p className="font-medium">
+                <p className="font-bold">
                   {lpFc ? `${lpFc} ${frequencyUnit}` : "-"}
                 </p>
               </div>
               <div className="md:col-span-2">
                 <p className="text-sm text-gray-600">Bandwidth:</p>
-                <p className="font-medium">{calculateBandwidth() || "-"}</p>
+                <p className="font-bold">{calculateBandwidth() || "-"}</p>
               </div>
             </div>
           ) : (

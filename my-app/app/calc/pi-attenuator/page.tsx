@@ -30,7 +30,7 @@ const FilterSelector = () => {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Filter calculator.
+          {appName}: Filters calculator.
         </pre>
       </div>
       <br />
