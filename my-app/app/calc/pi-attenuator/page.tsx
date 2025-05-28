@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import RCBandPass from "./RCbandPass";
 import LCBandPass from "./LCBandPass";
 import ActiveLowPassFilter from "./RCActif";
+import ReportAndSuggestion from "@/app/clientComponent/reportAndSuggestion";
 
 const FilterSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("LC");
@@ -34,8 +35,10 @@ const FilterSelector = () => {
         </pre>
       </div>
       <br />
+
       <br />
       <div className="p-2">
+        <ReportAndSuggestion isPro={true} userEmail="" context="" />
         <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-sm mt-[100px]">
           <p className="text-center my-5 font-bold md:text-xl">
             Leave a field blank to calculate its value.

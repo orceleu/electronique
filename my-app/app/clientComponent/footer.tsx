@@ -9,6 +9,7 @@ import {
 } from "../constKey/constKey";
 import { IoLogoFacebook, IoLogoInstagram } from "react-icons/io5";
 import { FaThreads } from "react-icons/fa6";
+import ReportAndSuggestion from "./reportAndSuggestion";
 
 const Footer: React.FC = () => {
   return (
@@ -37,6 +38,7 @@ const Footer: React.FC = () => {
         </div>
         <div className="flex justify-between p-5">
           <p className=" font-thin">Created by Ing Euler.</p>
+          <ReportAndSuggestion isPro={true} userEmail="" context="" />
           <div className="flex items-center gap-3">
             <p>Follow us on:</p>
             <a href={facebookPageLink}>
