@@ -6,7 +6,11 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import resonancelc from "@/public/resonance_lc.png";
 import Image from "next/image";
-import { appName, textUpgrade } from "@/app/constKey/constKey";
+import {
+  appName,
+  textUpgrade,
+  textUpgradeSimple,
+} from "@/app/constKey/constKey";
 import { useAuth } from "@/app/auth/context/AuthContext";
 const LCResonanceCalculator: React.FC = () => {
   const [frequency, setFrequency] = useState("");
@@ -219,9 +223,7 @@ const LCResonanceCalculator: React.FC = () => {
               {isPro ? (
                 result
               ) : (
-                <span className="text-gray-500">
-                  Upgrade to PRO to see results
-                </span>
+                <span className="text-gray-500">{textUpgradeSimple}</span>
               )}
               <select
                 value={resultUnit}

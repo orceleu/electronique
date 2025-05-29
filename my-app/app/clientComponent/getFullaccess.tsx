@@ -28,6 +28,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { RiRobot2Line } from "react-icons/ri";
+import { MdUpdate } from "react-icons/md";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -213,15 +214,17 @@ export default function GetFullAccess() {
                             <div>
                               <div className="flex items-center gap-2 text-sm font-semibold">
                                 <Book className="text-emerald-600" />
-                                <span className="font-semibold text-black">
-                                  6 downloadable eBooks.
-                                </span>
+                                <span>6 downloadable eBooks.</span>
                               </div>
 
                               <div className="flex items-center gap-2 text-sm font-semibold">
                                 <CalculatorIcon className="text-emerald-600" />
-                                <span className="font-semibold text-black">
-                                  More advanced calculations.
+                                <span>More advanced calculations.</span>
+                              </div>
+                              <div className="flex items-center gap-2 text-sm font-semibold">
+                                <MdUpdate className="text-emerald-600 size-[23px]" />
+                                <span>
+                                  Regular updates with new circuit diagrams.
                                 </span>
                               </div>
                             </div>

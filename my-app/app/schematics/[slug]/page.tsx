@@ -527,7 +527,7 @@ role
                 } else {
                   toast({
                     variant: "default",
-                    title: `Get full access to use this feature...`,
+                    title: `${textUpgrade}`,
                   });
                 }
               }}

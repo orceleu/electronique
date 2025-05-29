@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import RCImg from "@/public/proCalc/calc_rc_f_low_high.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
+import { textUpgradeSimple } from "@/app/constKey/constKey";
 const unitOptions = [
   { value: "Ω", label: "Ω" },
   { value: "kΩ", label: "kΩ" },
@@ -241,13 +242,11 @@ const RC = () => {
               {isPro ? (
                 getResult()
               ) : (
-                <span className="text-gray-500">
-                  Upgrade to PRO to see results
-                </span>
+                <span className="text-gray-500">{textUpgradeSimple}</span>
               )}
               {isPro && (
                 <>
-                  <p>Formula: Fc = 1/(2πRC))</p>
+                  <p>Formula: Fc = 1/(2πRC)</p>
                   <p>C = 1 /(2πFC)</p>
                   <p>R = 1 /(2πFR)</p>
                 </>

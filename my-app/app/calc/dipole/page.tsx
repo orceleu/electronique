@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
-import { appName } from "@/app/constKey/constKey";
+import { appName, textUpgradeSimple } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -296,7 +296,7 @@ const DipoleCalculator = () => {
             </div>
           ) : (
             <p className="text-gray-500 text-center my-5">
-              Upgrade to PRO to see results
+              {textUpgradeSimple}
             </p>
           )}
         </div>

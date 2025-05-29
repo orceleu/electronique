@@ -27,6 +27,7 @@ import { useToast } from "@/components/hooks/use-toast";
 import { BiBrain } from "react-icons/bi";
 import Image from "next/image";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
+import { textUpgrade } from "../constKey/constKey";
 function parseMessages(input: string): Message[] {
   const messages: Message[] = [];
 
@@ -351,7 +352,7 @@ export default function AiSidechat() {
                       } else {
                         toast({
                           variant: "default",
-                          title: `Get full access to use this feature...`,
+                          title: `${textUpgrade}`,
                         });
                       }
                     }}

@@ -8,20 +8,65 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { collection, doc, setDoc } from "firebase/firestore";
 import { SendIcon } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
+import { db } from "../auth/firebase/config";
+import { useAuth } from "../auth/context/AuthContext";
 
 interface props {
-  isPro: boolean;
+  ispro: boolean;
   userEmail: string;
   context: string;
 }
 
 export default function ReportAndSuggestion({
-  isPro,
+  ispro,
   userEmail,
   context,
 }: props) {
+  const [msj, setmsj] = useState("");
+  const [filledEmail, setFilledEmail] = useState(userEmail);
+  const { isPro } = useAuth();
+  const sendFeedBack = async () => {
+    try {
+      const feedbackEntry = {
+        ispro,
+        filledEmail,
+        context,
+        msj,
+        createdAt: new Date().toISOString(),
+      };
+
+      // Référence à la collection `schematics`
+      const schematicsCollection = collection(db, `feedback`);
+
+      // Création d'un document avec ID auto
+      const newSchematicDocRef = doc(
+        schematicsCollection,
+        ` ${new Date().toISOString()}`
+      );
+      await setDoc(newSchematicDocRef, feedbackEntry);
+      setmsj("");
+      alert("Thanks for your feedback!");
+    } catch (error) {
+      console.error("Error saving feedback:", error);
+    }
+  };
+
+  async function updateChatDocument(docRef: ReturnType<typeof doc>, data: any) {
+    try {
+      await setDoc(
+        docRef,
+
+        data,
+        { merge: true }
+      );
+      console.log("Document mis à jour avec succès !");
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour :", error);
+    }
+  }
   return (
     <div>
       {" "}
@@ -40,11 +85,35 @@ export default function ReportAndSuggestion({
             Help us improve CircuitSkill!
           </DialogTitle>
           <div className="grid gap-5">
-            {!isPro && <Input placeholder="Email" />}
+            {!isPro && (
+              <Input
+                type="email"
+                placeholder="Email"
+                value={filledEmail}
+                onChange={(e) => {
+                  setFilledEmail(e.target.value);
+                }}
+              />
+            )}
 
-            <Input placeholder="..." />
+            <Input
+              value={msj}
+              onChange={(e) => {
+                setmsj(e.target.value);
+              }}
+              placeholder="..."
+            />
 
-            <Button className="w-full mt-2">
+            <Button
+              className="w-full mt-2"
+              onClick={() => {
+                if (msj) {
+                  sendFeedBack();
+                } else {
+                  alert("empty");
+                }
+              }}
+            >
               send <SendIcon />
             </Button>
           </div>

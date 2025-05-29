@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import LCimg from "@/public/proCalc/calc_lc_bandPassF.png";
 import Image from "next/image";
+import { textUpgradeSimple } from "@/app/constKey/constKey";
 const unitOptions = [
   { value: "H", label: "H" },
   { value: "mH", label: "mH" },
@@ -449,7 +450,7 @@ const LCBandPass = () => {
               </div>
             </div>
           ) : (
-            <span className="text-gray-500">Upgrade to PRO to see results</span>
+            <span className="text-gray-500">{textUpgradeSimple}</span>
           )}
         </div>
 

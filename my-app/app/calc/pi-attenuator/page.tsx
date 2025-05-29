@@ -11,10 +11,12 @@ import RCBandPass from "./RCbandPass";
 import LCBandPass from "./LCBandPass";
 import ActiveLowPassFilter from "./RCActif";
 import ReportAndSuggestion from "@/app/clientComponent/reportAndSuggestion";
+import { useAuth } from "@/app/auth/context/AuthContext";
 
 const FilterSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("LC");
   const route = useRouter();
+  const { isPro, user } = useAuth();
   const filters = [
     { value: "LC", label: " LC Filter" },
     { value: "RC", label: " RC Filter" },
@@ -38,7 +40,11 @@ const FilterSelector = () => {
 
       <br />
       <div className="p-2">
-        <ReportAndSuggestion isPro={true} userEmail="" context="" />
+        <ReportAndSuggestion
+          ispro={isPro}
+          userEmail={`${user?.email}`}
+          context="Filled in filters calculator "
+        />
         <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-sm mt-[100px]">
           <p className="text-center my-5 font-bold md:text-xl">
             Leave a field blank to calculate its value.

@@ -109,7 +109,8 @@ export default function Home() {
           </div>
         </div>
         <h1 className="text-4xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
-          The ultimate den for those who live, breathe, and build electronics.
+          Understand electronics like never before — access smart calculators,
+          expert-level schematics, and an AI that explains everything.
         </h1>
         <h2 className=" my-1 text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
           Whether you're just starting out or a confirmed electronics

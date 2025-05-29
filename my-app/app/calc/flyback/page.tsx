@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { ArrowLeftIcon } from "lucide-react";
-import { appName } from "@/app/constKey/constKey";
+import { appName, textUpgradeSimple } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 
@@ -346,9 +346,7 @@ const FlybackCalculator = () => {
             </div>
           </div>
         ) : (
-          <p className="text-gray-500 text-center my-5">
-            Upgrade to PRO to see results
-          </p>
+          <p className="text-gray-500 text-center my-5">{textUpgradeSimple}</p>
         )}
         {/* Formules */}
       </div>

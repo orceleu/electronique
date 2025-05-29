@@ -1,4 +1,5 @@
 import { useAuth } from "@/app/auth/context/AuthContext";
+import { textUpgradeSimple } from "@/app/constKey/constKey";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
 
@@ -237,9 +238,7 @@ const ActiveLowPassFilter = () => {
           <div className="flex justify-center">
             <div className="flex items-center gap-2">
               <pre className="text-center text-lg font-bold">
-                <span className="text-gray-500">
-                  Upgrade to PRO to see results
-                </span>
+                <span className="text-gray-500">{textUpgradeSimple}</span>
               </pre>
             </div>
           </div>

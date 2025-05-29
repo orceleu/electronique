@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import RCImg from "@/public/proCalc/calc_rl_low_high_f.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
+import { textUpgradeSimple } from "@/app/constKey/constKey";
 
 const unitOptions = [
   { value: "Ω", label: "Ω" },
@@ -231,9 +232,7 @@ const RL = () => {
               {isPro ? (
                 getResult()
               ) : (
-                <span className="text-gray-500">
-                  Upgrade to PRO to see results
-                </span>
+                <span className="text-gray-500">{textUpgradeSimple}</span>
               )}
               {isPro && (
                 <>

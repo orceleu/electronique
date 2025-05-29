@@ -10,8 +10,10 @@ import {
 import { IoLogoFacebook, IoLogoInstagram } from "react-icons/io5";
 import { FaThreads } from "react-icons/fa6";
 import ReportAndSuggestion from "./reportAndSuggestion";
+import { useAuth } from "../auth/context/AuthContext";
 
 const Footer: React.FC = () => {
+  const { isPro, user } = useAuth();
   return (
     <footer className="bg-gray-800 text-white py-6 mt-auto">
       <div className="container mx-auto px-4">
@@ -38,7 +40,11 @@ const Footer: React.FC = () => {
         </div>
         <div className="flex justify-between p-5">
           <p className=" font-thin">Created by Ing Euler.</p>
-          <ReportAndSuggestion isPro={true} userEmail="" context="" />
+          <ReportAndSuggestion
+            ispro={isPro}
+            userEmail={`${user?.email}`}
+            context="filled in footer"
+          />
           <div className="flex items-center gap-3">
             <p>Follow us on:</p>
             <a href={facebookPageLink}>

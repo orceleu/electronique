@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 import RCImg from "@/public/proCalc/calc_rc_band_passF.png";
 import { useAuth } from "@/app/auth/context/AuthContext";
+import { textUpgradeSimple } from "@/app/constKey/constKey";
 
 const unitOptions = [
   { value: "Ω", label: "Ω " },
@@ -419,9 +420,7 @@ const RCBandPass = () => {
                 {isPro ? (
                   getResult()
                 ) : (
-                  <span className="text-gray-500">
-                    Upgrade to PRO to see results
-                  </span>
+                  <span className="text-gray-500">{textUpgradeSimple}</span>
                 )}{" "}
                 {isPro && (
                   <>

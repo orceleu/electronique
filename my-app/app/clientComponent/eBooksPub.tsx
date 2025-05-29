@@ -18,6 +18,7 @@ import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.pn
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
+import { textUpgrade } from "../constKey/constKey";
 
 export default function EBooksPub() {
   const { toast } = useToast();
@@ -115,7 +116,7 @@ export default function EBooksPub() {
                         } else {
                           toast({
                             variant: "default",
-                            title: `Get full access to download`,
+                            title: `${textUpgrade}`,
                           });
                         }
                       }}

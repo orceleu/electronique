@@ -93,7 +93,11 @@ import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.pn
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
-import { schematicsFree } from "../constKey/constKey";
+import {
+  schematicsFree,
+  textUpgrade,
+  textUpgradeSimple,
+} from "../constKey/constKey";
 import { FaChessKing } from "react-icons/fa6";
 import { MdFavorite, MdWorkspacePremium } from "react-icons/md";
 import boost from "@/public/calc_boost_converter.png";
@@ -157,7 +161,7 @@ export default function SelectTab() {
     {
       id: 1,
       icon: piattenuator,
-      name: "FILTER",
+      name: "FILTERS:",
       description:
         "Filters—they just need a tiny bit of precision, but the result? Pure signal bliss. ",
       pro: true,
@@ -165,7 +169,7 @@ export default function SelectTab() {
     {
       id: 2,
       icon: resonance,
-      name: "LC resonance.",
+      name: "LC resonance:",
       description:
         "LC isn’t just a sandwich—it’s the perfect dance between inductance and capacitance.",
       pro: true,
@@ -173,7 +177,7 @@ export default function SelectTab() {
     {
       id: 3,
       icon: boost,
-      name: "Boost/buck converter calculator.",
+      name: "Boost/buck converter calculator:",
       description:
         "Need more power or a bit less? This calculator knows when to pump it up or tone it down.",
       pro: true,
@@ -181,7 +185,7 @@ export default function SelectTab() {
     {
       id: 4,
       icon: flyback,
-      name: "Flyback converter",
+      name: "Flyback converter:",
       description:
         "The flyback is like the ninja of power supplies—fast, efficient, and a little mysterious.",
       pro: true,
@@ -189,7 +193,7 @@ export default function SelectTab() {
     {
       id: 5,
       icon: dipole,
-      name: "Dipole antenna",
+      name: "Dipole antenna:",
       description:
         "Want to be heard loud and clear? This calculator helps you stretch that antenna like a pro.",
       pro: true,
@@ -197,113 +201,113 @@ export default function SelectTab() {
     {
       id: 6,
       icon: colortov,
-      name: "Resistor code color",
-      description: "calculation of value from code color",
+      name: "Resistor Color Code → Value:",
+      description: "Instantly find the resistor value from its color bands.",
       pro: false,
     },
     {
       id: 7,
       icon: rtocolor,
-      name: "Resistor code color.",
-      description: "calculation of code color from value.",
+      name: "Value → Resistor Color Code: ",
+      description: "Get the color bands for any resistor value.",
       pro: false,
     },
     {
       id: 8,
       icon: resistancemontage,
-      name: "Resistance serie/parallel.",
-      description: "calculation of resistance serie/perallel.",
+      name: "Resistance serie/parallel:",
+      description: "Combine resistors and get the total resistance.",
       pro: false,
     },
     {
       id: 9,
       icon: resistivity,
-      name: "Resistivity.",
-      description: "calculation of resistance conductor.",
+      name: "Resistivity:",
+      description: "Compute resistance based on material and wire dimensions.",
       pro: false,
     },
     {
       id: 10,
       icon: diviseurtension,
-      name: "Voltage divider.",
-      description: "calculation of vout resitanse divider.",
+      name: "Voltage divider:",
+      description: "Calculate output voltage in a classic divider setup.",
       pro: false,
     },
     {
       id: 11,
       icon: ohmslaw,
-      name: "Ohms law.",
-      description: "calculation of ohms law.",
+      name: "Ohm’s Law:",
+      description: "Easily relate voltage, current,power and resistance.",
       pro: false,
     },
     {
       id: 12,
       icon: dropVoltage,
-      name: "Drop voltage.",
-      description: "calculation drop voltage in conductor.",
+      name: "Voltage Drop in a Conductor:",
+      description: "Find how much voltage is lost along a wire.",
       pro: false,
     },
     {
       id: 13,
       icon: ledresistor,
-      name: "LED resistor.",
-      description: "LED resistor calculation.",
+      name: "LED Resistor Calculator:",
+      description: "Find the right resistor for your LED safely.",
       pro: false,
     },
     {
       id: 14,
       icon: serieParrCapacitor,
-      name: "Serie paralelle capacitor",
-      description: "serie parallele capacitor equivalence.",
+      name: "Series/Parallel Capacitors:",
+      description: "Combine capacitors and get the total capacitance.",
       pro: false,
     },
     {
       id: 15,
       icon: ceramicvalue,
-      name: "Ceramic capacitor value",
-      description: "compute ceramic value capacitance. ",
+      name: "Ceramic Capacitor Value:",
+      description: "Decode the value printed on ceramic caps.",
       pro: false,
     },
     {
       id: 16,
       icon: capacitorconception,
-      name: "Capacitor conception",
-      description: "compute RMS voltage. ",
+      name: "Capacitor Design Tool:",
+      description: "Design a capacitor based on specs and materials. ",
       pro: false,
     },
     {
       id: 17,
       icon: deltastar,
-      name: "Delta -> star converter",
-      description: "convert delta to star.",
+      name: "Delta → Star Converter: ",
+      description: "Convert a triangle connection to a star.",
       pro: false,
     },
     {
       id: 18,
       icon: startodelta,
-      name: "Star delta converter",
-      description: "convert star to delta. ",
+      name: "Star → Delta Converter:",
+      description: "Convert a star connection to a triangle.",
       pro: false,
     },
     {
       id: 19,
       icon: inductor,
-      name: "Inductor conception.",
-      description: "conception of inductance.",
+      name: "Inductor Design Tool:",
+      description: "Design an inductor based on core and winding specs.",
       pro: false,
     },
     {
       id: 20,
       icon: inductanceserieparr,
-      name: "Inductor serie parr.",
-      description: "serie parr inductance montage.",
+      name: "Series/Parallel Inductors: ",
+      description: "Combine inductors and get the total inductance.",
       pro: false,
     },
 
     {
       id: 21,
       icon: highlowpassfilter,
-      name: "High/low pass filter.",
+      name: "High/low pass filter:",
       description: "compute cuttoff frequency/decibel & out voltage. ",
       pro: false,
     },
@@ -311,29 +315,29 @@ export default function SelectTab() {
     {
       id: 22,
       icon: lcImp,
-      name: "Impedance L/C",
-      description: "compute xc/xl. ",
+      name: "Impedance L,C:",
+      description: "Calculate impedance in L or C circuits. ",
       pro: false,
     },
 
     {
       id: 23,
       icon: rlcImp,
-      name: "Impedance RLC",
-      description: "compute XRl/XRC. ",
+      name: "Impedance RLC:",
+      description: "Analyze impedance in full RLC circuits. ",
       pro: false,
     },
     {
       id: 24,
       icon: transfo,
-      name: "transformer Parameter",
-      description: "compute transformer parameter. ",
+      name: "Transformer Parameters:",
+      description: "Calculate voltage, turns ratio, for transformers.",
       pro: false,
     },
     {
       id: 25,
       icon: ne555calc,
-      name: "Ne555",
+      name: "NE555 Calculator:",
       description: "compute R/C Ne555. ",
       pro: false,
     },
@@ -341,44 +345,44 @@ export default function SelectTab() {
     {
       id: 26,
       icon: rctime,
-      name: "RC time const",
-      description: "compute charging time C. ",
+      name: "RC Time Constant:",
+      description: "Quickly find charge/discharge times.",
       pro: false,
     },
     {
       id: 27,
       icon: frequence,
-      name: "frequency",
-      description: "frequency calculator.",
+      name: "Frequency / Wavelength:",
+      description: "Convert between frequency and wavelength.",
       pro: false,
     },
     {
       id: 28,
       icon: rms,
-      name: "RMS calculator",
-      description: "compute RMS voltage. ",
+      name: "RMS calculator:",
+      description: "Calculate Root Mean Square values for voltage or current. ",
       pro: false,
     },
 
     {
       id: 29,
       icon: batterytime,
-      name: "time battery.",
-      description: "compute remaining time of battery. ",
+      name: "Battery Time Left:",
+      description: "Estimate how long your battery will last. ",
       pro: false,
     },
     {
       id: 30,
       icon: dbcalculator,
-      name: "decibel calculator",
-      description: "compute DB. ",
+      name: "Decibel calculator:",
+      description: "Convert between dB and power or voltage ratios. ",
       pro: false,
     },
     {
       id: 31,
       icon: acDcPower,
-      name: "AC DC power.",
-      description: "compute ac dc power.",
+      name: "AC/DC power:",
+      description: "Calculate power in AC or DC circuits.",
       pro: false,
     },
   ];
@@ -1078,11 +1082,11 @@ export default function SelectTab() {
               onClick={() => {
                 toast({
                   variant: "default",
-                  title: `Get full access ?`,
+                  title: `${textUpgradeSimple}`,
                 });
               }}
             >
-              SEE 100+ FOCUS, DIAGRAMMS AND PROFESSIONNAL SCHEMATICS.
+              SEE more.
             </p>
             <br />
             <br />
@@ -1139,7 +1143,7 @@ export default function SelectTab() {
                               } else {
                                 toast({
                                   variant: "default",
-                                  title: `Get full access to download`,
+                                  title: `${textUpgrade}`,
                                 });
                               }
                             }}

@@ -1,5 +1,6 @@
 const appName = "CircuitSkills";
-const textUpgrade = "Upgrade to pro to access this feature.";
+const textUpgrade = "Unlock this feature with a one-time purchase";
+const textUpgradeSimple = "Full access required.";
 const priceIdInitial = "price_1R43cTHMq3uIqhfs2oidEReo";
 const priceId1 = "price_1R43cTHMq3uIqhfs2oidEReo";
 const priceId2 = "price_1R43cTHMq3uIqhfs2oidEReo";
@@ -204,6 +205,7 @@ const schematicsFree = [
 export {
   appName,
   textUpgrade,
+  textUpgradeSimple,
   facebookPageLink,
   instagramPageLink,
   threadPageLink,

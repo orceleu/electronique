@@ -3,6 +3,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import Image from "next/image";
 import boost from "@/public/proCalc/main_boost_converter.png";
+import { textUpgradeSimple } from "@/app/constKey/constKey";
 const unitOptions = [
   { value: "V", label: "V" },
   { value: "mV", label: "mV" },
@@ -269,9 +270,7 @@ const Boost = () => {
           </div>
         </div>
       ) : (
-        <p className="text-gray-500 text-center my-5">
-          Upgrade to PRO to see results
-        </p>
+        <p className="text-gray-500 text-center my-5">{textUpgradeSimple}</p>
       )}
 
       <Image src={boost} alt="boost converter" />
