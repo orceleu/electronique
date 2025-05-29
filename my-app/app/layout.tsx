@@ -16,9 +16,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI-powered personalized electronics learning platform.",
+  title: "Circuitskill - Learn electronics smarter, faster, deeper.",
   description:
-    "Understand electronics like never before — access smart calculators, expert-level schematics, and an AI that explains everything.",
+    "Understand electronics like never before — access smart calculators, expert-level schematics,Ebooks and an AI that explains everything.",
+  keywords: [
+    "learn electronics",
+    "electronics schematics",
+    "circuit calculator",
+    "electronics quiz",
+    "CircuitSkill",
+  ],
+
   openGraph: {
     description:
       "Understand electronics like never before — access smart calculators, expert-level schematics, and an AI that explains everything.",
@@ -27,6 +35,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: PREVIEW_IMG_META,
+        width: 1200,
+        height: 630,
+        alt: "Learn Electronics with CircuitSkills",
       },
     ],
   },

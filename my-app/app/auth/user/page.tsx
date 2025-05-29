@@ -1354,7 +1354,7 @@ export default function Users() {
                             <div className="flex justify-center p-1">
                               <Image
                                 src={data.imageUrl}
-                                alt=""
+                                alt="Electronics Schematics"
                                 className="w-full max-h-[500px]"
                                 width={2024}
                                 height={1512}
@@ -1415,7 +1415,7 @@ export default function Users() {
                                         </p>
                                         <Image
                                           src={data.cover}
-                                          alt=""
+                                          alt="Electronics Ebooks"
                                           key={i + 4}
                                         />
                                       </div>
@@ -1480,7 +1480,7 @@ export default function Users() {
                             >
                               <Image
                                 src={data.image}
-                                alt=""
+                                alt="component img"
                                 key={index + 3}
                                 width={700}
                                 height={700}
@@ -1512,7 +1512,7 @@ export default function Users() {
               </p>
               <p className=" text-sm text-gray-100">
                 Access to{" "}
-                <span className="text-emerald-500  font-bold">50+</span> pro
+                <span className="text-emerald-500  font-bold">100+</span>
                 schematics,
                 <span className="text-emerald-500">AI tutor,</span>{" "}
                 <span className="text-emerald-500">ebooks</span> ,and more

@@ -839,7 +839,7 @@ export default function SelectTab() {
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
-            <Separator />
+            <Separator className="my-5" />
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
               {filteredDataCalculation.map((data, index) => (
@@ -857,7 +857,7 @@ export default function SelectTab() {
                       src={data.icon}
                       width={100}
                       height={100}
-                      alt=""
+                      alt="Electronics Calculations"
                       className="rounded-md"
                       key={index + 2}
                     />
@@ -1050,7 +1050,7 @@ export default function SelectTab() {
                   >
                     <Image
                       src={data.imageUrl}
-                      alt=""
+                      alt="Electronics Schematics"
                       className="w-full max-h-[500px]"
                       width={500}
                       height={500}
@@ -1130,7 +1130,11 @@ export default function SelectTab() {
                               <p className="text-center" key={i + 3}>
                                 {data.name}
                               </p>
-                              <Image src={data.cover} alt="" key={i + 4} />
+                              <Image
+                                src={data.cover}
+                                alt="Electronics Ebooks"
+                                key={i + 4}
+                              />
                             </div>
                           </div>
                           <Button

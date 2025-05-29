@@ -1,13 +1,13 @@
 import React from "react";
 import NavBar from "../clientComponent/navBar";
 import Footer from "../clientComponent/footer";
-import { PREVIEW_IMG_META } from "../constKey/constKey";
+import { appName, PREVIEW_IMG_META } from "../constKey/constKey";
 import { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "About",
+  title: "About ",
   openGraph: {
-    description: "About circuitskills.",
-    siteName: "Circuitskills",
+    description: `About ${appName}.`,
+    siteName: `${appName}`,
     type: "website",
     images: [
       {
@@ -23,11 +23,11 @@ export default function About() {
       <br />
       <br />
       <br />
-      <p className="font-bold text-gray-700 text-2xl text-center mb-10">
+      <h1 className="font-bold text-gray-700 text-2xl text-center mb-10">
         Our website Circuit-skill:
-      </p>
+      </h1>
 
-      <p className="text-gray-700 text-center">
+      <section className="text-gray-700 text-center">
         circuitskills is a science, tech, engineering-based website. we publish
         contents that include electronics, facts latest technologies various
         electronic circuits for your project. you can build and concrete your
@@ -35,27 +35,27 @@ export default function About() {
         we put articles on Arduino, Raspberry pi, various ICs (integrated
         circuits) . Also, we provide various types of calculators like color
         code calculator, 555 timers, and many more…
-      </p>
-      <p className="text-center text-gray-700 my-10 text-xl font-bold">
+      </section>
+      <h2 className="text-center text-gray-700 my-10 text-xl font-bold">
         Our mission:
-      </p>
+      </h2>
 
-      <p className="text-gray-700 text-center">
+      <section className="text-gray-700 text-center">
         Our mission is to provide knowledge to the peoples, solve their
         problems. We create tools which can make peoples life easy. peoples like
         students, creators, and enthusiasts who love electronics and want to
         learn various concepts and hacks of electronics We are mainly focused on
         them.
-      </p>
+      </section>
 
-      <p className="text-center text-gray-700 my-10 text-xl font-bold">
+      <h2 className="text-center text-gray-700 my-10 text-xl font-bold">
         Our team:
-      </p>
-      <p className="text-gray-700 text-center">
+      </h2>
+      <section className="text-gray-700 text-center">
         This website was found by Orcel Euler (administrator of the site). Our
         team is small and we welcome peoples who want to contribute their
         knowledge to our site.
-      </p>
+      </section>
       <br />
       <br />
       <br />

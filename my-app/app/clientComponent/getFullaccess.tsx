@@ -111,8 +111,8 @@ export default function GetFullAccess() {
             BUY LIFETIME ACCESS.
           </p>
           <p className=" text-sm text-gray-100">
-            Access to <span className="text-emerald-500  font-bold">50+</span>{" "}
-            pro schematics,
+            Access to <span className="text-emerald-500  font-bold">100+</span>{" "}
+            schematics,
             <span className="text-emerald-500">AI tutor</span>,
             <span className="text-emerald-500">ebooks</span>,and more advanced
             calculations

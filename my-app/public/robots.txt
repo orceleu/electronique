@@ -5,9 +5,8 @@ Disallow: /constKey/
 Disallow: /api/
 
 Allow: /
-Allow: /contact/
-Allow: /component/*
-Allow: /calc/*
+Allow: /about/
+
 
 Sitemap:
 http://localhost:3000/sitemap.xml
