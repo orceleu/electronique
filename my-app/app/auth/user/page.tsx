@@ -75,9 +75,11 @@ import SelectTab from "@/app/clientComponent/selectTab";
 import {
   ArrowUp,
   CircuitBoardIcon,
+  Download,
   DownloadIcon,
   LoaderIcon,
   LogOutIcon,
+  StarIcon,
   ThumbsUp,
 } from "lucide-react";
 import {
@@ -1215,12 +1217,12 @@ export default function Users() {
                         />
                       </div>
                       <div className="flex justify-center">
-                        <div className="grid gap-2">
+                        <div className="grid gap-2 w-full">
                           <div className="flex items-center gap-5 my-3">
                             <p className="text-gray-600 font-semibold">Type:</p>
                             <ToggleGroup
                               type="single"
-                              className="bg-gray-200 p-2 rounded-sm"
+                              className="bg-slate-200 p-3 rounded-sm w-full"
                             >
                               <ToggleGroupItem
                                 value="a"
@@ -1249,46 +1251,52 @@ export default function Users() {
                             </ToggleGroup>
                           </div>
                           <div className="flex items-center gap-1 md:gap-3 my-3">
-                            <p className="text-gray-600 font-semibold">
+                            <p className="text-gray-600 font-semibold w-[80px]">
                               Category:
                             </p>
                             <ToggleGroup
                               type="single"
-                              className="grid grid-cols-4 gap-3 bg-gray-200 p-2 rounded-sm"
+                              className="grid grid-cols-4 gap-3 bg-gray-200 p-3 rounded-sm w-full"
                             >
                               <ToggleGroupItem
                                 value="a"
                                 onClick={() => categoryFunc("charger")}
+                                className="font-bold bg-slate-200 hover:bg-slate-800"
                               >
                                 Charger
                               </ToggleGroupItem>
                               <ToggleGroupItem
                                 value="b"
                                 onClick={() => categoryFunc("amplifier")}
+                                className="font-bold bg-slate-200 hover:bg-slate-800"
                               >
                                 amplifier
                               </ToggleGroupItem>
                               <ToggleGroupItem
                                 value="c"
                                 onClick={() => categoryFunc("detector")}
+                                className="font-bold bg-slate-200 hover:bg-slate-800"
                               >
                                 detector
                               </ToggleGroupItem>
                               <ToggleGroupItem
                                 value="d"
                                 onClick={() => categoryFunc("alimentation")}
+                                className="font-bold bg-slate-200 hover:bg-slate-800"
                               >
                                 alim
                               </ToggleGroupItem>
                               <ToggleGroupItem
                                 value="e"
                                 onClick={() => categoryFunc("oscillator")}
+                                className="font-bold bg-slate-200 hover:bg-slate-800"
                               >
                                 oscillator
                               </ToggleGroupItem>
                               <ToggleGroupItem
                                 value="f"
                                 onClick={() => categoryFunc("led")}
+                                className="font-bold bg-slate-200 hover:bg-slate-800"
                               >
                                 Led
                               </ToggleGroupItem>
@@ -1301,6 +1309,7 @@ export default function Users() {
                               <ToggleGroupItem
                                 value="h"
                                 onClick={() => categoryFunc("radio")}
+                                className="font-bold bg-slate-200 hover:bg-slate-800"
                               >
                                 radio
                               </ToggleGroupItem>
@@ -1310,7 +1319,7 @@ export default function Users() {
                       </div>
                       <Separator className="mt-5" />
 
-                      <div>
+                      <div className="mt-[25px] md:mt-[50px]">
                         {!isPro && (
                           <div>
                             <div className="flex justify-center m-4">
@@ -1359,6 +1368,22 @@ export default function Users() {
                                 width={2024}
                                 height={1512}
                               />
+                            </div>
+                            <div className="flex justify-end mb-2">
+                              <div className="flex items-center gap-2">
+                                <Button variant="ghost">
+                                  <StarIcon className="text-gray-500" />
+                                </Button>
+                                <Button
+                                  className="mr-4"
+                                  variant="ghost"
+                                  onClick={() => {
+                                    downloadImage(data.imageUrl);
+                                  }}
+                                >
+                                  <Download className="text-gray-500" />
+                                </Button>
+                              </div>
                             </div>
                           </div>
                         ))}

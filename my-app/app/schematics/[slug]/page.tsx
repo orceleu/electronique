@@ -409,7 +409,7 @@ role
             className="text-emerald-600 font-bold underline text-sm"
           >
             {" "}
-            Analysis Accuracy.
+            AI analysis Accuracy.
           </Button>
         </DialogTrigger>
         <DialogContent>

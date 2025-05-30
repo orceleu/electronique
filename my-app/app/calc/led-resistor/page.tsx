@@ -7,6 +7,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import ledimg from "@/public/led_resistance.png";
+import ledResistorFormula from "@/public/formulaScreen/ledResistor.png";
 export default function LedResistorCalculator() {
   const [tensionAppliquer, setTensionAppliquer] = useState(12);
   const [nbrdeLed, setNbrdeLed] = useState(1);
@@ -160,7 +161,12 @@ export default function LedResistorCalculator() {
             </pre>
           </div>
         )}
-        <Image src={ledimg} alt="" className="my-3 rounded-md" />
+        <Image
+          src={ledResistorFormula}
+          alt="led resistor formula"
+          className="my-3 rounded-md"
+        />
+        <Image src={ledimg} alt="led resistor" className="my-3 rounded-md" />
       </div>
       <br />
       <br />

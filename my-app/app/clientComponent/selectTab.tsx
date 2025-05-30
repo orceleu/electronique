@@ -906,18 +906,19 @@ export default function SelectTab() {
               />
             </div>
             <div className="flex justify-center">
-              <div className="grid gap-2">
+              <div className="grid  w-full">
                 <div className="flex items-center gap-5 my-3">
-                  <p className="text-gray-600 font-semibold">Type:</p>
+                  <p className="text-gray-600 font-semibold w-[80px]">Type:</p>
                   <ToggleGroup
                     type="single"
-                    className="bg-gray-200 p-2 rounded-sm"
+                    className="bg-slate-200 p-3 rounded-sm w-full"
                   >
                     <ToggleGroupItem
                       value="a"
                       onClick={() => {
                         selectionTypeFunc("Main");
                       }}
+                      className="font-bold"
                     >
                       Main circuit
                     </ToggleGroupItem>
@@ -926,6 +927,7 @@ export default function SelectTab() {
                       onClick={() => {
                         selectionTypeFunc("Application");
                       }}
+                      className="font-bold"
                     >
                       application
                     </ToggleGroupItem>
@@ -934,20 +936,24 @@ export default function SelectTab() {
                       onClick={() => {
                         selectionTypeFunc("Focus");
                       }}
+                      className="font-bold"
                     >
                       focus
                     </ToggleGroupItem>
                   </ToggleGroup>
                 </div>
                 <div className="flex items-center gap-1 md:gap-3 my-3">
-                  <p className="text-gray-600 font-semibold">Category:</p>
+                  <p className="text-gray-600 font-semibold w-[80px]">
+                    Category:
+                  </p>
                   <ToggleGroup
                     type="single"
-                    className="grid grid-cols-4 gap-3 bg-gray-200 p-2 rounded-sm"
+                    className="grid grid-cols-4 gap-2 md:gap-4 bg-gray-100 p-3 rounded-sm w-full"
                   >
                     <ToggleGroupItem
                       value="a"
                       onClick={() => categoryFunc("charger")}
+                      className="font-bold bg-slate-200 hover:bg-slate-800"
                     >
                       Charger
                     </ToggleGroupItem>
@@ -956,6 +962,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("amplifier");
                       }}
+                      className="font-bold bg-slate-200 hover:bg-slate-800"
                     >
                       amplifier
                     </ToggleGroupItem>
@@ -964,6 +971,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("detector");
                       }}
+                      className="font-bold bg-slate-200 hover:bg-slate-800"
                     >
                       detector
                     </ToggleGroupItem>
@@ -972,6 +980,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("alimentation");
                       }}
+                      className="font-bold bg-slate-200 hover:bg-slate-800"
                     >
                       alim
                     </ToggleGroupItem>
@@ -980,6 +989,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("oscillator");
                       }}
+                      className="font-bold bg-slate-200 hover:bg-slate-800"
                     >
                       oscillator
                     </ToggleGroupItem>
@@ -988,6 +998,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("led");
                       }}
+                      className="font-bold bg-slate-200 hover:bg-slate-800"
                     >
                       Led
                     </ToggleGroupItem>
@@ -996,6 +1007,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("converter");
                       }}
+                      className="font-bold bg-slate-200 hover:bg-slate-800"
                     >
                       converter
                     </ToggleGroupItem>
@@ -1004,6 +1016,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("radio");
                       }}
+                      className="font-bold bg-slate-200 hover:bg-slate-800"
                     >
                       radio
                     </ToggleGroupItem>
@@ -1012,7 +1025,7 @@ export default function SelectTab() {
               </div>
             </div>
             <Separator className="my-5" />
-            <div>
+            <div className="mt-[25px] md:mt-[50px]">
               <div className="flex justify-center m-4">
                 <div className="flex items-center">
                   <p className="md:text-xl font-bold text-center text-gray-500">
@@ -1035,10 +1048,7 @@ export default function SelectTab() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5">
               {filteredDataSchematics.map((data, index) => (
-                <div
-                  key={index}
-                  className="shadow-sm bg-white hover:border-[2px]"
-                >
+                <div key={index} className=" bg-white hover:border-[2px]">
                   <p className="text-center text-gray-700 font-semibold underline my-3">
                     {data.name}
                   </p>
@@ -1166,7 +1176,7 @@ export default function SelectTab() {
               {filteredDataComponent.map((data, index) => (
                 <div
                   key={index}
-                  className="grid gap-2 shadow-md bg-white  w-full  hover:border-[2px]"
+                  className="grid gap-2 bg-white  w-full  hover:border-[2px]"
                   onClick={() => {
                     openComponent(index);
                   }}

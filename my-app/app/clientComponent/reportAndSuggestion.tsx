@@ -87,26 +87,31 @@ export default function ReportAndSuggestion({
           </DialogTitle>
           <div className="grid gap-5">
             {!isPro && (
-              <Input
-                type="email"
-                placeholder="Email"
-                value={filledEmail}
-                onChange={(e) => {
-                  setFilledEmail(e.target.value);
-                }}
-              />
+              <>
+                <p className="font-bold ">Your Email.</p>
+                <Input
+                  type="email"
+                  placeholder="Email"
+                  value={filledEmail}
+                  onChange={(e) => {
+                    setFilledEmail(e.target.value);
+                  }}
+                />
+              </>
             )}
-
-            <Input
-              value={msj}
-              onChange={(e) => {
-                setmsj(e.target.value);
-              }}
-              placeholder="..."
-            />
+            <div>
+              <p className="font-bold">Message.</p>
+              <Input
+                value={msj}
+                onChange={(e) => {
+                  setmsj(e.target.value);
+                }}
+                placeholder="..."
+              />
+            </div>
 
             <Button
-              className="w-full mt-2"
+              className="w-full mt-2 bg-gray-500"
               onClick={() => {
                 if (msj) {
                   sendFeedBack();

@@ -75,8 +75,6 @@ export default function Home() {
   return (
     <main className="bg-gray-100">
       <NavBar />
-      <br />
-      <br />{" "}
       <div className=" w-full ">
         <Image
           src={electrorep}
@@ -107,7 +105,7 @@ export default function Home() {
           </a>
         </div>
       </div>
-      <h1 className="text-4xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
+      <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
         Understand{" "}
         <a
           title="electronics"
@@ -169,7 +167,7 @@ export default function Home() {
           <h3 className="text-gray-700 ">
             <span className="font-bold">-AI Assistant: </span> Electronics can
             be complex — that’s why we built an AI assistant, designed to help
-            you understand schematics with up to 90% accuracy.
+            you understand schematics with up to 95% accuracy.
           </h3>
           <h3 className="text-gray-700 ">
             <span className="font-bold">-Component database: </span> Basic

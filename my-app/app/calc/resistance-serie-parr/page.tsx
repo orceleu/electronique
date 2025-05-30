@@ -6,6 +6,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import resistanceserieimg from "@/public/resistance_serie_parralelle.png";
+import resistanceserieparrFormula from "@/public/formulaScreen/serieparallelresistor.png";
 import Image from "next/image";
 const units = ["Ω", "kΩ", "MΩ"];
 
@@ -163,7 +164,18 @@ const ResistanceCalculator = () => {
             </div>
           </div>
         )}
-        <Image src={resistanceserieimg} alt="" className="rounded-md my-3" />
+
+        <Image
+          src={resistanceserieparrFormula}
+          alt="resistor serie parallel"
+          className="rounded-md my-3"
+        />
+
+        <Image
+          src={resistanceserieimg}
+          alt="resistor serie parallel"
+          className="rounded-md my-3"
+        />
       </div>
       <br />
       <br />

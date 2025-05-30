@@ -6,6 +6,7 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { appName } from "@/app/constKey/constKey";
 import serieparrcapImg from "@/public/condensateur_serie_parralelle.png";
+import serieparrcapFormula from "@/public/formulaScreen/serieparallelcap.png";
 import Image from "next/image";
 const unitMultipliers = {
   pF: 1e-12,
@@ -153,7 +154,16 @@ export default function Condensator() {
             </div>
           </div>
         </div>
-        <Image src={serieparrcapImg} alt="" className="rounded-md my-3" />
+        <Image
+          src={serieparrcapFormula}
+          alt="serie parallel capacitor formula"
+          className="rounded-md my-3"
+        />
+        <Image
+          src={serieparrcapImg}
+          alt="serie parallel capacitor"
+          className="rounded-md my-3"
+        />
       </div>
       <br />
       <br />

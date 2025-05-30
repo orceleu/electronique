@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Circuitskill - Learn electronics smarter, faster, deeper.",
+  title: "Circuitskills - Learn electronics smarter, faster, deeper.",
   description:
     "Understand electronics like never before — access smart calculators, expert-level schematics,Ebooks and an AI that explains everything.",
   keywords: [
