@@ -38,6 +38,12 @@ import { onAuthStateChanged, User } from "firebase/auth";
 import { useToast } from "@/components/hooks/use-toast";
 import { appName, schematicsFree, textUpgrade } from "@/app/constKey/constKey";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 type MessageEntry = {
   role: string;
   message: string;
@@ -155,6 +161,30 @@ export default function Schematics({
       );
     },
   });
+
+  const data = [
+    {
+      type: "Basic circuits (amplifiers, RC filters, etc.)",
+      accuracy: "98%",
+    },
+    {
+      type: "Transistor-based circuits (logic, audio, power supply)",
+      accuracy: "95%",
+    },
+    {
+      type: "Op-amp circuits (comparators, amplifiers, active filters)",
+      accuracy: "95%",
+    },
+    {
+      type: "Mixed-signal circuits (simple analog + digital)",
+      accuracy: "90%",
+    },
+    {
+      type: "RF circuits, high-frequency designs, or complex microcontroller systems",
+      accuracy: "70–80% depending on clarity",
+    },
+  ];
+
   /*
  1 - convertir les donne en string format: "id:dhdjd;role:user;content:salut;"
 
@@ -372,7 +402,43 @@ role
       </div>
       <br />
       <br />
-
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button
+            variant="ghost"
+            className="text-emerald-600 font-bold underline text-sm"
+          >
+            {" "}
+            Analysis Accuracy.
+          </Button>
+        </DialogTrigger>
+        <DialogContent>
+          <DialogTitle className="text-center">
+            Estimated Interpretation Accuracy by Circuit Type.
+          </DialogTitle>
+          <div className="overflow-x-auto rounded-2xl shadow-lg border border-gray-200">
+            <table className="min-w-full text-left text-sm text-gray-800 bg-white">
+              <thead className="bg-gray-100 text-gray-700 font-semibold text-base">
+                <tr>
+                  <th className="px-6 py-4">Type of Circuit</th>
+                  <th className="px-6 py-4">Estimated Accuracy</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((row, idx) => (
+                  <tr
+                    key={idx}
+                    className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}
+                  >
+                    <td className="px-6 py-4">{row.type}</td>
+                    <td className="px-6 py-4 font-medium">{row.accuracy}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </DialogContent>
+      </Dialog>
       <div className="flex justify-center  p-3 lg:mx-[250px] md:p-[50px]">
         <div className="grid ">
           <p className="text-center text-gray-700 bg-slate-50 p-2 md:p-10 rounded-s-md my-2">

@@ -13,6 +13,7 @@ import { SendIcon } from "lucide-react";
 import React, { useState } from "react";
 import { db } from "../auth/firebase/config";
 import { useAuth } from "../auth/context/AuthContext";
+import { appName } from "../constKey/constKey";
 
 interface props {
   ispro: boolean;
@@ -82,7 +83,7 @@ export default function ReportAndSuggestion({
         </DialogTrigger>
         <DialogContent>
           <DialogTitle className="text-center">
-            Help us improve CircuitSkill!
+            Help us improve {appName}!
           </DialogTitle>
           <div className="grid gap-5">
             {!isPro && (

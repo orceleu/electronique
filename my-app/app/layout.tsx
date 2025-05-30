@@ -32,6 +32,7 @@ export const metadata: Metadata = {
       "Understand electronics like never before — access smart calculators, expert-level schematics, and an AI that explains everything.",
     siteName: "Circuitskills",
     type: "website",
+    url: "https://electronique.vercel.app/",
     images: [
       {
         url: PREVIEW_IMG_META,

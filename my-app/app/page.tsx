@@ -167,9 +167,9 @@ export default function Home() {
             .
           </h3>
           <h3 className="text-gray-700 ">
-            <span className="font-bold">-AI Assistant: </span> We know that
-            electronics is a complex science—that's where the AI assistant comes
-            in, specifically designed to help you understand schematics.
+            <span className="font-bold">-AI Assistant: </span> Electronics can
+            be complex — that’s why we built an AI assistant, designed to help
+            you understand schematics with up to 90% accuracy.
           </h3>
           <h3 className="text-gray-700 ">
             <span className="font-bold">-Component database: </span> Basic
