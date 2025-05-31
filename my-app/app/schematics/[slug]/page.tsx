@@ -214,7 +214,7 @@ role
       db,
       `AiChat/${userEmail}/schematics`
     );
-    const newSchematicDocRef = doc(schematicsCollection, "inverter");
+    const newSchematicDocRef = doc(schematicsCollection, docKey.current);
     await updateDoc(newSchematicDocRef, {
       data: deleteField(), // 👈 supprime la map entière
     });
