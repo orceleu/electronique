@@ -1049,7 +1049,13 @@ export default function SelectTab() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5">
               {filteredDataSchematics.map((data, index) => (
                 <div key={index} className=" bg-white hover:border-[2px]">
-                  <p className="text-center text-gray-700 font-semibold underline my-3">
+                  <p className="text-gray-400 font-bold m-2" key={index + 4}>
+                    {data.section}
+                  </p>
+                  <p
+                    className="text-center text-gray-700 font-semibold underline"
+                    key={index + 3}
+                  >
                     {data.name}
                   </p>
                   <div
@@ -1067,10 +1073,10 @@ export default function SelectTab() {
                       key={index + 2}
                     />
                   </div>
-                  <div className="flex justify-end mb-2">
-                    <div className="flex items-center gap-2">
-                      <Button variant="ghost">
-                        <StarIcon className="text-gray-500" />
+                  <div className="flex justify-end mb-2" key={index + 5}>
+                    <div className="flex items-center gap-2" key={index + 6}>
+                      <Button variant="ghost" key={index + 7}>
+                        <StarIcon className="text-gray-500" key={index + 8} />
                       </Button>
                       <Button
                         className="mr-4"
@@ -1078,8 +1084,9 @@ export default function SelectTab() {
                         onClick={() => {
                           downloadImage(data.imageUrl);
                         }}
+                        key={index + 9}
                       >
-                        <Download className="text-gray-500" />
+                        <Download className="text-gray-500" key={index + 10} />
                       </Button>
                     </div>
                   </div>

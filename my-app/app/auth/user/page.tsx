@@ -1229,6 +1229,7 @@ export default function Users() {
                                 onClick={() => {
                                   selectionTypeFunc("Main");
                                 }}
+                                className="font-bold"
                               >
                                 Main circuit
                               </ToggleGroupItem>
@@ -1237,6 +1238,7 @@ export default function Users() {
                                 onClick={() => {
                                   selectionTypeFunc("Application");
                                 }}
+                                className="font-bold"
                               >
                                 application
                               </ToggleGroupItem>
@@ -1245,6 +1247,7 @@ export default function Users() {
                                 onClick={() => {
                                   selectionTypeFunc("Focus");
                                 }}
+                                className="font-bold"
                               >
                                 focus
                               </ToggleGroupItem>
@@ -1256,7 +1259,7 @@ export default function Users() {
                             </p>
                             <ToggleGroup
                               type="single"
-                              className="grid grid-cols-4 gap-3 bg-gray-200 p-3 rounded-sm w-full"
+                              className="grid grid-cols-4 gap-3 bg-gray-100 p-3 rounded-sm w-full"
                             >
                               <ToggleGroupItem
                                 value="a"
@@ -1357,22 +1360,45 @@ export default function Users() {
                               );
                             }}
                           >
-                            <p className="text-center font-semibold text-gray-700 my-2 underline">
+                            {" "}
+                            <p
+                              className="text-gray-400 font-bold m-2"
+                              key={index + 4}
+                            >
+                              {data.section}
+                            </p>
+                            <p
+                              className="text-center font-semibold text-gray-700  underline"
+                              key={index + 3}
+                            >
                               {data.name}
                             </p>
-                            <div className="flex justify-center p-1">
+                            <div
+                              className="flex justify-center p-1"
+                              key={index + 5}
+                            >
                               <Image
                                 src={data.imageUrl}
                                 alt="Electronics Schematics"
                                 className="w-full max-h-[500px]"
                                 width={2024}
                                 height={1512}
+                                key={index + 6}
                               />
                             </div>
-                            <div className="flex justify-end mb-2">
-                              <div className="flex items-center gap-2">
-                                <Button variant="ghost">
-                                  <StarIcon className="text-gray-500" />
+                            <div
+                              className="flex justify-end mb-2"
+                              key={index + 7}
+                            >
+                              <div
+                                className="flex items-center gap-2"
+                                key={index + 8}
+                              >
+                                <Button variant="ghost" key={index + 9}>
+                                  <StarIcon
+                                    className="text-gray-500"
+                                    key={index + 10}
+                                  />
                                 </Button>
                                 <Button
                                   className="mr-4"
@@ -1380,8 +1406,12 @@ export default function Users() {
                                   onClick={() => {
                                     downloadImage(data.imageUrl);
                                   }}
+                                  key={index + 11}
                                 >
-                                  <Download className="text-gray-500" />
+                                  <Download
+                                    className="text-gray-500"
+                                    key={index + 12}
+                                  />
                                 </Button>
                               </div>
                             </div>

@@ -18,7 +18,12 @@ import {
 import { Button } from "@/components/ui/button";
 import EBooksPub from "./clientComponent/eBooksPub";
 import AiSidechat from "./clientComponent/aiSidechat";
-import { RiStarFill, RiStarHalfFill } from "react-icons/ri";
+import {
+  RiDoubleQuotesL,
+  RiDoubleQuotesR,
+  RiStarFill,
+  RiStarHalfFill,
+} from "react-icons/ri";
 import { ThumbsUp } from "lucide-react";
 export default function Home() {
   const NavBar = dynamic(() => import("./clientComponent/navBar"), {
@@ -52,7 +57,7 @@ export default function Home() {
     {
       names: "Luzia",
       metier: "Youtuber",
-      text: "Well designed reference tool covering a wide range of electronic circuitry and application. Ui is excellent.",
+      text: "This is a super useful and well-designed tool for exploring a wide variety of electronic circuits, components, and calculations. The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
     },
   ];
 
@@ -201,7 +206,9 @@ export default function Home() {
                     key={i + 3}
                     className="text-center text-sm md:text-md text-gray-700 "
                   >
+                    <RiDoubleQuotesL />
                     {data.text}
+                    <RiDoubleQuotesR />
                   </p>
                 </div>
               </div>

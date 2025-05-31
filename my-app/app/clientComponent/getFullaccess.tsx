@@ -27,8 +27,13 @@ import {
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
-import { RiRobot2Line } from "react-icons/ri";
+import { RiRobot2Line, RiVisaFill } from "react-icons/ri";
 import { MdUpdate } from "react-icons/md";
+import { FaStripe } from "react-icons/fa6";
+import mastercard from "@/public/logo/mastercard.png";
+import securePayment from "@/public/logo/securepayment.png";
+import Image from "next/image";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -191,101 +196,120 @@ export default function GetFullAccess() {
                       value="createAccount"
                       className="p-6 space-y-4"
                     >
-                      <h2 className="text-2xl font-bold text-center">
-                        Sign up in seconds and get instant access to:
-                      </h2>
-                      <div className="flex justify-center">
-                        <div className="bg-white shadow-md rounded-md p-1 w-full max-w-md space-y-1">
-                          <div className="flex items-center gap-2">
-                            <div>
-                              <div className="flex items-center gap-2 text-sm font-semibold">
-                                <CircuitBoardIcon className="text-emerald-600" />
-                                <span>All Schematics.</span>
+                      <ScrollArea className="h-[500px]">
+                        <h2 className="text-2xl font-bold text-center">
+                          Sign up in seconds and get instant access to:
+                        </h2>
+                        <div className="flex justify-center">
+                          <div className="bg-white shadow-md rounded-md p-1 w-full max-w-md space-y-1">
+                            <div className="flex items-center gap-2">
+                              <div>
+                                <div className="flex items-center gap-2 text-sm font-semibold">
+                                  <CircuitBoardIcon className="text-emerald-600" />
+                                  <span>All Schematics.</span>
+                                </div>
+                                <div className="flex items-center gap-2 text-sm font-semibold">
+                                  <MessageCircleCodeIcon className="text-emerald-600" />
+                                  <span>AI Tutor.</span>
+                                </div>{" "}
+                                <div className="flex items-center gap-2 text-sm font-semibold">
+                                  <RiRobot2Line className="text-emerald-600 size-[23px]" />
+                                  <span>2000 AI credits.</span>
+                                </div>
                               </div>
-                              <div className="flex items-center gap-2 text-sm font-semibold">
-                                <MessageCircleCodeIcon className="text-emerald-600" />
-                                <span>AI Tutor.</span>
-                              </div>{" "}
-                              <div className="flex items-center gap-2 text-sm font-semibold">
-                                <RiRobot2Line className="text-emerald-600 size-[23px]" />
-                                <span>2000 AI credits.</span>
-                              </div>
-                            </div>
-                            <div>
-                              <div className="flex items-center gap-2 text-sm font-semibold">
-                                <Book className="text-emerald-600" />
-                                <span>6 downloadable eBooks.</span>
-                              </div>
+                              <div>
+                                <div className="flex items-center gap-2 text-sm font-semibold">
+                                  <Book className="text-emerald-600" />
+                                  <span>6 downloadable eBooks.</span>
+                                </div>
 
-                              <div className="flex items-center gap-2 text-sm font-semibold">
-                                <CalculatorIcon className="text-emerald-600" />
-                                <span>More advanced calculations.</span>
-                              </div>
-                              <div className="flex items-center gap-2 text-sm font-semibold">
-                                <MdUpdate className="text-emerald-600 size-[23px]" />
-                                <span>
-                                  Regular updates with new circuit diagrams.
-                                </span>
+                                <div className="flex items-center gap-2 text-sm font-semibold">
+                                  <CalculatorIcon className="text-emerald-600" />
+                                  <span>More advanced calculations.</span>
+                                </div>
+                                <div className="flex items-center gap-2 text-sm font-semibold">
+                                  <MdUpdate className="text-emerald-600 size-[30px]" />
+                                  <span>
+                                    Regular updates with new circuit diagrams.
+                                  </span>
+                                </div>
                               </div>
                             </div>
                           </div>
                         </div>
-                      </div>
+                        <div className="flex justify-center my-2">
+                          <div className="flex items-center gap-4">
+                            <Image
+                              src={securePayment}
+                              alt="secure payment"
+                              className="w-[50px] h-[30px]"
+                            />
+                            <FaStripe className="text-indigo-500 text-[30px]" />
+                            <Image
+                              src={mastercard}
+                              alt="mastercard"
+                              className="w-[30px] h-[20px]"
+                            />
 
-                      <form className=" space-y-4" onSubmit={handleSignUp}>
-                        {" "}
-                        <div className="p-2">
-                          <label className="block text-sm font-medium mb-1">
-                            Email
-                          </label>
-                          <Input
-                            type="email"
-                            placeholder="Enter your email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full"
-                            required
-                          />
+                            <RiVisaFill className="text-blue-700 text-[30px]" />
+                          </div>
                         </div>
-                        <div className="p-2">
-                          <label className="block text-sm font-medium mb-1">
-                            Password
-                          </label>
-                          <Input
-                            type="password"
-                            placeholder="Enter your password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full"
-                            required
-                          />
-                        </div>
-                        <div className="p-2">
-                          <label className="block text-sm font-medium mb-1">
-                            Re-type password
-                          </label>
-                          <Input
-                            type="password"
-                            placeholder="Enter your password"
-                            value={repassword}
-                            onChange={(e) => setRePassword(e.target.value)}
-                            className="w-full"
-                            required
-                          />
-                        </div>
-                        <Button
-                          type="submit"
-                          className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
-                        >
-                          {isLoginLoading ? (
-                            <>
-                              <LoaderIcon className="animate-spin" />
-                            </>
-                          ) : (
-                            <p>Register</p>
-                          )}
-                        </Button>
-                      </form>
+
+                        <form className=" space-y-4" onSubmit={handleSignUp}>
+                          {" "}
+                          <div className="p-2">
+                            <label className="block text-sm font-medium mb-1">
+                              Email
+                            </label>
+                            <Input
+                              type="email"
+                              placeholder="Enter your email"
+                              value={email}
+                              onChange={(e) => setEmail(e.target.value)}
+                              className="w-full"
+                              required
+                            />
+                          </div>
+                          <div className="p-2">
+                            <label className="block text-sm font-medium mb-1">
+                              Password
+                            </label>
+                            <Input
+                              type="password"
+                              placeholder="Enter your password"
+                              value={password}
+                              onChange={(e) => setPassword(e.target.value)}
+                              className="w-full"
+                              required
+                            />
+                          </div>
+                          <div className="p-2">
+                            <label className="block text-sm font-medium mb-1">
+                              Re-type password
+                            </label>
+                            <Input
+                              type="password"
+                              placeholder="Enter your password"
+                              value={repassword}
+                              onChange={(e) => setRePassword(e.target.value)}
+                              className="w-full"
+                              required
+                            />
+                          </div>
+                          <Button
+                            type="submit"
+                            className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
+                          >
+                            {isLoginLoading ? (
+                              <>
+                                <LoaderIcon className="animate-spin" />
+                              </>
+                            ) : (
+                              <p>Register</p>
+                            )}
+                          </Button>
+                        </form>
+                      </ScrollArea>
                     </TabsContent>
                   </Tabs>
                 </div>
