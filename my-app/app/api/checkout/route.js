@@ -3,13 +3,10 @@ import Stripe from "stripe";
 import { NextResponse } from "next/server";
 
 // pages/api/stripe/subscription.ts
-const stripe = new Stripe(
-  "sk_test_51OpACQHMq3uIqhfsV1UgHf7wnUXqJVB2OqsI4CIPPnwfNGQJDiXyASrIr9FBKSKi9zFM384gtwbchxvPGCMmnBrM00Bfs91kOz",
-  {
-    apiVersion: "2024-06-20",
-    typescript: true,
-  }
-);
+const stripe = new Stripe(process.env.PRIVATE_STRIPE_SECRET_KEY, {
+  apiVersion: "2024-06-20",
+  typescript: true,
+});
 //2024-04-10
 export async function POST(req) {
   // Create or update subscription
@@ -66,8 +63,8 @@ export async function POST(req) {
       update: `${isUpdate}`,
     },
     mode: "payment",
-    success_url: "https://electronique.vercel.app/auth/checkout-success",
-    cancel_url: "https://electronique.vercel.app/auth/checkout-cancel",
+    success_url: `${process.env.NEXT_PUBLIC_SITE_NAME}/auth/checkout-success`,
+    cancel_url: `${process.env.NEXT_PUBLIC_SITE_NAME}/auth/checkout-cancel`,
     customer_email: customer_Email,
   });
   return NextResponse.json({ session: `${session.url}` });

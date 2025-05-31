@@ -175,7 +175,12 @@ export default function Users() {
     const { price: p, credits: c, stripe_priceId: d } = options[index];
     price.current = p;
     credit.current = c;
-    price_id_stripe_selected.current = d;
+    if (d) {
+      price_id_stripe_selected.current = d;
+    } else {
+      console.log("price ID undefined");
+    }
+
     setSelectedIndex(index);
     console.log(credit.current);
   };
@@ -184,13 +189,18 @@ export default function Users() {
     const isFirstSignUp = sessionStorage.getItem("firstSignUp");
     console.log(`session: ${isFirstSignUp}`);
     if (isFirstSignUp == "yes") {
-      selectPlan(
-        priceIdInitial,
-        userEmail.current,
-        userId.current,
-        2000,
-        false
-      );
+      if (priceIdInitial) {
+        selectPlan(
+          priceIdInitial,
+          userEmail.current,
+          userId.current,
+          2000,
+          false
+        );
+      } else {
+        console.log("undefined");
+      }
+
       if (isFirstSignUp) {
         sessionStorage.removeItem("firstSignUp"); // Optionnel si one-time
       }
@@ -1585,16 +1595,20 @@ export default function Users() {
                 variant="outline"
                 className="font-bold text-emerald-600"
                 onClick={() => {
-                  selectPlan(
-                    priceIdInitial,
-                    userEmail.current,
-                    userId.current,
-                    2000,
-                    false
-                  );
+                  if (priceIdInitial) {
+                    selectPlan(
+                      priceIdInitial,
+                      userEmail.current,
+                      userId.current,
+                      2000,
+                      false
+                    );
+                  } else {
+                    console.log("undefined");
+                  }
                 }}
               >
-                Get full access(29$)
+                Get full access({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
               </Button>
               <p className="text-center text-gray-300">Limited time offer.</p>
             </div>

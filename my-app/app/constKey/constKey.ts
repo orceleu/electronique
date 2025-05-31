@@ -1,20 +1,20 @@
 const appName = "CircuitSkills";
 const textUpgrade = "Unlock this feature with a one-time purchase";
 const textUpgradeSimple = "Full access required.";
-const priceIdInitial = "price_1R43cTHMq3uIqhfs2oidEReo";
-const priceId1 = "price_1R43cTHMq3uIqhfs2oidEReo";
-const priceId2 = "price_1R43cTHMq3uIqhfs2oidEReo";
-const priceId3 = "price_1R43cTHMq3uIqhfs2oidEReo";
-const priceId4 = "price_1R43cTHMq3uIqhfs2oidEReo";
-const priceId5 = "price_1R43cTHMq3uIqhfs2oidEReo";
-const priceId6 = "price_1R43cTHMq3uIqhfs2oidEReo";
+const priceIdInitial = process.env.NEXT_PUBLIC_PRICE_ID_INITIAL;
+const priceId1 = process.env.NEXT_PUBLIC_PRICE_ID_1;
+const priceId2 = process.env.NEXT_PUBLIC_PRICE_ID_2;
+const priceId3 = process.env.NEXT_PUBLIC_PRICE_ID_3;
+const priceId4 = process.env.NEXT_PUBLIC_PRICE_ID_4;
+const priceId5 = process.env.NEXT_PUBLIC_PRICE_ID_5;
+const priceId6 = process.env.NEXT_PUBLIC_PRICE_ID_6;
 const staticsLike = "348";
 const facebookPageLink =
   "https://www.facebook.com/profile.php?id=100085541012699";
 const instagramPageLink =
   "https://www.instagram.com/circuit_skill?igsh=MTEwNDdqcWN2emx2aw==";
 const threadPageLink = "https://www.threads.net/@circuit_skill";
-const WEBSITE_URL = "https://electronique.vercel.app";
+const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
 const PREVIEW_IMG_META =
   "https://superb-caterpillar-664.convex.cloud/api/storage/6912b1b3-1bc8-4694-8c83-b5049d898ac7";
 const schematicsFree = [

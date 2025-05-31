@@ -1,13 +1,12 @@
 import { fal } from "@fal-ai/client";
 
 fal.config({
-  credentials:
-    "fc9d9f44-4aa1-4c10-88d4-b812ae9b45d3:86f126c0407a89166e37f4f8224cab5d",
+  credentials: process.env.PRIVATE_FAL_AI_SECRET_KEY,
 });
 
 export async function POST(req) {
   const { messages, customKey, responsePro, helpData } = await req.json();
-  //console.log("Environment variables:", process.env.PRIVATE_FAL_AI_SECRET_KEY);
+  console.log("Environment variables:", process.env.PRIVATE_FAL_AI_SECRET_KEY);
   //console.log(customKey);
   const lastMessage = messages[messages.length - 1].content;
   const lastMessage2 = messages[messages.length - 2].content;

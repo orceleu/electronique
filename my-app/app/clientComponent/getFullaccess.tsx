@@ -133,7 +133,7 @@ export default function GetFullAccess() {
             <DialogTrigger asChild>
               <Button variant="outline" className="text-emerald-600 font-bold">
                 {" "}
-                get full access (29$)
+                get full access ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
               </Button>
             </DialogTrigger>
             <DialogContent>

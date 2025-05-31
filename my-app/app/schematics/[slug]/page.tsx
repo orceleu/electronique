@@ -23,7 +23,6 @@ import {
   where,
 } from "firebase/firestore";
 import { auth, db } from "@/app/auth/firebase/config";
-import { fal } from "@fal-ai/client";
 
 import { Message, useChat } from "@ai-sdk/react";
 
@@ -132,10 +131,7 @@ export default function Schematics({
   const [desc, setDesc] = useState("");
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const storedDesc = useRef("");
-  fal.config({
-    credentials:
-      "b19ed43f-36d5-4fd1-8e42-4a1afc4f7e5f:f174631ca8e3dacef92fd49efa709e0e",
-  });
+
   const {
     messages,
     setMessages,
