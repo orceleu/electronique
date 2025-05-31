@@ -305,7 +305,7 @@ export default function GetFullAccess() {
                                 <LoaderIcon className="animate-spin" />
                               </>
                             ) : (
-                              <p>Register</p>
+                              <p>Sign up</p>
                             )}
                           </Button>
                         </form>

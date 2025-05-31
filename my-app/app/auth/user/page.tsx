@@ -1306,6 +1306,7 @@ export default function Users() {
                               <ToggleGroupItem
                                 value="g"
                                 onClick={() => categoryFunc("converter")}
+                                className="font-bold bg-slate-200 hover:bg-slate-800"
                               >
                                 converter
                               </ToggleGroupItem>
