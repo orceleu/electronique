@@ -802,7 +802,7 @@ export default function SelectTab() {
       {tableSelection && (
         <Tabs
           defaultValue={tableSelection}
-          className="w-full mx-5 md:mx-[100px] md:my-[50px]"
+          className="w-full mx-5 my-10 md:mx-[100px] md:my-[50px]"
         >
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger
@@ -833,7 +833,7 @@ export default function SelectTab() {
           <TabsContent value="Calculator">
             <div className="flex justify-center">
               <Input
-                className="max-w-[500px] my-5 md:my-[50px]"
+                className="w-full my-5 md:my-[50px]"
                 placeholder="search by name "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -897,9 +897,9 @@ export default function SelectTab() {
             <br />
           </TabsContent>
           <TabsContent value="Schematics">
-            <div className="flex justify-center">
+            <div className="flex justify-center ">
               <Input
-                className="max-w-[500px] my-[50px]"
+                className="w-full my-[50px]"
                 placeholder="search by type and Category "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -909,16 +909,13 @@ export default function SelectTab() {
               <div className="grid  w-full">
                 <div className="flex items-center gap-5 my-3">
                   <p className="text-gray-600 font-semibold w-[80px]">Type:</p>
-                  <ToggleGroup
-                    type="single"
-                    className="bg-slate-200 p-3 rounded-sm w-full"
-                  >
+                  <ToggleGroup type="single" className=" p-3 rounded-sm w-full">
                     <ToggleGroupItem
                       value="a"
                       onClick={() => {
                         selectionTypeFunc("Main");
                       }}
-                      className="font-bold"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       Main circuit
                     </ToggleGroupItem>
@@ -927,7 +924,7 @@ export default function SelectTab() {
                       onClick={() => {
                         selectionTypeFunc("Application");
                       }}
-                      className="font-bold"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       application
                     </ToggleGroupItem>
@@ -936,7 +933,7 @@ export default function SelectTab() {
                       onClick={() => {
                         selectionTypeFunc("Focus");
                       }}
-                      className="font-bold"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       focus
                     </ToggleGroupItem>
@@ -948,12 +945,12 @@ export default function SelectTab() {
                   </p>
                   <ToggleGroup
                     type="single"
-                    className="grid grid-cols-4 gap-2 md:gap-4 bg-gray-100 p-3 rounded-sm w-full"
+                    className="grid grid-cols-4 gap-2 md:gap-4  p-3 rounded-sm w-full"
                   >
                     <ToggleGroupItem
                       value="a"
                       onClick={() => categoryFunc("charger")}
-                      className="font-bold bg-slate-200 hover:bg-slate-800"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       Charger
                     </ToggleGroupItem>
@@ -962,7 +959,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("amplifier");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-800"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       amplifier
                     </ToggleGroupItem>
@@ -971,7 +968,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("detector");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-800"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       detector
                     </ToggleGroupItem>
@@ -980,7 +977,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("alimentation");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-800"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       alim
                     </ToggleGroupItem>
@@ -989,7 +986,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("oscillator");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-800"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       oscillator
                     </ToggleGroupItem>
@@ -998,7 +995,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("led");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-800"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       Led
                     </ToggleGroupItem>
@@ -1007,7 +1004,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("converter");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-800"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       converter
                     </ToggleGroupItem>
@@ -1016,7 +1013,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("radio");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-800"
+                      className="font-bold bg-slate-200 hover:bg-slate-400"
                     >
                       radio
                     </ToggleGroupItem>
@@ -1113,7 +1110,7 @@ export default function SelectTab() {
           <TabsContent value="Component">
             <div className="flex justify-center">
               <Input
-                className="max-w-[500px] my-[50px]"
+                className="w-full my-[50px]"
                 placeholder="search by name "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

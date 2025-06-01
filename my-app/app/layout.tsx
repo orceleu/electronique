@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "./auth/context/AuthContext";
-import { PREVIEW_IMG_META } from "./constKey/constKey";
+import { PREVIEW_IMG_META, WEBSITE_URL } from "./constKey/constKey";
 import { GoogleAnalytics } from "@next/third-parties/google";
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,8 +23,15 @@ export const metadata: Metadata = {
     "learn electronics",
     "electronics schematics",
     "circuit calculator",
-    "electronics quiz",
-    "CircuitSkill",
+    "electronique",
+    "CircuitSkills",
+    "resistor",
+    "Capacitor",
+    "Diode",
+    "Transistor",
+    "MOSFET",
+    "Arduino",
+    "Aop amplifier",
   ],
 
   openGraph: {
@@ -32,7 +39,7 @@ export const metadata: Metadata = {
       "Understand electronics like never before — access smart calculators, expert-level schematics, and an AI that explains everything.",
     siteName: "Circuitskills",
     type: "website",
-    url: "https://electronique.vercel.app/",
+    url: `${WEBSITE_URL}`,
     images: [
       {
         url: PREVIEW_IMG_META,
