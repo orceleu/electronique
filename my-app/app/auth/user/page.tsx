@@ -26,7 +26,7 @@ import rlcImp from "@/public/calculator_xrlc.png";
 import transfo from "@/public/calculator_tranfo.png";
 import rctime from "@/public/calculator_time_c.png";
 import rms from "@/public/calculator_tension_rms.png";
-import electroniqueImg from "@/public/electrolabimglab.jpg";
+import electroniqueImg from "@/public/logo/all_component_presentation.png";
 import piattenuator from "@/public/calculateur_attenuateur_pi.png";
 import capacitorconception from "@/public/calculator_condensator_concp.png";
 import dbcalculator from "@/public/calculator_db.png";
@@ -1092,7 +1092,10 @@ export default function Users() {
         </div>
       </div>
 
-      <Image src={electroniqueImg} alt="" />
+      
+       <div className="flex justify-center">
+                <Image src={electroniqueImg} alt="components" className="w-full" />
+              </div>
       <div className="flex justify-between p-5">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
           <p className=" font-thin text-sm md:text-[16px]">

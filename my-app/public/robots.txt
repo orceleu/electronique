@@ -3,9 +3,13 @@ Disallow: /dashboard/
 Disallow: /auth/
 Disallow: /constKey/
 Disallow: /api/
+Disallow: /component/
+Disallow: /schematics/
+Disallow: /clientComponent/
+Disallow: /calc/
 
 Allow: /
-Allow: /about/
+
 
 
 Sitemap:
