@@ -2,10 +2,9 @@ import Image from "next/image";
 import Footer from "./clientComponent/footer";
 import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
-import { FaRobot, FaThreads } from "react-icons/fa6";
+import { FaThreads } from "react-icons/fa6";
 import fluxLogo from "../public/logo/captureflux.png";
 import snapMagic from "../public/logo/capturesnapmagic.png";
-import capt from "@/public/logo/capture_schematicPro.png";
 import {
   appName,
   facebookPageLink,
@@ -16,13 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import EBooksPub from "./clientComponent/eBooksPub";
 import AiSidechat from "./clientComponent/aiSidechat";
-import {
-  RiDoubleQuotesL,
-  RiDoubleQuotesR,
-  RiRobot2Line,
-  RiStarFill,
-  RiStarHalfFill,
-} from "react-icons/ri";
+import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
 import {
   Book,
   CalculatorIcon,
@@ -127,14 +120,6 @@ export default function Home() {
           <br />
           like never before.
         </h1>
-        <div className="flex justify-center md:my-10">
-          <Image
-            src={capt}
-            alt="pro user capture "
-            className="w-full max-w-[700px] shadow-md "
-            priority
-          />
-        </div>
         <h2 className=" my-1 md:text-2xl text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
           Whether you're just starting out or a confirmed electronics
           enthusiast, master circuit design with a wealth of resources—including{" "}
@@ -157,11 +142,8 @@ export default function Home() {
         </div>
         <div className="grid md:my-10  gap-4 mx-5 lg:mx-[100px] lg:my-[50px] ">
           <h3 className="text-2xl md:text-4xl text-center p-4 font-bold mt-[50px] md:mt-[100px]">
-            Your electronic assistant for all your projects.
+            Understand electronics with.
           </h3>{" "}
-          <h3 className="text-2xl font-bold  text-center">
-            Simplify your work with:
-          </h3>
           <div className="grid md:grid-cols-2 gap-2 my-4   w-full  border p-4">
             <div className="mt-10">
               <div className="flex justify-center my-5">
