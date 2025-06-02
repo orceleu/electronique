@@ -1087,6 +1087,7 @@ export default function SelectTab() {
                       </Button>
                     </div>
                   </div>
+                  <Separator />
                 </div>
               ))}
             </div>

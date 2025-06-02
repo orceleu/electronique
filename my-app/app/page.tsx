@@ -153,10 +153,10 @@ export default function Home() {
                 Calculations and conversions:
               </h3>{" "}
               <h3 className="text-center text-gray-700 md:text-xl">
-                Essential tools for your daily needs. l'electronique est avant
-                tout des Maths, inutile de preciser que les erreur sont tres
-                probable de ce fait Over 30 complete calculators are disponible
-                for you, pour les eviter.
+                Essential tools for your daily needs. Electronics is, above all,
+                mathematics and where there are numbers, mistakes are bound to
+                happen. With over 30 complete calculators, you can avoid them
+                effortlessly.
               </h3>
             </div>
             <div className="mt-10">
@@ -167,22 +167,10 @@ export default function Home() {
                 Schematic library:{" "}
               </h3>
               <h3 className="text-center text-gray-700  md:text-xl">
-                A collection of popular and professional schematics (projects)
-                at your fingertips, designed for
-                <span className="font-semibold text-emerald-600">
-                  {" "}
-                  hobbyists
-                </span>
-                ,{" "}
-                <span className="font-semibold text-emerald-600">
-                  {" "}
-                  students
-                </span>{" "}
-                and{" "}
-                <span className="font-semibold text-emerald-600">
-                  professionals
-                </span>
-                .
+                The more you analyze electronic circuits, the deeper your
+                understanding will become. Access a curated collection of
+                popular and professional schematics — practical projects at your
+                fingertips, designed for learners and enthusiasts alike.
               </h3>
             </div>
             <div className="mt-10">
@@ -195,7 +183,7 @@ export default function Home() {
               <h3 className="text-center text-gray-700 md:text-xl">
                 Electronics can be complex — that’s why we built an AI
                 assistant, designed to help you understand schematics with up to
-                95% accuracy.
+                97% accuracy.
               </h3>
             </div>
             <div className="mt-10">
@@ -219,7 +207,8 @@ export default function Home() {
               </h3>
               <h3 className="text-center text-gray-700 md:text-xl">
                 {" "}
-                Access your resources offline.
+                Access your resources offline. Looking for more? Unlock 6
+                exclusive eBooks tailored to boost your learning.
               </h3>
               <EBooksPub />
             </div>
@@ -270,74 +259,57 @@ export default function Home() {
         </div>
         <AiSidechat />{" "}
       </div>
-      <p className="text-xl text-center font-bold my-10">FAQ.</p>
+      <p className="text-xl md:text-4xl text-center font-bold my-10">FAQ.</p>
       <div className="grid gap-5 p-5 ">
         <div className="grid gap-3  border p-5">
-          <p className="text-xl text-gray-600 text-center">
-            C'est Quoi {appName} reelement?
+          <p className="text-xl md:text-2xl text-gray-600 text-center">
+            What exactly is {appName}?
           </p>
-          <p>
-            Lorem ipsum, dolor sit amet consectetur adipisicing elit. Temporibus
-            repellendus et voluptas laborum? Laborum maiores, alias neque labore
-            accusamus repellat quasi suscipit fugiat quo pariatur ratione
-            voluptatum, quod eius iusto!
+          <p className="md:text-xl text-gray-500 text-center">
+            {appName} is a dynamic, AI-powered platform for learning
+            electronics. Its goal is to make electronic engineering easier to
+            understand through reliable resources and the power of AI.
           </p>
         </div>
         <div className="grid gap-3  border p-5">
-          <p className="text-xl text-gray-600 text-center">
-            Que fais l'ai tutor en reelement
+          <p className="text-xl md:text-2xl text-gray-600 text-center">
+            What does the AI tutor actually do?
           </p>
-          <p>
-            Lorem ipsum dolor, sit amet consectetur adipisicing elit. A, fugiat
-            fuga facere sed debitis dignissimos. Commodi, voluptates quidem,
-            non, repudiandae iusto porro rerum cumque excepturi incidunt tempora
-            quibusdam repellat odit.
+          <p className="md:text-xl text-gray-500 text-center">
+            The AI tutor helps learners by adapting to their skill level. It
+            includes two specialized models: one for analyzing electronic
+            schematics and another for answering electronics-related questions.
+            This level of personalization is impossible to achieve with static
+            websites, videos, or books.
           </p>
         </div>
 
         <div className="grid gap-3  border p-5">
-          <p className="text-xl text-gray-600 text-center">
-            ya t'il un abonnement pour utiliser l'AI tutor?{" "}
+          <p className="text-xl md:text-2xl text-gray-600 text-center">
+            Do I need a subscription to access the AI tutor?
           </p>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Molestias
-            laudantium illum est alias ullam quibusdam tempore deserunt hic
-            accusamus modi magni explicabo, pariatur atque consectetur, facere
-            dolor magnam, error asperiores!
+          <p className="md:text-xl text-gray-500 text-center">
+            No, there is no subscription required. The AI tutor operates on a
+            credit system, with 2,000 credits included at the initial purchase.
+            Once these are used up, you can easily buy more credits as needed.{" "}
           </p>
         </div>
 
         <div className="grid gap-3 border p-5">
-          <p className="text-xl text-gray-600 text-center">
-            Quelle sont les performances De l'ai?
+          <p className="text-xl md:text-2xl text-gray-600 text-center">
+            How well does the AI perform?
           </p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum,
-            eaque ipsa. Necessitatibus quia optio iste accusantium, maxime
-            delectus earum voluptas sapiente cum sequi doloremque deleniti, at
-            obcaecati ab, dolore veniam?
+          <p className="md:text-xl text-gray-500 text-center">
+            The performance of schematic analysis ranges from 80% to 100%,
+            depending on the complexity of the circuit.{" "}
           </p>
         </div>
         <div className="grid gap-3 border p-5">
-          <p className="text-xl text-gray-600 text-center">
-            Puis je faire de la simulation avec?
+          <p className="text-xl md:text-2xl text-gray-600 text-center">
+            Can I perform simulations with it?
           </p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum,
-            eaque ipsa. Necessitatibus quia optio iste accusantium, maxime
-            delectus earum voluptas sapiente cum sequi doloremque deleniti, at
-            obcaecati ab, dolore veniam?
-          </p>
-        </div>
-        <div className="grid gap-3 border p-5">
-          <p className="text-xl text-gray-600 text-center">
-            Puis je apprendre le pcb design avec?
-          </p>
-          <p>
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum,
-            eaque ipsa. Necessitatibus quia optio iste accusantium, maxime
-            delectus earum voluptas sapiente cum sequi doloremque deleniti, at
-            obcaecati ab, dolore veniam?
+          <p className="md:text-xl text-gray-500 text-center">
+            No, simulation is not offered at the moment.
           </p>
         </div>
       </div>

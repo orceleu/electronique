@@ -1432,6 +1432,7 @@ export default function Users() {
                                   </Button>
                                 </div>
                               </div>
+                              <Separator />
                             </div>
                           ))}
                         </div>
