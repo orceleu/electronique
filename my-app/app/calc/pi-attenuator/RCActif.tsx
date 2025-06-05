@@ -131,7 +131,11 @@ const ActiveLowPassFilter = () => {
         <div>
           <label className="block text-sm font-medium mb-1">R1</label>
           <div className="flex">
-            <Input value={r1} onChange={(e) => setR1(e.target.value)} />
+            <Input
+              type="number"
+              value={r1}
+              onChange={(e) => setR1(e.target.value)}
+            />
             <select value={r1Unit} onChange={(e) => setR1Unit(e.target.value)}>
               {unitOptions
                 .filter((u) => u.value.includes("Ω"))
@@ -147,7 +151,11 @@ const ActiveLowPassFilter = () => {
         <div>
           <label className="block text-sm font-medium mb-1">R2</label>
           <div className="flex">
-            <Input value={r2} onChange={(e) => setR2(e.target.value)} />
+            <Input
+              type="number"
+              value={r2}
+              onChange={(e) => setR2(e.target.value)}
+            />
             <select value={r2Unit} onChange={(e) => setR2Unit(e.target.value)}>
               {unitOptions
                 .filter((u) => u.value.includes("Ω"))
@@ -182,7 +190,11 @@ const ActiveLowPassFilter = () => {
 
         <div>
           <label className="block text-sm font-medium mb-1">Gain</label>
-          <Input value={gain} onChange={(e) => setGain(e.target.value)} />
+          <Input
+            type="number"
+            value={gain}
+            onChange={(e) => setGain(e.target.value)}
+          />
         </div>
 
         <div>
@@ -191,6 +203,7 @@ const ActiveLowPassFilter = () => {
           </label>
           <div className="flex">
             <Input
+              type="number"
               value={frequency}
               onChange={(e) => setFrequency(e.target.value)}
             />
