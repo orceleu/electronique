@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import schematicsLowpassFilter from "@/public/filte_passe_haut_passe_bas.png";
+import { appName } from "@/app/constKey/constKey";
 const HighLowPassFilter: React.FC = () => {
   const [inputVoltage, setInputVoltage] = useState("");
   const [capacitance, setCapacitance] = useState("");
@@ -127,15 +128,18 @@ const HighLowPassFilter: React.FC = () => {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: High/Low Pass Filter Calculator.
+          {appName}: High/Low Pass Filter Calculator.
         </pre>
       </div>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
         <h2 className="text-2xl font-bold mb-4">
           High/Low Pass Filter Calculator
         </h2>
+        <p className="text-gray-500 font-bold text-center">
+          Leave one field empty to calculate it's value
+        </p>
 
-        <div className="mb-4 w-full">
+        <div className="mb-4 w-full mt-10">
           <label
             htmlFor="inputVoltage"
             className="block text-gray-700 font-bold mb-2"
@@ -224,7 +228,7 @@ const HighLowPassFilter: React.FC = () => {
                 onChange={() => setIsHighPass(true)}
                 className="mr-2"
               />
-              High-Pass
+              Low-Pass
             </label>
             <label>
               <input
@@ -233,7 +237,7 @@ const HighLowPassFilter: React.FC = () => {
                 onChange={() => setIsHighPass(false)}
                 className="mr-2"
               />
-              Low-Pass
+              High-Pass
             </label>
           </div>
         </div>
@@ -253,13 +257,11 @@ const HighLowPassFilter: React.FC = () => {
           </Button>
         </div>
 
-        {result && (
-          <div className="p-2 border rounded-md bg-white my-10">
-            <pre className="whitespace-pre-wrap font-bold text-center">
-              Result: {result}
-            </pre>
-          </div>
-        )}
+        <div className="p-2 border rounded-md bg-white my-10">
+          <pre className="whitespace-pre-wrap font-bold text-center">
+            {result || "-"}
+          </pre>
+        </div>
 
         <Image
           src={schematicsLowpassFilter}

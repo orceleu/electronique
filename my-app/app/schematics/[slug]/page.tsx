@@ -161,23 +161,23 @@ export default function Schematics({
   const data = [
     {
       type: "Basic circuits (amplifiers, RC filters, etc.)",
-      accuracy: "98%",
+      accuracy: "100%",
     },
     {
       type: "Transistor-based circuits (logic, audio, power supply)",
-      accuracy: "95%",
+      accuracy: "~98%",
     },
     {
       type: "Op-amp circuits (comparators, amplifiers, active filters)",
-      accuracy: "95%",
+      accuracy: "~98%",
     },
     {
       type: "Mixed-signal circuits (simple analog + digital)",
-      accuracy: "90%",
+      accuracy: "~95%",
     },
     {
       type: "RF circuits, high-frequency designs, or complex microcontroller systems",
-      accuracy: "70–80% depending on clarity",
+      accuracy: "~80% depending on clarity",
     },
   ];
 
