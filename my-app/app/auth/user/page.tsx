@@ -959,7 +959,7 @@ export default function Users() {
   );
 
   const filteredSelection = filteredSelectionType.filter((data) =>
-    data.category.toLowerCase().includes(categorySelected.toLowerCase())
+    data.category?.toLowerCase().includes(categorySelected.toLowerCase())
   );
   const filteredDataSchematics = filteredSelection.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
