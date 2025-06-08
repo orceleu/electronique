@@ -674,9 +674,12 @@ export default function Users() {
   const listSchematicsPro = async (isPro: boolean) => {
     if (isPro) {
       const querySnapshot = await getDocs(collection(db, "schema"));
-      const docs = querySnapshot.docs.map((doc) => doc.data() as Document);
+      const docs: Document[] = querySnapshot.docs.map(
+        (doc) => doc.data() as Document
+      );
       setSchematicsDataPro(docs);
       console.log(docs);
+      console.log(schematicsDataPro);
     } else {
       //no need to list pro data
     }
@@ -961,6 +964,8 @@ export default function Users() {
   const filteredSelection = filteredSelectionType.filter((data) =>
     data.category?.toLowerCase().includes(categorySelected.toLowerCase())
   );
+  console.log(filteredSelection);
+  console.log(schematicsDataPro);
   const filteredDataSchematics = filteredSelection.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
   );

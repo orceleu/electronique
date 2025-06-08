@@ -312,7 +312,7 @@ role
     }
   };
   const filteredDataSchematics = schematicsDataPro.filter((data) =>
-    data.category.toLowerCase().includes(storedDesc.current)
+    data.category?.toLowerCase().includes(storedDesc.current)
   );
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
