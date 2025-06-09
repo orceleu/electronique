@@ -927,7 +927,7 @@ export default function Users() {
       const blob = await response.blob();
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = "electroLab.jpg"; // Nom du fichier à télécharger
+      link.download = `${appName.toLocaleLowerCase()}.jpg`; // Nom du fichier à télécharger
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

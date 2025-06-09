@@ -22,49 +22,49 @@ const schematicsFree = [
     name: "Voltage divider",
     section: "Main",
     category: "alimentation",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/d9821382-6c01-47f6-b34a-794c8272ab7b",
     desc: "A voltage divider is a passive linear circuit used to create a lower voltage from a higher input voltage. It typically consists of two resistors in series, where the output voltage is taken from the junction between them. The ratio of the output voltage to the input voltage is determined by the ratio of the resistances of the two resistors. ",
   },
   {
     name: "Current regulator",
     section: "Main",
     category: "alimentation",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/ead3e364-502f-4a3e-a20f-682e469616cb",
     desc: "A current regulator is a circuit that provides a constant current regardless of changes in the input voltage or load current.",
   },
   {
     name: "Astable multivibrator",
     section: "Application",
     category: "oscillator",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/bc708d20-8d21-4da0-ba2c-e2160bf8b633",
     desc: "Astable Multivibrators are free running oscillators which oscillate between two states continually producing two square wave output waveforms.",
   },
   {
     name: " Dual output power supply",
     section: "Application",
     category: "alimentation",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/90237398-aede-49ef-bc2b-8d1eeac63a43",
     desc: "Dual power supplies are circuits that generate two different output voltages from a single input source. There are numerous types and configurations possible. The most common configuration provides two different positive DC voltage outputs or two equal magnitude and opposite polarity DC voltage outputs",
   },
-  {
-    name: "Astable multivibrator",
-    section: "Main",
-    category: "oscillator",
-    imageUrl: "",
-    desc: "Astable Multivibrators are free running oscillators which oscillate between two states continually producing two square wave output waveforms.",
-  },
+
   {
     name: "Lm317 Adjustable voltage  regulator",
     section: "focus",
     category: "alimentation",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/cf9cfe51-183f-424e-b5c9-b5db2fcd717e",
     desc: "The LM317 is an adjustable three-pin, positive-voltage regulator capable of supplying more than 1.5A over an output voltage range of 1.25V to 27V",
   },
   {
     name: "Inverting amplifier",
     section: "Main",
     category: "amplifier",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/b739b7dd-35ab-41a7-b206-44a46ea1cb89",
     desc: "An inverting amplifier is a type of operational amplifier (op-amp) circuit that inverts the polarity of the input signal while amplifying it. The output voltage is 180 degrees out of phase with the input voltage. The gain of an inverting amplifier is determined by the ratio of the feedback resistor to the input resistor.  ",
   },
 
@@ -72,22 +72,25 @@ const schematicsFree = [
     name: "Non Inverting amplifier",
     section: "Main",
     category: "amplifier",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/73189469-4d96-4d3c-89c3-2e414a6b40f0",
     desc: "A non-inverting amplifier is an electronic circuit that amplifies a signal without inverting it, meaning the output signal's polarity remains the same as the input signal's polarity. This type of amplifier is commonly used with operational amplifiers (op-amps) and is characterized by a high input impedance and a positive gain. ",
   },
   {
     name: "Transistor - zener voltage regulator",
     section: "Main",
     category: "alimentation",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/0b8cb603-643d-4971-9ecc-a67a8cd390f7",
     desc: "A BJT Zener voltage regulator is a circuit that uses a Zener diode to provide a stable reference voltage and a Bipolar Junction Transistor (BJT) to act as a current amplifier, boosting the current to supply a load. The Zener diode maintains a constant voltage across its terminals when reverse-biased, and the BJT amplifies the current drawn by the load.  ",
   },
 
   {
     name: " Bjt led driven",
     section: "Main",
-    category: "alimentation",
-    imageUrl: "",
+    category: "led",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/440b820c-ae42-41f0-8deb-a523f68e4e06",
     desc: "Example of bipolar (BJT) N-channel (NPN) transistor used as a current-driven switching device to turn on an LED.",
   },
 
@@ -95,7 +98,8 @@ const schematicsFree = [
     name: " RC low and High pass filter",
     section: "focus",
     category: "alimentation",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/98583bc6-ea60-41f5-9cc2-775755e96760",
     desc: "An RC low-pass filter allows low-frequency signals to pass through while attenuating high-frequency signals. Conversely, an RC high-pass filter allows high-frequency signals to pass through while attenuating low-frequency signals. Both types of filters are built using resistors and capacitors and are commonly used in electronics and audio applications. ",
   },
 
@@ -112,7 +116,8 @@ const schematicsFree = [
     name: "Polar to non polar capacitor",
     section: "focus",
     category: "alimentation",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/daded115-958f-44c6-b266-bd03a28fd13a",
 
     desc: "A non-polar capacitor is a type of capacitor that can be connected in either direction in a circuit without causing damage, unlike polarized capacitors which require a specific polarity. Non-polar capacitors are commonly used in circuits where the voltage is fluctuating, such as in AC circuits or speaker crossover networks. ",
   },
@@ -120,7 +125,8 @@ const schematicsFree = [
     name: "Common emitter amplifier",
     section: "Main",
     category: "amplifier",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/7769d603-98cc-477b-8874-e8b990850fcf",
 
     desc: "A common emitter amplifier is a type of amplifier that uses a transistor where the emitter is connected to ground, serving as a common point for both the input and output signals. This configuration is a general-purpose voltage amplifier that offers good voltage and current gain, but with a moderate input impedance and a high output impedance. The output signal is inverted, meaning it is 180 degrees out of phase with the input. ",
   },
@@ -129,7 +135,8 @@ const schematicsFree = [
     name: "Common collector amplifier",
     section: "Main",
     category: "amplifier",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/36219b02-994b-452d-9cf7-ccfabb1057c6",
 
     desc: "A common collector amplifier, also known as an emitter follower, is a BJT amplifier configuration where the input is applied to the base and the output is taken from the emitter, with the collector acting as the common terminal. This configuration provides high input impedance, low output impedance, and a non-inverting voltage gain of approximately one. It's primarily used as a voltage buffer and for impedance matching. ",
   },
@@ -137,7 +144,8 @@ const schematicsFree = [
     name: "Boost converter",
     section: "Main",
     category: "converter",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/57ae32c8-a821-45ed-bd26-790c6897cd31",
 
     desc: "A boost converter, also known as a step-up converter, is a type of DC-to-DC converter that increases the input voltage to a higher output voltage. It achieves this by storing energy in an inductor during the 'on' phase and then releasing it to the load during the 'off' phase. This process allows the converter to efficiently boost the voltage while simultaneously decreasing the current. ",
   },
@@ -145,7 +153,8 @@ const schematicsFree = [
     name: "Buck converter",
     section: "Main",
     category: "converter",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/d230e701-3b3f-41fc-9c2c-ca1a1d689943",
 
     desc: "A buck converter, also called a step-down converter, is a type of DC-to-DC switch-mode power supply. It reduces a higher input voltage to a lower output voltage while also increasing the current at the output. Buck converters are efficient and are widely used in applications like powering microprocessors and communication equipment. They are known for their high efficiency, often exceeding 90%, making them more efficient than linear regulators. ",
   },
@@ -153,7 +162,8 @@ const schematicsFree = [
     name: "Low power class AB audio amplifier",
     section: "Application",
     category: "amplifier",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/3d6ce612-745a-4d70-9896-3c3c8805d32b",
 
     desc: "This is a simple class AB transistor audio amplifier capable of delivering a few hundred milliwatts.",
   },
