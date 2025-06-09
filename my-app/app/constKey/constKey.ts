@@ -104,15 +104,6 @@ const schematicsFree = [
   },
 
   {
-    name: "Simple 12 to 24v Boost converter",
-    section: "Application",
-    category: "converter",
-    imageUrl: "",
-
-    desc: "This is a DC-DC boost converter circuit (step-up converter), specifically designed to convert +12V input to +24V output, as seen at the input label VCC +12V and output terminal OUT 24V.",
-  },
-
-  {
     name: "Polar to non polar capacitor",
     section: "focus",
     category: "alimentation",
@@ -168,25 +159,28 @@ const schematicsFree = [
     desc: "This is a simple class AB transistor audio amplifier capable of delivering a few hundred milliwatts.",
   },
   {
-    name: "Proximity detector",
+    name: "Proximity sensor.",
     section: "Application",
     category: "detector",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/2a99f636-912a-4399-b9d1-1fb09a7389d6",
 
-    desc: "This schematic represents a simple IR proximity detector.",
+    desc: "This schematic represents a simple IR proximity sensor with lm358 OP amp.",
   },
   {
-    name: "Temperature detector",
+    name: "Simple heat sensor",
     section: "Application",
     category: "detector",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/3469b55d-2923-4d5c-ba3c-0e96618d98c1",
     desc: "This is a schematic of a temperature detector. The LED turns on when the temperature exceeds a threshold, which can be adjusted using the potentiometer R2.",
   },
   {
     name: " LED sequencer",
     section: "Application",
     category: "led",
-    imageUrl: "",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/2fd53ba7-fcea-4239-950c-770078716bfd",
     desc: "A LED chaser (also known as a LED sequencer or running light) is an electronic circuit that makes LEDs turn on one after another in sequence, creating a moving light effect.",
   },
 ];
