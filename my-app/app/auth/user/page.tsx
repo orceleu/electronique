@@ -955,22 +955,21 @@ export default function Users() {
   };
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
-    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+    data.name?.toLowerCase().includes(searchQuery.toLowerCase())
   );
   const filteredSelectionType = schematicsDataPro.filter((data) =>
-    data.section.toLowerCase().includes(selectionType.toLowerCase())
+    data.section?.toLowerCase().includes(selectionType.toLowerCase())
   );
 
   const filteredSelection = filteredSelectionType.filter((data) =>
     data.category?.toLowerCase().includes(categorySelected.toLowerCase())
   );
-  console.log(filteredSelection);
-  console.log(schematicsDataPro);
+
   const filteredDataSchematics = filteredSelection.filter((data) =>
-    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+    data.name?.toLowerCase().includes(searchQuery.toLowerCase())
   );
   const filteredDataComponent = component.filter((data) =>
-    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+    data.name?.toLowerCase().includes(searchQuery.toLowerCase())
   );
   async function selectPlan(
     price_id: string,
