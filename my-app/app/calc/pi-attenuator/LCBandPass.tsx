@@ -433,13 +433,13 @@ const LCBandPass = () => {
           {isPro ? (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <p className="text-sm text-gray-600">Fc (High-Pass):</p>
+                <p className="text-sm text-gray-600">Fc (Low-Pass):</p>
                 <p className="font-bold">
                   {hpFc ? `${hpFc} ${frequencyUnit}` : "-"}
                 </p>
               </div>
               <div>
-                <p className="text-sm text-gray-600">Fc (Low-Pass):</p>
+                <p className="text-sm text-gray-600">Fc (High-Pass):</p>
                 <p className="font-bold">
                   {lpFc ? `${lpFc} ${frequencyUnit}` : "-"}
                 </p>
