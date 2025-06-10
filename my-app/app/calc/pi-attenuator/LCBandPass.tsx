@@ -188,8 +188,8 @@ const LCBandPass = () => {
       ? parseFloat(lpFc) * getFrequencyMultiplier(frequencyUnit)
       : null;
 
-    if (hpFcValue && lpFcValue && hpFcValue < lpFcValue) {
-      const bw = lpFcValue - hpFcValue;
+    if (hpFcValue && lpFcValue && hpFcValue > lpFcValue) {
+      const bw = hpFcValue - lpFcValue;
       return convertFrequency(bw);
     }
     return null;
