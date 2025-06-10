@@ -6,11 +6,30 @@ fal.config({
 
 export async function POST(req) {
   const { messages, customKey, responsePro, helpData } = await req.json();
-  console.log("Environment variables:", process.env.PRIVATE_FAL_AI_SECRET_KEY);
-  //console.log(customKey);
-  const lastMessage = messages[messages.length - 1].content;
-  const lastMessage2 = messages[messages.length - 2].content;
-  //console.log(`Last message : ${lastMessage2}`);
+
+  let lastMessage = null;
+  let lastMessage2 = null;
+
+  if (messages && messages.length > 0) {
+    lastMessage = messages[messages.length - 1]?.content; // Using optional chaining
+  }
+
+  if (messages && messages.length > 1) {
+    // Check for at least 2 messages for lastMessage2
+    lastMessage2 = messages[messages.length - 2]?.content; // Using optional chaining
+  }
+
+  // Now, lastMessage and lastMessage2 will be null if no messages or not enough messages
+  // You can then check if they are null before using them
+  if (lastMessage === null) {
+    console.warn("No messages found or last message is undefined.");
+    // Handle this case, e.g., send an error response or default behavior
+  }
+
+  if (lastMessage2 === null) {
+    console.warn("Not enough messages for lastMessage2.");
+    // Handle this case
+  }
   let hist = messages.map((msg) => ({
     role: msg.role.startsWith("assistant") ? "model" : "user",
     message: msg.content,

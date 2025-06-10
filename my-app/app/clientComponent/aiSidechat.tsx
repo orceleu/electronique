@@ -88,7 +88,7 @@ export default function AiSidechat() {
   const userEmail = useRef<string | null>("");
   const [user, setUser] = useState<User | null>(null);
   const [credits, setCredits] = useState(0);
-  const [responsePro, setResponsePro] = useState(false);
+  const [responsePro, setResponsePro] = useState(true);
   const { toast } = useToast();
 
   const { isPro } = useAuth();
@@ -141,15 +141,15 @@ export default function AiSidechat() {
       // Chemin complet vers le sous-document `doc`
       //const nestedDocRef = doc(newSchematicDocRef, "doc", crypto.randomUUID());
 
-      const snapshot = await getDoc(newSchematicDocRef);
-
-      if (snapshot.exists()) {
+      //const snapshot = await getDoc(newSchematicDocRef);
+      await setDoc(newSchematicDocRef, { data: data });
+      /* if (snapshot.exists()) {
         console.log("Document exists. Updating...");
         await updateChatDocument(newSchematicDocRef, { data: data });
       } else {
         console.log("Document does not exist. Creating...");
         await setDoc(newSchematicDocRef, { data: data });
-      }
+      }*/
     } catch (error) {
       console.error(
         "Erreur lors de la création/mise à jour du document :",

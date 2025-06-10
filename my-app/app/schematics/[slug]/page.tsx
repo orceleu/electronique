@@ -257,15 +257,15 @@ role
       // Chemin complet vers le sous-document `doc`
       //const nestedDocRef = doc(newSchematicDocRef, "doc", crypto.randomUUID());
 
-      const snapshot = await getDoc(newSchematicDocRef);
-
-      if (snapshot.exists()) {
+      // const snapshot = await getDoc(newSchematicDocRef);
+      await setDoc(newSchematicDocRef, { data: data });
+      /*if (snapshot.exists()) {
         console.log("Document exists. Updating...");
         await updateChatDocument(newSchematicDocRef, { data: data });
       } else {
         console.log("Document does not exist. Creating...");
         await setDoc(newSchematicDocRef, { data: data });
-      }
+      }*/
     } catch (error) {
       console.error(
         "Erreur lors de la création/mise à jour du document :",
@@ -500,7 +500,8 @@ role
                   Be as direct and precise as possible.
                 </p>
                 <p className="text-sm text-gray-500 font-thin text-center">
-                  (Ex: What is the role of the x component in the circuit? )
+                  (Ex: What is the role of component X in the circuit?, How does
+                  it work?)
                 </p>
                 <div className="grid gap-2 my-5">
                   <Image

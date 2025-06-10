@@ -163,8 +163,7 @@ const schematicsFree = [
     section: "Application",
     category: "detector",
     imageUrl:
-      "https://superb-caterpillar-664.convex.cloud/api/storage/2a99f636-912a-4399-b9d1-1fb09a7389d6",
-
+      "https://superb-caterpillar-664.convex.cloud/api/storage/9eb23290-4420-4617-b118-fa3ebc115007",
     desc: "This schematic represents a simple IR proximity sensor with lm358 OP amp.",
   },
   {
