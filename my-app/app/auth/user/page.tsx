@@ -298,7 +298,8 @@ export default function Users() {
       id: 6,
       icon: pcb_trace,
       name: "PCB trace width:",
-      description: "PCB Trace Width Calculator",
+      description:
+        "Designing PCBs? This calculator helps you determine the ideal trace width for your board.",
       pro: true,
     },
     {
@@ -1614,10 +1615,6 @@ export default function Users() {
             </div>
             <Separator orientation="vertical" />
             <div>
-              <p className="text-gray-300 font-semibold text-center line-through">
-                get full access 70$
-              </p>
-
               <Button
                 variant="outline"
                 className="font-bold text-emerald-600"

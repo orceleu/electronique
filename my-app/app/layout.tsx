@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Circuitskills - Learn electronics smarter, faster, deeper.",
+  title: "Circuitskills - Learn electronics smarter, deeper & faster.",
   description:
     "Understand electronics like never before — access smart calculators, expert-level schematics,Ebooks and an AI that explains everything.",
   keywords: [
@@ -31,7 +31,8 @@ export const metadata: Metadata = {
     "Transistor",
     "MOSFET",
     "Arduino",
-    "Aop amplifier",
+    "op amp",
+    "electronics",
   ],
 
   openGraph: {
@@ -43,9 +44,6 @@ export const metadata: Metadata = {
     images: [
       {
         url: PREVIEW_IMG_META,
-        width: 1200,
-        height: 630,
-        alt: "Learn Electronics with CircuitSkills",
       },
     ],
   },

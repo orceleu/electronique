@@ -199,13 +199,13 @@ const LCBandPass = () => {
   const getHpResult = () => {
     if (!hpFc && hpL && hpC) {
       const result = calculateHpFrequency();
-      return result ? `Fc High-Pass: ${result}` : "invalid";
+      return result ? `Fc Low-Pass: ${result}` : "invalid";
     } else if (!hpL && hpFc && hpC) {
       const result = calculateHpInductance();
-      return result ? `L High-Pass: ${result}` : "invalid";
+      return result ? `L Low-Pass: ${result}` : "invalid";
     } else if (!hpC && hpFc && hpL) {
       const result = calculateHpCapacitance();
-      return result ? `C High-Pass: ${result}` : "invalid";
+      return result ? `C Low-Pass: ${result}` : "invalid";
     }
     return "Leave one field blank to calculate";
   };
@@ -213,13 +213,13 @@ const LCBandPass = () => {
   const getLpResult = () => {
     if (!lpFc && lpL && lpC) {
       const result = calculateLpFrequency();
-      return result ? `Fc Low-Pass: ${result}` : "invalid";
+      return result ? `Fc High-Pass: ${result}` : "invalid";
     } else if (!lpL && lpFc && lpC) {
       const result = calculateLpInductance();
-      return result ? `L Low-Pass: ${result}` : "invalid";
+      return result ? `L High-Pass: ${result}` : "invalid";
     } else if (!lpC && lpFc && lpL) {
       const result = calculateLpCapacitance();
-      return result ? `C Low-Pass: ${result}` : "invalid";
+      return result ? `C High-Pass: ${result}` : "invalid";
     }
     return "Leave one field blank to calculate";
   };

@@ -203,7 +203,8 @@ export default function SelectTab() {
       id: 6,
       icon: pcb_trace,
       name: "PCB trace width:",
-      description: "PCB Trace Width Calculator",
+      description:
+        "Designing PCBs? This calculator helps you determine the ideal trace width for your board.",
       pro: true,
     },
     {

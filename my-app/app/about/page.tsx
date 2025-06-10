@@ -1,40 +1,31 @@
 import React from "react";
 import NavBar from "../clientComponent/navBar";
 import Footer from "../clientComponent/footer";
-import { appName, PREVIEW_IMG_META } from "../constKey/constKey";
+import { appName } from "../constKey/constKey";
 import { Metadata } from "next";
 export const metadata: Metadata = {
-  title: "About ",
-  openGraph: {
-    description: `About ${appName}.`,
-    siteName: `${appName}`,
-    type: "website",
-    images: [
-      {
-        url: PREVIEW_IMG_META,
-      },
-    ],
-  },
+  title: "About",
+  description: `${appName} - learn electronics with the power of AI. Featuring numerous schematics,resources, and calculators.`,
 };
 export default function About() {
   return (
-    <div>
+    <main>
       <NavBar />
       <br />
       <br />
       <br />
       <h1 className="font-bold text-gray-700 text-2xl text-center mb-10">
-        Our website Circuit-skill:
+        Our website {appName}:
       </h1>
 
       <section className="text-gray-700 text-center">
-        circuitskills is a science, tech, engineering-based website. we publish
-        contents that include electronics, facts latest technologies various
-        electronic circuits for your project. you can build and concrete your
-        knowledge about electronics circuit, difficult concepts of electronics.
-        we put articles on Arduino, Raspberry pi, various ICs (integrated
-        circuits) . Also, we provide various types of calculators like color
-        code calculator, 555 timers, and many more…
+        {appName} is a dynamic, AI-powered platform for learning electronics.
+        Its goal is to make electronic engineering easier to understand through
+        reliable resources and the power of AI. we provide various types of
+        calculators like color code calculator, 555 timers, filters,LC resonance
+        ,buck & boost converter, Flyback converter, Dipole antenna, PCB trace
+        width ,Resistor serie/parallel,resistivity,voltage divider,Ohm's law,LED
+        resistor, volrage drop,and many more..., schematics, and resources.
       </section>
       <h2 className="text-center text-gray-700 my-10 text-xl font-bold">
         Our mission:
@@ -60,6 +51,6 @@ export default function About() {
       <br />
       <br />
       <Footer />
-    </div>
+    </main>
   );
 }

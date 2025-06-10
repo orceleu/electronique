@@ -125,10 +125,6 @@ export default function GetFullAccess() {
         </div>
         <Separator orientation="vertical" />
         <div>
-          <p className="text-gray-300 font-semibold text-center line-through">
-            get full access 70$
-          </p>
-
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline" className="text-emerald-600 font-bold">

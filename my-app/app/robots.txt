@@ -7,10 +7,9 @@ Disallow: /component/
 Disallow: /schematics/
 Disallow: /clientComponent/
 Disallow: /calc/
-
 Allow: /
-
-
+Allow: /about
+Allow: /contact
 
 Sitemap:
-http://localhost:3000/sitemap.xml
+https://www.circuitskills.app/sitemap.xml
