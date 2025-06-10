@@ -1,13 +1,13 @@
 import React from "react";
 import NavBar from "../clientComponent/navBar";
 import Footer from "../clientComponent/footer";
-import { appName } from "../constKey/constKey";
+import { appName, WEBSITE_URL } from "../constKey/constKey";
 import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description: `${appName} - learn electronics with the power of AI. Featuring numerous schematics,resources, and calculators.`,
   alternates: {
-    canonical: `https://${appName}.com/about`,
+    canonical: `${WEBSITE_URL}/about`,
   },
 };
 export default function About() {

@@ -2,19 +2,19 @@ import React from "react";
 import NavBar from "../clientComponent/navBar";
 import Footer from "../clientComponent/footer";
 import { Metadata } from "next";
-import { appName } from "../constKey/constKey";
+import { appName, WEBSITE_URL } from "../constKey/constKey";
 export const metadata: Metadata = {
   title: `Privacy Policy | ${appName}`,
   description: `Learn how ${appName} collects, uses, and protects your personal data while using our electronics education platform.`,
   robots: "index, follow",
   alternates: {
-    canonical: `https://${appName}.com/privacy`,
+    canonical: `${WEBSITE_URL}/privacy`,
   },
   openGraph: {
     title: `Privacy Policy | ${appName}`,
     description:
       "Discover how CircuitSkill ensures the security and privacy of your data on our electronics learning platform.",
-    url: `https:/${appName}.com/privacy-policy`,
+    url: `${WEBSITE_URL}/privacy`,
     type: "website",
   },
 };

@@ -9,8 +9,10 @@ import {
   appName,
   facebookPageLink,
   instagramPageLink,
+  PREVIEW_IMG_META,
   staticsLike,
   threadPageLink,
+  WEBSITE_URL,
 } from "./constKey/constKey";
 import { Button } from "@/components/ui/button";
 import EBooksPub from "./clientComponent/eBooksPub";
@@ -27,6 +29,43 @@ import {
 import NavBar from "./clientComponent/navBar";
 import SelectTab from "./clientComponent/selectTab";
 import GetFullAccess from "./clientComponent/getFullaccess";
+import { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Circuitskills - Learn electronics smarter, deeper & faster.",
+  description:
+    "Understand electronics like never before — access smart calculators, expert-level schematics,Ebooks and an AI that explains everything.",
+  keywords: [
+    "learn electronics",
+    "electronics schematics",
+    "circuit calculator",
+    "electronique",
+    "CircuitSkills",
+    "resistor",
+    "Capacitor",
+    "Diode",
+    "Transistor",
+    "MOSFET",
+    "Arduino",
+    "op amp",
+    "electronics",
+  ],
+  alternates: {
+    canonical: `${WEBSITE_URL}/`,
+  },
+  openGraph: {
+    description:
+      "Understand electronics like never before — access smart calculators, expert-level schematics, and an AI that explains everything.",
+    siteName: "Circuitskills",
+    type: "website",
+    url: `${WEBSITE_URL}`,
+    images: [
+      {
+        url: PREVIEW_IMG_META,
+      },
+    ],
+  },
+};
+
 export default function Home() {
   /* const NavBar = dynamic(() => import("./clientComponent/navBar"), {
     loading: () => <p>Loading...</p>,
