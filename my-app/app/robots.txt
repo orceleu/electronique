@@ -9,7 +9,7 @@ Disallow: /clientComponent/
 Disallow: /calc/
 Allow: /
 Allow: /about
-Allow: /contact
+Allow: /privacy
 
 Sitemap:
 https://www.circuitskills.app/sitemap.xml

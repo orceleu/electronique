@@ -6,6 +6,9 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description: `${appName} - learn electronics with the power of AI. Featuring numerous schematics,resources, and calculators.`,
+  alternates: {
+    canonical: `https://${appName}.com/about`,
+  },
 };
 export default function About() {
   return (
