@@ -454,7 +454,7 @@ const LCBandPass = () => {
           )}
         </div>
 
-        {hpFc && lpFc && parseFloat(hpFc) >= parseFloat(lpFc) && (
+        {hpFc && lpFc && parseFloat(hpFc) <= parseFloat(lpFc) && (
           <p className="mt-2 text-sm text-red-600">
             Caution: The High-Pass frequency must be lower than the Low-Pass
             frequency.
