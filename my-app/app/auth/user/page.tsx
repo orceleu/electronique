@@ -1296,56 +1296,56 @@ export default function Users() {
                                 <ToggleGroupItem
                                   value="a"
                                   onClick={() => categoryFunc("charger")}
-                                  className="font-bold bg-slate-200 hover:bg-slate-400"
+                                  className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                                 >
                                   Charger
                                 </ToggleGroupItem>
                                 <ToggleGroupItem
                                   value="b"
                                   onClick={() => categoryFunc("amplifier")}
-                                  className="font-bold bg-slate-200 hover:bg-slate-400"
+                                  className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                                 >
                                   amplifier
                                 </ToggleGroupItem>
                                 <ToggleGroupItem
                                   value="c"
                                   onClick={() => categoryFunc("detector")}
-                                  className="font-bold bg-slate-200 hover:bg-slate-400"
+                                  className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                                 >
                                   detector
                                 </ToggleGroupItem>
                                 <ToggleGroupItem
                                   value="d"
                                   onClick={() => categoryFunc("alimentation")}
-                                  className="font-bold bg-slate-200 hover:bg-slate-400"
+                                  className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                                 >
                                   alim
                                 </ToggleGroupItem>
                                 <ToggleGroupItem
                                   value="e"
                                   onClick={() => categoryFunc("oscillator")}
-                                  className="font-bold bg-slate-200 hover:bg-slate-400"
+                                  className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                                 >
                                   oscillator
                                 </ToggleGroupItem>
                                 <ToggleGroupItem
                                   value="f"
                                   onClick={() => categoryFunc("led")}
-                                  className="font-bold bg-slate-200 hover:bg-slate-400"
+                                  className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                                 >
                                   Led
                                 </ToggleGroupItem>
                                 <ToggleGroupItem
                                   value="g"
                                   onClick={() => categoryFunc("converter")}
-                                  className="font-bold bg-slate-200 hover:bg-slate-400"
+                                  className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                                 >
                                   converter
                                 </ToggleGroupItem>
                                 <ToggleGroupItem
                                   value="h"
                                   onClick={() => categoryFunc("radio")}
-                                  className="font-bold bg-slate-200 hover:bg-slate-400"
+                                  className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                                 >
                                   radio
                                 </ToggleGroupItem>

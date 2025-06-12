@@ -27,6 +27,23 @@ const schematicsFree = [
     desc: "A voltage divider is a passive linear circuit used to create a lower voltage from a higher input voltage. It typically consists of two resistors in series, where the output voltage is taken from the junction between them. The ratio of the output voltage to the input voltage is determined by the ratio of the resistances of the two resistors. ",
   },
   {
+    name: "Half bridge rectifier",
+    section: "Main",
+    category: "alimentation",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/5c2cfb31-9cc1-4a7a-bf34-47b86c2431e3",
+    desc: "A half-wave rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC) by allowing only one half of the AC signal (positive or negative) to pass through. In short:It uses a single diode.It only lets half of the AC waveform through (e.g., the positive half).It's simple but inefficient, as half of the energy is lost.",
+  },
+  {
+    name: "Full bridge rectifier",
+    section: "Main",
+    category: "alimentation",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/beadd978-ccdc-42e2-ac45-60e763ff4d27",
+    desc: "A full bridge rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC) by using both halves of the AC waveform (positive and negative). In short: It uses four diodes arranged in a bridge configuration. It inverts the negative half of the AC signal, so both halves become positive. It’s more efficient than a half-wave rectifier because it utilizes the entire AC cycle. The output is pulsating DC, which can be smoothed using capacitors",
+  },
+
+  {
     name: "Current regulator",
     section: "Main",
     category: "alimentation",
@@ -130,6 +147,14 @@ const schematicsFree = [
       "https://superb-caterpillar-664.convex.cloud/api/storage/36219b02-994b-452d-9cf7-ccfabb1057c6",
 
     desc: "A common collector amplifier, also known as an emitter follower, is a BJT amplifier configuration where the input is applied to the base and the output is taken from the emitter, with the collector acting as the common terminal. This configuration provides high input impedance, low output impedance, and a non-inverting voltage gain of approximately one. It's primarily used as a voltage buffer and for impedance matching. ",
+  },
+  {
+    name: "Simple inverter circuit.",
+    section: "Application",
+    category: "converter",
+    imageUrl:
+      "https://superb-caterpillar-664.convex.cloud/api/storage/379f476c-0f29-4ad9-80e5-4f0f7e2bdbf8",
+    desc: "This schematic is a simple inverter circuit that converts a 12V DC input into an AC output around 120V, using a pair of transistors, MOSFETs, and a transformer. ",
   },
   {
     name: "Boost converter",

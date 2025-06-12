@@ -963,7 +963,7 @@ export default function SelectTab() {
                     <ToggleGroupItem
                       value="a"
                       onClick={() => categoryFunc("charger")}
-                      className="font-bold bg-slate-200 hover:bg-slate-400"
+                      className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                     >
                       Charger
                     </ToggleGroupItem>
@@ -972,7 +972,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("amplifier");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-400"
+                      className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                     >
                       amplifier
                     </ToggleGroupItem>
@@ -981,7 +981,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("detector");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-400"
+                      className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                     >
                       detector
                     </ToggleGroupItem>
@@ -990,7 +990,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("alimentation");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-400"
+                      className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                     >
                       alim
                     </ToggleGroupItem>
@@ -999,7 +999,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("oscillator");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-400"
+                      className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                     >
                       oscillator
                     </ToggleGroupItem>
@@ -1008,7 +1008,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("led");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-400"
+                      className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                     >
                       Led
                     </ToggleGroupItem>
@@ -1017,7 +1017,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("converter");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-400"
+                      className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                     >
                       converter
                     </ToggleGroupItem>
@@ -1026,7 +1026,7 @@ export default function SelectTab() {
                       onClick={() => {
                         categoryFunc("radio");
                       }}
-                      className="font-bold bg-slate-200 hover:bg-slate-400"
+                      className="font-bold bg-slate-200 text-sm hover:bg-slate-400"
                     >
                       radio
                     </ToggleGroupItem>
