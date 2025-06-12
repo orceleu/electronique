@@ -27,7 +27,7 @@ const schematicsFree = [
     desc: "A voltage divider is a passive linear circuit used to create a lower voltage from a higher input voltage. It typically consists of two resistors in series, where the output voltage is taken from the junction between them. The ratio of the output voltage to the input voltage is determined by the ratio of the resistances of the two resistors. ",
   },
   {
-    name: "Half bridge rectifier",
+    name: "Half wave rectifier",
     section: "Main",
     category: "alimentation",
     imageUrl:
@@ -35,12 +35,12 @@ const schematicsFree = [
     desc: "A half-wave rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC) by allowing only one half of the AC signal (positive or negative) to pass through. In short:It uses a single diode.It only lets half of the AC waveform through (e.g., the positive half).It's simple but inefficient, as half of the energy is lost.",
   },
   {
-    name: "Full bridge rectifier",
+    name: "Full wave rectifier",
     section: "Main",
     category: "alimentation",
     imageUrl:
       "https://superb-caterpillar-664.convex.cloud/api/storage/beadd978-ccdc-42e2-ac45-60e763ff4d27",
-    desc: "A full bridge rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC) by using both halves of the AC waveform (positive and negative). In short: It uses four diodes arranged in a bridge configuration. It inverts the negative half of the AC signal, so both halves become positive. It’s more efficient than a half-wave rectifier because it utilizes the entire AC cycle. The output is pulsating DC, which can be smoothed using capacitors",
+    desc: "A full-wave rectifier is an electronic circuit that converts alternating current (AC) into direct current (DC) by using both halves of the AC waveform (positive and negative). In short: It uses four diodes arranged in a bridge configuration. It inverts the negative half of the AC signal, so both halves become positive. It’s more efficient than a half-wave rectifier because it utilizes the entire AC cycle. The output is pulsating DC, which can be smoothed using capacitors",
   },
 
   {
