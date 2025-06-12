@@ -11,5 +11,4 @@ Allow: /
 Allow: /about
 Allow: /privacy
 
-Sitemap:
-https://www.circuitskills.app/sitemap.xml
+Sitemap: https://circuitskills.app/sitemap.xml
