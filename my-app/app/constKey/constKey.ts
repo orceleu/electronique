@@ -73,7 +73,7 @@ const schematicsFree = [
     section: "focus",
     category: "alimentation",
     imageUrl:
-      "https://superb-caterpillar-664.convex.cloud/api/storage/cf9cfe51-183f-424e-b5c9-b5db2fcd717e",
+      "https://superb-caterpillar-664.convex.cloud/api/storage/ddf4e180-e4a0-4104-b9d0-924c1b1db862",
     desc: "The LM317 is an adjustable three-pin, positive-voltage regulator capable of supplying more than 1.5A over an output voltage range of 1.25V to 27V",
   },
   {
