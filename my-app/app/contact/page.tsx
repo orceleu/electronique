@@ -8,10 +8,7 @@ import {
 import { IoLogoFacebook, IoLogoInstagram } from "react-icons/io5";
 import { FaThreads } from "react-icons/fa6";
 import Footer from "../clientComponent/footer";
-import { Metadata } from "next";
-export const metadata: Metadata = {
-  title: "Contact",
-};
+
 export default function Contact() {
   return (
     <main>

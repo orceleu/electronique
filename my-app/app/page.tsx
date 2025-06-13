@@ -66,11 +66,60 @@ export const metadata: Metadata = {
     ],
   },
 };
-const jsonLd = {
+/*const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "CircuitSkills",
   url: `${WEBSITE_URL}`,
+};*/
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${WEBSITE_URL}/#website`,
+      url: `${WEBSITE_URL}`,
+      name: "CircuitSkill",
+      alternateName: "Learn Electronics easily",
+    },
+
+    {
+      "@type": "EducationalOrganization",
+      name: `${appName}`,
+      url: `${WEBSITE_URL}`,
+      description:
+        "AI-powered platform for learn electronics. Its goal is to make electronic engineering easier understand through reliable resources and the power of AI.",
+      founder: {
+        "@type": "Person",
+        name: "Euler ORCEL",
+      },
+      logo: {
+        "@type": "ImageObject",
+        url: `${WEBSITE_URL}/icon.png`,
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressCountry: "EN",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: `${WEBSITE_URL}/`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "About",
+          item: `${WEBSITE_URL}/about`,
+        },
+      ],
+    },
+  ],
 };
 
 export default function Home() {
