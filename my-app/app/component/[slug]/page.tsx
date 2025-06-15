@@ -32,6 +32,51 @@ import {
   transistor,
 } from "../text/markdown";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
+import { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Basic Electronic Components – Explained Simply",
+  description:
+    "Learn everything about the most common electronic components: resistors, capacitors, transistors, diodes, inductors, and more. Simple explanations for beginners and makers.",
+  keywords: [
+    "electronic components",
+    "resistor",
+    "capacitor",
+    "transistor",
+    "diode",
+    "inductor",
+    "basic electronics",
+    "learn electronics",
+    "components guide",
+    "circuit building blocks",
+  ],
+  openGraph: {
+    title: "Basic Electronic Components – Explained Simply",
+    description:
+      "Discover the fundamental components in electronics: resistors, capacitors, transistors, and more.",
+    url: `https://circuitskills.app/component/`,
+    type: "website",
+    images: [
+      {
+        url: "https://circuitskills.app/public/component_all_capacitor.png",
+        width: 1200,
+        height: 630,
+        alt: "Basic electronic components illustration",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Basic Electronic Components – Explained Simply",
+    description:
+      "Learn the purpose of resistors, capacitors, diodes, transistors and other key components in electronics.",
+    images: ["https://circuitskills.app/public/component_all_capacitor.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
 export default async function ElectronicsComponent({
   params,
 }: {

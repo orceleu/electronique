@@ -138,7 +138,7 @@ A transistor is a fundamental electronic component that plays a key role in ampl
 Refer to the corresponding images and symbols below:  
 
 ---
-   ![Image simple](/componentOpen/transistors_types.png)
+   ![Type of transistor.](/componentOpen/transistors_types.png)
 
 ## **Bipolar (BJT - Bipolar Junction Transistor)**  
 A bipolar transistor is an electronic component with three terminals (emitter, base, collector) consisting of three doped semiconductor layers (NPN or PNP). It functions as a switch or current amplifier, where a small current applied to the **base** controls a larger current between the **emitter** and **collector**. There are two main types: **NPN** and **PNP**, which differ in voltage polarity and current direction.  
@@ -161,7 +161,7 @@ There are primarily two types of gain for a bipolar transistor, commonly used in
 In summary, the **gain** of a bipolar transistor is a factor that indicates how many times the input signal is multiplied to obtain the output signal. A high gain means greater amplification. This parameter is crucial for determining the performance of an amplifier circuit based on a bipolar transistor. It is important to note that a transistor's gain is not constant and can vary depending on the collector current, collector-emitter voltage, temperature, and signal frequency.  
 
 ---  
-![Image simple](/componentOpen/fet_vs_bjt.png)
+![FET vs BJT transistors](/componentOpen/fet_vs_bjt.png)
 
 ## **Field-Effect (FET - Field-Effect Transistor)**  
 A field-effect transistor is an electronic component with three terminals (**source, drain, gate**) where the current between the source and drain is controlled by an **electric field** applied to the gate. Unlike bipolar transistors, which are current-controlled, FETs are **voltage-controlled**, giving them a very high input impedance. There are two main types: **JFET (Junction FET)** and **MOSFET (Metal-Oxide-Semiconductor FET)**, each with subcategories (N-channel or P-channel, enhancement or depletion mode for MOSFETs). In short, it is a switch or amplifier controlled by voltage.  
