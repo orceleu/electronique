@@ -854,6 +854,24 @@ export default function SelectTab() {
             </div>
             <Separator className="my-5" />
 
+            <Button
+              variant="ghost"
+              className="w-full underline"
+              onClick={() => {
+                if (!isPro) {
+                  toast({
+                    variant: "default",
+                    title: `Get full access to download`,
+                  });
+                }
+              }}
+            >
+              <DownloadIcon /> Download All formula.{" "}
+              {!isPro && (
+                <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+              )}
+            </Button>
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
               {filteredDataCalculation.map((data, index) => (
                 <div key={index} className="grid   w-full">

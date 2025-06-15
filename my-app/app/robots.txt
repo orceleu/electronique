@@ -6,9 +6,14 @@ Disallow: /api/
 Disallow: /component/
 Disallow: /schematics/
 Disallow: /clientComponent/
-Disallow: /calc/
+Disallow: /contact/
 Allow: /
 Allow: /about
 Allow: /privacy
+Allow: /calc/resistance-serie-parr
+Allow: /calc/impedance-rlc
+Allow: /calc/resistance-to-color
+Allow: /calc/ohms-law
+Allow: /component/q
 
 Sitemap: https://circuitskills.app/sitemap.xml
