@@ -15,5 +15,6 @@ Allow: /calc/impedance-rlc
 Allow: /calc/resistance-to-color
 Allow: /calc/ohms-law
 Allow: /component/q
+Allow: /component/
 
 Sitemap: https://circuitskills.app/sitemap.xml
