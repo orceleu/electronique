@@ -644,7 +644,7 @@ export default function Users() {
         router.push("/component/fuse");
         break;
       case 14:
-        router.push("/component/microElectret");
+        router.push("/component/electret-micro");
         break;
       case 15:
         router.push("/component/quartz");

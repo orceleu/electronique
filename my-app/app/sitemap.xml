@@ -25,6 +25,12 @@
     <priority>0.5</priority>
   </url>
    <url>
+    <loc>https://www.circuitskills.app/calc/ac-dc-power</loc>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+   <url>
     <loc>https://www.circuitskills.app/calc/impedance-rlc</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
@@ -48,4 +54,105 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+   <url>
+    <loc>https://www.circuitskills.app/component/resistance</loc>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+ <url>
+  <loc>https://www.circuitskills.app/component/resistance</loc>
+  <image:image>
+    <image:loc>https://www.circuitskills.app/component_all_resistance.png</image:loc>
+    <image:title>What is a resistor? | concept of resistance.</image:title>
+    <image:caption>concept of resistance.</image:caption>
+  </image:image>
+</url>
+<url>
+    <loc>https://www.circuitskills.app/component/transistor</loc>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+ <url>
+  <loc>https://www.circuitskills.app/component/transistor</loc>
+  <image:image>
+    <image:loc>https://www.circuitskills.app/component_all_transistor.png</image:loc>
+    <image:title>What's a transistor? | BJT,FET, MOSFET.</image:title>
+    <image:caption>transistor explaination.</image:caption>
+  </image:image>
+</url>
+<url>
+    <loc>https://www.circuitskills.app/component/capacitor</loc>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+ <url>
+<url>
+  <loc>https://www.circuitskills.app/component/capacitor</loc>
+  <image:image>
+    <image:loc>https://www.circuitskills.app/component_all_capacitor.png</image:loc>
+    <image:title>What's a capacitor? | ceramic,Electrolytic.</image:title>
+    <image:caption>What's a capacitor?</image:caption>
+  </image:image>
+</url>
+<url>
+    <loc>https://www.circuitskills.app/component/diode</loc>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+ <url>
+<url>
+  <loc>https://www.circuitskills.app/component/diode</loc>
+  <image:image>
+    <image:loc>https://www.circuitskills.app/component_all_diode.png</image:loc>
+    <image:title>What's a diode? | Zener , LED, schottky.</image:title>
+    <image:caption>What's a diode?</image:caption>
+  </image:image>
+</url>
+<url>
+    <loc>https://www.circuitskills.app/component/thyristor</loc>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+ <url>
+<url>
+  <loc>https://www.circuitskills.app/component/thyristor</loc>
+  <image:image>
+    <image:loc>https://www.circuitskills.app/component_thyristor.png</image:loc>
+    <image:title>What's a thyristor? </image:title>
+    <image:caption>thyristor working principle</image:caption>
+  </image:image>
+</url>
+<url>
+    <loc>https://www.circuitskills.app/component/inductor</loc>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+<url>
+  <loc>https://www.circuitskills.app/component/inductor</loc>
+  <image:image>
+    <image:loc>https://www.circuitskills.app/component_all_inductor.png</image:loc>
+    <image:title>What's an inductor? </image:title>
+    <image:caption>inductor working principle</image:caption>
+  </image:image>
+</url>
+<url>
+    <loc>https://www.circuitskills.app/component/optoCoupler</loc>
+    <lastmod>2025-06-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+<url>
+  <loc>https://www.circuitskills.app/component/optoCoupler</loc>
+  <image:image>
+    <image:loc>https://www.circuitskills.app/component_all_optocoupler.png</image:loc>
+    <image:title>What's an optocoupler?</image:title>
+    <image:caption>how optocouplers work</image:caption>
+  </image:image>
+</url>
 </urlset>

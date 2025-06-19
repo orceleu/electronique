@@ -6,11 +6,11 @@ Resistance is the opposition of a circuit to the flow of electric current. It li
 In simple terms, a resistor is an electronic component that limits the flow of electric current.
 In the circuit below, it can be observed that the higher the resistance, the harder it is for the current to pass through, resulting in lower brightness. Without the resistor, the LED would simply burn out.
 
- ![Image simple](/componentOpen/yellow-LEDs-with-different-resistor-values.png)
+ ![Resistance is the opposition of a circuit to the flow of electric current.](/componentOpen/yellow-LEDs-with-different-resistor-values.png)
 
 **Note: Resistors do not have polarity.**
 There are various types of resistors, which differ in their shape and functionality. Observe the different types along with their corresponding symbols:
- ![Image simple](/componentOpen/resistance_type_img.png) 
+ ![various types of resistors](/componentOpen/resistance_type_img.png) 
 ## Fixed Resistor.
 A fixed resistor is a passive electronic component whose electrical resistance value is constant and cannot be modified. It is designed to provide a precise opposition to the flow of electric current in a circuit, thereby limiting the flow of electrons according to Ohm's Law (V = R × I). Fixed resistors are commonly used to control current, divide voltages, or protect other electronic components.
 Main Characteristics:
@@ -55,9 +55,9 @@ The E6, E12, E24, E48, E96, and E192 resistor series are part of the standardize
  or
 
  [Go to color code calculator(find value).](https://${WEBSITE_URL}/calc/resistor-code)
-  ![Image simple](/Resistor_4_band_Table.png)
+  ![Resistor Color Code Table](/Resistor_4_band_Table.png)
 
- ![Image simple](/resistor_4_5_6_bands.png)
+ ![Resistor Color Code Table](/resistor_4_5_6_bands.png)
  
 ### Ceramic and Wirewound Resistors: 
 Ceramic and wirewound resistors are capable of dissipating more heat. For decoding their value, the resistance is usually printed directly on them.
@@ -138,7 +138,7 @@ A transistor is a fundamental electronic component that plays a key role in ampl
 Refer to the corresponding images and symbols below:  
 
 ---
-   ![Type of transistor.](/componentOpen/transistors_types.png)
+   ![Image Symbol Type of transistors.](/componentOpen/transistors_types.png)
 
 ## **Bipolar (BJT - Bipolar Junction Transistor)**  
 A bipolar transistor is an electronic component with three terminals (emitter, base, collector) consisting of three doped semiconductor layers (NPN or PNP). It functions as a switch or current amplifier, where a small current applied to the **base** controls a larger current between the **emitter** and **collector**. There are two main types: **NPN** and **PNP**, which differ in voltage polarity and current direction.  
@@ -161,7 +161,7 @@ There are primarily two types of gain for a bipolar transistor, commonly used in
 In summary, the **gain** of a bipolar transistor is a factor that indicates how many times the input signal is multiplied to obtain the output signal. A high gain means greater amplification. This parameter is crucial for determining the performance of an amplifier circuit based on a bipolar transistor. It is important to note that a transistor's gain is not constant and can vary depending on the collector current, collector-emitter voltage, temperature, and signal frequency.  
 
 ---  
-![FET vs BJT transistors](/componentOpen/fet_vs_bjt.png)
+![Image FET vs BJT transistors](/componentOpen/fet_vs_bjt.png)
 
 ## **Field-Effect (FET - Field-Effect Transistor)**  
 A field-effect transistor is an electronic component with three terminals (**source, drain, gate**) where the current between the source and drain is controlled by an **electric field** applied to the gate. Unlike bipolar transistors, which are current-controlled, FETs are **voltage-controlled**, giving them a very high input impedance. There are two main types: **JFET (Junction FET)** and **MOSFET (Metal-Oxide-Semiconductor FET)**, each with subcategories (N-channel or P-channel, enhancement or depletion mode for MOSFETs). In short, it is a switch or amplifier controlled by voltage.  
@@ -252,7 +252,7 @@ const capacitor = `
 A capacitor is a passive electronic component used to store electrical energy in an electric field. It acts as an electricity reservoir and consists of two conductive plates (called electrodes) separated by an insulating material (called a dielectric). When a voltage is applied across the two plates, opposite electric charges accumulate on each, creating an electric field.  
 
 There are various types of capacitors, differing in composition and operation. Observe the different types along with their corresponding symbols.  
-![Image simple](/componentOpen/types_of_capacitors.png)
+![Image various types of capacitors, differing in composition and operation.](/componentOpen/types_of_capacitors.png)
 
 **Operation:**  
 *Charging:* When a voltage is applied, electrons accumulate on one plate, creating a negative charge, while the other plate loses electrons, creating a positive charge.  
@@ -273,13 +273,13 @@ There are various types of capacitors, differing in composition and operation. O
 ## Polarized:
 
 ### **Electrolytic Capacitor**
-![Image simple](/componentOpen/electrolytic_cap.png)
+![electrolytic capacitor is a type of polarized capacitor that uses an electrolyte ](/componentOpen/electrolytic_cap.png)
 
 An electrolytic capacitor is a type of polarized capacitor that uses an electrolyte (liquid or solid) as one of its electrodes to achieve high capacitance in a compact size. It is one of the most commonly used capacitors in electronics, especially in circuits requiring large capacitance values. They offer high capacitance (ranging from microfarads (µF) to farads (F)) but have a limited rated voltage.  
 
 *Applications:*  
  *Power supply filtering:* To smooth DC voltage after rectification (e.g., C1).
- ![Image simple](/componentOpen/diodebridge.png)
+ ![schematic Power supply filtering:To smooth DC voltage after rectification](/componentOpen/diodebridge.png)
  *DC coupling:* In audio circuits to block DC while allowing AC signals to pass.  
  *Energy storage:* In circuits requiring high capacitance.  
 
@@ -354,7 +354,7 @@ An electrolytic capacitor is a type of polarized capacitor that uses an electrol
 ### **Value Decoding**
 
 **Ceramic Capacitors:**
- ![Image simple](/componentOpen/capacitor_decodage.png)
+ ![Ceramic Capacitors Value decoding](/componentOpen/capacitor_decodage.png)
 Value decoding → use a **calculator**.
 ### *See other components:*
 - [Resistor.](${WEBSITE_URL}/component/resistance)
@@ -389,24 +389,24 @@ A diode is an electronic component that allows current
  it in the other. It consists of two terminals: the **anode** (positive side)
   and the **cathode** (negative side).
 
-![Image simple](/componentOpen/diode_junctionpn.png)
+![A diode is an electronic component that allows currentto flow in only one direction.](/componentOpen/diode_junctionpn.png)
 
 That said, there are several types of diodes. Observe the different types along with their corresponding symbols:  
 
-![Image simple](/componentOpen/types_of_diodes.png)
+![Image several types of diodes. Observe the different types along with their corresponding symbols](/componentOpen/types_of_diodes.png)
 
 ## *Types of Diodes:*
 
 ### **1)- Standard (Silicon) Diode.**  
    - Used for **rectifying current** (e.g., in power supplies).
-   ![Image simple](/componentOpen/diodebridge.png)
+   ![Diode bridge circuit to converts AC to DC](/componentOpen/diodebridge.png)
  
    - Example: **Diode bridge circuit** (converts AC to DC).  
 
  ### **2)- Zener Diode.**  
    - Allows current to flow in reverse once a certain voltage is exceeded → used for **voltage regulation**.  
     **Example:** *Simple Zener-based voltage regulator circuit*.  
-  ![Image simple](/componentOpen/zener_reg_schema.png)
+  ![Simple Zener-based voltage regulator circuit](/componentOpen/zener_reg_schema.png)
  ### **3)- LED (Light Emitting Diode).**  
    - Emits light when current passes through it.  
 
@@ -461,7 +461,7 @@ That said, there are several types of diodes. Observe the different types along 
 
 const thyristor = `
 # Thyristor  
-![Image simple](/component_thyristor.png)
+![thyristor Image](/component_thyristor.png)
 A special electrical switch that needs a small "push" (a brief current) to turn on and allow a large current to flow. Once turned on, it continues to conduct current even if the initial "push" disappears, and it only turns off when the current passing through it is interrupted (forced to zero).  
 
 ## **Definition:**  
@@ -529,7 +529,7 @@ const inductor = `
 A coil, or inductor (measured in Henrys), is a passive electrical component made of a conductive wire wound in a spiral around a core (which can be air, iron, ferrite, etc.). In short, it opposes variations in the electric current passing through it by storing energy in the form of a magnetic field.  
 
 ## Different types: 
-![Image simple](/componentOpen/inductor_types.png)
+![Image inductor Type](/componentOpen/inductor_types.png)
 
 *There is a wide variety of coils, classified according to:*  
 
@@ -589,7 +589,7 @@ Coils are essential components in many electronic circuits:
 const optocoupler = `# Optocoupler
 
 An optocoupler, also called an opto-isolator or optical coupler, is an electronic component that allows an electrical signal to be transferred between two completely electrically isolated circuits by using light as the transmission medium.  
-![Image simple](/componentOpen/types_of_opto.png)
+![Image optocoupler type](/componentOpen/types_of_opto.png)
 It combines a light source (typically an infrared LED) and a light detector (such as a phototransistor or photodiode) in a single package.  
 
 ## **How It Works:**  
@@ -644,12 +644,12 @@ const regulator = `# Linear Regulator
 A linear regulator is an electronic circuit that maintains a constant output voltage despite variations in input voltage, load current, or temperature. It operates by dissipating excess voltage as heat, hence the term "linear."  
 
 In short, it is a component that takes a variable input voltage and produces a stable, predetermined output voltage.  
-![Image simple](/componentOpen/types_of_regulators.png)
+![Image linear regulator type](/componentOpen/types_of_regulators.png)
 
 ## **Schematic of an Adjustable Voltage Regulator Using LM317:**  
 
-![Image simple](/componentOpen/schematics_regulator.png)
-![Image simple](/componentOpen/7805_schematic.png)
+![schematic linear regulator ](/componentOpen/schematics_regulator.png)
+![schema 7805 regulator](/componentOpen/7805_schematic.png)
 
 ### **Key Points:**  
 
@@ -1799,7 +1799,6 @@ const tda3886 = `**_TDA3886_**
 
 The TDA3886 integrated circuit is a high-performance audio power amplifier capable of delivering significant power with low distortion. It is a monolithic IC primarily designed for high-fidelity audio applications. However, there appears to be slight confusion regarding the reference, as the more commonly known and widely used high-performance audio amplifier IC from Texas Instruments (formerly National Semiconductor) with similar characteristics is the LM3886.
 
-It is possible that "TDA3886" is a typographical error or a less common variant, or perhaps a reference to another manufacturer's product with similar specifications. Assuming you are interested in the general category of high-performance audio amplifiers like the LM3886, here is a detailed description based on this popular integrated circuit:
 
 **Description (Based on LM3886):**
 

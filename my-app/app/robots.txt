@@ -14,7 +14,11 @@ Allow: /calc/resistance-serie-parr
 Allow: /calc/impedance-rlc
 Allow: /calc/resistance-to-color
 Allow: /calc/ohms-law
+Allow: /calc/ac-dc-power
 Allow: /component/q
 Allow: /component/
+Allow: /componentOpen/
+Allow: /proCalc/
+Allow: /formulaScreen/
 
 Sitemap: https://circuitskills.app/sitemap.xml
