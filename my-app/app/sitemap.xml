@@ -1,66 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+<url>
     <loc>https://www.circuitskills.app/</loc>
     <lastmod>2025-06-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>1.0</priority>
-  </url>
-  <url>
+</url>
+<url>
     <loc>https://www.circuitskills.app/about</loc>
     <lastmod>2025-06-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>
-  <url>
+</url>
+<url>
     <loc>https://www.circuitskills.app/privacy</loc>
     <lastmod>2025-06-12</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
-  </url>
-   <url>
+</url>
+<url>
     <loc>https://www.circuitskills.app/calc/resistance-serie-parr</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-   <url>
+ </url>
+ <url>
     <loc>https://www.circuitskills.app/calc/ac-dc-power</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-   <url>
+</url>
+ <url>
     <loc>https://www.circuitskills.app/calc/impedance-rlc</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-   <url>
+</url>
+<url>
     <loc>https://www.circuitskills.app/calc/resistance-to-color</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-   <url>
+</url>
+ <url>
     <loc>https://www.circuitskills.app/calc/ohms-law</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-  <url>
+</url>
+<url>
     <loc>https://www.circuitskills.app/component/q</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
-   <url>
+ </url>
+ <url>
     <loc>https://www.circuitskills.app/component/resistance</loc>
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
- <url>
+</url>
+<url>
   <loc>https://www.circuitskills.app/component/resistance</loc>
   <image:image>
     <image:loc>https://www.circuitskills.app/component_all_resistance.png</image:loc>
@@ -73,8 +75,8 @@
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
- <url>
+</url>
+<url>
   <loc>https://www.circuitskills.app/component/transistor</loc>
   <image:image>
     <image:loc>https://www.circuitskills.app/component_all_transistor.png</image:loc>
@@ -87,9 +89,8 @@
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
+ </url>
  <url>
-<url>
   <loc>https://www.circuitskills.app/component/capacitor</loc>
   <image:image>
     <image:loc>https://www.circuitskills.app/component_all_capacitor.png</image:loc>
@@ -102,8 +103,7 @@
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
- <url>
+</url>
 <url>
   <loc>https://www.circuitskills.app/component/diode</loc>
   <image:image>
@@ -117,8 +117,7 @@
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
- <url>
+</url>
 <url>
   <loc>https://www.circuitskills.app/component/thyristor</loc>
   <image:image>
@@ -132,7 +131,7 @@
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
+</url>
 <url>
   <loc>https://www.circuitskills.app/component/inductor</loc>
   <image:image>
@@ -146,7 +145,7 @@
     <lastmod>2025-06-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
-  </url>
+</url>
 <url>
   <loc>https://www.circuitskills.app/component/optoCoupler</loc>
   <image:image>
