@@ -28,25 +28,25 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
  </url>
  <url>
     <loc>https://www.circuitskills.app/calc/ac-dc-power</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
  <url>
     <loc>https://www.circuitskills.app/calc/impedance-rlc</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/calc/resistance-to-color</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
  <url>
     <loc>https://www.circuitskills.app/calc/ohms-law</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -58,7 +58,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
  </url>
  <url>
     <loc>https://www.circuitskills.app/component/resistance</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -72,7 +72,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/transistor</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -86,7 +86,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/capacitor</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
  </url>
@@ -100,7 +100,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/diode</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -114,7 +114,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/thyristor</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -128,7 +128,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/inductor</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
@@ -142,7 +142,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/optoCoupler</loc>
-    <lastmod>2025-06-15</lastmod>
+    <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
 </url>
