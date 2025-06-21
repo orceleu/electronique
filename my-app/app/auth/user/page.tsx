@@ -394,7 +394,7 @@ export default function Users() {
       pro: false,
     },
     {
-      id: 22,
+      id: 20,
       icon: inductor,
       name: "Inductor Design Tool:",
       description: "Design an inductor based on core and winding specs.",
@@ -510,11 +510,9 @@ export default function Users() {
         break;
       case 6:
         router.push("/calc/pcb-trace-width");
-
         break;
       case 7:
         router.push("/calc/resistor-code");
-
         break;
       case 8:
         router.push("/calc/resistance-to-color");
@@ -525,79 +523,79 @@ export default function Users() {
       case 10:
         router.push("/calc/resistivity");
         break;
-      case 12:
+      case 11:
         router.push("/calc/voltage-divider");
         break;
-      case 13:
+      case 12:
         router.push("/calc/ohms-law");
         break;
-      case 14:
+      case 13:
         router.push("/calc/drop-voltage");
         break;
-      case 15:
+      case 14:
         router.push("/calc/led-resistor");
         break;
-      case 16:
+      case 15:
         router.push("/calc/serie-parr-eq-capacitor");
         break;
-      case 17:
+      case 16:
         router.push("/calc/ceramic-capacitor");
         break;
-      case 18:
+      case 17:
         router.push("/calc/capacitor-conception");
         break;
-      case 19:
+      case 18:
         router.push("/calc/delta-star-converter");
         break;
-      case 20:
+      case 18:
         router.push("/calc/star-delta-converter");
         break;
-      case 21:
+      case 20:
         router.push("/calc/inductor-conception");
         break;
-      case 22:
+      case 21:
         router.push("/calc/inductor-serie-parr");
         break;
 
-      case 23:
+      case 22:
         router.push("/calc/highlowpass-filter");
         break;
 
-      case 24:
+      case 23:
         router.push("/calc/impedance-lc");
         break;
-      case 25:
+      case 24:
         router.push("/calc/impedance-rlc");
         break;
-      case 26:
+      case 25:
         router.push("/calc/transformerParr");
         break;
-      case 27:
+      case 26:
         router.push("/calc/ne555-calculator");
         break;
-      case 28:
+      case 27:
         router.push("/calc/rcrltime-const");
         break;
-      case 29:
+      case 28:
         router.push("/calc/frequency-calc");
         break;
-      case 30:
+      case 29:
         router.push("/calc/rms-calculator");
         break;
-      case 31:
+      case 30:
         router.push("/calc/time-battery");
         break;
-      case 32:
+      case 31:
         router.push("/calc/db-calc");
         break;
-      case 33:
+      case 32:
         router.push("/calc/ac-dc-power");
         break;
-
       default:
         break;
     }
   };
+
   const openComponent = (calc: number) => {
     switch (calc) {
       case 0:
@@ -1194,7 +1192,7 @@ export default function Users() {
                           className="w-full underline my-3"
                           onClick={() => {
                             if (isPro) {
-                              handleDownload(`/proBook`);
+                              handleDownload(`/allformula`);
                             } else {
                               toast({
                                 variant: "default",
@@ -1557,7 +1555,7 @@ export default function Users() {
                         </Dialog>
                         <Separator className="my-5" />
 
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-1 md:gap-3">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-1 md:gap-3 mb-5">
                           {filteredDataComponent.map((data, index) => (
                             <div
                               key={index}

@@ -154,4 +154,36 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <image:caption>how optocouplers work</image:caption>
   </image:image>
 </url>
+<url>
+  <loc>https://www.circuitskills.app/component/optoCoupler</loc>
+  <image:image>
+    <image:loc>https://www.circuitskills.app/component_all_optocoupler.png</image:loc>
+    <image:title>What's an optocoupler?</image:title>
+    <image:caption>how optocouplers work</image:caption>
+  </image:image>
+</url>
+<url>
+  <loc>https://www.circuitskills.app/</loc>
+  <image:image>
+    <image:loc>https://superb-caterpillar-664.convex.cloud/api/storage/d9821382-6c01-47f6-b34a-794c8272ab7b</image:loc>
+    <image:title>Voltage divider</image:title>
+    <image:caption>how Voltage divider work</image:caption>
+  </image:image>
+</url>
+<url>
+  <loc>https://www.circuitskills.app/</loc>
+  <image:image>
+    <image:loc>https://superb-caterpillar-664.convex.cloud/api/storage/5c2cfb31-9cc1-4a7a-bf34-47b86c2431e3</image:loc>
+    <image:title>Half wave rectifier</image:title>
+    <image:caption>how Half wave rectifier work</image:caption>
+  </image:image>
+</url>
+<url>
+  <loc>https://www.circuitskills.app/</loc>
+  <image:image>
+    <image:loc>https://superb-caterpillar-664.convex.cloud/api/storage/beadd978-ccdc-42e2-ac45-60e763ff4d27</image:loc>
+    <image:title>Full wave rectifier</image:title>
+    <image:caption>how Full wave rectifier work</image:caption>
+  </image:image>
+</url>
 </urlset>
