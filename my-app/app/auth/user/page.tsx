@@ -1192,7 +1192,7 @@ export default function Users() {
                           className="w-full underline my-3"
                           onClick={() => {
                             if (isPro) {
-                              handleDownload(`/allformula`);
+                              handleDownload(`allformula.pdf`);
                             } else {
                               toast({
                                 variant: "default",

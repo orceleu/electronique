@@ -858,7 +858,7 @@ export default function SelectTab() {
               className="w-full underline mb-4"
               onClick={() => {
                 if (isPro) {
-                  handleDownload(`/allformula`);
+                  handleDownload(`allformula.pdf`);
                 } else {
                   toast({
                     variant: "default",
