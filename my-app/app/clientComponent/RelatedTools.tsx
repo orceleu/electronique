@@ -37,6 +37,30 @@ import { MdWorkspacePremium } from "react-icons/md";
 import Image from "next/image";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { useRouter } from "next/navigation";
+import { Separator } from "@/components/ui/separator";
+import { CircuitBoardIcon } from "lucide-react";
+import comp_all_reg from "@/public/component_all_regulator.png";
+import comp_all_quartz from "@/public/component_all_quartz.png";
+import comp_all_resonator from "@/public/component_all_ceramic_resonator.png";
+import comp_all_diac from "@/public/component_all_diac.png";
+import comp_all_bobine from "@/public/component_all_inductor.png";
+import comp_all_opto from "@/public/component_all_optocoupler.png";
+import comp_hall_effect from "@/public/componentt_effet_hall.png";
+import comp_tl494 from "@/public/tl494.png";
+import comp_tda2822 from "@/public/tda2822.png";
+import comp_lm386 from "@/public/lm386.png";
+import comp_tda3886 from "@/public/tda3886.png";
+import comp_74hc from "@/public/74hcxx.png";
+import comp_tranformer from "@/public/component_transfo.png";
+import comp_fuse from "@/public/component_fusible.png";
+import comp_relay from "@/public/component_relais.png";
+import comp_micro from "@/public/component_micro.png";
+import comp_ne555 from "@/public/component_ne555.png";
+import resistanceImg from "@/public/component_all_resistance.png";
+import comp_thyristor from "@/public/component_thyristor.png";
+import comp_all_capacitor from "@/public/component_all_capacitor.png";
+import comp_all_transistor from "@/public/component_all_transistor.png";
+import comp_all_diode from "@/public/component_all_diode.png";
 
 export default function RelatedTools() {
   const { isPro } = useAuth();
@@ -385,54 +409,329 @@ export default function RelatedTools() {
         break;
     }
   };
+  const component = [
+    {
+      name: "Resistor",
+      image: resistanceImg,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "Transistor",
+      image: comp_all_transistor,
+      isIc: false,
+      forPro: false,
+      category: "transistor",
+    },
+    {
+      name: "Capacitor",
+      image: comp_all_capacitor,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "Diode",
+      image: comp_all_diode,
+      isIc: false,
+      forPro: false,
+      category: "sensor/diode",
+    },
+
+    {
+      name: "thyristor",
+      image: comp_thyristor,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "inductor",
+      image: comp_all_bobine,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+
+    {
+      name: "optocoupler",
+      image: comp_all_opto,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+
+    {
+      name: "regulator",
+      image: comp_all_reg,
+      isIc: false,
+      forPro: false,
+      category: "IC",
+    },
+
+    {
+      name: "hall effect sensor",
+      image: comp_hall_effect,
+      isIc: false,
+      forPro: false,
+      category: "sensor",
+    },
+    {
+      name: "diac",
+      image: comp_all_diac,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "transformer",
+      image: comp_tranformer,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "ceramic resonator",
+      image: comp_all_resonator,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "relay",
+      image: comp_relay,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "fuse",
+      image: comp_fuse,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "micro electret",
+      image: comp_micro,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "quartz",
+      image: comp_all_quartz,
+      isIc: false,
+      forPro: false,
+      category: "",
+    },
+    {
+      name: "NE555",
+      image: comp_ne555,
+      isIc: true,
+      forPro: false,
+      category: "IC",
+    },
+    {
+      name: "TL494",
+      image: comp_tl494,
+      isIc: true,
+      forPro: false,
+      category: "IC/PWM",
+    },
+    {
+      name: "TDA2822",
+      image: comp_tda2822,
+      isIc: true,
+      forPro: false,
+      category: "IC/audio",
+    },
+    {
+      name: "LM386",
+      image: comp_lm386,
+      isIc: true,
+      forPro: false,
+      category: "IC/audio",
+    },
+    {
+      name: "TDA3886",
+      image: comp_tda3886,
+      isIc: true,
+      forPro: false,
+      category: "IC/audio",
+    },
+    {
+      name: "serie 74HCXX",
+      image: comp_74hc,
+      isIc: true,
+      forPro: false,
+      category: "IC/TTL",
+    },
+  ];
+  const openComponent = (calc: number) => {
+    switch (calc) {
+      case 0:
+        router.push("/component/resistance");
+
+        break;
+      case 1:
+        router.push("/component/transistor");
+        break;
+      case 2:
+        router.push("/component/capacitor");
+        break;
+      case 3:
+        router.push("/component/diode");
+        break;
+      case 4:
+        router.push("/component/thyristor");
+        break;
+      case 5:
+        router.push("/component/inductor");
+        break;
+      case 6:
+        router.push("/component/optoCoupler");
+        break;
+      case 7:
+        router.push("/component/regulator");
+        break;
+      case 8:
+        router.push("/component/hallSensor");
+        break;
+      case 9:
+        router.push("/component/diac");
+        break;
+      case 10:
+        router.push("/component/transformer");
+        break;
+      case 11:
+        router.push("/component/ceramic-resonator");
+        break;
+      case 12:
+        router.push("/component/relay");
+        break;
+      case 13:
+        router.push("/component/fuse");
+        break;
+      case 14:
+        router.push("/component/electret-micro");
+        break;
+      case 15:
+        router.push("/component/quartz");
+        break;
+      case 16:
+        router.push("/component/NE555");
+        break;
+      case 17:
+        router.push("/component/tl494");
+        break;
+      case 18:
+        router.push("/component/tda2822");
+        break;
+      case 19:
+        router.push("/component/lm386");
+        break;
+      case 20:
+        router.push("/component/tda3886");
+        break;
+      case 21:
+        router.push("/component/serie74hcxx");
+        break;
+
+      default:
+        break;
+    }
+  };
+
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
-      {calculationList.map((data, index) => (
-        <div key={index} className="grid   w-full">
-          <div
-            className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
-            onClick={() => {
-              openCalculation(data.id);
-              console.log(index);
-            }}
-            key={index + 1}
-          >
-            {" "}
-            <Image
-              src={data.icon}
-              width={100}
-              height={100}
-              alt="Electronics Calculations"
-              className="rounded-md"
-              key={index + 2}
-            />
-            <div className="flex  mx-auto my-auto p-2" key={index + 3}>
-              <div>
-                {" "}
-                <p
-                  className="text-white font-semibold md:text-xl"
-                  key={index + 4}
-                >
-                  {data.name}
-                </p>
-                <p
-                  className="text-white text-[12px] md:text-sm"
-                  key={index + 5}
-                >
-                  {data.description}
-                </p>
+    <>
+      {" "}
+      <h2 className="text-2xl font-semibold my-5 md:my-[50px]">
+        {" "}
+        Related Tools
+      </h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
+        {calculationList.map((data, index) => (
+          <div key={index} className="grid   w-full">
+            <div
+              className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
+              onClick={() => {
+                openCalculation(data.id);
+                console.log(index);
+              }}
+              key={index + 1}
+            >
+              {" "}
+              <Image
+                src={data.icon}
+                width={100}
+                height={100}
+                alt="Electronics Calculations"
+                className="rounded-md"
+                key={index + 2}
+              />
+              <div className="flex  mx-auto my-auto p-2" key={index + 3}>
+                <div>
+                  {" "}
+                  <p
+                    className="text-white font-semibold md:text-xl"
+                    key={index + 4}
+                  >
+                    {data.name}
+                  </p>
+                  <p
+                    className="text-white text-[12px] md:text-sm"
+                    key={index + 5}
+                  >
+                    {data.description}
+                  </p>
+                </div>
               </div>
+              {data.pro && (
+                <>
+                  {!isPro && (
+                    <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+                  )}
+                </>
+              )}
             </div>
-            {data.pro && (
-              <>
-                {!isPro && (
-                  <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
-                )}
-              </>
-            )}
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </div>
+      <h2 className="text-2xl font-semibold my-5 md:my-[50px]">
+        Components,Module & IC.
+      </h2>
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-5 w-full">
+        {component.map((data, index) => (
+          <div
+            key={index}
+            className="grid gap-2 bg-white  w-full  hover:border-[2px]"
+            onClick={() => {
+              openComponent(index);
+            }}
+          >
+            <div key={index + 4} className="flex justify-end my-2 w-full mx-2">
+              {data.isIc && (
+                <>
+                  <CircuitBoardIcon className="text-green-600 mr-5" />
+                </>
+              )}
+            </div>
+
+            <p
+              className="text-center text-gray-600 font-bold my-2"
+              key={index + 1}
+            >
+              {data.name}.
+            </p>
+            <div key={index + 2} className="flex justify-center">
+              <Image src={data.image} alt="" key={index + 3} />
+            </div>
+            <Separator />
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

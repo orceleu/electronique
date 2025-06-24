@@ -473,6 +473,7 @@ export async function generateMetadata(
       ];
       image = "https://www.circuitskills.app/74hcxx.png";
       break;
+
     default:
       title = "Article d’électronique - CircuitSkill";
       description =
@@ -606,9 +607,7 @@ export default async function ElectronicsComponent({
         break;
       case "serie74hcxx":
         markdownContent = serie74hcxx;
-
         break;
-
       default:
         break;
     }

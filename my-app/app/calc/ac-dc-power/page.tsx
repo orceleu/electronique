@@ -264,10 +264,6 @@ export default function PuissanceacDc() {
 
         <Separator />
         <div>
-          <h2 className="text-2xl font-semibold my-5 md:my-[50px]">
-            {" "}
-            Related Tools
-          </h2>
           <RelatedTools />
         </div>
 

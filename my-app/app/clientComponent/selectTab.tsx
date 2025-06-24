@@ -79,7 +79,7 @@ import make_electronic from "@/public/bookCover/make_electronics.png";
 import capt from "@/public/logo/capture_schematicPro.png";
 import comp_diode from "@/public/component_diode.png";
 import comp_all_diode from "@/public/component_all_diode.png";
-
+import comp_all_comp from "@/public/component_all_comparator.png";
 import inductanceserieparr from "@/public/calculator_inductance_serie_parral.png";
 import { useToast } from "@/components/hooks/use-toast";
 import { useAuth } from "../auth/context/AuthContext";
@@ -555,6 +555,13 @@ export default function SelectTab() {
       forPro: false,
       category: "IC/TTL",
     },
+    {
+      name: "OP amp",
+      image: comp_all_comp,
+      isIc: true,
+      forPro: true,
+      category: "amplifier",
+    },
   ];
   const openCalculation = (calc: number) => {
     switch (calc) {
@@ -736,6 +743,9 @@ export default function SelectTab() {
         break;
       case 21:
         router.push("/component/serie74hcxx");
+        break;
+      case 22:
+        router.push("/component/op-amp");
         break;
 
       default:

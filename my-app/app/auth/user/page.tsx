@@ -38,8 +38,8 @@ import comp_all_transistor from "@/public/component_all_transistor.png";
 import axios from "axios";
 import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
-import { FaChessKing, FaThreads } from "react-icons/fa6";
-
+import { FaThreads } from "react-icons/fa6";
+import comp_all_comp from "@/public/component_all_comparator.png";
 import comp_all_diode from "@/public/component_all_diode.png";
 import comp_all_reg from "@/public/component_all_regulator.png";
 import comp_all_quartz from "@/public/component_all_quartz.png";
@@ -665,6 +665,9 @@ export default function Users() {
       case 21:
         router.push("/component/serie74hcxx");
         break;
+      case 22:
+        router.push("/component/op-amp");
+        break;
 
       default:
         break;
@@ -842,6 +845,13 @@ export default function Users() {
       isIc: true,
       forPro: false,
       category: "IC/TTL",
+    },
+    {
+      name: "OP amplifier",
+      image: comp_all_comp,
+      isIc: true,
+      forPro: true,
+      category: "Amplifier",
     },
   ];
   const getCustomerdata = async (email: string) => {
