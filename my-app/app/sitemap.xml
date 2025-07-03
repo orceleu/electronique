@@ -140,7 +140,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <loc>https://www.circuitskills.app/component/thyristor</loc>
     <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
   <loc>https://www.circuitskills.app/component/thyristor</loc>
@@ -154,7 +154,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <loc>https://www.circuitskills.app/component/inductor</loc>
     <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
   <loc>https://www.circuitskills.app/component/inductor</loc>
@@ -168,7 +168,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <loc>https://www.circuitskills.app/component/optoCoupler</loc>
     <lastmod>2025-06-19</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
   <loc>https://www.circuitskills.app/component/optoCoupler</loc>
@@ -184,7 +184,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <loc>https://www.circuitskills.app/component/regulator</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
   <loc>https://www.circuitskills.app/component/regulator</loc>
@@ -198,7 +198,7 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <loc>https://www.circuitskills.app/component/hallSensor</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
   <loc>https://www.circuitskills.app/component/hallSensor</loc>
@@ -212,13 +212,13 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <loc>https://www.circuitskills.app/component/diac</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/transformer</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/ceramic-resonator</loc>
@@ -230,13 +230,13 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <loc>https://www.circuitskills.app/component/relay</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/fuse</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/electret-micro</loc>
@@ -248,55 +248,55 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
     <loc>https://www.circuitskills.app/component/quartz</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/NE555</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/tl494</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
-    <loc>https://www.circuitskills.app/component/tda2822r</loc>
+    <loc>https://www.circuitskills.app/component/tda2822</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/lm386</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/hallSensor</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/tda3886</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/serie74hcxxx</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/component/op-amp</loc>
     <lastmod>2025-06-24</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
 </url>
 <url>
   <loc>https://www.circuitskills.app/</loc>
