@@ -6,6 +6,7 @@ import Footer from "@/app/clientComponent/footer";
 import Content from "./Content";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
 import { Separator } from "@/components/ui/separator";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
   title: "What is an Operational amplifier?",
   description:
@@ -45,6 +46,8 @@ export default function OpAmp() {
   return (
     <>
       <TopBar title="Operationnal amplifier." />
+      <br />
+      <br />
       <main>
         <Content />
       </main>
@@ -52,7 +55,7 @@ export default function OpAmp() {
         <Separator className="my-10" />
         <RelatedTools />
       </div>
-
+      <GetFullAccessSEO />
       <Footer />
     </>
   );

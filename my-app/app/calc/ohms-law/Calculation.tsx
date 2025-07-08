@@ -47,14 +47,6 @@ const OhmLaw = () => {
 
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: ohm&apos;s law calculation.
-        </pre>
-      </div>
       <div className="p-6 max-w-md mx-auto bg-gray-100 shadow-md rounded-lg mt-[100px]">
         <h2 className="text-xl font-semibold mb-4 text-center">
           Ohm&apos;s Law

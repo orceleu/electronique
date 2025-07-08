@@ -83,14 +83,6 @@ const InductanceCalculator = () => {
   return (
     <>
       {" "}
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Inductor serie/parallel Calculator.
-        </pre>
-      </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-xl mt-[100px] shadow-md space-y-4">
         <h2 className="text-xl font-semibold text-center">
           Inductor Calculator.

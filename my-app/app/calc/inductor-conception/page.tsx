@@ -14,6 +14,7 @@ import { PREVIEW_IMG_META, WEBSITE_URL } from "@/app/constKey/constKey";
 import { Metadata } from "next";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
 import { Separator } from "@/components/ui/separator";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
   title: "Circuitskills - Inductor Design Tool: Engineering Calculator & Tools",
   description: "Design an inductor based on core and winding specs.",
@@ -26,10 +27,10 @@ export const metadata: Metadata = {
     description: "Design an inductor based on core and winding specs.",
     siteName: "Circuitskills",
     type: "website",
-    url: `${WEBSITE_URL}`,
+    url: `${WEBSITE_URL}/calc/inductor-conception`,
     images: [
       {
-        url: PREVIEW_IMG_META,
+        url: "/calculator_inducteur.png",
       },
     ],
   },
@@ -64,6 +65,7 @@ export default function InductorConc() {
         <br />
         <br />
       </main>
+      <GetFullAccessSEO />
       <Footer />
     </>
   );

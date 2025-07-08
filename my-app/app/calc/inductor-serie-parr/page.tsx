@@ -14,6 +14,7 @@ import { PREVIEW_IMG_META, WEBSITE_URL } from "@/app/constKey/constKey";
 import { Metadata } from "next";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
 import { Separator } from "@/components/ui/separator";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 
 export const metadata: Metadata = {
   title:
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     description: "Combine inductors and get the total inductance.",
     siteName: "Circuitskills",
     type: "website",
-    url: `${WEBSITE_URL}`,
+    url: `${WEBSITE_URL}/calc/inductor-serie-parr`,
     images: [
       {
         url: PREVIEW_IMG_META,
@@ -68,6 +69,7 @@ export default function Inductancecalculator() {
         <br />
         <br />
       </main>
+      <GetFullAccessSEO />
       <Footer />
     </>
   );

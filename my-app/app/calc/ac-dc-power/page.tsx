@@ -25,6 +25,7 @@ import Footer from "@/app/clientComponent/footer";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
 import PuissanceAcDc from "./AcDcpower";
 import Image from "next/image";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
   title: "Circuitskills - AC DC power: Engineering Calculator & Tools",
   description: "Calculate power in AC or DC circuits.",
@@ -269,7 +270,8 @@ export default function PuissanceacDc() {
 
         <br />
         <br />
-      </main>{" "}
+      </main>
+      <GetFullAccessSEO />
       <Footer />
     </>
   );

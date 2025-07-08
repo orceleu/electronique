@@ -1,15 +1,7 @@
 "use client";
 import { useAuth } from "@/app/auth/context/AuthContext";
-import { auth } from "@/app/auth/firebase/config";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
-import GetFullAccess from "@/app/clientComponent/getFullaccess";
-import { priceIdInitial } from "@/app/constKey/constKey";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import axios from "axios";
-import { onAuthStateChanged, User } from "firebase/auth";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import invertingAmp from "@/public/componentOpen/main_inverting_amplifier.png";
 import non_invertingAmp from "@/public/componentOpen/main_non_inverting_amplifier.png";
@@ -25,50 +17,7 @@ import lm393_pinout from "@/public/componentOpen/lm393-2.jpg";
 import opAmpDiagram from "@/public/componentOpen/opampdiagram.png";
 
 export default function Content() {
-  const [user, setUser] = useState<User | null>(null);
-  const [isConnected, setIsConnected] = useState(false);
-  const router = useRouter();
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      console.log(` urerr: ${user}`);
-      if (user != null) {
-        setIsConnected(false);
-      } else {
-        setIsConnected(true);
-      }
-    });
-    return () => unsubscribe();
-  }, [user]);
   const { isPro } = useAuth();
-
-  async function selectPlan(
-    price_id: string,
-
-    stripeCustomerEmail: string | null | undefined,
-    userId: string | undefined,
-    credit: number,
-    isUpdate: boolean
-  ) {
-    console.log(price_id);
-
-    await axios
-      .post("/api/checkout", {
-        price_Id: price_id,
-        user_Id: userId,
-        customer_Email: stripeCustomerEmail,
-        credits: credit,
-        isUpdate: isUpdate,
-      })
-      .then((res) => {
-        console.log(res.data);
-
-        router.push(`${res.data.session}`);
-      })
-      .catch((error) => {
-        console.log(error);
-      });
-  }
 
   return (
     <div>
@@ -768,57 +717,6 @@ export default function Content() {
               </section>
             </article>
           </div>
-          {!isConnected ? (
-            <>
-              <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
-                <div className="flex items-center gap-2 p-2">
-                  <div className="grid gap-1">
-                    <p className="text-white text-sm font-bold underline">
-                      BUY LIFETIME ACCESS.
-                    </p>
-                    <p className=" text-sm text-gray-100">
-                      Access to{" "}
-                      <span className="text-emerald-500  font-bold">100+</span>
-                      schematics,
-                      <span className="text-emerald-500">AI tutor,</span>{" "}
-                      <span className="text-emerald-500">ebooks</span> ,and more
-                      advanced calculations.
-                    </p>
-                  </div>
-                  <Separator orientation="vertical" />
-                  <div>
-                    <Button
-                      variant="outline"
-                      className="font-bold text-emerald-600"
-                      onClick={() => {
-                        if (priceIdInitial) {
-                          selectPlan(
-                            priceIdInitial,
-                            user?.email,
-                            user?.uid,
-                            2000,
-                            false
-                          );
-                        } else {
-                          console.log("undefined");
-                        }
-                      }}
-                    >
-                      Get full access({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
-                      $)
-                    </Button>
-                    <p className="text-center text-gray-300">
-                      Limited time offer.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </>
-          ) : (
-            <>
-              <GetFullAccess />
-            </>
-          )}
         </>
       )}
     </div>

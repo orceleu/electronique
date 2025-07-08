@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
   title:
     "Circuitskills - Filter calculator |RC|LC|RL: Engineering Calculator & Tools",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     description: "Filter calculator |RC|LC|RL: Engineering Calculator & Tools",
     siteName: "Circuitskills",
     type: "website",
-    url: `${WEBSITE_URL}`,
+    url: `${WEBSITE_URL}/calc/pi-attenuator`,
     images: [
       {
         url: PREVIEW_IMG_META,
@@ -72,6 +73,7 @@ export default function Calc() {
         <br />
         <br />
       </main>
+      <GetFullAccessSEO />
       <Footer />
     </>
   );

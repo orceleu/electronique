@@ -79,14 +79,6 @@ const InductorConception: React.FC = () => {
 
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Inductor Conception.
-        </pre>
-      </div>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
         <h2 className="text-2xl font-bold mb-4 text-center">
           Inductor Conception.

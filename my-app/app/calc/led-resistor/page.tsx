@@ -14,6 +14,7 @@ import { PREVIEW_IMG_META, WEBSITE_URL } from "@/app/constKey/constKey";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
   title:
     "Circuitskills - LED resistor calculator: Engineering Calculator & Tools",
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     description: "Find the right resistor for your LED safely.",
     siteName: "Circuitskills",
     type: "website",
-    url: `${WEBSITE_URL}`,
+    url: `${WEBSITE_URL}/calc/led-resistor`,
     images: [
       {
         url: PREVIEW_IMG_META,
@@ -66,6 +67,7 @@ export default function LedResistorCalc() {
         <br />
         <br />
       </main>
+      <GetFullAccessSEO />
       <Footer />
     </>
   );

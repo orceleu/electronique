@@ -33,6 +33,7 @@ import {
 } from "../text/markdown";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Metadata, ResolvingMetadata } from "next";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 /*export const metadata: Metadata = {
   title: "Basic Electronic Components – Explained Simply",
   description:
@@ -675,8 +676,10 @@ export default async function ElectronicsComponent({
             img: ({ src, alt }) => (
               <img
                 src={src || ""}
-                alt={alt || "Image"}
-                className=" w-max my-3 md:my-10 h-auto   mx-auto"
+                alt={alt || "electronics symbols and images"}
+                className=" my-3 md:my-10 mx-auto"
+                height="auto"
+                width="auto"
               />
             ),
             a: ({ href, children }) => (
@@ -693,6 +696,7 @@ export default async function ElectronicsComponent({
         </ReactMarkdown>
       </div>
       <AiSidechat />
+      <GetFullAccessSEO />
       <Footer />
     </>
   );
