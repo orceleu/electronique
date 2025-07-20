@@ -34,6 +34,7 @@ import mastercard from "@/public/logo/mastercard.png";
 import securePayment from "@/public/logo/securepayment.png";
 import Image from "next/image";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import TimerClient from "../offre/timerClient";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -125,6 +126,7 @@ export default function GetFullAccess() {
         </div>
         <Separator orientation="vertical" />
         <div>
+          <TimerClient />
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline" className="text-emerald-600 font-bold">

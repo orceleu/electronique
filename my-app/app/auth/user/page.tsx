@@ -116,6 +116,7 @@ import arduino_project from "@/public/bookCover/arduino_project.png";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
 import { MdWorkspacePremium } from "react-icons/md";
+import TimerClient from "@/app/offre/timerClient";
 interface Document {
   name: string;
   section: string;
@@ -1641,6 +1642,7 @@ export default function Users() {
             </div>
             <Separator orientation="vertical" />
             <div>
+              <TimerClient />
               <Button
                 variant="outline"
                 className="font-bold text-emerald-600"
