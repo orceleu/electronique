@@ -2,43 +2,45 @@
 
 import { useEffect, useState } from "react";
 
-const OFFER_DURATION = 1440 * 60 * 1000; // 5 minutes en ms
-const STORAGE_KEY = "offerStartTime";
+const OFFER_DURATION = 1440 * 60 * 1000; // 5 minutes
+const START_KEY = "offerStartTime";
+const LAST_CHECK_KEY = "offerLastChecked";
 
 export default function TimerClient() {
   const [timeLeft, setTimeLeft] = useState<number>(OFFER_DURATION);
 
   useEffect(() => {
     const now = Date.now();
-    const stored = localStorage.getItem(STORAGE_KEY);
-    let startTime: number;
 
-    if (stored) {
-      startTime = parseInt(stored);
+    let startTime = localStorage.getItem(START_KEY);
+    let start: number;
+
+    if (startTime) {
+      start = parseInt(startTime);
     } else {
-      startTime = now;
-      localStorage.setItem(STORAGE_KEY, startTime.toString());
+      start = now;
+      localStorage.setItem(START_KEY, start.toString());
     }
 
-    const expiresAt = startTime + OFFER_DURATION;
-
-    // Initialise le timer
-    const update = () => {
-      const remaining = expiresAt - Date.now();
-      setTimeLeft(remaining > 0 ? remaining : 0);
+    // Calcule du temps restant en fonction du temps écoulé réel 22:43:00
+    const calculateTimeLeft = () => {
+      const elapsed = Date.now() - start;
+      const remaining = OFFER_DURATION - elapsed;
+      return remaining > 0 ? remaining : 0;
     };
 
-    update(); // Appelle une fois immédiatement
+    // Initialisation
+    setTimeLeft(calculateTimeLeft());
+    localStorage.setItem(LAST_CHECK_KEY, now.toString());
 
+    // Mise à jour du timer toutes les secondes
     const interval = setInterval(() => {
-      update();
+      const remaining = calculateTimeLeft();
+      setTimeLeft(remaining);
 
-      // Sauvegarde dans localStorage toutes les 10 secondes
-      if (
-        expiresAt - Date.now() > 0 &&
-        (Date.now() - startTime) % 10000 < 1000
-      ) {
-        localStorage.setItem(STORAGE_KEY, startTime.toString());
+      // Toutes les 10s, on met à jour l'heure de dernière vérif
+      if ((Date.now() - start) % 10000 < 1000) {
+        localStorage.setItem(LAST_CHECK_KEY, Date.now().toString());
       }
     }, 1000);
 
@@ -57,15 +59,15 @@ export default function TimerClient() {
   };
 
   const reset = () => {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(START_KEY);
+    localStorage.removeItem(LAST_CHECK_KEY);
     location.reload();
   };
-
   return (
     <div>
       {timeLeft > 0 ? (
         <>
-          <p className="text-center text-gray-300">
+          <p className="text-center font-bold text-white">
             expire in: {format(timeLeft)}
           </p>
         </>

@@ -1662,6 +1662,9 @@ export default function Users() {
               >
                 Get full access({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
               </Button>
+              <p className="text-center text-gray-300 line-through">
+                Get full access(22$)
+              </p>
               <p className="text-center text-gray-300">Limited time offer.</p>
             </div>
           </div>
