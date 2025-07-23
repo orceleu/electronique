@@ -30,6 +30,7 @@ import NavBar from "./clientComponent/navBar";
 import SelectTab from "./clientComponent/selectTab";
 import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
+import { Separator } from "@/components/ui/separator";
 export const metadata: Metadata = {
   title: "Circuitskills - Learn electronics smarter, deeper & faster.",
   description:
@@ -200,10 +201,10 @@ export default function Home() {
 
         <div>
           <div className="flex justify-between p-5">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-              <p className=" font-thin text-sm md:text-[16px]">
+            <div className="grid grid-cols-1 md:grid-cols-2 ">
+              <Button className=" font-thin text-sm md:text-[16px]">
                 Created by Ing Euler.
-              </p>
+              </Button>
               <Button variant="ghost" className="text-gray-500 font-bold">
                 {staticsLike} <ThumbsUp />
               </Button>
@@ -211,13 +212,19 @@ export default function Home() {
 
             <div className="flex items-center gap-3">
               <p className="text-sm md:text-[16px]">Follow us on:</p>
-              <a href={facebookPageLink} className="hover:bg-gray-200">
+              <a
+                href={facebookPageLink}
+                className="hover:bg-gray-200 rounded-sm"
+              >
                 <IoLogoFacebook className="md:size-11 text-blue-500" />
               </a>
-              <a href={instagramPageLink} className="hover:bg-gray-200">
+              <a
+                href={instagramPageLink}
+                className="hover:bg-gray-200 rounded-sm"
+              >
                 <IoLogoInstagram className="md:size-11" />
               </a>
-              <a href={threadPageLink} className="hover:bg-gray-200">
+              <a href={threadPageLink} className="hover:bg-gray-200 rounded-sm">
                 <FaThreads className="md:size-11" />
               </a>
             </div>
@@ -262,7 +269,7 @@ export default function Home() {
           </div>
           <div className="grid md:my-10  gap-4 mx-5 lg:mx-[100px] lg:my-[50px] ">
             <h3 className="text-2xl md:text-4xl text-center p-4 font-bold mt-[50px] md:mt-[100px]">
-              Understand electronics with.
+              Understand electronics with:
             </h3>{" "}
             <div className="grid md:grid-cols-2 gap-2 my-4   w-full  border p-4">
               <div className="mt-10">
@@ -327,9 +334,11 @@ export default function Home() {
                 </h3>
                 <h3 className="text-center text-gray-700 md:text-xl">
                   {" "}
-                  Access your resources offline. Looking for more? Unlock 6
-                  exclusive eBooks tailored to boost your learning.
+                  Access your resources offline. Looking for more? Unlock 7
+                  exclusive eBooks including one packed with essential formulas
+                  to boost your learning and deepen your mastery.
                 </h3>
+                <br />
                 <EBooksPub />
               </div>
               <div className="mt-10">
@@ -345,6 +354,11 @@ export default function Home() {
               </div>
             </div>
             <div>
+              <p className="text-center my-10 font-bold text-xl md:text-2xl md:my-[80px] text-gray-700">
+                🎉 Join over 400 electronics enthusiasts already onboard!
+              </p>
+              <Separator className="my-3" />
+
               <p className="text-gray-700 text-center font-bold my-5 text-xl">
                 {appName} Reviews - A collection of messages from CircuitSkills
                 users.
