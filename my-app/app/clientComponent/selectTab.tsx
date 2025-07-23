@@ -1105,7 +1105,7 @@ export default function SelectTab() {
                   >
                     <Image
                       src={data.imageUrl}
-                      alt="Electronics Schematics"
+                      alt={data.name}
                       className="w-full max-h-[500px]"
                       width={500}
                       height={500}

@@ -265,7 +265,7 @@ const Buck = () => {
             </p>
           </div>
           <div className="mt-4 text-sm text-gray-600">
-            <p>Formula: L = (Vin - vout /) (fsw × Iripple)*D</p>
+            <p>Formula: L = (Vin - vout) / (fsw × Iripple)*D</p>
             <p>Where D = Vout / Vin</p>
           </div>
         </div>
