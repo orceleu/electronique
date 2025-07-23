@@ -1247,7 +1247,11 @@ export default function SelectTab() {
                     {data.name}.
                   </p>
                   <div key={index + 2} className="flex justify-center">
-                    <Image src={data.image} alt="" key={index + 3} />
+                    <Image
+                      src={data.image}
+                      alt={`${data.name} | Electronics | Circuitskills`}
+                      key={index + 3}
+                    />
                   </div>
                   <Separator />
                 </div>
