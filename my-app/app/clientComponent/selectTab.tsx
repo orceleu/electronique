@@ -1105,7 +1105,8 @@ export default function SelectTab() {
                   >
                     <Image
                       src={data.imageUrl}
-                      alt={data.name}
+                      title={data.name}
+                      alt={`${data.name} | Electronics | Circuitskills`}
                       className="w-full max-h-[500px]"
                       width={500}
                       height={500}
