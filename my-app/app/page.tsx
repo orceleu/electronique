@@ -202,7 +202,7 @@ export default function Home() {
         <div>
           <div className="flex justify-between p-5">
             <div className="grid grid-cols-1 md:grid-cols-2 ">
-              <Button className=" font-thin text-sm md:text-[16px]">
+              <Button  variant="ghost" className=" font-thin text-sm md:text-[16px]">
                 Created by Ing Euler.
               </Button>
               <Button variant="ghost" className="text-gray-500 font-bold">
