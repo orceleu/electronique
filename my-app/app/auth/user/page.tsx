@@ -1642,7 +1642,6 @@ export default function Users() {
             </div>
             <Separator orientation="vertical" />
             <div>
-              <TimerClient />
               <Button
                 variant="outline"
                 className="font-bold text-emerald-600"

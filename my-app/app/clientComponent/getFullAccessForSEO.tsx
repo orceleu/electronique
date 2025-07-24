@@ -37,7 +37,6 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAuth } from "../auth/context/AuthContext";
 import axios from "axios";
 import { priceIdInitial } from "../constKey/constKey";
-import TimerClient from "../offre/timerClient";
 
 export default function GetFullAccessSEO() {
   const [email, setEmail] = useState("");
@@ -160,7 +159,6 @@ export default function GetFullAccessSEO() {
             </div>
             <Separator orientation="vertical" />
             <div>
-              <TimerClient />
               <Dialog>
                 <DialogTrigger asChild>
                   <Button
@@ -387,7 +385,6 @@ export default function GetFullAccessSEO() {
                 </div>
                 <Separator orientation="vertical" />
                 <div>
-                  <TimerClient />
                   <Button
                     variant="outline"
                     className="font-bold text-emerald-600"
