@@ -34,6 +34,7 @@ import mastercard from "@/public/logo/mastercard.png";
 import securePayment from "@/public/logo/securepayment.png";
 import Image from "next/image";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { instagramPageLink } from "../constKey/constKey";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -60,7 +61,7 @@ export default function GetFullAccess() {
     e.preventDefault();
     console.log({ email, password });
 
-    if (password == repassword) {
+    /* if (password == repassword) {
       setIsLoginLoading(true);
       try {
         const res = await createUserWithEmailAndPassword(auth, email, password);
@@ -84,6 +85,26 @@ export default function GetFullAccess() {
       toast({
         variant: "destructive",
         title: "password must be identique!",
+      });
+    }
+*/
+
+    setIsLoginLoading(true);
+    try {
+      const res = await createUserWithEmailAndPassword(auth, email, password);
+      console.log({ res });
+      setEmail("");
+      setPassword("");
+      // createCustomerId(email);
+      sessionStorage.setItem("firstSignUp", "yes");
+      router.replace("/auth/user");
+    } catch (error) {
+      console.log("your password length must be up 6 ");
+      console.error(error);
+      setIsLoginLoading(false);
+      toast({
+        variant: "destructive",
+        title: `${error}`,
       });
     }
   };
@@ -172,6 +193,15 @@ export default function GetFullAccess() {
                             className="w-full"
                             required
                           />
+                          <p className="text-gray-600 text-sm my-3 font-semibold">
+                            Forgot your password?{" "}
+                            <a
+                              href={instagramPageLink}
+                              className="text-emerald-600 underline"
+                            >
+                              contact us.
+                            </a>
+                          </p>
                         </div>
 
                         <Button
@@ -278,19 +308,9 @@ export default function GetFullAccess() {
                               className="w-full"
                               required
                             />
-                          </div>
-                          <div className="p-2">
-                            <label className="block text-sm font-medium mb-1">
-                              Re-type password
-                            </label>
-                            <Input
-                              type="password"
-                              placeholder="Enter your password"
-                              value={repassword}
-                              onChange={(e) => setRePassword(e.target.value)}
-                              className="w-full"
-                              required
-                            />
+                            <p className="text-sm text-gray-600 my-3 font-semibold">
+                              You can reset your password anytime.
+                            </p>
                           </div>
                           <Button
                             type="submit"
