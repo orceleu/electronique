@@ -31,6 +31,7 @@ import SelectTab from "./clientComponent/selectTab";
 import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
+import NewContentAdded from "./clientComponent/newContentAdded";
 export const metadata: Metadata = {
   title: "Circuitskills - Learn electronics smarter, deeper & faster.",
   description:
@@ -198,17 +199,12 @@ export default function Home() {
 
       <main className="bg-gray-100">
         <NavBar />
-
+        <NewContentAdded />
         <div>
           <div className="flex justify-between p-5">
-            <div className="grid grid-cols-1 md:grid-cols-2 ">
-              <Button  variant="ghost" className=" font-thin text-sm md:text-[16px]">
-                Created by Ing Euler.
-              </Button>
-              <Button variant="ghost" className="text-gray-500 font-bold">
-                {staticsLike} <ThumbsUp />
-              </Button>
-            </div>
+            <Button variant="ghost" className="text-gray-500 font-bold">
+              {staticsLike} <ThumbsUp />
+            </Button>
 
             <div className="flex items-center gap-3">
               <p className="text-sm md:text-[16px]">Follow us on:</p>

@@ -826,36 +826,41 @@ export default function SelectTab() {
           defaultValue={tableSelection}
           className="w-full mx-5 my-10 md:mx-[100px] md:my-[50px]"
         >
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger
-              value="Calculator"
-              onClick={() => {
-                sessionStorage.setItem("tab", "Calculator");
-              }}
-            >
-              Calculators
-            </TabsTrigger>
-            <TabsTrigger
-              value="Schematics"
-              onClick={() => {
-                sessionStorage.setItem("tab", "Schematics");
-              }}
-            >
-              Schematics
-            </TabsTrigger>
-            <TabsTrigger
-              value="Component"
-              onClick={() => {
-                sessionStorage.setItem("tab", "Component");
-              }}
-            >
-              Components
-            </TabsTrigger>
-          </TabsList>
+          <div className="flex justify-center">
+            <TabsList className="grid w-full max-w-[500px] grid-cols-3">
+              <TabsTrigger
+                className="font-bold"
+                value="Calculator"
+                onClick={() => {
+                  sessionStorage.setItem("tab", "Calculator");
+                }}
+              >
+                Calculators
+              </TabsTrigger>
+              <TabsTrigger
+                className="font-bold"
+                value="Schematics"
+                onClick={() => {
+                  sessionStorage.setItem("tab", "Schematics");
+                }}
+              >
+                Schematics
+              </TabsTrigger>
+              <TabsTrigger
+                className="font-bold"
+                value="Component"
+                onClick={() => {
+                  sessionStorage.setItem("tab", "Component");
+                }}
+              >
+                Components
+              </TabsTrigger>
+            </TabsList>{" "}
+          </div>
           <TabsContent value="Calculator">
             <div className="flex justify-center">
               <Input
-                className="w-full my-5 md:my-[50px]"
+                className="w-full max-w-[500px] my-5 md:my-[50px]"
                 placeholder="search by name "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -941,7 +946,7 @@ export default function SelectTab() {
           <TabsContent value="Schematics">
             <div className="flex justify-center ">
               <Input
-                className="w-full my-[50px]"
+                className="w-full max-w-[500px] my-[50px]"
                 placeholder="search by type and Category "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -1085,7 +1090,7 @@ export default function SelectTab() {
                 />
               </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5 md:mt-[100px]">
               {filteredDataSchematics.map((data, index) => (
                 <div key={index} className=" bg-white hover:border-[2px]">
                   <p className="text-gray-400 font-bold m-2" key={index + 4}>
@@ -1154,7 +1159,7 @@ export default function SelectTab() {
           <TabsContent value="Component">
             <div className="flex justify-center">
               <Input
-                className="w-full my-[50px]"
+                className="w-full max-w-[500px] my-[50px]"
                 placeholder="search by name "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

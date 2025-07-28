@@ -22,6 +22,8 @@ import {
   Book,
   CalculatorIcon,
   CircuitBoardIcon,
+  Eye,
+  EyeOff,
   LoaderIcon,
   MessageCircleCodeIcon,
 } from "lucide-react";
@@ -40,6 +42,7 @@ export default function GetFullAccess() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [repassword, setRePassword] = useState("");
+  const [showPassword, setShowPassword] = useState(true);
   const [isLoginLoading, setIsLoginLoading] = useState(false);
   const { toast } = useToast();
   const navigate = useRouter();
@@ -185,14 +188,29 @@ export default function GetFullAccess() {
                           <label className="block text-sm font-medium mb-1">
                             Password
                           </label>
-                          <Input
-                            type="password"
-                            placeholder="Enter your password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full"
-                            required
-                          />
+                          <div className="relative w-full">
+                            <Input
+                              type={showPassword ? "text" : "password"}
+                              placeholder="Enter your password"
+                              value={password}
+                              onChange={(e) => setPassword(e.target.value)}
+                              className="w-full"
+                              required
+                            />
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              className="absolute right-1 top-1/2 -translate-y-1/2 h-auto p-1"
+                              onClick={() => setShowPassword((prev) => !prev)}
+                            >
+                              {showPassword ? (
+                                <EyeOff className="h-4 w-4" />
+                              ) : (
+                                <Eye className="h-4 w-4" />
+                              )}
+                            </Button>
+                          </div>
+
                           <p className="text-gray-600 text-sm my-3 font-semibold">
                             Forgot your password?{" "}
                             <a
@@ -300,14 +318,29 @@ export default function GetFullAccess() {
                             <label className="block text-sm font-medium mb-1">
                               Password
                             </label>
-                            <Input
-                              type="password"
-                              placeholder="Enter your password"
-                              value={password}
-                              onChange={(e) => setPassword(e.target.value)}
-                              className="w-full"
-                              required
-                            />
+                            <div className="relative w-full">
+                              <Input
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                className="w-full"
+                                required
+                              />
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                className="absolute right-1 top-1/2 -translate-y-1/2 h-auto p-1"
+                                onClick={() => setShowPassword((prev) => !prev)}
+                              >
+                                {showPassword ? (
+                                  <EyeOff className="h-4 w-4" />
+                                ) : (
+                                  <Eye className="h-4 w-4" />
+                                )}
+                              </Button>
+                            </div>
+
                             <p className="text-sm text-gray-600 my-3 font-semibold">
                               You can reset your password anytime.
                             </p>
