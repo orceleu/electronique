@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
   const { isPro, user } = useAuth();
   return (
     <footer className="bg-gray-800 text-white py-6 mt-auto">
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 md:px-10">
         <div className="flex flex-col items-center justify-between md:flex-row">
           {/* Liens utiles */}
           <div className="flex space-x-4 mb-4 md:mb-0">

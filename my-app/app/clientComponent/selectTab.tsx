@@ -953,7 +953,7 @@ export default function SelectTab() {
               />
             </div>
             <div className="flex justify-center">
-              <div className="grid  w-full">
+              <div className="grid  w-full  max-w-[500px]">
                 <div className="flex items-center gap-5 my-3">
                   <p className="text-gray-600 font-semibold w-[80px]">Type:</p>
                   <ToggleGroup type="single" className=" p-3 rounded-sm w-full">

@@ -117,6 +117,7 @@ import logo from "@/public/logo/circuit_skills_logo.jpg";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
 import { MdWorkspacePremium } from "react-icons/md";
 import TimerClient from "@/app/offre/timerClient";
+import NewContentAdded from "@/app/clientComponent/newContentAdded";
 interface Document {
   name: string;
   section: string;
@@ -1121,14 +1122,10 @@ export default function Users() {
         <Image src={electroniqueImg} alt="components" className="w-full" />
       </div>
       <div className="flex justify-between p-5">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-          <p className=" font-thin text-sm md:text-[16px]">
-            Welcome to the Lab.
-          </p>
-          <Button variant="ghost" className="text-gray-500 font-bold">
-            {staticsLike} <ThumbsUp />
-          </Button>
-        </div>
+        <Button variant="ghost" className="text-gray-500 font-bold">
+          {staticsLike} <ThumbsUp />
+        </Button>
+        <NewContentAdded />
         <div className="flex items-center gap-3">
           <p className="text-sm md:text-[16px]">Follow us on:</p>
           <a href={facebookPageLink} className="hover:bg-gray-200">
@@ -1157,41 +1154,43 @@ export default function Users() {
                   <div className="flex justify-center">
                     <Tabs
                       defaultValue={tableSelection}
-                      className="w-full mx-5 md:mx-[100px] my-5 md:my-[50px]"
+                      className="w-full  mx-5 md:mx-[100px] my-5 md:my-[50px]"
                     >
-                      <TabsList className="grid w-full grid-cols-3">
-                        <TabsTrigger
-                          value="Calculator"
-                          className="text-emerald-600"
-                          onClick={() => {
-                            sessionStorage.setItem("tab", "Calculator");
-                          }}
-                        >
-                          Calculators
-                        </TabsTrigger>
-                        <TabsTrigger
-                          value="Schematics"
-                          className="text-emerald-600"
-                          onClick={() => {
-                            sessionStorage.setItem("tab", "Schematics");
-                          }}
-                        >
-                          Schematics
-                        </TabsTrigger>
-                        <TabsTrigger
-                          value="Component"
-                          className="text-emerald-600"
-                          onClick={() => {
-                            sessionStorage.setItem("tab", "Component");
-                          }}
-                        >
-                          Components
-                        </TabsTrigger>
-                      </TabsList>
+                      <div className="flex justify-center">
+                        <TabsList className="grid w-full max-w-[500px] grid-cols-3">
+                          <TabsTrigger
+                            value="Calculator"
+                            className="text-emerald-600 font-bold"
+                            onClick={() => {
+                              sessionStorage.setItem("tab", "Calculator");
+                            }}
+                          >
+                            Calculators
+                          </TabsTrigger>
+                          <TabsTrigger
+                            value="Schematics"
+                            className="text-emerald-600 font-bold"
+                            onClick={() => {
+                              sessionStorage.setItem("tab", "Schematics");
+                            }}
+                          >
+                            Schematics
+                          </TabsTrigger>
+                          <TabsTrigger
+                            value="Component"
+                            className="text-emerald-600 font-bold"
+                            onClick={() => {
+                              sessionStorage.setItem("tab", "Component");
+                            }}
+                          >
+                            Components
+                          </TabsTrigger>
+                        </TabsList>{" "}
+                      </div>
                       <TabsContent value="Calculator">
                         <div className="flex justify-center">
                           <Input
-                            className="w-full my-[50px]"
+                            className="w-full  max-w-[500px] my-[50px]"
                             placeholder="search by name "
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
@@ -1267,14 +1266,14 @@ export default function Users() {
                       <TabsContent value="Schematics">
                         <div className="flex justify-center">
                           <Input
-                            className="w-full my-[50px]"
+                            className="w-full max-w-[500px] my-[50px] "
                             placeholder="search by type and Category  "
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                           />
                         </div>
                         <div className="flex justify-center">
-                          <div className="grid gap-2 w-full">
+                          <div className="grid gap-2 w-full max-w-[500px]">
                             <div className="flex items-center gap-5 my-3">
                               <p className="text-gray-600 font-semibold">
                                 Type:
@@ -1400,7 +1399,7 @@ export default function Users() {
                                 <Image
                                   src={capture_pro_screen}
                                   alt="pro user capture"
-                                  className="w-full max-w-[700px] shadow-md "
+                                  className="w-full max-w-[700px] md:mb-[100px] shadow-md "
                                 />
                               </div>
                             </div>
@@ -1489,7 +1488,7 @@ export default function Users() {
                       <TabsContent value="Component">
                         <div className="flex justify-center">
                           <Input
-                            className="w-full my-[50px]"
+                            className="w-full  max-w-[500px] my-[50px]"
                             placeholder="search by name or category"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
