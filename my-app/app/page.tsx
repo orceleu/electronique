@@ -166,8 +166,8 @@ export default function Home() {
       text: "Crazy shiz.. well finally.. The ever time consuming sea of apps and sites quite nearly bereffed of decent schematics may just end here.. ..just seems to be the most difficult part of electronics these days.this site will give that edge the others CANNOT.",
     },
     {
-      names: "Luzia",
-      metier: "Youtuber",
+      names: " Marco",
+      metier: "Telecom technician",
       text: "This is a super useful and well-designed tool for exploring a wide variety of electronic circuits, components, and calculations. The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
     },
   ];
@@ -240,8 +240,8 @@ export default function Home() {
           </h1>
           <h2 className=" my-1 md:text-2xl text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
             Whether you're just starting out or a confirmed electronics
-            enthusiast, master circuit design with a wealth of
-            resources—including <span className="text-emerald-600">AI,</span>{" "}
+            enthusiast, master circuit design with a wealth of resources
+            including: <span className="text-emerald-600">AI,</span>{" "}
             <span className="text-emerald-600">schematics,</span>
             <span className="text-emerald-600"> components,</span>
             <span className="text-emerald-600">calculators</span>,
@@ -278,8 +278,9 @@ export default function Home() {
                 <h3 className="text-center text-gray-700 md:text-xl">
                   Essential tools for your daily needs. Electronics is, above
                   all, mathematics and where there are numbers, mistakes are
-                  bound to happen. With over 30 complete calculators, you can
-                  avoid them effortlessly.
+                  bound to happen. With over{" "}
+                  <span className="font-bold">30 complete calculators</span>,
+                  you can avoid them effortlessly.
                 </h3>
               </div>
               <div className="mt-10">
@@ -292,7 +293,7 @@ export default function Home() {
                 <h3 className="text-center text-gray-700  md:text-xl">
                   The more you analyze electronic circuits, the deeper your
                   understanding will become. Access a curated collection of
-                  popular and professional schematics — practical projects at
+                  popular and professional schematics , practical projects at
                   your fingertips, designed for learners and enthusiasts alike.
                 </h3>
               </div>
@@ -304,7 +305,7 @@ export default function Home() {
                   AI Assistant:{" "}
                 </h3>
                 <h3 className="text-center text-gray-700 md:text-xl">
-                  Electronics can be complex — that’s why we built an AI
+                  Electronics can be complex , that’s why we built an AI
                   assistant, designed to help you understand schematics with up
                   to 97% accuracy.
                 </h3>
@@ -330,9 +331,12 @@ export default function Home() {
                 </h3>
                 <h3 className="text-center text-gray-700 md:text-xl">
                   {" "}
-                  Access your resources offline. Looking for more? Unlock 7
-                  exclusive eBooks including one packed with essential formulas
-                  to boost your learning and deepen your mastery.
+                  Access your resources offline. Looking for more?{" "}
+                  <span className="font-bold">
+                    Unlock 7 exclusive eBooks
+                  </span>{" "}
+                  including one packed with essential formulas to boost your
+                  learning and deepen your mastery.
                 </h3>
                 <br />
                 <EBooksPub />
@@ -371,7 +375,7 @@ export default function Home() {
                       </p>
                       <p
                         key={i + 3}
-                        className="text-center text-sm md:text-md text-gray-700 "
+                        className="italic text-center text-sm md:text-md text-gray-700 "
                       >
                         <RiDoubleQuotesL />
                         {data.text}

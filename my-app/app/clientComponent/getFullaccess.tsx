@@ -140,11 +140,22 @@ export default function GetFullAccess() {
             BUY LIFETIME ACCESS.
           </p>
           <p className=" text-sm text-gray-100">
-            Access to <span className="text-emerald-500  font-bold">100+</span>{" "}
+            Access to{" "}
+            <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+              100+
+            </span>{" "}
             schematics,
-            <span className="text-emerald-500">AI tutor</span>,
-            <span className="text-emerald-500">ebooks</span>,and more advanced
-            calculations
+            <span className="text-emerald-600 font-bold bg-gray-50 rounded">
+              AI tutor
+            </span>
+            ,
+            <span className="text-emerald-600 font-bold bg-gray-50 rounded ">
+              ebooks
+            </span>
+            ,and more advanced{" "}
+            <span className="text-emerald-600 font-bold bg-gray-50 rounded ">
+              calculations
+            </span>
           </p>
         </div>
         <Separator orientation="vertical" />
@@ -204,9 +215,9 @@ export default function GetFullAccess() {
                               onClick={() => setShowPassword((prev) => !prev)}
                             >
                               {showPassword ? (
-                                <EyeOff className="h-4 w-4" />
-                              ) : (
                                 <Eye className="h-4 w-4" />
+                              ) : (
+                                <EyeOff className="h-4 w-4" />
                               )}
                             </Button>
                           </div>
@@ -264,7 +275,7 @@ export default function GetFullAccess() {
                               <div>
                                 <div className="flex items-center gap-2 text-sm font-semibold">
                                   <Book className="text-emerald-600" />
-                                  <span>6 downloadable eBooks.</span>
+                                  <span>7 downloadable eBooks.</span>
                                 </div>
 
                                 <div className="flex items-center gap-2 text-sm font-semibold">
@@ -334,9 +345,9 @@ export default function GetFullAccess() {
                                 onClick={() => setShowPassword((prev) => !prev)}
                               >
                                 {showPassword ? (
-                                  <EyeOff className="h-4 w-4" />
-                                ) : (
                                   <Eye className="h-4 w-4" />
+                                ) : (
+                                  <EyeOff className="h-4 w-4" />
                                 )}
                               </Button>
                             </div>

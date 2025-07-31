@@ -153,6 +153,7 @@ const options = [
     stripe_priceId: priceId6,
   },
 ];
+
 export default function Users() {
   const router = useRouter();
   const { toast } = useToast();
@@ -185,6 +186,20 @@ export default function Users() {
 
     setSelectedIndex(index);
     console.log(credit.current);
+  };
+
+  const sendEmail = async () => {
+    try {
+      const response = await axios.post("/api/sendWelcomeEmail", {
+        to: "client@example.com",
+        subject: "Test depuis CircuitSkills",
+        html: "<p>Bienvenue sur CircuitSkills 🎉</p>",
+      });
+
+      console.log("Succès:", response.data);
+    } catch (err) {
+      console.error("Erreur:", err);
+    }
   };
 
   const checkFirstSignUp = () => {
@@ -1139,6 +1154,7 @@ export default function Users() {
           </a>
         </div>
       </div>
+
       {loading ? (
         <div className="flex justify-center">
           <LoaderIcon className="animate-spin mt-[100px]" />
@@ -1154,7 +1170,7 @@ export default function Users() {
                   <div className="flex justify-center">
                     <Tabs
                       defaultValue={tableSelection}
-                      className="w-full  mx-5 md:mx-[100px] my-5 md:my-[50px]"
+                      className="w-full  mx-5 md:mx-[100px] mt-5"
                     >
                       <div className="flex justify-center">
                         <TabsList className="grid w-full max-w-[500px] grid-cols-3">
@@ -1190,7 +1206,7 @@ export default function Users() {
                       <TabsContent value="Calculator">
                         <div className="flex justify-center">
                           <Input
-                            className="w-full  max-w-[500px] my-[50px]"
+                            className="w-full  max-w-[500px] my-5 md:my-[50px]"
                             placeholder="search by name "
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
@@ -1266,7 +1282,7 @@ export default function Users() {
                       <TabsContent value="Schematics">
                         <div className="flex justify-center">
                           <Input
-                            className="w-full max-w-[500px] my-[50px] "
+                            className="w-full max-w-[500px] my-5 md:my-[50px] "
                             placeholder="search by type and Category  "
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
@@ -1488,7 +1504,7 @@ export default function Users() {
                       <TabsContent value="Component">
                         <div className="flex justify-center">
                           <Input
-                            className="w-full  max-w-[500px] my-[50px]"
+                            className="w-full  max-w-[500px]  my-5 md:my-[50px]"
                             placeholder="search by name or category"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}

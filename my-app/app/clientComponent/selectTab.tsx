@@ -824,7 +824,7 @@ export default function SelectTab() {
       {tableSelection && (
         <Tabs
           defaultValue={tableSelection}
-          className="w-full mx-5 my-10 md:mx-[100px] md:my-[50px]"
+          className="w-full mx-5 mt-5 md:mx-[100px]"
         >
           <div className="flex justify-center">
             <TabsList className="grid w-full max-w-[500px] grid-cols-3">
@@ -946,7 +946,7 @@ export default function SelectTab() {
           <TabsContent value="Schematics">
             <div className="flex justify-center ">
               <Input
-                className="w-full max-w-[500px] my-[50px]"
+                className="w-full max-w-[500px]  my-5 md:my-[50px]"
                 placeholder="search by type and Category "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -1159,7 +1159,7 @@ export default function SelectTab() {
           <TabsContent value="Component">
             <div className="flex justify-center">
               <Input
-                className="w-full max-w-[500px] my-[50px]"
+                className="w-full max-w-[500px] my-5 md:my-[50px]"
                 placeholder="search by name "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
