@@ -22,6 +22,8 @@ import {
   Book,
   CalculatorIcon,
   CircuitBoardIcon,
+  Eye,
+  EyeOff,
   LoaderIcon,
   MessageCircleCodeIcon,
 } from "lucide-react";
@@ -43,6 +45,8 @@ export default function GetFullAccessSEO() {
   const [password, setPassword] = useState("");
   const [repassword, setRePassword] = useState("");
   const [isLoginLoading, setIsLoginLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(true);
+
   const { toast } = useToast();
   const navigate = useRouter();
   const router = useRouter();
@@ -150,11 +154,21 @@ export default function GetFullAccessSEO() {
               </p>
               <p className=" text-sm text-gray-100">
                 Access to{" "}
-                <span className="text-emerald-500  font-bold">100+</span>{" "}
+                <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+                  100+
+                </span>{" "}
                 schematics,
-                <span className="text-emerald-500">AI tutor</span>,
-                <span className="text-emerald-500">ebooks</span>,and more
-                advanced calculations
+                <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+                  AI tutor
+                </span>
+                ,
+                <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+                  ebooks
+                </span>
+                ,and more advanced
+                <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+                  calculations
+                </span>
               </p>
             </div>
             <Separator orientation="vertical" />
@@ -256,7 +270,7 @@ export default function GetFullAccessSEO() {
                                   <div>
                                     <div className="flex items-center gap-2 text-sm font-semibold">
                                       <Book className="text-emerald-600" />
-                                      <span>6 downloadable eBooks.</span>
+                                      <span>7 downloadable eBooks.</span>
                                     </div>
 
                                     <div className="flex items-center gap-2 text-sm font-semibold">
@@ -314,29 +328,36 @@ export default function GetFullAccessSEO() {
                                 <label className="block text-sm font-medium mb-1">
                                   Password
                                 </label>
-                                <Input
-                                  type="password"
-                                  placeholder="Enter your password"
-                                  value={password}
-                                  onChange={(e) => setPassword(e.target.value)}
-                                  className="w-full"
-                                  required
-                                />
-                              </div>
-                              <div className="p-2">
-                                <label className="block text-sm font-medium mb-1">
-                                  Re-type password
-                                </label>
-                                <Input
-                                  type="password"
-                                  placeholder="Enter your password"
-                                  value={repassword}
-                                  onChange={(e) =>
-                                    setRePassword(e.target.value)
-                                  }
-                                  className="w-full"
-                                  required
-                                />
+                                <div className="relative w-full">
+                                  <Input
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="Enter your password"
+                                    value={password}
+                                    onChange={(e) =>
+                                      setPassword(e.target.value)
+                                    }
+                                    className="w-full"
+                                    required
+                                  />
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    className="absolute right-1 top-1/2 -translate-y-1/2 h-auto p-1"
+                                    onClick={() =>
+                                      setShowPassword((prev) => !prev)
+                                    }
+                                  >
+                                    {showPassword ? (
+                                      <Eye className="h-4 w-4" />
+                                    ) : (
+                                      <EyeOff className="h-4 w-4" />
+                                    )}
+                                  </Button>
+                                </div>
+
+                                <p className="text-sm text-gray-600 my-3 font-semibold">
+                                  You can reset your password at anytime.
+                                </p>
                               </div>
                               <Button
                                 type="submit"

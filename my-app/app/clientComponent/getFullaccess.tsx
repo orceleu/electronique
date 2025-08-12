@@ -353,7 +353,7 @@ export default function GetFullAccess() {
                             </div>
 
                             <p className="text-sm text-gray-600 my-3 font-semibold">
-                              You can reset your password anytime.
+                              You can reset your password at anytime.
                             </p>
                           </div>
                           <Button

@@ -8,6 +8,7 @@ import "katex/dist/katex.min.css"; // Importez le style de KaTeX
 import Footer from "@/app/clientComponent/footer";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
 import {
+  arduino,
   capacitor,
   ceramicresonator,
   diac,
@@ -608,6 +609,9 @@ export default async function ElectronicsComponent({
         break;
       case "serie74hcxx":
         markdownContent = serie74hcxx;
+        break;
+      case "arduino":
+        markdownContent = arduino;
         break;
       default:
         break;

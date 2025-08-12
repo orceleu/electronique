@@ -1983,6 +1983,10 @@ The 74HCxx series is a family of high-speed CMOS logic ICs offering low power co
  
  
  `;
+const arduino = `
+arduino text
+
+ `;
 
 export {
   resistor,
@@ -2007,4 +2011,5 @@ export {
   lm386,
   tda3886,
   serie74hcxx,
+  arduino,
 };

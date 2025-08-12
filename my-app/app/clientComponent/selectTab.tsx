@@ -12,6 +12,7 @@ import resistivity from "../../public/calculator_resistivite.png";
 import diviseurtension from "../../public/calculator_diviseur_de_tension.png";
 import ohmslaw from "../../public/calculator_urip.png";
 import pcb_trace from "@/public/pcb_trace.png";
+import calc_cross_over from "@/public/calc_cross_over.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
   CircuitBoardIcon,
@@ -80,6 +81,7 @@ import capt from "@/public/logo/capture_schematicPro.png";
 import comp_diode from "@/public/component_diode.png";
 import comp_all_diode from "@/public/component_all_diode.png";
 import comp_all_comp from "@/public/component_all_comparator.png";
+import comp_all_arduino from "@/public/component_all_arduino.png";
 import inductanceserieparr from "@/public/calculator_inductance_serie_parral.png";
 import { useToast } from "@/components/hooks/use-toast";
 import { useAuth } from "../auth/context/AuthContext";
@@ -209,104 +211,112 @@ export default function SelectTab() {
     },
     {
       id: 7,
+      icon: calc_cross_over,
+      name: "Crossover calculator :",
+      description:
+        "This speaker crossover calculator will help you design a set of amazing sounding speakers.",
+      pro: true,
+    },
+    {
+      id: 8,
       icon: colortov,
       name: "Resistor Color Code → Value:",
       description: "Instantly find the resistor value from its color bands.",
       pro: false,
     },
     {
-      id: 8,
+      id: 9,
       icon: rtocolor,
       name: "Value → Resistor Color Code: ",
       description: "Get the color bands for any resistor value.",
       pro: false,
     },
     {
-      id: 9,
+      id: 10,
       icon: resistancemontage,
       name: "Resistance serie/parallel:",
       description: "Combine resistors and get the total resistance.",
       pro: false,
     },
     {
-      id: 10,
+      id: 11,
       icon: resistivity,
       name: "Resistivity:",
       description: "Compute resistance based on material and wire dimensions.",
       pro: false,
     },
     {
-      id: 11,
+      id: 12,
       icon: diviseurtension,
       name: "Voltage divider:",
       description: "Calculate output voltage in a classic divider setup.",
       pro: false,
     },
     {
-      id: 12,
+      id: 13,
       icon: ohmslaw,
       name: "Ohm’s Law:",
       description: "Easily relate voltage, current,power and resistance.",
       pro: false,
     },
     {
-      id: 13,
+      id: 14,
       icon: dropVoltage,
       name: "Voltage Drop in a Conductor:",
       description: "Find how much voltage is lost along a wire.",
       pro: false,
     },
     {
-      id: 14,
+      id: 15,
       icon: ledresistor,
       name: "LED Resistor Calculator:",
       description: "Find the right resistor for your LED safely.",
       pro: false,
     },
     {
-      id: 15,
+      id: 16,
       icon: serieParrCapacitor,
       name: "Series/Parallel Capacitors:",
       description: "Combine capacitors and get the total capacitance.",
       pro: false,
     },
     {
-      id: 16,
+      id: 17,
       icon: ceramicvalue,
       name: "Ceramic Capacitor Value:",
       description: "Decode the value printed on ceramic caps.",
       pro: false,
     },
     {
-      id: 17,
+      id: 18,
       icon: capacitorconception,
       name: "Capacitor Design Tool:",
       description: "Design a capacitor based on specs and materials. ",
       pro: false,
     },
     {
-      id: 18,
+      id: 19,
       icon: deltastar,
       name: "Delta → Star Converter: ",
       description: "Convert a triangle connection to a star.",
       pro: false,
     },
     {
-      id: 19,
+      id: 20,
       icon: startodelta,
       name: "Star → Delta Converter:",
       description: "Convert a star connection to a triangle.",
       pro: false,
     },
     {
-      id: 20,
+      id: 21,
       icon: inductor,
       name: "Inductor Design Tool:",
       description: "Design an inductor based on core and winding specs.",
       pro: false,
     },
     {
-      id: 21,
+      id: 22,
       icon: inductanceserieparr,
       name: "Series/Parallel Inductors: ",
       description: "Combine inductors and get the total inductance.",
@@ -314,7 +324,7 @@ export default function SelectTab() {
     },
 
     {
-      id: 22,
+      id: 23,
       icon: highlowpassfilter,
       name: "High/low pass filter:",
       description: "compute cuttoff frequency/decibel & out voltage. ",
@@ -322,7 +332,7 @@ export default function SelectTab() {
     },
 
     {
-      id: 23,
+      id: 24,
       icon: lcImp,
       name: "Impedance L,C:",
       description: "Calculate impedance in L or C circuits. ",
@@ -330,21 +340,21 @@ export default function SelectTab() {
     },
 
     {
-      id: 24,
+      id: 25,
       icon: rlcImp,
       name: "Impedance RLC:",
       description: "Analyze impedance in full RLC circuits. ",
       pro: false,
     },
     {
-      id: 25,
+      id: 26,
       icon: transfo,
       name: "Transformer Parameters:",
       description: "Calculate voltage, turns ratio, for transformers.",
       pro: false,
     },
     {
-      id: 26,
+      id: 27,
       icon: ne555calc,
       name: "NE555 Calculator:",
       description: "compute R/C Ne555. ",
@@ -352,21 +362,21 @@ export default function SelectTab() {
     },
 
     {
-      id: 27,
+      id: 28,
       icon: rctime,
       name: "RC Time Constant:",
       description: "Quickly find charge/discharge times.",
       pro: false,
     },
     {
-      id: 28,
+      id: 29,
       icon: frequence,
       name: "Frequency / Wavelength:",
       description: "Convert between frequency and wavelength.",
       pro: false,
     },
     {
-      id: 29,
+      id: 30,
       icon: rms,
       name: "RMS calculator:",
       description: "Calculate Root Mean Square values for voltage or current. ",
@@ -374,21 +384,21 @@ export default function SelectTab() {
     },
 
     {
-      id: 30,
+      id: 31,
       icon: batterytime,
       name: "Battery Time Left:",
       description: "Estimate how long your battery will last. ",
       pro: false,
     },
     {
-      id: 31,
+      id: 32,
       icon: dbcalculator,
       name: "Decibel calculator:",
       description: "Convert between dB and power or voltage ratios. ",
       pro: false,
     },
     {
-      id: 32,
+      id: 33,
       icon: acDcPower,
       name: "AC/DC power:",
       description: "Calculate power in AC or DC circuits.",
@@ -562,6 +572,13 @@ export default function SelectTab() {
       forPro: true,
       category: "amplifier",
     },
+    {
+      name: "Arduino",
+      image: comp_all_arduino,
+      isIc: true,
+      forPro: false,
+      category: "module",
+    },
   ];
   const openCalculation = (calc: number) => {
     switch (calc) {
@@ -584,84 +601,87 @@ export default function SelectTab() {
         router.push("/calc/pcb-trace-width");
         break;
       case 7:
+        router.push("/calc/crossover");
+        break;
+      case 8:
         router.push("/calc/resistor-code");
 
         break;
-      case 8:
+      case 9:
         router.push("/calc/resistance-to-color");
         break;
-      case 9:
+      case 10:
         router.push("/calc/resistance-serie-parr");
         break;
-      case 10:
+      case 11:
         router.push("/calc/resistivity");
         break;
-      case 11:
+      case 12:
         router.push("/calc/voltage-divider");
         break;
-      case 12:
+      case 13:
         router.push("/calc/ohms-law");
         break;
-      case 13:
+      case 14:
         router.push("/calc/drop-voltage");
         break;
-      case 14:
+      case 15:
         router.push("/calc/led-resistor");
         break;
-      case 15:
+      case 16:
         router.push("/calc/serie-parr-eq-capacitor");
         break;
-      case 16:
+      case 17:
         router.push("/calc/ceramic-capacitor");
         break;
-      case 17:
+      case 18:
         router.push("/calc/capacitor-conception");
         break;
-      case 18:
+      case 19:
         router.push("/calc/delta-star-converter");
         break;
-      case 18:
+      case 20:
         router.push("/calc/star-delta-converter");
         break;
-      case 20:
+      case 21:
         router.push("/calc/inductor-conception");
         break;
-      case 21:
+      case 22:
         router.push("/calc/inductor-serie-parr");
         break;
 
-      case 22:
+      case 23:
         router.push("/calc/highlowpass-filter");
         break;
 
-      case 23:
+      case 24:
         router.push("/calc/impedance-lc");
         break;
-      case 24:
+      case 25:
         router.push("/calc/impedance-rlc");
         break;
-      case 25:
+      case 26:
         router.push("/calc/transformerParr");
         break;
-      case 26:
+      case 27:
         router.push("/calc/ne555-calculator");
         break;
-      case 27:
+      case 28:
         router.push("/calc/rcrltime-const");
         break;
-      case 28:
+      case 29:
         router.push("/calc/frequency-calc");
         break;
-      case 29:
+      case 30:
         router.push("/calc/rms-calculator");
         break;
-      case 30:
+      case 31:
         router.push("/calc/time-battery");
         break;
-      case 31:
+      case 32:
         router.push("/calc/db-calc");
         break;
-      case 32:
+      case 33:
         router.push("/calc/ac-dc-power");
         break;
 
@@ -746,6 +766,9 @@ export default function SelectTab() {
         break;
       case 22:
         router.push("/component/op-amp");
+        break;
+      case 23:
+        router.push("/component/arduino");
         break;
 
       default:
