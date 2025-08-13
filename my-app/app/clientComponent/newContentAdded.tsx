@@ -28,7 +28,7 @@ export default function NewContentAdded() {
       name: "Speaker Crossover Calculator",
       link: "/calc/crossover",
       image: "/procalc/first_order_butterwoth.png",
-      desc: "Calculate the correct resistor value to safely power a LED.",
+      desc: "This speaker crossover calculator will help you design a set of amazing sounding speakers.",
       addedAt: "2025-08-12T08:15:00Z",
     },
   ];
