@@ -25,19 +25,11 @@ export default function NewContentAdded() {
   if (!visible) return null;
   const newContents: ContentItem[] = [
     {
-      name: "LED Series Resistor Calculator",
-      link: "/calc/led-resistor",
-      image: "/calculator_ledresistor.png",
+      name: "Speaker Crossover Calculator",
+      link: "/calc/crossover",
+      image: "/procalc/first_order_butterwoth.png",
       desc: "Calculate the correct resistor value to safely power a LED.",
-      addedAt: "2025-07-27T08:15:00Z",
-    },
-
-    {
-      name: "The Operational Amplifier (Op-Amp): A Pillar of Electronics",
-      link: "/component/op-amp",
-      image: "/componentOpen/opampdiagram.png",
-      desc: "Learn how op-amps work, their common configurations, and how to use them in real-world analog circuits..",
-      addedAt: "2025-07-24T14:30:00Z",
+      addedAt: "2025-08-12T08:15:00Z",
     },
   ];
 
@@ -66,11 +58,13 @@ export default function NewContentAdded() {
         <Dialog>
           <DialogTrigger asChild>
             <Button variant="link" className="text-emerald-600 font-bold">
-              Updated with new content! (2)
+              Updated with new content! ({newContents.length})
             </Button>
           </DialogTrigger>
           <DialogContent>
-            <DialogTitle className="text-center">New content(2) </DialogTitle>
+            <DialogTitle className="text-center">
+              New content({newContents.length}){" "}
+            </DialogTitle>
             <div>
               <div className="w-full   bg-white ">
                 <ScrollArea className="h-[400px]">

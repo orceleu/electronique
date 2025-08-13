@@ -17,7 +17,8 @@ const Footer: React.FC = () => {
   return (
     <footer className="bg-gray-800 text-white py-6 mt-auto">
       <div className="container mx-auto px-4 md:px-10">
-        <div className="flex flex-col items-center justify-between md:flex-row">
+        {/* Première ligne : Liens utiles + Copyright */}
+        <div className="flex flex-col md:flex-row items-center justify-between border-b border-gray-700 pb-4 mb-4">
           {/* Liens utiles */}
           <div className="flex space-x-4 mb-4 md:mb-0">
             <Link href="/about" className="hover:text-gray-400">
@@ -32,19 +33,21 @@ const Footer: React.FC = () => {
           </div>
 
           {/* Texte de copyright */}
-          <div className="text-center md:text-right">
-            <p className="text-sm">
-              &copy; {new Date().getFullYear()} {appName}. All right reserved.
-            </p>
+          <div className="text-sm text-center md:text-right">
+            &copy; {new Date().getFullYear()} {appName}. All right reserved.
           </div>
         </div>
-        <div className="flex justify-between p-5">
-          <p className=" font-thin">Created by Ing Euler.</p>
+
+        {/* Deuxième ligne : Auteur + Suggestions + Réseaux sociaux */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="font-thin">Created by Ing Euler.</p>
+
           <ReportAndSuggestion
             ispro={isPro}
             userEmail={`${user?.email}`}
             context="filled in footer"
           />
+
           <div className="flex items-center gap-3">
             <p>Follow us on:</p>
             <a href={facebookPageLink}>
@@ -58,12 +61,14 @@ const Footer: React.FC = () => {
             </a>
           </div>
         </div>
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
+        <br />
       </div>
-      <br />
-      <br />
-      <br />
-      <br />
-      <br />
     </footer>
   );
 };

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon } from "lucide-react";
 import { appName } from "@/app/constKey/constKey";
 import { useRouter } from "next/navigation";
-import ReportAndSuggestion from "@/app/clientComponent/reportAndSuggestion";
 import { useAuth } from "@/app/auth/context/AuthContext";
 
 const BuckBoostSelector = () => {
@@ -31,11 +30,6 @@ const BuckBoostSelector = () => {
       <br />
       <br />
       <div className="p-2">
-        <ReportAndSuggestion
-          ispro={isPro}
-          userEmail={`${user?.email}`}
-          context="Filled in buck/boost calculator "
-        />
         <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-sm mt-[100px]">
           <p className="text-center my-5 font-bold md:text-xl">
             Please fill in all the fields.

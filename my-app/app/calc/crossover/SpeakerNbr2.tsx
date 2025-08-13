@@ -11,20 +11,20 @@ import SecondOrderBessel from "./order/2Speaker/secondOrderBessel";
 import SecondOrderButterWorth from "./order/2Speaker/secondOrderButterWorth";
 
 const SpeakerNbr2 = () => {
-  const [selectedFilter, setSelectedFilter] = useState<string>("2");
+  const [selectedFilter, setSelectedFilter] = useState<string>("1");
   const route = useRouter();
   const filters = [
     { value: "1", label: " 1st Order Butterworth" },
-    { value: "2", label: " 1st Order Solen Split -6 db" },
-    { value: "3", label: "2nd Order Bessel" },
-    { value: "4", label: "2nd Order Butterworth" },
-    { value: "5", label: "2nd Order ChebyShev" },
-    { value: "6", label: "2nd Order LinkWitz-Riley" },
-    { value: "7", label: "3rd Order ButterWorth" },
-    { value: "8", label: "3rd Order Bessel" },
-    { value: "9", label: "4th Order Bessel" },
-    { value: "10", label: "4th Order ButterWorth" },
+    { value: "2", label: "2nd Order Bessel" },
+    { value: "3", label: "2nd Order Butterworth" },
+    { value: "4", label: "2nd Order ChebyShev" },
+    { value: "5", label: "2nd Order LinkWitz-Riley" },
+    { value: "6", label: "3rd Order ButterWorth" },
+    { value: "7", label: "3rd Order Bessel" },
+    { value: "8", label: "4th Order Bessel" },
+    { value: "9", label: "4th Order ButterWorth" },
   ];
+  // { value: "2", label: " 1st Order Solen Split -6 db" },
 
   return (
     <>
@@ -55,9 +55,8 @@ const SpeakerNbr2 = () => {
           </div>
 
           {selectedFilter === "1" && <FirstOrderButterworth />}
-          {selectedFilter === "2" && <FirstOrderButterworth />}
-          {selectedFilter === "3" && <SecondOrderBessel />}
-          {selectedFilter === "4" && <SecondOrderButterWorth />}
+          {selectedFilter === "2" && <SecondOrderBessel />}
+          {selectedFilter === "3" && <SecondOrderButterWorth />}
         </div>{" "}
       </div>
       <br />

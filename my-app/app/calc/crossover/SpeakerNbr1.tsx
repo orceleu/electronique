@@ -131,7 +131,7 @@ const App = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4 font-sans">
-      <div className="bg-white p-8 rounded-md w-full max-w-md">
+      <div className="bg-white p-2 md:p-8 rounded-md w-full md:max-w-md">
         <h1 className="text-3xl font-extrabold text-center text-gray-800 mb-6">
           Network Calculator
         </h1>
@@ -144,7 +144,7 @@ const App = () => {
               value="zobel"
               checked={calculationType === "zobel"}
               onChange={() => setCalculationType("zobel")}
-              className="form-radio text-blue-600 h-4 w-4"
+              className="form-radio text-emerald-600 h-4 w-4"
             />
             <span className="text-gray-700 font-medium">Zobel</span>
           </label>
@@ -155,7 +155,7 @@ const App = () => {
               value="l_pad"
               checked={calculationType === "l_pad"}
               onChange={() => setCalculationType("l_pad")}
-              className="form-radio text-blue-600 h-4 w-4"
+              className="form-radio text-emerald-600 h-4 w-4"
             />
             <span className="text-gray-700 font-medium">L-Pad</span>
           </label>
@@ -307,7 +307,7 @@ const App = () => {
                 >
                   Desired Attenuation (dB)
                 </label>
-                <input
+                <Input
                   type="number"
                   id="lpadAttenuation"
                   value={lpadAttenuation}

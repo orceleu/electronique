@@ -64,13 +64,19 @@ xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 </url>
 <url>
     <loc>https://www.circuitskills.app/calc/inductor-serie-parr</loc>
-    <lastmod>2025-06-19</lastmod>
+    <lastmod>2025-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
 </url>
 <url>
     <loc>https://www.circuitskills.app/calc/pi-attenuator</loc>
-    <lastmod>2025-06-19</lastmod>
+    <lastmod>2025-08-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+</url>
+<url>
+    <loc>https://www.circuitskills.app/calc/crossover</loc>
+    <lastmod>2025-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
 </url>
