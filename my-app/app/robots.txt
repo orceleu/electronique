@@ -44,6 +44,7 @@ Allow: /component/thyristor
 Allow: /component/diode
 Allow: /component/capacitor
 Allow: /component/transistor
+Allow: /component/arduino
 Allow: /componentOpen/
 Allow: /proCalc/
 Allow: /formulaScreen/

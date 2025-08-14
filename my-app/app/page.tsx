@@ -318,8 +318,8 @@ export default function Home() {
                   Component database:{" "}
                 </h3>
                 <h3 className="text-center text-gray-700 md:text-xl">
-                  Basic components and popular integrated circuits for your
-                  projects.
+                  Basic components, microcontrollers, Arduino boards, and
+                  popular integrated circuits for your projects.
                 </h3>
               </div>
               <div>

@@ -475,6 +475,13 @@ export async function generateMetadata(
       ];
       image = "https://www.circuitskills.app/74hcxx.png";
       break;
+    case "arduino":
+      title = "What is Arduino ?";
+      description =
+        "Arduino is a microcontroller board that makes it really easy to program electronics. It’s an easy way to get started with microcontrollers that I highly recommend since it lets you jump right into the code and do stuff from the start.";
+      keywords = ["arduino"];
+      image = "https://www.circuitskills.app/arduino/components/board.png";
+      break;
 
     default:
       title = "Article d’électronique - CircuitSkill";
@@ -705,3 +712,35 @@ export default async function ElectronicsComponent({
     </>
   );
 }
+/*
+
+ code({ node, inline, className, children, ...props }) {
+              const [copied, setCopied] = useState(false);
+              const match = /language-(\w+)/.exec(className || "");
+
+              if (inline) {
+                return <code className="bg-gray-100 px-1 py-0.5 rounded" {...props}>{children}</code>;
+              }
+
+              const codeText = String(children).replace(/\n$/, "");
+
+              return (
+                <div className="relative group">
+                  <pre className="bg-gray-900 text-white p-4 rounded-lg overflow-x-auto">
+                    <code className={className} {...props}>
+                      {children}
+                    </code>
+                  </pre>
+                  <button
+                    onClick={() => {
+                      navigator.clipboard.writeText(codeText);
+                      setCopied(true);
+                      setTimeout(() => setCopied(false), 1500);
+                    }}
+                    className="absolute top-2 right-2 bg-gray-700 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition"
+                  >
+                    {copied ? "Copied!" : "Copy"}
+                  </button>
+                </div>);
+},
+*/
