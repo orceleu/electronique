@@ -520,7 +520,7 @@ export default function Users() {
   const openCalculation = (calc: number) => {
     switch (calc) {
       case 1:
-        router.push("/calc/pi-attenuator");
+        router.push("/calc/filter-calculator");
         break;
       case 2:
         router.push("/calc/lcresonance");

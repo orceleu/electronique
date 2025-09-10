@@ -17,7 +17,7 @@ Allow: /calc/ac-dc-power
 Allow: /calc/inductor-conception
 Allow: /calc/inductor-serie-parr
 Allow: /calc/led-resistor
-Allow: /calc/pi-attenuator
+Allow: /calc/filter-calculator
 Allow: /calc/crossover
 Allow: /component/q
 Allow: /component/op-amp

@@ -28,14 +28,14 @@ export const metadata: Metadata = {
     "RC high pass filter",
   ],
   alternates: {
-    canonical: `${WEBSITE_URL}/calc/pi-attenuator`,
+    canonical: `${WEBSITE_URL}/calc/filter-calculator`,
   },
 
   openGraph: {
     description: "Filter calculator |RC|LC|RL: Engineering Calculator & Tools",
     siteName: "Circuitskills",
     type: "website",
-    url: `${WEBSITE_URL}/calc/pi-attenuator`,
+    url: `${WEBSITE_URL}/calc/filter-calculator`,
     images: [
       {
         url: PREVIEW_IMG_META,
