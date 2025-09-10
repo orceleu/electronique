@@ -23,6 +23,30 @@ import { textUpgrade } from "../constKey/constKey";
 export default function EBooksPub() {
   const { toast } = useToast();
   const { isPro } = useAuth();
+  const booksPreview = [
+    {
+      name: "Power electronics Basics by Yuriy Rozanov.",
+      cover: power_electronic,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "478 pages",
+      mb: "9.8MB",
+    },
+    {
+      name: "Make Electronics Learning by Discovery.",
+      cover: make_electronic,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "552 pages",
+      mb: "10.9MB",
+    },
+    {
+      name: "Arduino Project Handbook 25 Practical Projects To Get You Started.",
+      cover: arduino_project,
+      namePath: "APPRENDRE LELECTRONIQUE.pdf",
+      pagesNumber: "275 pages",
+      mb: "13.8MB",
+    },
+  ];
+
   const books = [
     {
       name: "Power electronics Basics by Yuriy Rozanov.",
@@ -75,10 +99,23 @@ export default function EBooksPub() {
   };
   return (
     <div>
+      <div className="grid grid-cols-3 gap-3 my-3">
+        {booksPreview.map((book, index) => (
+          <div key={index} className="flex flex-col items-center">
+            {/* L'image de couverture du livre */}
+            <Image
+              src={book.cover}
+              alt={book.name}
+              key={index + 4}
+              className=" w-[50px] h-[70px]"
+            />
+          </div>
+        ))}
+      </div>
       <Dialog>
         <DialogTrigger asChild className="w-full">
           <Button
-            variant="ghost"
+            variant="outline"
             className="w-full underline font-bold text-emerald-500"
           >
             See all eBooks.

@@ -31,7 +31,6 @@ import SelectTab from "./clientComponent/selectTab";
 import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
-import NewContentAdded from "./clientComponent/newContentAdded";
 export const metadata: Metadata = {
   title: "Circuitskills - Learn electronics smarter, deeper & faster.",
   description:
@@ -199,7 +198,7 @@ export default function Home() {
 
       <main className="bg-gray-100">
         <NavBar />
-        <NewContentAdded />
+
         <div>
           <div className="flex justify-between p-5">
             <Button variant="ghost" className="text-gray-500 font-bold">
@@ -282,6 +281,7 @@ export default function Home() {
                   <span className="font-bold">30 complete calculators</span>,
                   you can avoid them effortlessly.
                 </h3>
+                <Separator className="mt-3" />
               </div>
               <div className="mt-10">
                 <div className="flex justify-center my-5">
@@ -296,6 +296,7 @@ export default function Home() {
                   popular and professional schematics , practical projects at
                   your fingertips, designed for learners and enthusiasts alike.
                 </h3>
+                <Separator className="mt-3" />
               </div>
               <div className="mt-10">
                 <div className="flex justify-center my-5">
@@ -309,6 +310,7 @@ export default function Home() {
                   assistant, designed to help you understand schematics with up
                   to 97% accuracy.
                 </h3>
+                <Separator className="mt-3" />
               </div>
               <div className="mt-10">
                 <div className="flex justify-center my-5">
@@ -321,6 +323,7 @@ export default function Home() {
                   Basic components, microcontrollers, Arduino boards, and
                   popular integrated circuits for your projects.
                 </h3>
+                <Separator className="mt-3" />
               </div>
               <div>
                 <div className="flex justify-center my-5">
@@ -386,6 +389,7 @@ export default function Home() {
                 ))}
               </div>
             </div>
+            <div className="bg-emerald-600 h-3 w-full"></div>
           </div>
           <br id="tab" />
           <div className="w-full bg-white">

@@ -119,7 +119,6 @@ import logo from "@/public/logo/circuit_skills_logo.jpg";
 import AiSidechat from "@/app/clientComponent/aiSidechat";
 import { MdWorkspacePremium } from "react-icons/md";
 import TimerClient from "@/app/offre/timerClient";
-import NewContentAdded from "@/app/clientComponent/newContentAdded";
 interface Document {
   name: string;
   section: string;
@@ -1163,7 +1162,6 @@ export default function Users() {
         <Button variant="ghost" className="text-gray-500 font-bold">
           {staticsLike} <ThumbsUp />
         </Button>
-        <NewContentAdded />
         <div className="flex items-center gap-3">
           <p className="text-sm md:text-[16px]">Follow us on:</p>
           <a href={facebookPageLink} className="hover:bg-gray-200">
