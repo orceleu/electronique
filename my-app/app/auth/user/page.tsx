@@ -1177,8 +1177,9 @@ export default function Users() {
         </div>
       </div>
 
-      <div className="flex justify-center"></div>
-      <Button onClick={sendEmail}>send email</Button>
+      <div className="flex justify-center">
+        <Image src={electroniqueImg} alt="" />
+      </div>
       <div className="flex justify-between p-5">
         <Button variant="ghost" className="text-gray-500 font-bold">
           {staticsLike} <ThumbsUp />
