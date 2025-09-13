@@ -192,9 +192,30 @@ export default function Users() {
   const sendEmail = async () => {
     try {
       const response = await axios.post("/api/sendWelcomeEmail", {
-        to: "client@example.com",
-        subject: "Test depuis CircuitSkills",
-        html: "<p>Bienvenue sur CircuitSkills 🎉</p>",
+        to: userEmail.current,
+        subject: "CircuitSkills",
+        html: `<div class="email-container">
+    <div class="header">
+      <h1>Welcome to CircuitSkills!</h1>
+    </div>
+    <div class="body-content">
+      <h2>Hello Dear Engineer 👋</h2>
+      <p>Thank you for joining CircuitSkills, the platform that makes learning electronics simple and interactive. Here’s what you will discover:</p>
+      <ul>
+        <li>📚 Detailed and explained electronic schematics.</li>
+        <li>🧮 Calculators for all your electronics needs.</li>
+        <li>🤖 An AI assistant to answer your questions about each schematic.</li>
+        <li>💡 eBooks and tutorials to help you progress quickly.</li>
+      </ul>
+      <p>Ready to start your journey? Click the button below to explore CircuitSkills:</p>
+      <a href="https://circuitskills.app/auth/user" class="cta-button">Get Started Now</a>
+    </div>
+    <div class="footer">
+      &copy; 2025 CircuitSkills. All rights reserved.<br>
+      If you have any questions, contact us at <a href="mailto:orceleu@gmail.com">support@circuitskills.com</a>
+    </div>
+</div>
+`,
       });
 
       console.log("Succès:", response.data);
@@ -207,6 +228,7 @@ export default function Users() {
     const isFirstSignUp = sessionStorage.getItem("firstSignUp");
     console.log(`session: ${isFirstSignUp}`);
     if (isFirstSignUp == "yes") {
+      sendEmail();
       if (priceIdInitial) {
         selectPlan(
           priceIdInitial,
@@ -1155,9 +1177,8 @@ export default function Users() {
         </div>
       </div>
 
-      <div className="flex justify-center">
-        <Image src={electroniqueImg} alt="components" className="w-full" />
-      </div>
+      <div className="flex justify-center"></div>
+      <Button onClick={sendEmail}>send email</Button>
       <div className="flex justify-between p-5">
         <Button variant="ghost" className="text-gray-500 font-bold">
           {staticsLike} <ThumbsUp />
