@@ -252,9 +252,16 @@ export default function GetFullAccess() {
                       className="p-6 space-y-4"
                     >
                       <ScrollArea className="h-[500px]">
-                        <h2 className="text-2xl font-bold text-center">
+                        <h2 className="text-xl font-bold text-center">
                           Sign up in seconds and get instant access to:
                         </h2>
+                        <Image
+                          src="/logo/capture_schematicPro.png"
+                          alt=""
+                          width={500}
+                          height={500}
+                        />
+
                         <div className="flex justify-center">
                           <div className="bg-white shadow-md rounded-md p-1 w-full max-w-md space-y-1">
                             <div className="flex items-center gap-2">
