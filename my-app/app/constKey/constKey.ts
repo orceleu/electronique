@@ -16,7 +16,7 @@ const instagramPageLink =
 const threadPageLink = "https://www.threads.net/@circuit_skill";
 const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
 const PREVIEW_IMG_META =
-  "https://superb-caterpillar-664.convex.cloud/api/storage/6912b1b3-1bc8-4694-8c83-b5049d898ac7";
+  "https://circuitskills.app/logo/capture_schematicPro.png";
 const schematicsFree = [
   {
     name: "Voltage divider",

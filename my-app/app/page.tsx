@@ -31,6 +31,7 @@ import SelectTab from "./clientComponent/selectTab";
 import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
+import NewContentAdded from "./clientComponent/newContentAdded";
 export const metadata: Metadata = {
   title: "Circuitskills - Learn electronics smarter, deeper & faster.",
   description:
@@ -198,7 +199,7 @@ export default function Home() {
 
       <main className="bg-gray-100">
         <NavBar />
-
+        <NewContentAdded />
         <div>
           <div className="flex justify-between p-5">
             <Button variant="ghost" className="text-gray-500 font-bold">

@@ -37,6 +37,7 @@ import securePayment from "@/public/logo/securepayment.png";
 import Image from "next/image";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { instagramPageLink } from "../constKey/constKey";
+import TimerClient from "../offre/timerClient";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -160,6 +161,7 @@ export default function GetFullAccess() {
         </div>
         <Separator orientation="vertical" />
         <div>
+          <TimerClient />
           <Dialog>
             <DialogTrigger asChild>
               <Button variant="outline" className="text-emerald-600 font-bold">
@@ -255,12 +257,6 @@ export default function GetFullAccess() {
                         <h2 className="text-xl font-bold text-center">
                           Sign up in seconds and get instant access to:
                         </h2>
-                        <Image
-                          src="/logo/capture_schematicPro.png"
-                          alt=""
-                          width={500}
-                          height={500}
-                        />
 
                         <div className="flex justify-center">
                           <div className="bg-white shadow-md rounded-md p-1 w-full max-w-md space-y-1">

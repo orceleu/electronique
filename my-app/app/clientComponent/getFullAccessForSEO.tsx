@@ -150,7 +150,7 @@ export default function GetFullAccessSEO() {
           <div className="flex items-center gap-2 p-2">
             <div className="grid gap-1">
               <p className="text-white text-sm font-bold underline">
-                BUY LIFETIME ACCESS.
+                WANT TO MASTER ELECTRONICS?
               </p>
               <p className=" text-sm text-gray-100">
                 Access to{" "}
@@ -163,12 +163,16 @@ export default function GetFullAccessSEO() {
                 </span>
                 ,
                 <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                  ebooks
+                  Ebooks
                 </span>
                 ,and more advanced
                 <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                  calculations
+                  Calculations.
                 </span>
+                <br />
+                <a className="text-white underline  font-bold" href="/">
+                  learn more...
+                </a>
               </p>
             </div>
             <Separator orientation="vertical" />
@@ -180,7 +184,7 @@ export default function GetFullAccessSEO() {
                     className="text-emerald-600 font-bold"
                   >
                     {" "}
-                    Get full access ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
+                    Let&apos;s go ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
                     $)
                   </Button>
                 </DialogTrigger>
@@ -250,19 +254,14 @@ export default function GetFullAccessSEO() {
                             <h2 className="text-2xl font-bold text-center">
                               Sign up in seconds and get instant access to:
                             </h2>
-                            <Image
-                              src="/logo/capture_schematicPro.png"
-                              alt=""
-                              width={500}
-                              height={500}
-                            />
+
                             <div className="flex justify-center">
                               <div className="bg-white shadow-md rounded-md p-1 w-full max-w-md space-y-1">
                                 <div className="flex items-center gap-2">
                                   <div>
                                     <div className="flex items-center gap-2 text-sm font-semibold">
                                       <CircuitBoardIcon className="text-emerald-600" />
-                                      <span>All Schematics.</span>
+                                      <span>100+ Schematics.</span>
                                     </div>
                                     <div className="flex items-center gap-2 text-sm font-semibold">
                                       <MessageCircleCodeIcon className="text-emerald-600" />
@@ -276,12 +275,14 @@ export default function GetFullAccessSEO() {
                                   <div>
                                     <div className="flex items-center gap-2 text-sm font-semibold">
                                       <Book className="text-emerald-600" />
-                                      <span>7 downloadable eBooks.</span>
+                                      <span>7 eBooks.</span>
                                     </div>
 
                                     <div className="flex items-center gap-2 text-sm font-semibold">
                                       <CalculatorIcon className="text-emerald-600" />
-                                      <span>More advanced calculations.</span>
+                                      <span>
+                                        More advanced calculations & formulas.
+                                      </span>
                                     </div>
                                     <div className="flex items-center gap-2 text-sm font-semibold">
                                       <MdUpdate className="text-emerald-600 size-[30px]" />
@@ -294,6 +295,12 @@ export default function GetFullAccessSEO() {
                                 </div>
                               </div>
                             </div>
+                            <a
+                              className="text-emerald-600 text-center underline  font-bold"
+                              href="/"
+                            >
+                              learn more...
+                            </a>
                             <div className="flex justify-center my-2">
                               <div className="flex items-center gap-4">
                                 <Image

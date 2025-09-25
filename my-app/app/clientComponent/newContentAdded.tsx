@@ -27,9 +27,9 @@ export default function NewContentAdded() {
     {
       name: "Speaker Crossover Calculator",
       link: "/calc/crossover",
-      image: "/procalc/first_order_butterwoth.png",
+      image: "/proCalc/first_order_butterwoth.png",
       desc: "This speaker crossover calculator will help you design a set of amazing sounding speakers.",
-      addedAt: "2025-08-12T08:15:00Z",
+      addedAt: "2025-09-21T08:15:00Z",
     },
   ];
 
