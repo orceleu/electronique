@@ -239,16 +239,11 @@ export default function Home() {
             like never before.
           </h1>
           <h2 className=" my-1 md:text-2xl text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
-            Whether you're just starting out or a confirmed electronics
-            enthusiast, master circuit design with a wealth of resources
-            including: <span className="text-emerald-600">AI,</span>{" "}
-            <span className="text-emerald-600">schematics,</span>
-            <span className="text-emerald-600"> components,</span>
-            <span className="text-emerald-600">calculators</span>,
-            <span className="text-emerald-600"> downloadable eBooks</span>, and
-            an <span className="text-emerald-600">extensive parts library</span>
-            . All in one platform built for fast learning, building, and
-            progress.
+            Master Electronics Faster. From beginner to pro, unlock the power of
+            circuit design with AI guidance,schematics, smart calculators,
+            detailed component data, and exclusive eBooks: ALL IN ONE PLATFORM.
+            Learn, build, and create faster than ever with everything you need
+            at your fingertips
           </h2>
           <p className="text-center my-3 md:my-10 text-gray-400 font-serif">
             Inspired by:

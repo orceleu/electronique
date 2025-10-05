@@ -114,10 +114,7 @@ export default function EBooksPub() {
       </div>
       <Dialog>
         <DialogTrigger asChild className="w-full">
-          <Button
-            variant="outline"
-            className="w-full underline font-bold text-emerald-500"
-          >
+          <Button variant="ghost" className="w-full underline font-bold ">
             See all eBooks.
           </Button>
         </DialogTrigger>

@@ -1686,10 +1686,10 @@ export default function Users() {
         <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
           <div className="flex items-center gap-2 p-2">
             <div className="grid gap-1">
-              <p className="text-white text-sm font-bold underline">
+              <p className="text-white text-[10px] md:text-sm font-bold underline">
                 BUY LIFETIME ACCESS.
               </p>
-              <p className=" text-sm text-gray-100">
+              <p className=" text-[10px] md:text-sm text-gray-100">
                 Access to{" "}
                 <span className="text-emerald-500  font-bold">100+</span>
                 schematics,
@@ -1702,6 +1702,7 @@ export default function Users() {
             <div>
               <Button
                 variant="outline"
+                size="sm"
                 className="font-bold text-emerald-600"
                 onClick={() => {
                   if (priceIdInitial) {
@@ -1719,10 +1720,12 @@ export default function Users() {
               >
                 Get full access({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
               </Button>
-              <p className="text-center text-gray-300 line-through">
+              <p className="text-center text-[10px] md:text-sm text-gray-300 line-through">
                 Get full access(22$)
               </p>
-              <p className="text-center text-gray-300">Limited time offer.</p>
+              <p className="text-center text-[10px] md:text-sm text-gray-300">
+                Limited time offer.
+              </p>
             </div>
           </div>
         </div>
