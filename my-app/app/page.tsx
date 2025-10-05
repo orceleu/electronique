@@ -199,7 +199,7 @@ export default function Home() {
 
       <main className="bg-gray-100">
         <NavBar />
-        <NewContentAdded />
+
         <div>
           <div className="flex justify-between p-5">
             <Button variant="ghost" className="text-gray-500 font-bold">
@@ -390,7 +390,6 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            <div className="bg-emerald-600 h-3 w-full"></div>
           </div>
           <br id="tab" />
           <div className="w-full bg-white">
