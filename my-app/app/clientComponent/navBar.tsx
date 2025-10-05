@@ -50,17 +50,6 @@ export default function NavBar() {
         </Button>
       </div>
       <div className="lg:hidden flex items-center gap-5">
-        <a href="/" className="hover:underline">
-          Home
-        </a>
-        <Button
-          className="bg-gray-600 hover:bg-gray-500"
-          onClick={() => {
-            router.push("/auth");
-          }}
-        >
-          Login
-        </Button>{" "}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="text-3xl ">
