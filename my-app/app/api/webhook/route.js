@@ -40,15 +40,15 @@ export async function POST(req) {
       console.log(userId);
       console.log(userCredits);
       // Then define and call a function to handle the event checkout.session.completed
-      sendconfirmationEmail(userEmail);
-      if (isUpdate == true) {
+
+      if (isUpdate == "true") {
         console.log("updated credit!");
-        updateDocument(userEmail, userCredits);
+        await updateDocument(userEmail, userCredits);
       } else {
-        addCustomerSub_Id(userEmail, userCredits);
+        await addCustomerSub_Id(userEmail, userCredits);
         console.log("create credit!");
       }
-
+      //sendconfirmationEmail(userEmail);
       break;
 
     default:
@@ -79,7 +79,7 @@ const updateDocument = async (userId, userCredits) => {
   }
 };
 
-async function sendconfirmationEmail(email) {
+async function sendconfirmationEmail(to) {
   const html = `<body>
   <div class="email-container">
     <div class="header">
@@ -119,7 +119,7 @@ async function sendconfirmationEmail(email) {
 
   await transporter.sendMail({
     from: `Circuitskills Team <orceleu@gmail.com>`, // L'adresse 'from' doit être une adresse vérifiée de votre domaine
-    email,
+    to,
     subject,
     html,
     headers: {
