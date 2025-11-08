@@ -232,23 +232,22 @@ const LC = () => {
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
             <pre className="text-center text-lg font-bold">
-              {isPro ? (
-                getResult()
-              ) : (
-                <span className="text-gray-500">{textUpgradeSimple}</span>
-              )}{" "}
-              {isPro && (
-                <>
-                  <p>Formula: Fc = 1/(2π√(LC))</p>
-                  <p>C = 1 /((2πF)^2 × L)</p>
-                  <p>L = 1 /((2πF)^2 × C)</p>
-                </>
-              )}
+              {getResult()}
+
+              <div>
+                <p>Formula: Fc = 1/(2π√(LC))</p>
+                <p>C = 1 /((2πF)^2 × L)</p>
+                <p>L = 1 /((2πF)^2 × C)</p>
+              </div>
             </pre>
           </div>{" "}
         </div>{" "}
       </div>
-      <Image src={RCImg} alt="" className="rounded-sm mx-auto" />
+      <Image
+        src={RCImg}
+        alt="filter calculator, rc fiter,rl filter, passband filter and lc filter"
+        className="rounded-sm mx-auto"
+      />
     </div>
   );
 };
