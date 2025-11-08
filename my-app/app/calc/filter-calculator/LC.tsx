@@ -233,7 +233,6 @@ const LC = () => {
           <div className="flex items-center gap-2">
             <pre className="text-center text-lg font-bold">
               {getResult()}
-
               <div>
                 <p>Formula: Fc = 1/(2π√(LC))</p>
                 <p>C = 1 /((2πF)^2 × L)</p>
@@ -245,7 +244,7 @@ const LC = () => {
       </div>
       <Image
         src={RCImg}
-        alt="filter calculator, rc fiter,rl filter, passband filter and lc filter"
+        alt="filter calculator, rc fiter, passband filter and lc filter"
         className="rounded-sm mx-auto"
       />
     </div>

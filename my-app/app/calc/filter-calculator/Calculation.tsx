@@ -32,7 +32,7 @@ const FilterSelector = () => {
         <div className="mx-auto max-w-4xl p-6 text-gray-700 leading-relaxed break-words">
           {/* MAIN TITLE - H1 */}
           <h1 className="text-4xl font-bold mb-6">
-            Electronic Filter Calculator Tools
+            Electronic Filter Calculator Tools.
           </h1>
 
           {/* INTRODUCTION */}
