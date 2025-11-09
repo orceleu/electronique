@@ -1,8 +1,17 @@
 "use client";
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
-import { MoreHorizontal, TextIcon, UserIcon } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  Calculator,
+  CircuitBoardIcon,
+  Component,
+  HomeIcon,
+  MenuIcon,
+  MoreHorizontal,
+  TextIcon,
+  UserIcon,
+} from "lucide-react";
 
 import { CreditCard } from "lucide-react";
 import {
@@ -18,74 +27,156 @@ import {
 import { appName } from "../constKey/constKey";
 import Image from "next/image";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
+import { RiSoundModuleLine } from "react-icons/ri";
+import Link from "next/link";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { DialogTitle } from "@/components/ui/dialog";
 export default function NavBar() {
   const router = useRouter();
+  const pathname = usePathname();
+
+  const links = [
+    {
+      href: "/",
+      label: "Home",
+      title: "Go to homepage",
+      icon: <HomeIcon />,
+    },
+    {
+      href: "#calculators",
+      label: "Calculators",
+      title: "See calculators section",
+      icon: <Calculator className="text-emerald-600" />,
+    },
+    {
+      href: "#components",
+      label: "Components",
+      title: "Go to component section",
+      icon: <Component className="text-emerald-600" />,
+    },
+    {
+      href: "#schematics",
+      label: "Schematics",
+      title: "Go to schematics section",
+      icon: <CircuitBoardIcon className="text-emerald-600" />,
+    },
+  ];
+
   return (
-    <div className="shadow-sm  w-full flex justify-between p-2 bg-white z-50">
-      <div className="flex items-center gap-2">
-        <Image
-          src={logo}
-          alt="logo"
-          className="size-[20px] md:size-[30px] rounded-full"
-        />
-        <p className="font-semibold">{appName}</p>
-      </div>
-
-      <div className="hidden lg:flex items-center gap-5">
-        <a href="/" className="hover:underline">
-          Home
-        </a>
-
-        <a href="#blog" className="hover:underline">
-          Blog
-        </a>
-        <Button className="bg-gray-600 hover:bg-gray-500">Login</Button>
-        <Button
-          variant="outline"
-          onClick={() => {
-            router.push("/auth");
-          }}
+    <header className="fixed top-0 left-0 w-full bg-white shadow-sm z-50">
+      <nav
+        className="flex justify-between items-center p-3 max-w-7xl mx-auto"
+        aria-label="Main navigation"
+      >
+        {/* Logo Section */}
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+          title="Auddai - Free AI Voice Tools"
         >
-          Sign up
-        </Button>
-      </div>
-      <div className="lg:hidden flex items-center gap-5">
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" className="text-3xl ">
-              <MoreHorizontal />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56">
-            <DropdownMenuLabel>More</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem
-                onClick={() => {
-                  router.push("/auth");
-                }}
-              >
-                <UserIcon className="mr-2 h-4 w-4" />
-                <span>Sign up</span>
-                <DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CreditCard className="mr-2 h-4 w-4" />
-                <a href="#pricing" className="hover:underline">
-                  Pricing
-                </a>
-                <DropdownMenuShortcut>⌘B</DropdownMenuShortcut>
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <TextIcon className="mr-2 h-4 w-4" />
-                <span>Blog</span>
-                <DropdownMenuShortcut>⌘S</DropdownMenuShortcut>
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
-    </div>
+          <Image
+            src={logo}
+            alt="Circuitskills logo "
+            title="circuitskills logo"
+            className="size-[30px] md:size-[40px] rounded-full"
+            priority
+          />
+          <p className="text-xl font-semibold">Circuitskills</p>
+        </Link>
+
+        {/* Desktop Menu */}
+        <ul className="hidden lg:flex items-center gap-3">
+          {links.map(({ href, label, title }) => {
+            const isActive = pathname === href;
+            return (
+              <li key={href}>
+                <Link
+                  href={href}
+                  title={title}
+                  className={`p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
+                    isActive
+                      ? "bg-slate-100 font-semibold"
+                      : "hover:bg-slate-100"
+                  }`}
+                >
+                  {label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Desktop Buttons */}
+        <div className="hidden lg:flex items-center gap-4">
+          <Button
+            onClick={() => router.push("/auth")}
+            className="bg-emerald-600 hover:bg-emerald-500"
+            aria-label="Login to your account"
+          >
+            Login
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => router.push("/auth")}
+            aria-label="Create a free account"
+          >
+            Sign up
+          </Button>
+        </div>
+
+        {/* Mobile Menu */}
+        <div className="lg:hidden flex items-center">
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button variant="ghost" aria-label="Open navigation menu">
+                <MenuIcon />
+              </Button>
+            </SheetTrigger>
+            <DialogTitle></DialogTitle>
+            <SheetContent side="right" className="p-6 bg-white">
+              <nav aria-label="Mobile navigation">
+                <ul className="grid gap-3 mt-10">
+                  {links.map(({ href, label, icon, title }) => {
+                    const isActive = pathname === href;
+                    return (
+                      <li key={href}>
+                        <Link
+                          href={href}
+                          title={title}
+                          className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+                            isActive
+                              ? "bg-slate-100 font-semibold"
+                              : "hover:bg-slate-100"
+                          }`}
+                        >
+                          {icon} {label}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <div className="grid gap-3 mt-8">
+                  <Button
+                    variant="outline"
+                    onClick={() => router.push("/auth")}
+                    aria-label="Register an account"
+                  >
+                    Sign up
+                  </Button>
+                  <Button
+                    onClick={() => router.push("/auth")}
+                    className="bg-emerald-600 hover:bg-emerald-500"
+                    aria-label="Login to your account"
+                  >
+                    Login
+                  </Button>
+                </div>
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </nav>
+    </header>
   );
 }

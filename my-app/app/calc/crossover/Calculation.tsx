@@ -73,6 +73,7 @@ const FilterSelector = () => {
               right electronic components, you can send only the most suitable
               frequencies to each speaker.
             </p>
+            <AutoPromotion />
 
             {/* Section: Why more speakers */}
             <h2 className="text-2xl font-bold mb-4">
@@ -231,8 +232,8 @@ const FilterSelector = () => {
               Check your driver specifications and choose a frequency covered by
               both speakers&apos; response ranges.
             </p>
-          </div>
-          <div className="border p-2 max-w-md max-h-[1100px] mx-auto bg-white shadow-md rounded-sm mt-[100px]">
+          </div>{" "}
+          <div className="border p-2 max-w-md max-h-[1100px] mx-auto bg-white shadow-md rounded-md mt-[100px]">
             <p className="text-center my-5 font-bold md:text-xl">
               Fill all field to calculate.
             </p>
@@ -265,7 +266,6 @@ const FilterSelector = () => {
             {selectedFilter === "2" && <SpeakerNbr2 />}
             {selectedFilter === "3" && <SpeackerNbr3 />}
           </div>
-          <AutoPromotion />
         </div>
       </div>
       <br />

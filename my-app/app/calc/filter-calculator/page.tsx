@@ -64,6 +64,7 @@ export default function Calc() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
+        <Separator className="mt-3" />
         <FilterSelector />
         <Separator />
         <div>

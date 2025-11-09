@@ -124,9 +124,9 @@ const FilterSelector = () => {
             allows for the construction of higher-order filters with much
             steeper attenuation slopes without requiring inductors.
           </p>
-        </div>
+        </div>{" "}
         <div className="p-2">
-          <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-sm ">
+          <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-md ">
             <p className="text-center my-5 font-bold md:text-xl">
               Leave a field blank to calculate its value.
             </p>
@@ -158,7 +158,7 @@ const FilterSelector = () => {
             {selectedFilter === "LC band pass" && <LCBandPass />}
             {selectedFilter === "Active low pass" && <ActiveLowPassFilter />}
           </div>{" "}
-        </div>
+        </div>{" "}
       </div>
       <br />
       <br />

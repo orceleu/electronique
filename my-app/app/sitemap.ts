@@ -2,7 +2,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const today = new Date().toISOString()
+  const today = new Date().toISOString();
   const baseUrl = "https://circuitskills.app";
 
   const staticRoutes = [
@@ -52,7 +52,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: today,
-    changeFrequency: "weekly",
+    changeFrequency: route === "" ? "monthly" : "weekly",
     priority: route === "" ? 1 : 0.8,
   }));
 }

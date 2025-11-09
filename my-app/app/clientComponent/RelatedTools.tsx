@@ -679,7 +679,7 @@ export default function RelatedTools() {
   return (
     <>
       {" "}
-      <h2 className="text-2xl font-semibold my-5 md:my-[50px]">
+      <h2 className="text-2xl font-semibold my-5 md:my-[50px]" id="calculators">
         {" "}
         Related Tools
       </h2>
@@ -731,7 +731,7 @@ export default function RelatedTools() {
           </div>
         ))}
       </div>
-      <h2 className="text-2xl font-semibold my-5 md:my-[50px]">
+      <h2 className="text-2xl font-semibold my-5 md:my-[50px]" id="components">
         Components,Module & IC.
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-5 w-full">

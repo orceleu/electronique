@@ -70,7 +70,7 @@ export default function PuissanceacDc() {
           </BreadcrumbList>
         </Breadcrumb>
 
-        <Separator className="my-5 md:my-10" />
+        <Separator className="mt-3" />
         <FilterSelector />
         <Separator />
         <div>

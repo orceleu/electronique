@@ -100,22 +100,23 @@ export default function AutoPromotion() {
 
   return (
     <div>
-      <h2 className="text-emerald-600 font-bold text-center my-5 text-xl">
-        Boost your electronics skills with our calculators, eBooks, and AI tutor
-        available now!
+      <h2 className="text-emerald-600 font-bold text-center my-5 md:my-16 text-xl">
+        Boost your electronics skills with our calculators, eBooks, schematics,
+        and AI tutor available now!
       </h2>
-      <div className="grid gap-3 border-2 border-emerald-600 rounded-lg shadow-lg overflow-hidden">
+      <div className="grid gap-3 border-2 border-emerald-600 mb-5 md:mb-16 rounded-lg shadow-lg overflow-hidden">
         <Image src={capture} alt="capture circuitskills" />
-        <div className="p-4 bg-gradient-to-b from-white to-emerald-50">
+        <div className="p-4 bg-gradient-to-b w-full from-white to-emerald-50">
           <Dialog>
             <DialogTrigger asChild>
               <Button
                 variant="outline"
                 size="sm"
-                className="text-emerald-600 font-bold"
+                className="text-emerald-600 font-bold w-full"
               >
                 {" "}
-                Let&apos;s go ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
+                Join CircuitSkills Now (
+                {process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
                 $)
               </Button>
             </DialogTrigger>

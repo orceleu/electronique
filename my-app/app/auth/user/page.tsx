@@ -1113,7 +1113,6 @@ export default function Users() {
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="outline">
-                  {" "}
                   <ArrowUp />
                 </Button>
               </DialogTrigger>

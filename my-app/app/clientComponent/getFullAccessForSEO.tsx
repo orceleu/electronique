@@ -185,7 +185,8 @@ export default function GetFullAccessSEO() {
                     className="text-emerald-600 font-bold"
                   >
                     {" "}
-                    Let&apos;s go ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
+                    Join CircuitSkills Now (
+                    {process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
                     $)
                   </Button>
                 </DialogTrigger>
