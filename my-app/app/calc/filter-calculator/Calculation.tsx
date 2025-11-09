@@ -9,6 +9,7 @@ import RCBandPass from "./RCbandPass";
 import LCBandPass from "./LCBandPass";
 import ActiveLowPassFilter from "./RCActif";
 import { useAuth } from "@/app/auth/context/AuthContext";
+import AutoPromotion from "@/app/clientComponent/autoPromotion";
 
 const FilterSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("LC");
@@ -52,7 +53,7 @@ const FilterSelector = () => {
           </p>
 
           {/* --- BANDPASS FILTER SECTION --- */}
-
+          <AutoPromotion />
           <h2 className="text-3xl font-semibold mt-8 mb-4 border-b-2 pb-1 text-gray-800">
             The Bandpass Filter
           </h2>

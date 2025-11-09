@@ -260,59 +260,60 @@ export default function GetFullAccess() {
                           Sign up in seconds and get instant access to:
                         </h2>
 
+                        {/* Features */}
                         <div className="flex justify-center">
-                          <div className="bg-white shadow-md rounded-md p-1 w-full max-w-md space-y-1">
-                            <div className="flex items-center gap-2">
-                              <div>
-                                <div className="flex items-center gap-2 text-sm font-semibold">
+                          <div className="bg-white shadow-md rounded-md p-3 w-full max-w-md space-y-2">
+                            <div className="grid grid-cols-2 gap-1 md:gap-3">
+                              <Feature
+                                icon={
                                   <CircuitBoardIcon className="text-emerald-600" />
-                                  <span>All Schematics.</span>
-                                </div>
-                                <div className="flex items-center gap-2 text-sm font-semibold">
+                                }
+                                text="100+ Ready-to-use Schematics"
+                              />
+                              <Feature
+                                icon={
                                   <MessageCircleCodeIcon className="text-emerald-600" />
-                                  <span>AI Tutor.</span>
-                                </div>{" "}
-                                <div className="flex items-center gap-2 text-sm font-semibold">
-                                  <RiRobot2Line className="text-emerald-600 size-[23px]" />
-                                  <span>2000 AI credits.</span>
-                                </div>
-                              </div>
-                              <div>
-                                <div className="flex items-center gap-2 text-sm font-semibold">
-                                  <Book className="text-emerald-600" />
-                                  <span>7 downloadable eBooks.</span>
-                                </div>
-
-                                <div className="flex items-center gap-2 text-sm font-semibold">
+                                }
+                                text="AI Tutor Assistance"
+                              />
+                              <Feature
+                                icon={
+                                  <RiRobot2Line className="text-emerald-600" />
+                                }
+                                text="2000 AI Credits"
+                              />
+                              <Feature
+                                icon={<Book className="text-emerald-600" />}
+                                text="7 Exclusive eBooks"
+                              />
+                              <Feature
+                                icon={
                                   <CalculatorIcon className="text-emerald-600" />
-                                  <span>More advanced calculations.</span>
-                                </div>
-                                <div className="flex items-center gap-2 text-sm font-semibold">
-                                  <MdUpdate className="text-emerald-600 size-[30px]" />
-                                  <span>
-                                    Regular updates with new circuit diagrams.
-                                  </span>
-                                </div>
-                              </div>
+                                }
+                                text="Advanced Calculations & Formulas"
+                              />
+                              <Feature
+                                icon={<MdUpdate className="text-emerald-600" />}
+                                text="Regular Updates with New Circuits"
+                              />
                             </div>
                           </div>
                         </div>
-                        <div className="flex justify-center my-2">
-                          <div className="flex items-center gap-4">
-                            <Image
-                              src={securePayment}
-                              alt="secure payment"
-                              className="w-[50px] h-[30px]"
-                            />
-                            <FaStripe className="text-indigo-500 text-[30px]" />
-                            <Image
-                              src={mastercard}
-                              alt="mastercard"
-                              className="w-[30px] h-[20px]"
-                            />
 
-                            <RiVisaFill className="text-blue-700 text-[30px]" />
-                          </div>
+                        {/* Payment Options */}
+                        <div className="flex justify-center my-3 gap-4 items-center">
+                          <Image
+                            src={securePayment}
+                            alt="secure payment"
+                            className="w-[50px] h-[30px]"
+                          />
+                          <FaStripe className="text-indigo-500 text-3xl" />
+                          <Image
+                            src={mastercard}
+                            alt="mastercard"
+                            className="w-[30px] h-[20px]"
+                          />
+                          <RiVisaFill className="text-blue-700 text-3xl" />
                         </div>
 
                         <form className=" space-y-4" onSubmit={handleSignUp}>
@@ -374,6 +375,8 @@ export default function GetFullAccess() {
                             )}
                           </Button>
                         </form>
+                        <br />
+                        <br />
                       </ScrollArea>
                     </TabsContent>
                   </Tabs>
@@ -389,6 +392,13 @@ export default function GetFullAccess() {
           </p>
         </div>
       </div>
+    </div>
+  );
+}
+function Feature({ icon, text }: any) {
+  return (
+    <div className="flex items-center gap-2 text-sm font-semibold p-2 rounded bg-emerald-50 hover:bg-emerald-100 transition-colors">
+      {icon} <span>{text}</span>
     </div>
   );
 }

@@ -1,7 +1,16 @@
 "use client";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  Book,
+  CalculatorIcon,
+  CircuitBoardIcon,
+  Eye,
+  EyeOff,
+  LoaderIcon,
+  MessageCircleCodeIcon,
+} from "lucide-react";
 import { appName } from "@/app/constKey/constKey";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/app/auth/context/AuthContext";
@@ -13,16 +22,17 @@ import two_way_cross_over_formula from "@/public/proCalc/calculate_2_way_crossOv
 import two_way_cross_over_calculation from "@/public/proCalc/2way_cross_over_calculation.png";
 import lpadFormula from "@/public/proCalc/L_pad_formula.png";
 import zobelFormula from "@/public/proCalc/zobel_circuit_formula.png";
+import { useToast } from "@/components/hooks/use-toast";
+import AutoPromotion from "@/app/clientComponent/autoPromotion";
 
 const FilterSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("1");
-  const { isPro, user } = useAuth();
+  //const { isPro, user } = useAuth();
   const filters = [
     { value: "1", label: " 1" },
     { value: "2", label: " 2" },
     { value: "3", label: "3" },
   ];
-
   return (
     <>
       <br />
@@ -222,7 +232,7 @@ const FilterSelector = () => {
               both speakers&apos; response ranges.
             </p>
           </div>
-          <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-sm mt-[100px]">
+          <div className="border p-2 max-w-md max-h-[1100px] mx-auto bg-white shadow-md rounded-sm mt-[100px]">
             <p className="text-center my-5 font-bold md:text-xl">
               Fill all field to calculate.
             </p>
@@ -255,6 +265,7 @@ const FilterSelector = () => {
             {selectedFilter === "2" && <SpeakerNbr2 />}
             {selectedFilter === "3" && <SpeackerNbr3 />}
           </div>
+          <AutoPromotion />
         </div>
       </div>
       <br />
