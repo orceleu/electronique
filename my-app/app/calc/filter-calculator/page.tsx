@@ -48,7 +48,7 @@ export default function Calc() {
   return (
     <>
       <TopBar title="Filter calculator." />
-      <main className="p-5 md:p-[100px] bg-gray-50">
+      <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>

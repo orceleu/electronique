@@ -3,10 +3,21 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { appName } from "@/app/constKey/constKey";
+import {
+  appName,
+  grid_container,
+  h_1,
+  h_2,
+  h_3,
+  paragraph,
+  paragraph2,
+  paragraph_bar,
+  text_container,
+} from "@/app/constKey/constKey";
 import FourBandsNumber from "./FourBandsNumber";
 import FiveBandsNumber from "./FiveBandsNumber";
 import SixBandsNumber from "./SixBandsNumber";
+import AutoPromotion from "@/app/clientComponent/autoPromotion";
 
 const ResistorNumberColor = () => {
   const [selectedBand, setSelectedBand] = useState<number>(0);
@@ -26,23 +37,92 @@ const ResistorNumberColor = () => {
   };
 
   return (
-    <>
-      <br />
-      <br />
-      <br />
-      <br />
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Resistor color from value.
-        </pre>
-      </div>
+    <div className={grid_container}>
+      <div className={text_container}>
+        {/* MAIN TITLE - H1 */}
+        <h1 className={h_1}>Resistor Color Code Calculator.</h1>
+
+        {/* INTRODUCTION */}
+        <p className={paragraph}>
+          Instantly find the{" "}
+          <strong>color code that matches your resistor&apos;s value</strong>{" "}
+          with our calculator. Enter the desired resistance and see the
+          corresponding color bands. The tool supports 3, 4, 5, and 6-band
+          resistors, along with all standard resistor series E6, E12, E24, E48,
+          E96, and E192. A must-have for anyone designing, repairing, or
+          analyzing electronic circuits with precision.
+        </p>
+
+        <h2 className={h_2}>3 Band Resistor Color Code.</h2>
+        <p className={paragraph}>
+          <strong>3-band resistors</strong> display two significant digits and a
+          multiplier. They&apos;re typically used for wide-tolerance
+          applications. Example: 27 kΩ = Red – Violet – Orange
+        </p>
+
+        <h2 className={h_2}>4 Band Resistor Color Code.</h2>
+        <p className={paragraph}>
+          <strong>4-band resistors</strong> include a tolerance band for more
+          accurate resistance values. Example: 1,000 Ω ±5% = Brown – Black – Red
+          – Gold
+        </p>
+
+        <h2 className={h_2}>5 Band Resistor Color Code</h2>
+        <p className={paragraph}>
+          <strong>5-band resistors</strong> provide higher accuracy and are
+          commonly used in precision circuits.Example: 10.0 kΩ ±1% = Brown –
+          Black – Black – Red – Brown
+        </p>
+
+        <h2 className={h_2}>6 Band Resistor Color Code</h2>
+        <p className={paragraph}>
+          <strong>6-band resistors</strong> add a sixth band that indicates the{" "}
+          <strong>temperature coefficient</strong> , ideal for
+          temperature-sensitive environments. Example: 68.0 kΩ ±1%, 50 ppm/°C =
+          Blue – Gray – Black – Red – Brown – Red
+        </p>
+
+        <h2 className={h_2}>
+          Understanding Standard Resistor Series (E6, E12, E24, E48, E96, E192)
+        </h2>
+        <p className={paragraph}>
+          Resistors are not manufactured for every possible value. To
+          standardize production and ensure consistent tolerances, resistor
+          values are grouped into <strong>standard series</strong>, defined by
+          the <strong>IEC 60063</strong> standard. Each series (E6, E12, E24,
+          E48, E96, E192) contains a fixed number of values per decade (e.g.,
+          between 10 Ω and 100 Ω), spaced <strong>logarithmically</strong> . The
+          higher the series number, the greater the precision and variety of
+          available resistor values.
+        </p>
+        <AutoPromotion />
+        <h2 className={h_2}>Series and Their Typical Tolerances:</h2>
+
+        <ul>
+          <li>
+            <strong>E6</strong> → 6 values per decade → ±20% tolerance
+          </li>
+          <li>
+            <strong>E12</strong> → 12 values per decade → ±10% tolerance
+          </li>
+          <li>
+            <strong>E24</strong> → 24 values per decade → ±5% tolerance
+          </li>
+          <li>
+            <strong>E48</strong> → 48 values per decade → ±2% tolerance
+          </li>
+          <li>
+            <strong>E96</strong> → 96 values per decade → ±1% tolerance
+          </li>
+          <li>
+            <strong>E192</strong> → 192 values per decade → ±0.5% or better
+          </li>
+        </ul>
+      </div>{" "}
       <div className="container mx-auto p-3">
-        <h1 className="text-2xl font-bold mb-4 text-center">
+        <h2 className="text-2xl font-bold mb-4 text-center">
           Resistor color from value.
-        </h1>
+        </h2>
         <select
           className="border p-2 rounded"
           value={selectedBand}
@@ -56,7 +136,7 @@ const ResistorNumberColor = () => {
           {renderSelectedComponent()}
         </div>
       </div>{" "}
-    </>
+    </div>
   );
 };
 

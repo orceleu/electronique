@@ -256,7 +256,7 @@ export default function GetFullAccess() {
                       className="p-6 space-y-4"
                     >
                       <ScrollArea className="h-[500px]">
-                        <h2 className="text-xl font-bold text-center">
+                        <h2 className="text-xl font-bold text-center text-gray-800">
                           Sign up in seconds and get instant access to:
                         </h2>
 
@@ -397,7 +397,7 @@ export default function GetFullAccess() {
 }
 function Feature({ icon, text }: any) {
   return (
-    <div className="flex items-center gap-2 text-sm font-semibold p-2 rounded bg-emerald-50 hover:bg-emerald-100 transition-colors">
+    <div className="flex items-center gap-2 text-[10px] md:text-sm font-semibold p-2 rounded bg-emerald-50 hover:bg-emerald-100 transition-colors">
       {icon} <span>{text}</span>
     </div>
   );

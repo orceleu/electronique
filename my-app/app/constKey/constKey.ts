@@ -17,6 +17,20 @@ const threadPageLink = "https://www.threads.net/@circuit_skill";
 const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
 const PREVIEW_IMG_META =
   "https://circuitskills.app/logo/capture_schematicPro.png";
+
+{
+  /* calc page design */
+}
+
+const grid_container = "grid grid-cols-1 md:grid-cols-2 gap-10";
+const text_container =
+  "mx-auto max-w-4xl p-6 text-gray-700 leading-relaxed break-words";
+const h_1 = "text-4xl font-bold mb-6 text-center mt-5";
+const h_2 = "text-3xl font-semibold mt-8 mb-4 border-b-2 pb-1 text-gray-800";
+const h_3 = "text-xl font-medium mt-6 mb-2";
+const paragraph_bar = "mb-4 pl-4 border-l-4 border-gray-300";
+const paragraph = "mb-6";
+const paragraph2 = "mb-8";
 const schematicsFree = [
   {
     name: "Voltage divider",
@@ -210,6 +224,14 @@ const schematicsFree = [
 ];
 
 export {
+  paragraph_bar,
+  h_3,
+  paragraph2,
+  paragraph,
+  text_container,
+  h_2,
+  h_1,
+  grid_container,
   appName,
   textUpgrade,
   textUpgradeSimple,
