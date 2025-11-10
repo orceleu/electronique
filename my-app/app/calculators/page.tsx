@@ -18,18 +18,10 @@ export const metadata: Metadata = {
     "Welcome to the ultimate collection of electronics calculators. Your one-stop toolbox for every circuit calculation you’ll ever need! Whether you’re building, repairing, or studying.",
   keywords: [
     "learn electronics",
-    "electronics schematics",
     "circuit calculator",
-    "electronique",
-    "CircuitSkills",
-    "resistor",
-    "Capacitor",
-    "Diode",
-    "Transistor",
-    "MOSFET",
-    "Arduino",
-    "op amp",
+    "electronics calculation",
     "electronics",
+    "All Electronics Calculators",
   ],
   alternates: {
     canonical: `${WEBSITE_URL}/calculators`,
@@ -38,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     description:
       "Welcome to the ultimate collection of electronics calculators — your one-stop toolbox for every circuit calculation you’ll ever need! Whether you’re building, repairing, or studying.",
-    siteName: "Circuitskills",
+    siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}`,
     images: [

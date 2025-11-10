@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     "circuit calculator",
     "electronique",
     "CircuitSkills",
+    "CircuitSkill",
     "resistor",
     "Capacitor",
     "Diode",
@@ -58,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     description:
       "Understand electronics like never before — access smart calculators, expert-level schematics, and an AI that explains everything.",
-    siteName: "Circuitskills",
+    siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}`,
     images: [

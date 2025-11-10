@@ -141,28 +141,36 @@ export default function Containt() {
           Circuits.{" "}
         </h1>
         <p className={paragraph}>
-          Welcome to the ultimate collection of electronics calculators, your
-          one-stop toolbox for every circuit calculation youll ever need!
-          Whether you&apos;re building, repairing, or studying, these tools will
-          help you master every formula from the Ohm&apos;s Law calculator,
-          resistor equivalent calculator, and resistor color code calculator, to
-          advanced tools like LC resonance, filters, flyback converter, RLC
-          impedance, and even PCB trace width estimations.
+          Welcome to the ultimate collection of{" "}
+          <strong>electronics calculators</strong>, your one-stop toolbox for
+          every circuit calculation youll ever need! Whether you&apos;re
+          building, repairing, or studying, these tools will help you master
+          every formula from the<strong>Ohm&apos;s Law calculator</strong> ,
+          <strong>resistor equivalent calculator</strong> , and{" "}
+          <strong>resistor color code calculator</strong> , to advanced tools
+          like <strong>LC resonance</strong>, <strong>filters</strong> ,{" "}
+          <strong>flyback converter</strong> <strong> RLC impedance,</strong>{" "}
+          and even <strong>PCB trace width estimations</strong> .
         </p>
         <p className={paragraph_bar}>
-          You’ll find everything from resistor equivalent circuits (both series
-          and parallel) to voltage divider tools, LED resistor calculators,
-          capacitor and inductor design tools, frequency/wavelength converters,
-          and much more.
+          You&apos;ll find everything from resistor equivalent circuits (both
+          series and parallel) to <strong>voltage divider tools</strong> ,{" "}
+          <strong>LED resistor calculators</strong> ,
+          <strong>
+            capacitor and inductor design tools, frequency/wavelength converters
+          </strong>
+          ,and much more.
         </p>
 
         <p className={paragraph_bar}>
           In short, this page brings together the essential utilities for every
           electronics enthusiast, hobbyist, or professional engineer who wants
-          to save time and stay precise in circuit analysis. From RMS calculator
-          to NE555 timer tools, and from transformer parameters to high/low pass
-          filter cutoff frequency, CircuitSkills gives you the power to design
-          like a pro.
+          to save time and stay precise in circuit analysis. From{" "}
+          <strong> RMS calculator</strong>
+          to <strong>NE555 timer tools</strong> , and from{" "}
+          <strong>transformer parameters</strong> to{" "}
+          <strong>high/low pass filter cutoff frequency</strong>, CircuitSkill
+          gives you the power to design like a pro.
         </p>
 
         <p className={paragraph2}>

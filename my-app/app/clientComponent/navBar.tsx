@@ -43,7 +43,7 @@ export default function NavBar() {
       icon: <HomeIcon />,
     },
     {
-      href: "#calculators",
+      href: "/calculators",
       label: "Calculators",
       title: "See calculators section",
       icon: <Calculator className="text-emerald-600" />,
