@@ -226,7 +226,7 @@ export default function Home() {
             </div>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
-            Understand{" "}
+            Learn
             <a
               title="electronics"
               href="https://en.wikipedia.org/wiki/Electronics"
@@ -238,16 +238,16 @@ export default function Home() {
             <br />
             like never before.
           </h1>
-          <h2 className=" my-1 md:text-2xl text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
+          <p className=" my-1 md:text-2xl text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
             Master Electronics Faster. From beginner to pro, unlock the power of
             circuit design with AI guidance,schematics, smart calculators,
             detailed component data, and exclusive eBooks: ALL IN ONE PLATFORM.
             Learn, build, and create faster than ever with everything you need
             at your fingertips
-          </h2>
-          <p className="text-center my-3 md:my-10 text-gray-400 font-serif">
-            Inspired by:
           </p>
+          <h3 className="text-center my-3 md:my-10 text-gray-400 font-serif">
+            Inspired by:
+          </h3>
           <div className="flex justify-center md:mt-5">
             <div className="flex items-center gap-5">
               <Image src={fluxLogo} alt="flux logo" className="shadow-lg" />
@@ -267,68 +267,68 @@ export default function Home() {
                 <div className="flex justify-center my-5">
                   <CalculatorIcon className="text-emerald-600 size-[50px]" />
                 </div>
-                <h3 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl">
                   Calculations and conversions:
-                </h3>{" "}
-                <h3 className="text-center text-gray-700 md:text-xl">
+                </h2>{" "}
+                <p className="text-center text-gray-700 md:text-xl">
                   Essential tools for your daily needs. Electronics is, above
                   all, mathematics and where there are numbers, mistakes are
                   bound to happen. With over{" "}
                   <span className="font-bold">30 complete calculators</span>,
                   you can avoid them effortlessly.
-                </h3>
+                </p>
                 <Separator className="mt-3" />
               </div>
               <div className="mt-10">
                 <div className="flex justify-center my-5">
                   <CircuitBoardIcon className="text-emerald-600 size-[50px]" />
                 </div>
-                <h3 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl">
                   Schematic library:{" "}
-                </h3>
-                <h3 className="text-center text-gray-700  md:text-xl">
+                </h2>
+                <p className="text-center text-gray-700  md:text-xl">
                   The more you analyze electronic circuits, the deeper your
                   understanding will become. Access a curated collection of
                   popular and professional schematics , practical projects at
                   your fingertips, designed for learners and enthusiasts alike.
-                </h3>
+                </p>
                 <Separator className="mt-3" />
               </div>
               <div className="mt-10">
                 <div className="flex justify-center my-5">
                   <RiRobot2Line className="text-emerald-600 size-[50px]" />
                 </div>
-                <h3 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl">
                   AI Assistant:{" "}
-                </h3>
-                <h3 className="text-center text-gray-700 md:text-xl">
-                  Electronics can be complex , that’s why we built an AI
+                </h2>
+                <p className="text-center text-gray-700 md:text-xl">
+                  Electronics can be complex , that&apos;s why we built an AI
                   assistant, designed to help you understand schematics with up
                   to 97% accuracy.
-                </h3>
+                </p>
                 <Separator className="mt-3" />
               </div>
               <div className="mt-10">
                 <div className="flex justify-center my-5">
                   <DatabaseIcon className="text-emerald-600 size-[50px]" />
                 </div>
-                <h3 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl">
                   Component database:{" "}
-                </h3>
-                <h3 className="text-center text-gray-700 md:text-xl">
+                </h2>
+                <p className="text-center text-gray-700 md:text-xl">
                   Basic components, microcontrollers, Arduino boards, and
                   popular integrated circuits for your projects.
-                </h3>
+                </p>
                 <Separator className="mt-3" />
               </div>
               <div>
                 <div className="flex justify-center my-5">
                   <Book className="text-emerald-600 size-[50px]" />
                 </div>
-                <h3 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl">
                   eBooks,schematics downloads:
-                </h3>
-                <h3 className="text-center text-gray-700 md:text-xl">
+                </h2>
+                <p className="text-center text-gray-700 md:text-xl">
                   {" "}
                   Access your resources offline. Looking for more?{" "}
                   <span className="font-bold">
@@ -336,7 +336,7 @@ export default function Home() {
                   </span>{" "}
                   including one packed with essential formulas to boost your
                   learning and deepen your mastery.
-                </h3>
+                </p>
                 <br />
                 <EBooksPub />
               </div>
@@ -344,34 +344,34 @@ export default function Home() {
                 <div className="flex justify-center my-5">
                   <UploadIcon className="text-emerald-600 size-[50px]" />
                 </div>
-                <h3 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl">
                   Upload circuits:
-                </h3>
-                <h3 className="text-center text-gray-700 underline md:text-xl">
+                </h2>
+                <p className="text-center text-gray-700 underline md:text-xl">
                   (Coming soon).
-                </h3>{" "}
+                </p>{" "}
               </div>
             </div>
             <div>
-              <p className="text-center my-10 font-bold text-xl md:text-2xl md:my-[80px] text-gray-700">
+              <h2 className="text-center my-10 font-bold text-xl md:text-2xl md:my-[80px] text-gray-700">
                 🎉 Join over 400 electronics enthusiasts already onboard!
-              </p>
+              </h2>
               <Separator className="my-3" />
 
-              <p className="text-gray-700 text-center font-bold my-5 text-xl">
+              <h2 className="text-gray-700 text-center font-bold my-5 text-xl">
                 {appName} Reviews - A collection of messages from CircuitSkills
                 users.
-              </p>
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
                 {userComment.map((data, i) => (
                   <div key={i} className="border ">
                     <div key={i + 1} className="p-5 grid gap-2">
-                      <p key={i + 2} className="font-bold">
+                      <h3 key={i + 2} className="font-bold">
                         {data.names}.
                         <span key={i + 3} className="text-gray-500">
                           ({data.metier})
                         </span>
-                      </p>
+                      </h3>
                       <p
                         key={i + 3}
                         className="italic text-center text-sm md:text-md text-gray-700 "
@@ -392,12 +392,14 @@ export default function Home() {
           </div>
           <AiSidechat />{" "}
         </div>
-        <p className="text-xl md:text-4xl text-center font-bold my-10">FAQ.</p>
+        <h2 className="text-xl md:text-4xl text-center font-bold my-10">
+          FAQ.
+        </h2>
         <div className="grid gap-5 p-5 ">
           <div className="grid gap-3  border p-5">
-            <p className="text-xl md:text-2xl text-gray-600 text-center">
+            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
               What exactly is {appName}?
-            </p>
+            </h3>
             <p className="md:text-xl text-gray-500 text-center">
               {appName} is a dynamic, AI-powered platform for learning
               electronics. Its goal is to make electronic engineering easier to
@@ -405,9 +407,9 @@ export default function Home() {
             </p>
           </div>
           <div className="grid gap-3  border p-5">
-            <p className="text-xl md:text-2xl text-gray-600 text-center">
+            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
               What does the AI tutor actually do?
-            </p>
+            </h3>
             <p className="md:text-xl text-gray-500 text-center">
               The AI tutor helps learners by adapting to their skill level. It
               includes two specialized models: one for analyzing electronic
@@ -418,9 +420,9 @@ export default function Home() {
           </div>
 
           <div className="grid gap-3  border p-5">
-            <p className="text-xl md:text-2xl text-gray-600 text-center">
+            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
               Do I need a subscription to access the AI tutor?
-            </p>
+            </h3>
             <p className="md:text-xl text-gray-500 text-center">
               No, there is no subscription required. The AI tutor operates on a
               credit system, with 2,000 credits included at the initial
@@ -430,18 +432,18 @@ export default function Home() {
           </div>
 
           <div className="grid gap-3 border p-5">
-            <p className="text-xl md:text-2xl text-gray-600 text-center">
+            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
               How well does the AI perform?
-            </p>
+            </h3>
             <p className="md:text-xl text-gray-500 text-center">
               The performance of schematic analysis ranges from 80% to 100%,
               depending on the complexity of the circuit.{" "}
             </p>
           </div>
           <div className="grid gap-3 border p-5">
-            <p className="text-xl md:text-2xl text-gray-600 text-center">
+            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
               Can I perform simulations with it?
-            </p>
+            </h3>
             <p className="md:text-xl text-gray-500 text-center">
               No, simulation is not offered at the moment.
             </p>

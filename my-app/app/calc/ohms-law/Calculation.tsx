@@ -5,8 +5,17 @@ import Image from "next/image";
 import { useState } from "react";
 import ohmsLaw from "@/public/ohms-law-formula-wheel.png";
 import { ArrowLeftIcon } from "lucide-react";
-import { appName } from "@/app/constKey/constKey";
+import {
+  appName,
+  grid_container,
+  h_1,
+  h_2,
+  paragraph,
+  paragraph_bar,
+  text_container,
+} from "@/app/constKey/constKey";
 import { useRouter } from "next/navigation";
+import AutoPromotion from "@/app/clientComponent/autoPromotion";
 const OhmLaw = () => {
   const [voltage, setVoltage] = useState<string>("");
   const [resistance, setResistance] = useState<string>("");
@@ -47,78 +56,108 @@ const OhmLaw = () => {
 
   return (
     <>
-      <div className="p-6 max-w-md mx-auto bg-gray-100 shadow-md rounded-lg mt-[100px]">
-        <h2 className="text-xl font-semibold mb-4 text-center">
-          Ohm&apos;s Law
-        </h2>
-        <p className="text-center text-gray-600 my-5">
-          (Leave two field empty to compute it&apos;s value.)
-        </p>
-        <div className="space-y-2">
-          <div className="flex items-center gap-3">
-            <Input
-              type="number"
-              placeholder="V"
-              value={voltage}
-              onChange={(e) => setVoltage(e.target.value)}
-              className="w-full p-2 border rounded"
-            />
-            <p className="text-gray-600 font-bold ">Volts.</p>
+      <div className={grid_container}>
+        <div className={text_container}>
+          <h1 className={h_1}> Ohm&apos;s Law calculator</h1>
+          <p className={paragraph}>
+            Understand and apply Ohm&apos;s Law effortlessly with our Ohm&apos;s
+            Law Calculator the essential tool for determining the relationship
+            between voltage (V), current (I), resistance (R), and power (P).
+          </p>
+          <h2 className={h_2}>What is Ohm&apos;s Law?</h2>
+          <p className={paragraph_bar}>
+            Ohm&apos;s Law defines the relationship between voltage, current,
+            and resistance in an electrical circuit: V = I × R It means that the
+            voltage (V) across a resistor equals the current (I) flowing through
+            it multiplied by its resistance (R). This principle is fundamental
+            for analyzing and designing electronic circuits.
+          </p>
+          <h2 className={h_2}>Power Calculation</h2>
+          <p className={paragraph_bar}>
+            The calculator also determines electrical power (P) using these
+            related formulas:
+          </p>
+          <ul>
+            <li>P = V × I</li>
+            <li>P = I² × R</li>
+            <li>P = V² / R</li>
+          </ul>
+          <AutoPromotion />
+        </div>
+
+        <div className="p-6 max-w-md mx-auto bg-gray-100 shadow-md  max-h-[800px] rounded-lg mt-[100px]">
+          <h2 className="text-xl font-semibold mb-4 text-center">
+            Ohm&apos;s Law calculator
+          </h2>
+          <p className="text-center text-gray-600 my-5">
+            (Leave two field empty to compute it&apos;s value.)
+          </p>
+          <div className="space-y-2">
+            <div className="flex items-center gap-3">
+              <Input
+                type="number"
+                placeholder="V"
+                value={voltage}
+                onChange={(e) => setVoltage(e.target.value)}
+                className="w-full p-2 border rounded"
+              />
+              <p className="text-gray-600 font-bold ">Volts.</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Input
+                type="number"
+                placeholder="R "
+                value={resistance}
+                onChange={(e) => setResistance(e.target.value)}
+                className="w-full p-2 border rounded"
+              />
+              <p className="text-gray-600 font-bold ">(Ω).</p>
+            </div>
+            <div className="flex items-center gap-3">
+              {" "}
+              <Input
+                type="number"
+                placeholder="Current"
+                value={current}
+                onChange={(e) => setCurrent(e.target.value)}
+                className="w-full p-2 border rounded"
+              />
+              <p className="text-gray-600 font-bold ">Amps.</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Input
+                type="number"
+                placeholder="Power"
+                value={power}
+                onChange={(e) => setPower(e.target.value)}
+                className="w-full p-2 border rounded"
+              />
+              <p className="text-gray-600 font-bold ">Watts.</p>
+            </div>
           </div>
-          <div className="flex items-center gap-3">
-            <Input
-              type="number"
-              placeholder="R "
-              value={resistance}
-              onChange={(e) => setResistance(e.target.value)}
-              className="w-full p-2 border rounded"
+          <div className=" mt-4">
+            <Button
+              onClick={calculate}
+              className="px-4 py-2 bg-gray-600 my-4 w-full text-white rounded"
+            >
+              Compute
+            </Button>
+            <Button
+              onClick={clearFields}
+              className="px-4 py-2 bg-red-500 w-full text-white rounded"
+            >
+              Clear
+            </Button>
+          </div>{" "}
+          <div className="flex justify-center">
+            <Image
+              src={ohmsLaw}
+              alt=""
+              className="size-[150px] md:size-[300px] my-10"
             />
-            <p className="text-gray-600 font-bold ">(Ω).</p>
-          </div>
-          <div className="flex items-center gap-3">
-            {" "}
-            <Input
-              type="number"
-              placeholder="Current"
-              value={current}
-              onChange={(e) => setCurrent(e.target.value)}
-              className="w-full p-2 border rounded"
-            />
-            <p className="text-gray-600 font-bold ">Amps.</p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Input
-              type="number"
-              placeholder="Power"
-              value={power}
-              onChange={(e) => setPower(e.target.value)}
-              className="w-full p-2 border rounded"
-            />
-            <p className="text-gray-600 font-bold ">Watts.</p>
           </div>
         </div>
-        <div className=" mt-4">
-          <Button
-            onClick={calculate}
-            className="px-4 py-2 bg-gray-600 my-4 w-full text-white rounded"
-          >
-            Compute
-          </Button>
-          <Button
-            onClick={clearFields}
-            className="px-4 py-2 bg-red-500 w-full text-white rounded"
-          >
-            Clear
-          </Button>
-        </div>{" "}
-        <div className="flex justify-center">
-          <Image
-            src={ohmsLaw}
-            alt=""
-            className="size-[150px] md:size-[300px] my-10"
-          />
-        </div>
-      </div>{" "}
+      </div>
       <br />
       <br />
       <br />

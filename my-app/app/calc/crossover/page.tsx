@@ -27,7 +27,7 @@ import Image from "next/image";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 import FilterSelector from "./Calculation";
 export const metadata: Metadata = {
-  title: "Circuitskills -crossover calculator: Engineering Calculator & Tools",
+  title: `${appName} - crossover calculator: Engineering Tools`,
   description:
     "This speaker crossover calculator will help you design a set of amazing sounding speakers.",
   keywords: ["crossOver calculator", "filter"],
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     description:
       "This speaker crossover calculator will help you design a set of amazing sounding speakers.",
-    siteName: "Circuitskills",
+    siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}`,
     images: [
@@ -53,7 +53,7 @@ export default function PuissanceacDc() {
   return (
     <>
       <TopBar title="crossOver" />
-      <main className="p-5 md:p-[100px] bg-gray-50">
+      <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>

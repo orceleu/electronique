@@ -20,6 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         "/calc/resistance-serie-parr",
         "/calc/impedance-rlc",
         "/calc/resistance-to-color",
+        "/calc/resistor-code",
         "/calc/ohms-law",
         "/calc/ac-dc-power",
         "/calc/inductor-conception",

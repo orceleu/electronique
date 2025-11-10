@@ -1,4 +1,8 @@
-import { PREVIEW_IMG_META, WEBSITE_URL } from "@/app/constKey/constKey";
+import {
+  appName,
+  PREVIEW_IMG_META,
+  WEBSITE_URL,
+} from "@/app/constKey/constKey";
 import ResistanceCalculator from "./Calculation";
 import { Metadata } from "next";
 import Footer from "@/app/clientComponent/footer";
@@ -14,16 +18,20 @@ import {
 } from "@/components/ui/breadcrumb";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
 export const metadata: Metadata = {
-  title:
-    "Circuitskills - Resistance serie/parallel: Engineering Calculator & Tools",
+  title: `${appName} - Resistor equivalent calculator :Engineering Tools`,
   description:
-    "Need to calculate an equivalent resistance? Use our series/parallel resistor calculator — combine up to 9 resistors. Fast, simple, and perfect for your electronics projects.",
+    "Need to calculate an equivalent resistance? Use our series/parallel resistor calculator combine up to 9 resistors. Fast, simple, and perfect for your electronics projects.",
   keywords: [
     "circuit calculator",
     "Resistance serie/parallel:",
     "Resistor",
     "Resistance ",
     "Resistance calculator",
+    "resistor equivalent circuit",
+    "resistor equivalent calculator",
+    "resistor equivalent in parallel",
+    "resistor equivalent",
+    "resistor serie",
   ],
   alternates: {
     canonical: `${WEBSITE_URL}/calc/resistance-serie-parr`,
@@ -31,7 +39,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     description: "Combine resistors and get the total resistance.",
-    siteName: "Circuitskills",
+    siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}/calc/resistance-serie-parr`,
     images: [
@@ -45,7 +53,7 @@ const ResistanceCalc = () => {
   return (
     <>
       <TopBar title="Resistance serie/parallel" />
-      <main className="p-5 md:p-[100px] bg-gray-50">
+      <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>
@@ -66,10 +74,10 @@ const ResistanceCalc = () => {
         <Separator className="my-5 md:my-10" />
         <div className="bg-white p-4 md:p-[50px] rounded-sm">
           <header>
-            <h1 className="text-3xl font-bold mb-4 text-center">
+            <h2 className="text-3xl font-bold mb-4 text-center">
               Equivalent Resistance Calculator: Series, Parallel, Ohm&apos;s Law
               & Applications
-            </h1>
+            </h2>
             <p className="text-lg text-gray-700 text-center">
               Learn how to calculate equivalent resistance, apply Ohm&apos;s
               Law, understand formulas, and manage heat dissipation efficiently.

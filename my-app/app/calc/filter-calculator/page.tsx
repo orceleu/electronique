@@ -1,7 +1,11 @@
 import React from "react";
 import FilterSelector from "./Calculation";
 import { Metadata } from "next";
-import { PREVIEW_IMG_META, WEBSITE_URL } from "@/app/constKey/constKey";
+import {
+  appName,
+  PREVIEW_IMG_META,
+  WEBSITE_URL,
+} from "@/app/constKey/constKey";
 import Footer from "@/app/clientComponent/footer";
 import TopBar from "@/app/component/TopBar";
 import {
@@ -16,8 +20,7 @@ import { Separator } from "@/components/ui/separator";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
-  title:
-    "Circuitskills - Filter calculator |RC|LC|RL: Engineering Calculator & Tools",
+  title: `${appName} - Filter calculator |RC|LC|RL: Engineering Calculator & Tools`,
   description: "Calculate BandPass,low pass,high pass - RL,RC,LC filters",
   keywords: [
     "Filter calculator",
@@ -33,7 +36,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     description: "Filter calculator |RC|LC|RL: Engineering Calculator & Tools",
-    siteName: "Circuitskills",
+    siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}/calc/filter-calculator`,
     images: [

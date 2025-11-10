@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "color code resistance",
   ],
   alternates: {
-    canonical: `${WEBSITE_URL}/resistance-to-color`,
+    canonical: `${WEBSITE_URL}/calc/resistance-to-color`,
   },
 
   openGraph: {

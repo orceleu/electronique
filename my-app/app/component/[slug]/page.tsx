@@ -111,7 +111,6 @@ export async function generateMetadata(
       ];
       image = "https://www.circuitskills.app/component_all_resistance.png";
       break;
-
     case "transistor":
       title = "What's a transistor?";
       description =
@@ -130,7 +129,6 @@ export async function generateMetadata(
       ];
       image = "https://www.circuitskills.app/component_all_transistor.png";
       break;
-
     case "capacitor":
       title = "What's a capacitor?";
       description =

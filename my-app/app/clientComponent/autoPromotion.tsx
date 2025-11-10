@@ -121,9 +121,7 @@ export default function AutoPromotion() {
               </Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogTitle className="text-center text-[10px] md:text-sm">
-                Get access.
-              </DialogTitle>
+              <DialogTitle className="text-center">Get access.</DialogTitle>
               <div>
                 <div className="w-full   bg-white ">
                   <Tabs defaultValue="createAccount" className="w-full">

@@ -17,7 +17,9 @@ import {
 import FourBandsNumber from "./FourBandsNumber";
 import FiveBandsNumber from "./FiveBandsNumber";
 import SixBandsNumber from "./SixBandsNumber";
+import resistor_table from "@/public/resistor_4_5_6_bands.png";
 import AutoPromotion from "@/app/clientComponent/autoPromotion";
+import Image from "next/image";
 
 const ResistorNumberColor = () => {
   const [selectedBand, setSelectedBand] = useState<number>(0);
@@ -52,6 +54,12 @@ const ResistorNumberColor = () => {
           E96, and E192. A must-have for anyone designing, repairing, or
           analyzing electronic circuits with precision.
         </p>
+
+        <Image
+          src={resistor_table}
+          alt="resistance color code table"
+          className="my-5"
+        />
 
         <h2 className={h_2}>3 Band Resistor Color Code.</h2>
         <p className={paragraph}>

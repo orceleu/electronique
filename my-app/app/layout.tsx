@@ -4,6 +4,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "./auth/context/AuthContext";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { appName } from "./constKey/constKey";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -15,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Circuitskills - Learn electronics smarter, deeper & faster.",
+  title: `${appName} - Learn electronics smarter, deeper & faster.`,
 };
 
 export default function RootLayout({

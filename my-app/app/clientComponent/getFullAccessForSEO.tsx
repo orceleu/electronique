@@ -191,7 +191,7 @@ export default function GetFullAccessSEO() {
                   </Button>
                 </DialogTrigger>
                 <DialogContent>
-                  <DialogTitle className="text-center text-[10px] md:text-sm">
+                  <DialogTitle className="text-center ">
                     get access{" "}
                   </DialogTitle>
                   <div>

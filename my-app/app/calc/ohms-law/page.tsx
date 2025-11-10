@@ -1,4 +1,8 @@
-import { PREVIEW_IMG_META, WEBSITE_URL } from "@/app/constKey/constKey";
+import {
+  appName,
+  PREVIEW_IMG_META,
+  WEBSITE_URL,
+} from "@/app/constKey/constKey";
 import { Metadata } from "next";
 import OhmLaw from "./Calculation";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
@@ -15,16 +19,18 @@ import {
 import { Separator } from "@/components/ui/separator";
 import Footer from "@/app/clientComponent/footer";
 export const metadata: Metadata = {
-  title: "Circuitskills - Ohm’s Law:",
-  description: "Easily relate voltage, current,power and resistance.",
-  keywords: ["Ohm's law", "Loi d'ohm", "ohm's law calculation."],
+  title: `${appName} - Ohm’s Law calculator: Engineering Tools`,
+  description:
+    "Understand and apply Ohm’s Law effortlessly with our Ohm’s Law Calculator ,the essential tool for determining the relationship between voltage (V), current (I), resistance (R), and power (P).",
+  keywords: ["Ohm's law", "Loi d'ohm", "ohm's law calculation", "ohm"],
   alternates: {
     canonical: `${WEBSITE_URL}/calc/ohms-law`,
   },
 
   openGraph: {
-    description: "Easily relate voltage, current,power and resistance.",
-    siteName: "Circuitskills",
+    description:
+      "Understand and apply Ohm’s Law effortlessly with our Ohm’s Law Calculator the essential tool for determining the relationship between voltage (V), current (I), resistance (R), and power (P)..",
+    siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}/calc/ohms-law`,
     images: [
@@ -39,7 +45,7 @@ const Ohmlaw = () => {
   return (
     <>
       <TopBar title="Ohm's law " />
-      <main className="p-5 md:p-[100px] bg-gray-50">
+      <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>

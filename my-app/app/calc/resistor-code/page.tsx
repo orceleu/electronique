@@ -1,71 +1,88 @@
-"use client";
-import { useState } from "react";
-import FourBandsColor from "./FourBandsColor";
-import FiveBandsColor from "./FiveBandsColor";
-import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { appName } from "@/app/constKey/constKey";
-import SixBandsColor from "./SixBandsColor";
+import TopBar from "@/app/component/TopBar";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
+import React from "react";
+import Calculation from "./Calculation";
+import RelatedTools from "@/app/clientComponent/RelatedTools";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
+import Footer from "@/app/clientComponent/footer";
+import { Metadata } from "next";
+import {
+  appName,
+  PREVIEW_IMG_META,
+  WEBSITE_URL,
+} from "@/app/constKey/constKey";
+
+export const metadata: Metadata = {
+  title: `${appName} - Resistor Color Code calculator: Engineering Tools`,
+  description:
+    "Quickly identify the value of your resistors with our color code calculator. This tool helps you decode the colored bands printed on resistors to determine their exact value, tolerance, and temperature coefficient.",
+  keywords: [
+    "code color resistor calculator",
+    "resistor color code calculator",
+    "resistor calculator",
+    "color code resistor",
+    "color code resistance",
+    "resistor code table",
+  ],
+  alternates: {
+    canonical: `${WEBSITE_URL}/calc/resistor-ode`,
+  },
+
+  openGraph: {
+    description:
+      "Quickly identify the value of your resistors with our color code calculator. This tool helps you decode the colored bands printed on resistors to determine their exact value, tolerance, and temperature coefficient.",
+    siteName: `${appName}`,
+    type: "website",
+    url: `${WEBSITE_URL}`,
+    images: [
+      {
+        url: PREVIEW_IMG_META,
+      },
+    ],
+  },
+};
 
 const ResistorColorNumber = () => {
-  const [selectedBand, setSelectedBand] = useState<number>(0);
-  const route = useRouter();
-  const renderSelectedComponent = () => {
-    switch (selectedBand) {
-      case 0:
-        return <FourBandsColor />;
-      case 1:
-        return <FiveBandsColor />;
-      case 2:
-        return <SixBandsColor />;
-
-      default:
-        return null;
-    }
-  };
-
   return (
     <>
-      <br />
-      <br />
-      <br />
-      <br />
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Resistor value from color.
-        </pre>
-      </div>
-      <div className="container mx-auto p-3">
-        <h1 className="text-2xl font-bold mb-4 text-center">
-          Resistor value from color .
-        </h1>
-        <select
-          className="border p-2 rounded"
-          value={selectedBand}
-          onChange={(e) => setSelectedBand(Number(e.target.value))}
-        >
-          <option value={0}>3/4 Bands</option>
-          <option value={1}>5 Bands</option>
-          <option value={2}>6 Bands</option>
-        </select>
-        <div className="mt-4 border p-1 rounded-md shadow md">
-          {renderSelectedComponent()}
+      <TopBar title="Resito color code calculator" />
+      <main className="p-2 md:p-[100px] bg-gray-50">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Resistor-code</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        <Separator className="mt-3" />
+        <Calculation />
+        <Separator />
+        <div>
+          <RelatedTools />
         </div>
-        <p className="text-gray-500">LEGEND::</p>
-        <ul className="text-sm text-gray-400">
-          <li>1st - Resistor 1 band</li>
-          <li>2nd - Resistor 2 band</li>
-          <li>3rd - Resistor 3 band</li>
-          <li>Multip - Multiplier</li>
-          <li>Tol - Tolerance</li>
-          <li>temp - Temperature coefficient per Degree Celcius</li>
-          <li>ppm - Part per million</li>
-        </ul>
-      </div>{" "}
+
+        <br />
+        <br />
+      </main>
+      <GetFullAccessSEO />
+      <Footer />
     </>
   );
 };
