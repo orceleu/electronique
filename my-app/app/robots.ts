@@ -17,6 +17,7 @@ export default function robots(): MetadataRoute.Robots {
         "/",
         "/about",
         "/privacy",
+        "/calculators",
         "/calc/resistance-serie-parr",
         "/calc/impedance-rlc",
         "/calc/resistance-to-color",

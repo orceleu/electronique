@@ -33,7 +33,7 @@ import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 import NewContentAdded from "./clientComponent/newContentAdded";
 export const metadata: Metadata = {
-  title: "Circuitskills - Learn electronics smarter, deeper & faster.",
+  title: `${appName} - Learn electronics smarter, deeper & faster.`,
   description:
     "Understand electronics like never before — access smart calculators, expert-level schematics,Ebooks and an AI that explains everything.",
   keywords: [
@@ -226,7 +226,7 @@ export default function Home() {
             </div>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
-            Learn {"  "}
+            understand {"  "}
             <a
               title="electronics"
               href="https://en.wikipedia.org/wiki/Electronics"

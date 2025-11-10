@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/about",
     "/privacy",
+    "/calculators",
     "/calc/resistance-serie-parr",
     "/calc/impedance-rlc",
     "/calc/resistance-to-color",

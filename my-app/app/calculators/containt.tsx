@@ -1,0 +1,224 @@
+"use client";
+import React, { useState } from "react";
+import {
+  h_1,
+  h_2,
+  paragraph,
+  paragraph2,
+  paragraph_bar,
+  text_container,
+} from "../constKey/constKey";
+import { calculationList } from "../clientComponent/selectTab";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { MdWorkspacePremium } from "react-icons/md";
+import { useAuth } from "../auth/context/AuthContext";
+
+export default function Containt() {
+  const router = useRouter();
+  const { isPro } = useAuth();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredDataCalculation = calculationList.filter((data) =>
+    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const openCalculation = (calc: number) => {
+    switch (calc) {
+      case 1:
+        router.push("/calc/filter-calculator");
+        break;
+      case 2:
+        router.push("/calc/lcresonance");
+        break;
+      case 3:
+        router.push("/calc/buckAndBoost");
+        break;
+      case 4:
+        router.push("/calc/flyback");
+        break;
+      case 5:
+        router.push("/calc/dipole");
+        break;
+      case 6:
+        router.push("/calc/pcb-trace-width");
+        break;
+      case 7:
+        router.push("/calc/crossover");
+        break;
+      case 8:
+        router.push("/calc/resistor-code");
+
+        break;
+      case 9:
+        router.push("/calc/resistance-to-color");
+        break;
+      case 10:
+        router.push("/calc/resistance-serie-parr");
+        break;
+      case 11:
+        router.push("/calc/resistivity");
+        break;
+      case 12:
+        router.push("/calc/voltage-divider");
+        break;
+      case 13:
+        router.push("/calc/ohms-law");
+        break;
+      case 14:
+        router.push("/calc/drop-voltage");
+        break;
+      case 15:
+        router.push("/calc/led-resistor");
+        break;
+      case 16:
+        router.push("/calc/serie-parr-eq-capacitor");
+        break;
+      case 17:
+        router.push("/calc/ceramic-capacitor");
+        break;
+      case 18:
+        router.push("/calc/capacitor-conception");
+        break;
+      case 19:
+        router.push("/calc/delta-star-converter");
+        break;
+      case 20:
+        router.push("/calc/star-delta-converter");
+        break;
+      case 21:
+        router.push("/calc/inductor-conception");
+        break;
+      case 22:
+        router.push("/calc/inductor-serie-parr");
+        break;
+
+      case 23:
+        router.push("/calc/highlowpass-filter");
+        break;
+
+      case 24:
+        router.push("/calc/impedance-lc");
+        break;
+      case 25:
+        router.push("/calc/impedance-rlc");
+        break;
+      case 26:
+        router.push("/calc/transformerParr");
+        break;
+      case 27:
+        router.push("/calc/ne555-calculator");
+        break;
+      case 28:
+        router.push("/calc/rcrltime-const");
+        break;
+      case 29:
+        router.push("/calc/frequency-calc");
+        break;
+      case 30:
+        router.push("/calc/rms-calculator");
+        break;
+      case 31:
+        router.push("/calc/time-battery");
+        break;
+      case 32:
+        router.push("/calc/db-calc");
+        break;
+      case 33:
+        router.push("/calc/ac-dc-power");
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  return (
+    <div>
+      <div className={text_container}>
+        <h1 className={h_1}>
+          All Electronics Calculators. From Ohm&apos;s Law to Complex
+          Circuits.{" "}
+        </h1>
+        <p className={paragraph}>
+          Welcome to the ultimate collection of electronics calculators, your
+          one-stop toolbox for every circuit calculation youll ever need!
+          Whether you&apos;re building, repairing, or studying, these tools will
+          help you master every formula from the Ohm&apos;s Law calculator,
+          resistor equivalent calculator, and resistor color code calculator, to
+          advanced tools like LC resonance, filters, flyback converter, RLC
+          impedance, and even PCB trace width estimations.
+        </p>
+        <p className={paragraph_bar}>
+          You’ll find everything from resistor equivalent circuits (both series
+          and parallel) to voltage divider tools, LED resistor calculators,
+          capacitor and inductor design tools, frequency/wavelength converters,
+          and much more.
+        </p>
+
+        <p className={paragraph_bar}>
+          In short, this page brings together the essential utilities for every
+          electronics enthusiast, hobbyist, or professional engineer who wants
+          to save time and stay precise in circuit analysis. From RMS calculator
+          to NE555 timer tools, and from transformer parameters to high/low pass
+          filter cutoff frequency, CircuitSkills gives you the power to design
+          like a pro.
+        </p>
+
+        <p className={paragraph2}>
+          Grab a coffee, start calculating, and enjoy exploring the world of
+          electronics
+        </p>
+        <h2 className={h_2}>Ouff, finally done!</h2>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
+        {filteredDataCalculation.map((data, index) => (
+          <div key={index} className="grid   w-full">
+            <div
+              className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
+              onClick={() => {
+                openCalculation(data.id);
+                console.log(index);
+              }}
+              key={index + 1}
+            >
+              {" "}
+              <Image
+                src={data.icon}
+                width={100}
+                height={100}
+                alt="Electronics Calculations"
+                className="rounded-md"
+                key={index + 2}
+              />
+              <div className="flex  mx-auto my-auto p-2" key={index + 3}>
+                <div>
+                  {" "}
+                  <h2
+                    className="text-white font-semibold md:text-xl"
+                    key={index + 4}
+                  >
+                    {data.name}
+                  </h2>
+                  <p
+                    className="text-white text-[12px] md:text-sm"
+                    key={index + 5}
+                  >
+                    {data.description}
+                  </p>
+                </div>
+              </div>
+              {data.pro && (
+                <>
+                  {!isPro && (
+                    <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

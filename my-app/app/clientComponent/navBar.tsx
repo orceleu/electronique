@@ -69,11 +69,7 @@ export default function NavBar() {
         aria-label="Main navigation"
       >
         {/* Logo Section */}
-        <Link
-          href="/"
-          className="flex items-center gap-3"
-          title="Auddai - Free AI Voice Tools"
-        >
+        <Link href="/" className="flex items-center gap-3" title="Circuitskill">
           <Image
             src={logo}
             alt="Circuitskills logo "
@@ -81,7 +77,7 @@ export default function NavBar() {
             className="size-[30px] md:size-[40px] rounded-full"
             priority
           />
-          <p className="text-xl font-semibold">Circuitskills</p>
+          <p className="text-xl font-semibold">{appName}</p>
         </Link>
 
         {/* Desktop Menu */}
