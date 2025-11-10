@@ -706,12 +706,12 @@ export default function RelatedTools() {
               <div className="flex  mx-auto my-auto p-2" key={index + 3}>
                 <div>
                   {" "}
-                  <p
+                  <h2
                     className="text-white font-semibold md:text-xl"
                     key={index + 4}
                   >
                     {data.name}
-                  </p>
+                  </h2>
                   <p
                     className="text-white text-[12px] md:text-sm"
                     key={index + 5}
@@ -751,12 +751,12 @@ export default function RelatedTools() {
               )}
             </div>
 
-            <p
+            <h2
               className="text-center text-gray-600 font-bold my-2"
               key={index + 1}
             >
               {data.name}.
-            </p>
+            </h2>
             <div key={index + 2} className="flex justify-center">
               <Image src={data.image} alt="" key={index + 3} />
             </div>

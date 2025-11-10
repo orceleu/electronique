@@ -60,17 +60,19 @@ const OhmLaw = () => {
         <div className={text_container}>
           <h1 className={h_1}> Ohm&apos;s Law calculator</h1>
           <p className={paragraph}>
-            Understand and apply Ohm&apos;s Law effortlessly with our Ohm&apos;s
-            Law Calculator the essential tool for determining the relationship
-            between voltage (V), current (I), resistance (R), and power (P).
+            Understand and apply Ohm&apos;s Law effortlessly with our{" "}
+            <strong>Ohm&apos;s Law Calculator</strong>: the essential tool for
+            determining the relationship between voltage (V), current (I),
+            resistance (R), and power (P).
           </p>
           <h2 className={h_2}>What is Ohm&apos;s Law?</h2>
           <p className={paragraph_bar}>
-            Ohm&apos;s Law defines the relationship between voltage, current,
-            and resistance in an electrical circuit: V = I × R It means that the
-            voltage (V) across a resistor equals the current (I) flowing through
-            it multiplied by its resistance (R). This principle is fundamental
-            for analyzing and designing electronic circuits.
+            Ohm&apos;s Law defines the relationship between{" "}
+            <strong>voltage</strong> , <strong>current</strong>, and{" "}
+            <strong>resistance</strong> in an electrical circuit: V = I × R It
+            means that the voltage (V) across a resistor equals the current (I)
+            flowing through it multiplied by its resistance (R). This principle
+            is fundamental for analyzing and designing electronic circuits.
           </p>
           <h2 className={h_2}>Power Calculation</h2>
           <p className={paragraph_bar}>

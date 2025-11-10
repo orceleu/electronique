@@ -226,14 +226,14 @@ export default function Home() {
             </div>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
-            Learn
+            Learn {"  "}
             <a
               title="electronics"
               href="https://en.wikipedia.org/wiki/Electronics"
               target="_blank"
               rel="noopener noreferrer"
             >
-              electronics
+              Electronics
             </a>
             <br />
             like never before.
@@ -243,7 +243,7 @@ export default function Home() {
             circuit design with AI guidance,schematics, smart calculators,
             detailed component data, and exclusive eBooks: ALL IN ONE PLATFORM.
             Learn, build, and create faster than ever with everything you need
-            at your fingertips
+            at your fingertips.
           </p>
           <h3 className="text-center my-3 md:my-10 text-gray-400 font-serif">
             Inspired by:

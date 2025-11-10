@@ -934,12 +934,12 @@ export default function SelectTab() {
                     <div className="flex  mx-auto my-auto p-2" key={index + 3}>
                       <div>
                         {" "}
-                        <p
+                        <h2
                           className="text-white font-semibold md:text-xl"
                           key={index + 4}
                         >
                           {data.name}
-                        </p>
+                        </h2>
                         <p
                           className="text-white text-[12px] md:text-sm"
                           key={index + 5}
@@ -1116,15 +1116,15 @@ export default function SelectTab() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5 md:mt-[100px]">
               {filteredDataSchematics.map((data, index) => (
                 <div key={index} className=" bg-white hover:border-[2px]">
-                  <p className="text-gray-400 font-bold m-2" key={index + 4}>
+                  <h2 className="text-gray-400 font-bold m-2" key={index + 4}>
                     {data.section}
-                  </p>
-                  <p
+                  </h2>
+                  <h3
                     className="text-center text-gray-700 font-semibold underline"
                     key={index + 3}
                   >
                     {data.name}
-                  </p>
+                  </h3>
                   <div
                     key={index + 1}
                     onClick={() => {

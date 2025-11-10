@@ -86,20 +86,20 @@ export default function NavBar() {
 
         {/* Desktop Menu */}
         <ul className="hidden lg:flex items-center gap-3">
-          {links.map(({ href, label, title }) => {
+          {links.map(({ href, label, title, icon }) => {
             const isActive = pathname === href;
             return (
               <li key={href}>
                 <Link
                   href={href}
                   title={title}
-                  className={`p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
+                  className={`flex items-center gap-2 p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
                     isActive
                       ? "bg-slate-100 font-semibold"
                       : "hover:bg-slate-100"
                   }`}
                 >
-                  {label}
+                  {icon} {label}
                 </Link>
               </li>
             );

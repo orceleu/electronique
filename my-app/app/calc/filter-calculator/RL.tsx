@@ -245,7 +245,11 @@ const RL = () => {
           </div>
         </div>
       </div>
-      <Image src={RCImg} alt="" className="rounded-sm mx-auto" />
+      <Image
+        src={RCImg}
+        alt="RL filter schematic"
+        className="rounded-sm mx-auto"
+      />
     </div>
   );
 };
