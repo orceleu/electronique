@@ -31,12 +31,10 @@ import two_way_cross_over_formula from "@/public/proCalc/calculate_2_way_crossOv
 import two_way_cross_over_calculation from "@/public/proCalc/2way_cross_over_calculation.png";
 import lpadFormula from "@/public/proCalc/L_pad_formula.png";
 import zobelFormula from "@/public/proCalc/zobel_circuit_formula.png";
-import { useToast } from "@/components/hooks/use-toast";
 import AutoPromotion from "@/app/clientComponent/autoPromotion";
 
 const FilterSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("1");
-  const { isPro, user } = useAuth();
   const filters = [
     { value: "1", label: " 1" },
     { value: "2", label: " 2" },
@@ -79,7 +77,7 @@ const FilterSelector = () => {
             electronic components, you can send only the most suitable
             frequencies to each speaker.
           </p>
-          {!isPro && <AutoPromotion />}
+          <AutoPromotion />
 
           {/* Section: Why more speakers */}
           <h2 className={h_2}>Why More Speakers Are Better Than One</h2>

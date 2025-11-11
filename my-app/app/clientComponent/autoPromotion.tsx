@@ -6,7 +6,7 @@ import {
 import React, { useState } from "react";
 import { auth } from "../auth/firebase/config";
 import { useToast } from "@/components/hooks/use-toast";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import Image from "next/image";
 import mastercard from "@/public/logo/mastercard.png";
 import securePayment from "@/public/logo/securepayment.png";
@@ -34,45 +34,80 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { RiRobot2Line, RiVisaFill } from "react-icons/ri";
 import { MdUpdate } from "react-icons/md";
 import { FaStripe } from "react-icons/fa6";
+import { sendEmail } from "../auth/function/sendEmail";
+import { priceIdInitial, welcomeEmail } from "../constKey/constKey";
+import axios from "axios";
+import { useAuth } from "../auth/context/AuthContext";
 
 export default function AutoPromotion() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [repassword, setRePassword] = useState("");
   const [isLoginLoading, setIsLoginLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(true);
-
+  const { user } = useAuth();
   const { toast } = useToast();
-  const navigate = useRouter();
   const router = useRouter();
+  const pathname = usePathname();
+
+  async function selectPlan(
+    price_id: string,
+    stripeCustomerEmail: string | null,
+    userId: string | null,
+    credit: number,
+    isUpdate: boolean
+  ) {
+    console.log(price_id);
+
+    await axios
+      .post("/api/checkout", {
+        price_Id: price_id,
+        user_Id: userId,
+        customer_Email: stripeCustomerEmail,
+        credits: credit,
+        isUpdate: isUpdate,
+      })
+      .then((res) => {
+        console.log(res.data);
+
+        router.push(`${res.data.session}`);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }
+
   const handleSignUp = async (e: any) => {
     e.preventDefault();
     console.log({ email, password });
 
-    if (password == repassword) {
-      setIsLoginLoading(true);
-      try {
-        const res = await createUserWithEmailAndPassword(auth, email, password);
-        console.log({ res });
+    setIsLoginLoading(true);
+    try {
+      const res = await createUserWithEmailAndPassword(auth, email, password);
+      console.log({ res });
+      if (res) {
         setEmail("");
         setPassword("");
         // createCustomerId(email);
-        sessionStorage.setItem("firstSignUp", "yes");
-        router.replace("/auth/user");
-      } catch (error) {
-        console.log("your password length must be up 6 ");
-        console.error(error);
-        setIsLoginLoading(false);
-        toast({
-          variant: "destructive",
-          title: `${error}`,
-        });
+        // sessionStorage.setItem("firstSignUp", "yes");
+        sendEmail(email, welcomeEmail);
+
+        if (priceIdInitial) {
+          selectPlan(priceIdInitial, res.user.email, res.user.uid, 2000, false);
+        } else {
+          console.log("undefined");
+        }
+
+        router.replace(pathname);
+      } else {
+        console.log("createUserWithEmailAndPassword error");
       }
-    } else {
-      console.log("password must be identique!");
+    } catch (error) {
+      console.log("your password length must be up 6 ");
+      console.error(error);
+      setIsLoginLoading(false);
       toast({
         variant: "destructive",
-        title: "password must be identique!",
+        title: `${error}`,
       });
     }
   };
@@ -87,7 +122,7 @@ export default function AutoPromotion() {
       );
       console.log(userCresidential.user);
 
-      navigate.push("/auth/user");
+      router.push(pathname);
     } catch (error) {
       console.log(error);
       setIsLoginLoading(false);
@@ -100,220 +135,235 @@ export default function AutoPromotion() {
 
   return (
     <div>
-      <h2 className="text-emerald-600 font-bold text-center my-5 md:my-16 text-xl">
-        Boost your electronics skills with our calculators, eBooks, schematics,
-        and AI tutor available now!
-      </h2>
-      <div className="grid gap-3 border-2 border-emerald-600 mb-5 md:mb-16 rounded-lg shadow-lg overflow-hidden">
-        <Image src={capture} alt="capture circuitskills" />
-        <div className="p-4 bg-gradient-to-b w-full from-white to-emerald-50">
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-emerald-600 font-bold w-full"
-              >
-                {" "}
-                Join CircuitSkills Now (
-                {process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
-                $)
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogTitle className="text-center">Get access.</DialogTitle>
-              <div>
-                <div className="w-full   bg-white ">
-                  <Tabs defaultValue="createAccount" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2">
-                      <TabsTrigger value="login">Login</TabsTrigger>
-                      <TabsTrigger value="createAccount">Register</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="login" className="p-6 space-y-4">
-                      <h2 className="text-2xl font-bold text-center">
-                        Welcome back!
-                      </h2>
+      {!user && (
+        <div>
+          <h2 className="text-emerald-600 font-bold text-center my-5 md:my-16 text-xl">
+            Boost your electronics skills with our calculators, eBooks,
+            schematics, and AI tutor available now!
+          </h2>
+          <div className="grid gap-3 border-2 border-emerald-600 mb-5 md:mb-16 rounded-lg shadow-lg overflow-hidden">
+            <Image src={capture} alt="capture circuitskills" />
+            <div className="p-4 bg-gradient-to-b w-full from-white to-emerald-50">
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="text-emerald-600 font-bold w-full"
+                  >
+                    {" "}
+                    Join CircuitSkills Now (
+                    {process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
+                    $)
+                  </Button>
+                </DialogTrigger>
+                <DialogContent>
+                  <DialogTitle className="text-center">Get access.</DialogTitle>
+                  <div>
+                    <div className="w-full   bg-white ">
+                      <Tabs defaultValue="createAccount" className="w-full">
+                        <TabsList className="grid w-full grid-cols-2">
+                          <TabsTrigger value="login">Login</TabsTrigger>
+                          <TabsTrigger value="createAccount">
+                            Register
+                          </TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="login" className="p-6 space-y-4">
+                          <h2 className="text-2xl font-bold text-center">
+                            Welcome back!
+                          </h2>
 
-                      <form className=" space-y-2" onSubmit={HandleSubmit}>
-                        <div className="p-2">
-                          <label className="block text-sm font-medium mb-1">
-                            Email
-                          </label>
-                          <Input
-                            type="email"
-                            placeholder="Enter your email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="w-full"
-                            required
-                          />
-                        </div>
-                        <div className="p-2">
-                          <label className="block text-sm font-medium mb-1">
-                            Password
-                          </label>
-                          <Input
-                            type="password"
-                            placeholder="Enter your password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full"
-                            required
-                          />
-                        </div>
-
-                        <Button
-                          type="submit"
-                          className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
-                        >
-                          {isLoginLoading ? (
-                            <>
-                              <LoaderIcon className="animate-spin" />
-                            </>
-                          ) : (
-                            <p>Login</p>
-                          )}
-                        </Button>
-                      </form>
-                    </TabsContent>
-                    <TabsContent
-                      value="createAccount"
-                      className="p-6 space-y-4"
-                    >
-                      <ScrollArea className="h-[500px]">
-                        <h2 className="text-2xl font-bold text-center text-gray-800">
-                          Sign up in seconds and get instant access to:
-                        </h2>
-                        {/* Features */}
-                        <div className="flex justify-center">
-                          <div className="bg-white shadow-md rounded-md p-3 w-full max-w-md space-y-2">
-                            <div className="grid grid-cols-2 gap-1 md:gap-3">
-                              <Feature
-                                icon={
-                                  <CircuitBoardIcon className="text-emerald-600" />
-                                }
-                                text="100+ Ready-to-use Schematics"
-                              />
-                              <Feature
-                                icon={
-                                  <MessageCircleCodeIcon className="text-emerald-600" />
-                                }
-                                text="AI Tutor Assistance"
-                              />
-                              <Feature
-                                icon={
-                                  <RiRobot2Line className="text-emerald-600" />
-                                }
-                                text="2000 AI Credits"
-                              />
-                              <Feature
-                                icon={<Book className="text-emerald-600" />}
-                                text="7 Exclusive eBooks"
-                              />
-                              <Feature
-                                icon={
-                                  <CalculatorIcon className="text-emerald-600" />
-                                }
-                                text="Advanced Calculations & Formulas"
-                              />
-                              <Feature
-                                icon={<MdUpdate className="text-emerald-600" />}
-                                text="Regular Updates with New Circuits"
+                          <form className=" space-y-2" onSubmit={HandleSubmit}>
+                            <div className="p-2">
+                              <label className="block text-sm font-medium mb-1">
+                                Email
+                              </label>
+                              <Input
+                                type="email"
+                                placeholder="Enter your email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                className="w-full"
+                                required
                               />
                             </div>
-                          </div>
-                        </div>
-                        <a
-                          href="/"
-                          className="text-emerald-700 underline text-center font-bold block mt-2"
-                        >
-                          Learn more & explore features
-                        </a>
-                        {/* Payment Options */}
-                        <div className="flex justify-center my-3 gap-4 items-center">
-                          <Image
-                            src={securePayment}
-                            alt="secure payment"
-                            className="w-[50px] h-[30px]"
-                          />
-                          <FaStripe className="text-indigo-500 text-3xl" />
-                          <Image
-                            src={mastercard}
-                            alt="mastercard"
-                            className="w-[30px] h-[20px]"
-                          />
-                          <RiVisaFill className="text-blue-700 text-3xl" />
-                        </div>
-                        <form className=" space-y-4" onSubmit={handleSignUp}>
-                          {" "}
-                          <div className="p-2">
-                            <label className="block text-sm font-medium mb-1">
-                              Email
-                            </label>
-                            <Input
-                              type="email"
-                              placeholder="Enter your email"
-                              value={email}
-                              onChange={(e) => setEmail(e.target.value)}
-                              className="w-full"
-                              required
-                            />
-                          </div>
-                          <div className="p-2">
-                            <label className="block text-sm font-medium mb-1">
-                              Password
-                            </label>
-                            <div className="relative w-full">
+                            <div className="p-2">
+                              <label className="block text-sm font-medium mb-1">
+                                Password
+                              </label>
                               <Input
-                                type={showPassword ? "text" : "password"}
+                                type="password"
                                 placeholder="Enter your password"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 className="w-full"
                                 required
                               />
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                className="absolute right-1 top-1/2 -translate-y-1/2 h-auto p-1"
-                                onClick={() => setShowPassword((prev) => !prev)}
-                              >
-                                {showPassword ? (
-                                  <Eye className="h-4 w-4" />
-                                ) : (
-                                  <EyeOff className="h-4 w-4" />
-                                )}
-                              </Button>
                             </div>
 
-                            <p className="text-sm text-gray-600 my-3 font-semibold">
-                              You can reset your password at anytime.
-                            </p>
-                          </div>
-                          <Button
-                            type="submit"
-                            className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
-                          >
-                            {isLoginLoading ? (
-                              <>
-                                <LoaderIcon className="animate-spin" />
-                              </>
-                            ) : (
-                              <p>Sign up</p>
-                            )}
-                          </Button>
-                        </form>
-                        <br />
-                        <br />
-                      </ScrollArea>
-                    </TabsContent>
-                  </Tabs>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
+                            <Button
+                              type="submit"
+                              className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
+                            >
+                              {isLoginLoading ? (
+                                <>
+                                  <LoaderIcon className="animate-spin" />
+                                </>
+                              ) : (
+                                <p>Login</p>
+                              )}
+                            </Button>
+                          </form>
+                        </TabsContent>
+                        <TabsContent
+                          value="createAccount"
+                          className="p-6 space-y-4"
+                        >
+                          <ScrollArea className="h-[500px]">
+                            <h2 className="text-2xl font-bold text-center text-gray-800">
+                              Sign up in seconds and get instant access to:
+                            </h2>
+                            {/* Features */}
+                            <div className="flex justify-center">
+                              <div className="bg-white shadow-md rounded-md p-3 w-full max-w-md space-y-2">
+                                <div className="grid grid-cols-2 gap-1 md:gap-3">
+                                  <Feature
+                                    icon={
+                                      <CircuitBoardIcon className="text-emerald-600" />
+                                    }
+                                    text="100+ Ready-to-use Schematics"
+                                  />
+                                  <Feature
+                                    icon={
+                                      <MessageCircleCodeIcon className="text-emerald-600" />
+                                    }
+                                    text="AI Tutor Assistance"
+                                  />
+                                  <Feature
+                                    icon={
+                                      <RiRobot2Line className="text-emerald-600" />
+                                    }
+                                    text="2000 AI Credits"
+                                  />
+                                  <Feature
+                                    icon={<Book className="text-emerald-600" />}
+                                    text="7 Exclusive eBooks"
+                                  />
+                                  <Feature
+                                    icon={
+                                      <CalculatorIcon className="text-emerald-600" />
+                                    }
+                                    text="Advanced Calculations & Formulas"
+                                  />
+                                  <Feature
+                                    icon={
+                                      <MdUpdate className="text-emerald-600" />
+                                    }
+                                    text="Regular Updates with New Circuits"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                            <a
+                              href="/"
+                              className="text-emerald-700 underline text-center font-bold block mt-2"
+                            >
+                              Learn more & explore features
+                            </a>
+                            {/* Payment Options */}
+                            <div className="flex justify-center my-3 gap-4 items-center">
+                              <Image
+                                src={securePayment}
+                                alt="secure payment"
+                                className="w-[50px] h-[30px]"
+                              />
+                              <FaStripe className="text-indigo-500 text-3xl" />
+                              <Image
+                                src={mastercard}
+                                alt="mastercard"
+                                className="w-[30px] h-[20px]"
+                              />
+                              <RiVisaFill className="text-blue-700 text-3xl" />
+                            </div>
+                            <form
+                              className=" space-y-4"
+                              onSubmit={handleSignUp}
+                            >
+                              {" "}
+                              <div className="p-2">
+                                <label className="block text-sm font-medium mb-1">
+                                  Email
+                                </label>
+                                <Input
+                                  type="email"
+                                  placeholder="Enter your email"
+                                  value={email}
+                                  onChange={(e) => setEmail(e.target.value)}
+                                  className="w-full"
+                                  required
+                                />
+                              </div>
+                              <div className="p-2">
+                                <label className="block text-sm font-medium mb-1">
+                                  Password
+                                </label>
+                                <div className="relative w-full">
+                                  <Input
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="Enter your password"
+                                    value={password}
+                                    onChange={(e) =>
+                                      setPassword(e.target.value)
+                                    }
+                                    className="w-full"
+                                    required
+                                  />
+                                  <Button
+                                    type="button"
+                                    variant="ghost"
+                                    className="absolute right-1 top-1/2 -translate-y-1/2 h-auto p-1"
+                                    onClick={() =>
+                                      setShowPassword((prev) => !prev)
+                                    }
+                                  >
+                                    {showPassword ? (
+                                      <Eye className="h-4 w-4" />
+                                    ) : (
+                                      <EyeOff className="h-4 w-4" />
+                                    )}
+                                  </Button>
+                                </div>
+
+                                <p className="text-sm text-gray-600 my-3 font-semibold">
+                                  You can reset your password at anytime.
+                                </p>
+                              </div>
+                              <Button
+                                type="submit"
+                                className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
+                              >
+                                {isLoginLoading ? (
+                                  <>
+                                    <LoaderIcon className="animate-spin" />
+                                  </>
+                                ) : (
+                                  <p>Sign up</p>
+                                )}
+                              </Button>
+                            </form>
+                            <br />
+                            <br />
+                          </ScrollArea>
+                        </TabsContent>
+                      </Tabs>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </div>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

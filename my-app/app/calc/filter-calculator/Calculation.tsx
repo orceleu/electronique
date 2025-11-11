@@ -3,12 +3,9 @@ import { useState } from "react";
 import LC from "./LC";
 import RC from "./RC";
 import RL from "./RL";
-import { Button } from "@/components/ui/button";
-import { useRouter } from "next/navigation";
 import RCBandPass from "./RCbandPass";
 import LCBandPass from "./LCBandPass";
 import ActiveLowPassFilter from "./RCActif";
-import { useAuth } from "@/app/auth/context/AuthContext";
 import AutoPromotion from "@/app/clientComponent/autoPromotion";
 import {
   grid_container,
@@ -23,8 +20,6 @@ import {
 
 const FilterSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("LC");
-  const route = useRouter();
-  const { isPro, user } = useAuth();
   const filters = [
     { value: "LC", label: " LC Filter" },
     { value: "RC", label: " RC Filter" },
@@ -61,7 +56,7 @@ const FilterSelector = () => {
           </p>
 
           {/* --- BANDPASS FILTER SECTION --- */}
-          {!isPro && <AutoPromotion />}
+          <AutoPromotion />
 
           <h2 className={h_2}>The Bandpass Filter</h2>
           <p className={paragraph}>

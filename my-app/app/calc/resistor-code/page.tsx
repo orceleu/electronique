@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 const ResistorColorNumber = () => {
   return (
     <>
-      <main className="p-2 md:p-[100px] bg-gray-50">
+      <main className="p-2 mt-[90px] md:mt-0 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
             <BreadcrumbItem>

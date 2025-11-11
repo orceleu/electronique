@@ -17,7 +17,6 @@ import resistor_table from "@/public/resistor_4_5_6_bands.png";
 import AutoPromotion from "@/app/clientComponent/autoPromotion";
 export default function Calculation() {
   const [selectedBand, setSelectedBand] = useState<number>(0);
-  const route = useRouter();
   const renderSelectedComponent = () => {
     switch (selectedBand) {
       case 0:
@@ -90,6 +89,7 @@ export default function Calculation() {
             temperature-sensitive applications. Example: Blue – Gray – Black –
             Red – Brown – Red = 68.0 kΩ ±1%, 50 ppm/°C
           </p>
+
           <AutoPromotion />
         </div>
 

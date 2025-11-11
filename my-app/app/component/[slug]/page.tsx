@@ -629,7 +629,9 @@ export default async function ElectronicsComponent({
 
   return (
     <>
-      {" "}
+      <br />
+      <br />
+      <br />
       <br />
       <br /> <GetFullAccessSEO />
       <div className="max-w-3xl mx-auto p-6">
