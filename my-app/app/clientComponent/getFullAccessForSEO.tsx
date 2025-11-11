@@ -99,18 +99,22 @@ export default function GetFullAccessSEO() {
     try {
       const res = await createUserWithEmailAndPassword(auth, email, password);
       console.log({ res });
-      setEmail("");
-      setPassword("");
-      // createCustomerId(email);
-      // sessionStorage.setItem("firstSignUp", "yes");
-      sendEmail(email, welcomeEmail);
-      router.replace(pathname);
-      if (priceIdInitial) {
-        if (user) {
-          selectPlan(priceIdInitial, user?.email, user?.uid, 2000, false);
+      if (res) {
+        setEmail("");
+        setPassword("");
+        // createCustomerId(email);
+        // sessionStorage.setItem("firstSignUp", "yes");
+        sendEmail(email, welcomeEmail);
+
+        if (priceIdInitial) {
+          selectPlan(priceIdInitial, res.user.email, res.user.uid, 2000, false);
+        } else {
+          console.log("undefined");
         }
+
+        router.replace(pathname);
       } else {
-        console.log("undefined");
+        console.log("createUserWithEmailAndPassword error");
       }
     } catch (error) {
       console.log("your password length must be up 6 ");
