@@ -21,7 +21,7 @@ import { useToast } from "@/components/hooks/use-toast";
 
 export default function Containt() {
   const router = useRouter();
-  const { isPro } = useAuth();
+  const { isPro, user } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const { toast } = useToast();
 

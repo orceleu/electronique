@@ -5,8 +5,12 @@ import { useRouter } from "next/navigation";
 import { CheckCircleIcon } from "lucide-react";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
 import Image from "next/image";
+import { sendEmail } from "../function/sendEmail";
+import { emailPremiumConfirmation } from "@/app/constKey/constKey";
+import { useAuth } from "../context/AuthContext";
 export default function ThankYouPage() {
   const router = useRouter();
+  const { user } = useAuth();
   const [secondsLeft, setSecondsLeft] = useState(10);
 
   useEffect(() => {
@@ -19,6 +23,11 @@ export default function ThankYouPage() {
     }, 1000);
     return () => clearTimeout(timer);
   }, [secondsLeft, router]);
+  useEffect(() => {
+    if (user?.email) {
+      sendEmail(user.email, emailPremiumConfirmation);
+    }
+  }, [user]);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-white px-4 text-center">

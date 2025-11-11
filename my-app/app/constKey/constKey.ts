@@ -18,29 +18,103 @@ const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
 const PREVIEW_IMG_META =
   "https://circuitskills.app/logo/capture_schematicPro.png";
 
-const welcomeEmail = `<div class="email-container">
-    <div class="header">
-      <h1>Welcome to CircuitSkill!</h1>
+const welcomeEmail = `<div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333;">
+  <div class="header" style="text-align: center; background-color:  #059669; color: white; padding: 20px 10px; border-radius: 8px;">
+    <h1 style="margin: 0;">Welcome to CircuitSkill!</h1>
+  </div>
+
+  <div class="body-content" style="background-color: white; margin-top: 20px; padding: 20px; border-radius: 8px;">
+    <h2>Hello Dear Engineer 👋</h2>
+    <p>Welcome to <strong>CircuitSkill</strong> — your new space to learn, explore, and master electronics!  
+    You have access to <strong>free resources</strong> to get started.</p>
+
+    <p>Here’s what you can explore today:</p>
+    <ul style="line-height: 1.6;">
+      <li>📘 Access to free electronic schematics and learning materials.</li>
+      <li>🧮 Basic calculators for quick and easy circuit analysis.</li>
+      <li>💡 Beginner-friendly contents.</li>
+    </ul>
+
+    <p>Want to go further? Unlock <strong>all premium features for life</strong> with a single purchase and enjoy:</p>
+    <ul style="line-height: 1.6;">
+      <li>⚙️ <strong>Advanced calculators</strong> for precise and complex circuit computations.</li>
+      <li>🤖 Two specialized <strong>AI tutors</strong>:
+        <ul>
+          <li>One for answering your questions about electronics concepts.</li>
+          <li>Another that <strong>interprets circuit schematics</strong> with clear and detailed explanations (over 100 schematics available).</li>
+        </ul>
+      </li>
+      <li>📚 <strong>7 downloadable eBooks</strong> packed with knowledge to boost your understanding.</li>
+    </ul>
+
+    <p style="margin-top: 20px;">Start learning now or upgrade anytime to unlock your full potential:</p>
+    <div style="text-align: center; margin-top: 25px;">
+      <a href="https://circuitskills.app/calculators" 
+         style="background-color:  #059669; color: white; padding: 14px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+         Explore CircuitSkill
+      </a>
+      <br><br>
+      <a href="https://circuitskills.app/calculators" 
+         style="color:  #059669; font-weight: 600; text-decoration: underline;">
+         Upgrade to Premium →
+      </a>
     </div>
-    <div class="body-content">
-      <h2>Hello Dear Engineer 👋</h2>
-      <p>Thank you for joining CircuitSkill, the platform that makes learning electronics simple and interactive. Here’s what you will discover:</p>
-      <ul>
-        <li>📚 Detailed and explained electronic schematics.</li>
-        <li>🧮 Calculators for all your electronics needs.</li>
-        <li>🤖 An AI assistant to answer your questions about each schematic.</li>
-        <li>💡 eBooks and tutorials to help you progress quickly.</li>
-      </ul>
-      <p>Ready to start your journey? Click the button below to explore CircuitSkill:</p>
-      <a href="https://circuitskills.app/calculators" class="cta-button">Get Started Now</a>
+  </div>
+
+  <div class="footer" style="text-align: center; margin-top: 30px; font-size: 13px; color: #777;">
+    &copy; 2025 CircuitSkill. All rights reserved.<br>
+    Questions? Contact us at 
+    <a href="mailto:orceleu@gmail.com" style="color: #0d6efd; text-decoration: none;">support@circuitskill.com</a>
+  </div>
+</div>
+
+`;
+const emailPremiumConfirmation = `
+
+<div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333;"> 
+  <div class="header" style="text-align: center; background-color: #059669; color: white; padding: 20px 10px; border-radius: 8px;">
+    <h1 style="margin: 0;">Premium Access Confirmed 🎉</h1>
+  </div>
+
+  <div class="body-content" style="background-color: white; margin-top: 20px; padding: 20px; border-radius: 8px;">
+    <h2>Welcome to the Premium Experience 👋</h2>
+    <p>Congratulations! You now have <strong>lifetime access</strong> to all <strong>CircuitSkill Premium</strong> features.  
+    You’ve just unlocked the complete toolkit to master electronics like a pro!</p>
+
+    <p>Here’s everything included in your Premium access:</p>
+    <ul style="line-height: 1.6;">
+      <li>⚙️ <strong>Advanced calculators</strong> for accurate and professional circuit computations.</li>
+      <li>🤖 <strong>Two exclusive AI tutors</strong> to guide your learning:
+        <ul>
+          <li>One for answering your questions about electronics theory and practice.</li>
+          <li>Another specialized in <strong>interpreting circuit schematics</strong> with clear and detailed explanations (over 100 schematics available).</li>
+        </ul>
+      </li>
+      <li>📚 <strong>7 downloadable eBooks</strong> to deepen your understanding and accelerate your progress.</li>
+      <li>💡 Access to all future updates and resources — <strong>forever included</strong>.</li>
+    </ul>
+
+    <p style="margin-top: 20px;">Your journey to mastering electronics starts now. Dive in and explore all your new tools:</p>
+    <div style="text-align: center; margin-top: 25px;">
+      <a href="https://circuitskills.app/calculators" 
+         style="background-color: #059669; color: white; padding: 14px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+         Access Your Premium Account
+      </a>
+      <br><br>
+      <a href="https://circuitskills.app/calculators" 
+         style="color: #059669; font-weight: 600; text-decoration: underline;">
+         Explore All Premium Tools →
+      </a>
     </div>
-    <div class="footer">
-      &copy; 2025 CircuitSkill. All rights reserved.<br>
-      If you have any questions, contact us at <a href="mailto:orceleu@gmail.com">support@circuitskills.com</a>
-    </div>
+  </div>
+
+  <div class="footer" style="text-align: center; margin-top: 30px; font-size: 13px; color: #777;">
+    &copy; 2025 CircuitSkill. All rights reserved.<br>
+    Need help? Contact us at 
+    <a href="mailto:orceleu@gmail.com" style="color: #059669; text-decoration: none;">support@circuitskill.com</a>
+  </div>
 </div>
 `;
-
 {
   /* calc page design */
 }
@@ -247,6 +321,7 @@ const schematicsFree = [
 ];
 
 export {
+  emailPremiumConfirmation,
   welcomeEmail,
   paragraph_bar,
   h_3,
