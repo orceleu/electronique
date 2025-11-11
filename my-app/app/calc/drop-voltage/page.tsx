@@ -65,15 +65,6 @@ export default function VoltageDropCalculator() {
   }, [lengthUnit, sectionUnit, material]);
   return (
     <>
-      {" "}
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Drop voltage calculator.
-        </pre>
-      </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100  mt-[100px] shadow-md rounded-xl">
         <h2 className="text-xl font-bold mb-4 text-center underline">
           Drop voltage calculator.

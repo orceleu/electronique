@@ -45,15 +45,6 @@ export default function RmsCalculator() {
 
   return (
     <>
-      {" "}
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          Electrolab: RMS calculator.
-        </pre>
-      </div>
       <div className="p-6 max-w-md mx-auto mt-[100px] bg-gray-100 rounded-lg shadow-md space-y-4">
         <h2 className="text-xl font-semibold text-center">RMS calculator.</h2>
         <Input

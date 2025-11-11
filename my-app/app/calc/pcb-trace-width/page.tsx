@@ -120,14 +120,6 @@ const PcbTraceCalculator: React.FC = () => {
 
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}:PCB Trace Width Calculator
-        </pre>
-      </div>
       <div className="container mx-auto p-4">
         <br />
         <br />

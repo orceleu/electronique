@@ -44,7 +44,6 @@ export const metadata: Metadata = {
 const Ohmlaw = () => {
   return (
     <>
-      <TopBar title="Ohm's law " />
       <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
@@ -72,7 +71,6 @@ const Ohmlaw = () => {
       </main>
 
       <GetFullAccessSEO />
-      <Footer />
     </>
   );
 };

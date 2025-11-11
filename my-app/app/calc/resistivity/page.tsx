@@ -53,14 +53,6 @@ export default function ResistivityCalculator() {
 
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Conductor resistance calculation.
-        </pre>
-      </div>
       <div className="p-6 max-w-md mx-auto bg-gray-100 mt-[100px] rounded-md shadow-md space-y-4">
         <h2 className="text-xl font-semibold text-center">
           Conductor resistance calculator.

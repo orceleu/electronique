@@ -196,7 +196,7 @@ export default function Users() {
     try {
       const response = await axios.post("/api/sendWelcomeEmail", {
         to: userEmail.current,
-        subject: "CircuitSkills",
+        subject: "CircuitSkill",
         html: `<div class="email-container">
     <div class="header">
       <h1>Welcome to CircuitSkills!</h1>
@@ -211,10 +211,10 @@ export default function Users() {
         <li>💡 eBooks and tutorials to help you progress quickly.</li>
       </ul>
       <p>Ready to start your journey? Click the button below to explore CircuitSkills:</p>
-      <a href="https://circuitskills.app/auth/user" class="cta-button">Get Started Now</a>
+      <a href="https://circuitskills.app/calculators" class="cta-button">Get Started Now</a>
     </div>
     <div class="footer">
-      &copy; 2025 CircuitSkills. All rights reserved.<br>
+      &copy; 2025 CircuitSkill. All rights reserved.<br>
       If you have any questions, contact us at <a href="mailto:orceleu@gmail.com">support@circuitskills.com</a>
     </div>
 </div>
@@ -569,7 +569,7 @@ export default function Users() {
     sessionStorage.setItem("transferredText", `${desc}`);
     sessionStorage.setItem("transferredTextName", `${name}`);
     sessionStorage.setItem("transferredCategory", `${category}`);
-    router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
+    router.push(`/schematic/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;

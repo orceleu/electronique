@@ -19,14 +19,6 @@ const BuckBoostSelector = () => {
 
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Boost/buck calculator.
-        </pre>
-      </div>
       <br />
       <br />
       <div className="p-2">

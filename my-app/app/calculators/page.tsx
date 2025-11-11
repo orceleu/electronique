@@ -12,10 +12,13 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
+import BottomBar from "../clientComponent/bottomBar";
+import AiSidechat from "../clientComponent/aiSidechat";
+import GetFullAccessSEO from "../clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
   title: `${appName} - All Electronics Calculators. From Ohm's Law to Complex Circuits.`,
   description:
-    "Welcome to the ultimate collection of electronics calculators. Your one-stop toolbox for every circuit calculation you’ll ever need! Whether you’re building, repairing, or studying.",
+    "Your one-stop toolbox for every circuit calculation you’ll ever need! Whether you’re building, repairing, or studying.",
   keywords: [
     "learn electronics",
     "circuit calculator",
@@ -44,7 +47,7 @@ export const metadata: Metadata = {
 export default function Calculator() {
   return (
     <div>
-      <NavBar />
+      <GetFullAccessSEO />
       <div className="p-2 mt-[90px] md:mt-0 md:p-[100px]">
         <main>
           <Breadcrumb>
@@ -63,8 +66,8 @@ export default function Calculator() {
           <Separator className="mt-3" />
           <Containt />
         </main>
-      </div>
-      <Footer />{" "}
+      </div>{" "}
+      <BottomBar />
     </div>
   );
 }

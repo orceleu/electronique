@@ -53,7 +53,6 @@ export const metadata: Metadata = {
 const ResistorColorNumber = () => {
   return (
     <>
-      <TopBar title="Resito color code calculator" />
       <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
@@ -82,7 +81,6 @@ const ResistorColorNumber = () => {
         <br />
       </main>
       <GetFullAccessSEO />
-      <Footer />
     </>
   );
 };

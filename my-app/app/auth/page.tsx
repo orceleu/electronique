@@ -29,7 +29,7 @@ export default function Auth() {
       setUser(currentUser);
       console.log(` urerr: ${user}`);
       if (user != null) {
-        router.replace("/auth/user");
+        router.replace("/calculators");
         console.log(currentUser?.email);
       }
     });
@@ -52,8 +52,8 @@ export default function Auth() {
           setEmail("");
           setPassword("");
           // createCustomerId(email);
-          sessionStorage.setItem("firstSignUp", "yes");
-          router.replace("/auth/user");
+          //sessionStorage.setItem("firstSignUp", "yes");
+          router.replace("/calculators");
         } catch (error) {
           console.log("your password length must be up 6 ");
           console.error(error);
@@ -84,7 +84,7 @@ export default function Auth() {
       );
       console.log(userCresidential.user);
 
-      navigate.push("/auth/user");
+      navigate.push("/calculators");
     } catch (error) {
       console.log(error);
       setIsLoginLoading(false);

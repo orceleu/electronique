@@ -40,24 +40,26 @@ const Footer: React.FC = () => {
 
         {/* Deuxième ligne : Auteur + Suggestions + Réseaux sociaux */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-thin">Created by Ing Euler.</p>
+          <div className="grid gap-4">
+            <p className="font-thin">Created by Ing Euler.</p>
 
-          <ReportAndSuggestion
-            ispro={isPro}
-            userEmail={`${user?.email}`}
-            context="filled in footer"
-          />
+            <ReportAndSuggestion
+              ispro={isPro}
+              userEmail={`${user?.email}`}
+              context="filled in footer"
+            />
+          </div>
 
           <div className="flex items-center gap-3">
             <p>Follow us on:</p>
             <a href={facebookPageLink}>
-              <IoLogoFacebook className="md:size-11 text-blue-500 hover:bg-gray-50 rounded-md" />
+              <IoLogoFacebook className="md:size-11 text-blue-500 hover:bg-gray-100/50 rounded-md" />
             </a>
             <a href={instagramPageLink}>
-              <IoLogoInstagram className="md:size-11 hover:bg-gray-50 rounded-md" />
+              <IoLogoInstagram className="md:size-11 hover:bg-gray-100/50 rounded-md" />
             </a>
             <a href={threadPageLink}>
-              <FaThreads className="md:size-11 hover:bg-gray-50 rounded-md" />
+              <FaThreads className="md:size-11 hover:bg-gray-100/50 rounded-md" />
             </a>
           </div>
         </div>

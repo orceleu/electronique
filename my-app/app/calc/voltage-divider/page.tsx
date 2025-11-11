@@ -62,14 +62,6 @@ export default function VoltageDivider() {
 
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Voltage divider.
-        </pre>
-      </div>
       <div className="max-w-md mx-auto p-4 mt-[100px] bg-gray-100 shadow-md rounded-lg">
         <h2 className="text-xl text-center font-bold mb-4">Voltage divider.</h2>
         <p className="my-3 text-center text-gray-600">

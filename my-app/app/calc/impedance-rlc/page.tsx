@@ -50,7 +50,6 @@ export const metadata: Metadata = {
 export default function ImpedanceCalc() {
   return (
     <>
-      <TopBar title="RLC reactance calculator." />
       <main className="p-5 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
@@ -77,7 +76,6 @@ export default function ImpedanceCalc() {
         <br />
       </main>
       <GetFullAccessSEO />
-      <Footer />
     </>
   );
 }

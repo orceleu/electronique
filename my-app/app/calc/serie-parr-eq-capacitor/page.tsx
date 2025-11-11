@@ -69,14 +69,6 @@ export default function Condensator() {
 
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Capacitor equivalence calculation.
-        </pre>
-      </div>
       <div className="p-6 max-w-md mx-auto bg-gray-100 mt-[100px] rounded-md shadow-md">
         <h1 className="text-xl text-center font-bold mb-4">
           Capacitor eq calculation.

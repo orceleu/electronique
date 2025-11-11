@@ -199,8 +199,6 @@ export default function Home() {
       />
 
       <main className="bg-gray-100">
-        <NavBar />
-
         <div>
           <div className="flex justify-between p-5">
             <Button variant="ghost" className="text-gray-500 font-bold">
@@ -226,7 +224,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[20px] md:mt-[50px] p-4">
+          <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[80px] md:mt-[100px] p-4">
             understand {"  "}
             <a
               title="electronics"
@@ -451,7 +449,6 @@ export default function Home() {
           </div>
         </div>
 
-        <Footer />
         <GetFullAccess />
       </main>
     </>

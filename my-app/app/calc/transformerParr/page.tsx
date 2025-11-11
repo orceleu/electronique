@@ -55,15 +55,6 @@ export default function TransformerCalculator() {
 
   return (
     <>
-      {" "}
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Transformer parameter.
-        </pre>
-      </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 mt-[100px] shadow-md rounded-md">
         <h1 className="text-xl font-bold text-center mb-4">
           Transformer parameter.

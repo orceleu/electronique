@@ -53,14 +53,6 @@ export default function RcTimeConstantCalculator() {
 
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: RC time.
-        </pre>
-      </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-md mt-[100px] shadow-md">
         <h2 className="text-xl text-center font-bold mb-4">
           RC time constant.

@@ -19,6 +19,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
+import NavBar from "@/app/clientComponent/navBar";
 export const metadata: Metadata = {
   title: `${appName} - Filter calculator |RC|LC|RL: Engineering Calculator & Tools`,
   description: "Calculate BandPass,low pass,high pass - RL,RC,LC filters",
@@ -50,7 +51,11 @@ export const metadata: Metadata = {
 export default function Calc() {
   return (
     <>
-      <TopBar title="Filter calculator." />
+      <NavBar />
+      <br />
+      <br />
+      <br />
+      <br />
       <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>

@@ -41,7 +41,6 @@ export const metadata: Metadata = {
 export default function Inductancecalculator() {
   return (
     <>
-      <TopBar title="Series/Parallel Inductors" />
       <main className="p-5 md:p-[100px] bg-gray-50">
         {" "}
         <Breadcrumb>
@@ -70,7 +69,6 @@ export default function Inductancecalculator() {
         <br />
       </main>
       <GetFullAccessSEO />
-      <Footer />
     </>
   );
 }

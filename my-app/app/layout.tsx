@@ -5,6 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "./auth/context/AuthContext";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { appName } from "./constKey/constKey";
+import AiSidechat from "./clientComponent/aiSidechat";
+import Footer from "./clientComponent/footer";
+import NavBar from "./clientComponent/navBar";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -26,14 +29,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <AuthProvider>
+      <AuthProvider>
+        <body
+          className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        >
+          <NavBar />
           {children}
+          <AiSidechat />
           <Toaster />
-        </AuthProvider>
-      </body>
+          <Footer />
+        </body>
+      </AuthProvider>
       <GoogleAnalytics gaId="G-PGV109QGSL" />
     </html>
   );

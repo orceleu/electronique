@@ -42,7 +42,6 @@ export default function About() {
   ];
   return (
     <main>
-      <NavBar />
       <br />
       <br />
       <br />
@@ -62,7 +61,7 @@ export default function About() {
         </section>
         <div className="grid grid-cols-2 md:grid-cols-3 md:gap-10 gap-4 my-5 md:my-10">
           {ressources.map((data, i) => (
-            <Image src={data.screen} alt={data.alt} />
+            <Image src={data.screen} key={i} alt={data.alt} />
           ))}
         </div>
         <Button
@@ -96,7 +95,6 @@ export default function About() {
         <br />
         <br />{" "}
       </div>
-      <Footer />
     </main>
   );
 }

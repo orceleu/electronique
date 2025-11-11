@@ -61,7 +61,8 @@ const FilterSelector = () => {
           </p>
 
           {/* --- BANDPASS FILTER SECTION --- */}
-          <AutoPromotion />
+          {!isPro && <AutoPromotion />}
+
           <h2 className={h_2}>The Bandpass Filter</h2>
           <p className={paragraph}>
             The bandpass filter is a circuit designed to transmit signals whose

@@ -36,8 +36,9 @@ import mastercard from "@/public/logo/mastercard.png";
 import securePayment from "@/public/logo/securepayment.png";
 import Image from "next/image";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { instagramPageLink } from "../constKey/constKey";
+import { instagramPageLink, welcomeEmail } from "../constKey/constKey";
 import TimerClient from "../offre/timerClient";
+import { sendEmail } from "../auth/function/sendEmail";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -48,13 +49,14 @@ export default function GetFullAccess() {
   const { toast } = useToast();
   const navigate = useRouter();
   const router = useRouter();
+
   const [user, setUser] = useState<User | null>(null);
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
       console.log(` urerr: ${user}`);
       if (user != null) {
-        router.replace("/auth/user");
+        router.push("/calculators");
         console.log(currentUser?.email);
       }
     });
@@ -100,8 +102,9 @@ export default function GetFullAccess() {
       setEmail("");
       setPassword("");
       // createCustomerId(email);
-      sessionStorage.setItem("firstSignUp", "yes");
-      router.replace("/auth/user");
+      // sessionStorage.setItem("firstSignUp", "yes");
+      sendEmail(email, welcomeEmail);
+      router.push("/calculators");
     } catch (error) {
       console.log("your password length must be up 6 ");
       console.error(error);
@@ -123,7 +126,7 @@ export default function GetFullAccess() {
       );
       console.log(userCresidential.user);
 
-      navigate.push("/auth/user");
+      router.push("/calculators");
     } catch (error) {
       console.log(error);
       setIsLoginLoading(false);
@@ -134,7 +137,7 @@ export default function GetFullAccess() {
     }
   };
   return (
-    <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
+    <div className="flex justify-end bg-yellow-600 w-full fixed top-16">
       <div className="flex items-center gap-2 p-2">
         <div className="grid gap-1">
           <p className="text-white text-[10px] md:text-sm font-bold underline">
@@ -395,7 +398,7 @@ export default function GetFullAccess() {
     </div>
   );
 }
-function Feature({ icon, text }: any) {
+export function Feature({ icon, text }: any) {
   return (
     <div className="flex items-center gap-2 text-[10px] md:text-sm font-semibold p-2 rounded bg-emerald-50 hover:bg-emerald-100 transition-colors">
       {icon} <span>{text}</span>

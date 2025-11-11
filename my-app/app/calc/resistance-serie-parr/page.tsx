@@ -52,7 +52,6 @@ export const metadata: Metadata = {
 const ResistanceCalc = () => {
   return (
     <>
-      <TopBar title="Resistance serie/parallel" />
       <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
@@ -203,7 +202,6 @@ const ResistanceCalc = () => {
         <br />
         <br />
       </main>{" "}
-      <Footer />
     </>
   );
 };

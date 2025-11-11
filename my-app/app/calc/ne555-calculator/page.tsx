@@ -69,15 +69,6 @@ export default function Ne555Calculator() {
 
   return (
     <>
-      {" "}
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Ne 555.
-        </pre>
-      </div>
       <div className="p-4 max-w-md mx-auto bg-gray-100 mt-[100px] shadow-md rounded-md">
         <h2 className="text-xl text-center font-bold mb-4">NE555 Calculator</h2>
         <p className="my-2 text-center text-gray-700">

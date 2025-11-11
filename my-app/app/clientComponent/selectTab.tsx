@@ -693,7 +693,7 @@ export default function SelectTab() {
   const openSchematics = (name: string, imgUrl: string, desc: string) => {
     sessionStorage.setItem("transferredText", `${desc}`);
     sessionStorage.setItem("transferredTextName", `${name}`);
-    router.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
+    router.push(`/schematic/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   const openComponent = (calc: number) => {
     switch (calc) {

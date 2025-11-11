@@ -24,7 +24,7 @@ export async function POST(req) {
   });
 
   await transporter.sendMail({
-    from: `Circuitskills Team <orceleu@gmail.com>`, // L'adresse 'from' doit être une adresse vérifiée de votre domaine
+    from: `Circuitskill Team <orceleu@gmail.com>`, // L'adresse 'from' doit être une adresse vérifiée de votre domaine
     to,
     subject,
     html,

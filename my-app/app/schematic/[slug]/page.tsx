@@ -277,7 +277,7 @@ role
   const openSchematics = (name: string, imgUrl: string, desc: string) => {
     sessionStorage.setItem("transferredText", `${desc}`);
     sessionStorage.setItem("transferredTextName", `${name}`);
-    route.push(`/schematics/${name}?data=${encodeURIComponent(imgUrl)}`);
+    route.push(`/schematic/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
   async function updateChatDocument(docRef: ReturnType<typeof doc>, data: any) {
     try {
@@ -388,14 +388,7 @@ role
   }, []);
   return (
     <div className="bg-gray-100">
-      <div className=" flex w-full fixed top-0 z-10 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {text}.
-        </pre>
-      </div>
+      <br />
       <br />
       <br />
       <Dialog>
@@ -683,8 +676,6 @@ role
           <br />
         </div>
       </div>
-
-      <Footer />
     </div>
   );
 }

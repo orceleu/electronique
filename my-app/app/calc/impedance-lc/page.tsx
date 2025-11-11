@@ -44,18 +44,10 @@ export default function LcImpedance() {
   }, [isInductor, selectedFreqUnit, selectedLcUnit]);
   return (
     <>
-      <div className=" flex w-full justify-start fixed top-0 shadow-md  bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: L/C reactance calculation.
-        </pre>
-      </div>
       <div className="max-w-md mx-auto p-6 bg-gray-100 shadow-md mt-[100px] rounded-md">
-        <h1 className="text-lg font-bold mb-4 text-center ">
+        <h2 className="text-lg font-bold mb-4 text-center ">
           LC Impedance Calculator.
-        </h1>
+        </h2>
 
         <div className="flex gap-4 mb-4">
           <button

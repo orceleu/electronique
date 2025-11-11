@@ -56,7 +56,6 @@ export const metadata: Metadata = {
 export default function PuissanceacDc() {
   return (
     <>
-      <TopBar title="ac-dc-power" />
       <main className="p-5 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
@@ -272,7 +271,6 @@ export default function PuissanceacDc() {
         <br />
       </main>
       <GetFullAccessSEO />
-      <Footer />
     </>
   );
 }

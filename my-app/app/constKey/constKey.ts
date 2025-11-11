@@ -18,6 +18,29 @@ const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
 const PREVIEW_IMG_META =
   "https://circuitskills.app/logo/capture_schematicPro.png";
 
+const welcomeEmail = `<div class="email-container">
+    <div class="header">
+      <h1>Welcome to CircuitSkill!</h1>
+    </div>
+    <div class="body-content">
+      <h2>Hello Dear Engineer 👋</h2>
+      <p>Thank you for joining CircuitSkill, the platform that makes learning electronics simple and interactive. Here’s what you will discover:</p>
+      <ul>
+        <li>📚 Detailed and explained electronic schematics.</li>
+        <li>🧮 Calculators for all your electronics needs.</li>
+        <li>🤖 An AI assistant to answer your questions about each schematic.</li>
+        <li>💡 eBooks and tutorials to help you progress quickly.</li>
+      </ul>
+      <p>Ready to start your journey? Click the button below to explore CircuitSkill:</p>
+      <a href="https://circuitskills.app/calculators" class="cta-button">Get Started Now</a>
+    </div>
+    <div class="footer">
+      &copy; 2025 CircuitSkill. All rights reserved.<br>
+      If you have any questions, contact us at <a href="mailto:orceleu@gmail.com">support@circuitskills.com</a>
+    </div>
+</div>
+`;
+
 {
   /* calc page design */
 }
@@ -224,6 +247,7 @@ const schematicsFree = [
 ];
 
 export {
+  welcomeEmail,
   paragraph_bar,
   h_3,
   paragraph2,

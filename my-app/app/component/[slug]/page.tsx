@@ -630,9 +630,8 @@ export default async function ElectronicsComponent({
   return (
     <>
       {" "}
-      <TopBar title={`${appName}/${slug}`} />
       <br />
-      <br />
+      <br /> <GetFullAccessSEO />
       <div className="max-w-3xl mx-auto p-6">
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkMath]}
@@ -704,9 +703,6 @@ export default async function ElectronicsComponent({
           {markdownContent}
         </ReactMarkdown>
       </div>
-      <AiSidechat />
-      <GetFullAccessSEO />
-      <Footer />
     </>
   );
 }

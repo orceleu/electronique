@@ -39,7 +39,6 @@ export const metadata: Metadata = {
 export default function InductorConc() {
   return (
     <>
-      <TopBar title="Inductor Design Tool" />
       <main className="p-5 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
@@ -66,7 +65,6 @@ export default function InductorConc() {
         <br />
       </main>
       <GetFullAccessSEO />
-      <Footer />
     </>
   );
 }

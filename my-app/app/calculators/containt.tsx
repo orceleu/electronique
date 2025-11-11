@@ -13,11 +13,17 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { MdWorkspacePremium } from "react-icons/md";
 import { useAuth } from "../auth/context/AuthContext";
+import { Input } from "@/components/ui/input";
+import { Separator } from "@/components/ui/separator";
+import { DownloadIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/hooks/use-toast";
 
 export default function Containt() {
   const router = useRouter();
   const { isPro } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
+  const { toast } = useToast();
 
   const filteredDataCalculation = calculationList.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase())
@@ -132,7 +138,12 @@ export default function Containt() {
         break;
     }
   };
-
+  const handleDownload = (pdfName: string) => {
+    const link = document.createElement("a");
+    link.href = `/pdf/${pdfName}`; // Le fichier doit être dans /public
+    link.download = `${pdfName}`; // Nom du fichier à télécharger
+    link.click();
+  };
   return (
     <div>
       <div className={text_container}>
@@ -145,11 +156,11 @@ export default function Containt() {
           <strong>electronics calculators</strong>, your one-stop toolbox for
           every circuit calculation youll ever need! Whether you&apos;re
           building, repairing, or studying, these tools will help you master
-          every formula from the<strong>Ohm&apos;s Law calculator</strong> ,
+          every formula from the <strong>Ohm&apos;s Law calculator</strong> ,
           <strong>resistor equivalent calculator</strong> , and{" "}
           <strong>resistor color code calculator</strong> , to advanced tools
           like <strong>LC resonance</strong>, <strong>filters</strong> ,{" "}
-          <strong>flyback converter</strong> <strong> RLC impedance,</strong>{" "}
+          <strong>flyback converter</strong> ,<strong> RLC impedance</strong>{" "}
           and even <strong>PCB trace width estimations</strong> .
         </p>
         <p className={paragraph_bar}>
@@ -166,9 +177,8 @@ export default function Containt() {
           In short, this page brings together the essential utilities for every
           electronics enthusiast, hobbyist, or professional engineer who wants
           to save time and stay precise in circuit analysis. From{" "}
-          <strong> RMS calculator</strong>
-          to <strong>NE555 timer tools</strong> , and from{" "}
-          <strong>transformer parameters</strong> to{" "}
+          <strong> RMS calculator</strong> to <strong>NE555 timer tools</strong>{" "}
+          , and from <strong>transformer parameters</strong> to{" "}
           <strong>high/low pass filter cutoff frequency</strong>, CircuitSkill
           gives you the power to design like a pro.
         </p>
@@ -178,6 +188,34 @@ export default function Containt() {
           electronics
         </p>
         <h2 className={h_2}>Ouff, finally done!</h2>
+        <div className="flex justify-center">
+          <Input
+            className="w-full max-w-[500px] my-5 md:my-[50px]"
+            placeholder="search by name "
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
+        <Button
+          variant="ghost"
+          className="w-full underline my-3"
+          onClick={() => {
+            if (isPro) {
+              handleDownload(`allformula.pdf`);
+            } else {
+              toast({
+                variant: "default",
+                title: `Get full access to download`,
+              });
+            }
+          }}
+        >
+          <DownloadIcon /> Download all formula.{" "}
+          {!isPro && (
+            <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
+          )}
+        </Button>
+        <Separator className="my-5" />
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
         {filteredDataCalculation.map((data, index) => (

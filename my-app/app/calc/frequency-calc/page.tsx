@@ -28,18 +28,10 @@ export default function FrequencyConverter() {
       <br />
       <br />
       <br />
-      <div className=" flex w-full justify-start fixed top-0 shadow-md bg-white">
-        <Button variant="ghost" className="m-2" onClick={() => route.back()}>
-          <ArrowLeftIcon />
-        </Button>
-        <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: Frequency converter.
-        </pre>
-      </div>
       <div className="container mx-auto p-3">
-        <h1 className="text-2xl font-bold mb-4 text-center">
+        <h2 className="text-2xl font-bold mb-4 text-center">
           Frequency converter.
-        </h1>
+        </h2>
         <select
           className="border p-2 rounded"
           value={selectedBand}

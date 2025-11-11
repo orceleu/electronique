@@ -2,7 +2,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { auth } from "../auth/firebase/config";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useToast } from "@/components/hooks/use-toast";
 import {
   signInWithEmailAndPassword,
@@ -38,7 +38,8 @@ import Image from "next/image";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useAuth } from "../auth/context/AuthContext";
 import axios from "axios";
-import { priceIdInitial } from "../constKey/constKey";
+import { priceIdInitial, welcomeEmail } from "../constKey/constKey";
+import { sendEmail } from "../auth/function/sendEmail";
 
 export default function GetFullAccessSEO() {
   const [email, setEmail] = useState("");
@@ -46,8 +47,8 @@ export default function GetFullAccessSEO() {
   const [repassword, setRePassword] = useState("");
   const [isLoginLoading, setIsLoginLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(true);
-
   const { toast } = useToast();
+  const pathname = usePathname();
   const navigate = useRouter();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
@@ -57,7 +58,7 @@ export default function GetFullAccessSEO() {
       setUser(currentUser);
       console.log(` urerr: ${user}`);
       if (user != null) {
-        //router.replace("/auth/user");
+        router.replace(pathname);
         console.log(currentUser?.email);
       }
     });
@@ -65,7 +66,6 @@ export default function GetFullAccessSEO() {
   }, [user]);
   async function selectPlan(
     price_id: string,
-
     stripeCustomerEmail: string | null,
     userId: string | null,
     credit: number,
@@ -95,30 +95,30 @@ export default function GetFullAccessSEO() {
     e.preventDefault();
     console.log({ email, password });
 
-    if (password == repassword) {
-      setIsLoginLoading(true);
-      try {
-        const res = await createUserWithEmailAndPassword(auth, email, password);
-        console.log({ res });
-        setEmail("");
-        setPassword("");
-        // createCustomerId(email);
-        sessionStorage.setItem("firstSignUp", "yes");
-        router.replace("/auth/user");
-      } catch (error) {
-        console.log("your password length must be up 6 ");
-        console.error(error);
-        setIsLoginLoading(false);
-        toast({
-          variant: "destructive",
-          title: `${error}`,
-        });
+    setIsLoginLoading(true);
+    try {
+      const res = await createUserWithEmailAndPassword(auth, email, password);
+      console.log({ res });
+      setEmail("");
+      setPassword("");
+      // createCustomerId(email);
+      // sessionStorage.setItem("firstSignUp", "yes");
+      sendEmail(email, welcomeEmail);
+      router.replace(pathname);
+      if (priceIdInitial) {
+        if (user) {
+          selectPlan(priceIdInitial, user?.email, user?.uid, 2000, false);
+        }
+      } else {
+        console.log("undefined");
       }
-    } else {
-      console.log("password must be identique!");
+    } catch (error) {
+      console.log("your password length must be up 6 ");
+      console.error(error);
+      setIsLoginLoading(false);
       toast({
         variant: "destructive",
-        title: "password must be identique!",
+        title: `${error}`,
       });
     }
   };
@@ -133,7 +133,7 @@ export default function GetFullAccessSEO() {
       );
       console.log(userCresidential.user);
 
-      navigate.push("/auth/user");
+      navigate.push(pathname);
     } catch (error) {
       console.log(error);
       setIsLoginLoading(false);
@@ -146,7 +146,7 @@ export default function GetFullAccessSEO() {
   return (
     <>
       {!user ? (
-        <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
+        <div className="flex justify-end bg-yellow-600 w-full fixed top-[62px]">
           <div className="flex items-center gap-2 p-2">
             <div className="grid gap-1">
               <p className="text-white text-[10px] md:text-sm font-bold underline">
@@ -411,7 +411,7 @@ export default function GetFullAccessSEO() {
       ) : (
         <>
           {!isPro && (
-            <div className="flex justify-end bg-yellow-600 w-full fixed bottom-0">
+            <div className="flex justify-end bg-yellow-600 w-full fixed top-16">
               <div className="flex items-center gap-2 p-2">
                 <div className="grid gap-1">
                   <p className="text-white text-[10px] md:text-sm font-bold underline">
@@ -419,11 +419,21 @@ export default function GetFullAccessSEO() {
                   </p>
                   <p className=" text-[10px] md:text-sm text-gray-100">
                     Access to{" "}
-                    <span className="text-emerald-500  font-bold">100+</span>
+                    <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+                      100+
+                    </span>{" "}
                     schematics,
-                    <span className="text-emerald-500">AI tutor,</span>{" "}
-                    <span className="text-emerald-500">ebooks</span> ,and more
-                    advanced calculations.
+                    <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+                      AI tutor
+                    </span>{" "}
+                    ,
+                    <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+                      Ebooks
+                    </span>{" "}
+                    ,and more advanced{" "}
+                    <span className="text-emerald-600  font-bold bg-gray-50 rounded">
+                      Calculations.
+                    </span>
                   </p>
                 </div>
                 <Separator orientation="vertical" />

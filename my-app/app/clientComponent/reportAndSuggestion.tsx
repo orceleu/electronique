@@ -75,7 +75,7 @@ export default function ReportAndSuggestion({
         <DialogTrigger asChild>
           <Button
             variant="ghost"
-            className="text-emerald-600 font-bold underline text-sm"
+            className="text-emerald-600 font-bold hover:bg-gray-100/50 underline text-sm"
           >
             {" "}
             Bug or suggestion?

@@ -47,7 +47,6 @@ export const metadata: Metadata = {
 const ResistorNumberCol = () => {
   return (
     <>
-      <TopBar title="Resistor color code calculator." />
       <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
@@ -75,7 +74,6 @@ const ResistorNumberCol = () => {
         <br />
       </main>
       <GetFullAccessSEO />
-      <Footer />
     </>
   );
 };
