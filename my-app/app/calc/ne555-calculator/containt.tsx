@@ -243,7 +243,7 @@ export default function Ne555Calculator() {
         <Image src={monofr} alt="duty cycle" />
         <AutoPromotion />
       </div>
-      <div className="p-4 max-w-lg mx-auto bg-gray-100 mt-[100px] max-h-[1050px] shadow-lg rounded-md">
+      <div className="p-4 max-w-lg mx-auto bg-gray-100 mt-[100px] max-h-[1350px] shadow-lg rounded-md">
         <h2 className="text-2xl text-center font-bold mb-4 text-gray-800">
           NE555 Timer Calculator
         </h2>
