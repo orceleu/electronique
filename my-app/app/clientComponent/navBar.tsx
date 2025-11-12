@@ -444,7 +444,7 @@ export default function NavBar() {
                   </Button>
                 </DialogTrigger>
                 <DialogContent>
-                  <DialogTitle className="text-center">get access </DialogTitle>
+                  <DialogTitle className="text-center">Get access </DialogTitle>
                   <div>
                     <div className="w-full   bg-white ">
                       <Tabs defaultValue="createAccount" className="w-full">
@@ -527,10 +527,7 @@ export default function NavBar() {
                             </Button>
                           </form>
                         </TabsContent>
-                        <TabsContent
-                          value="createAccount"
-                          className="p-6 space-y-4"
-                        >
+                        <TabsContent value="createAccount">
                           <ScrollArea className="h-[500px]">
                             <h2 className="text-xl font-bold text-center text-gray-800">
                               Sign up in seconds and get instant access to:
@@ -538,13 +535,13 @@ export default function NavBar() {
 
                             {/* Features */}
                             <div className="flex justify-center">
-                              <div className="bg-white shadow-md rounded-md p-3 w-full max-w-md space-y-2">
-                                <div className="grid grid-cols-2 gap-1 md:gap-3">
+                              <div className="bg-white rounded-md p-1 w-full max-w-md">
+                                <div className="grid grid-cols-2 gap-1">
                                   <Feature
                                     icon={
                                       <CircuitBoardIcon className="text-emerald-600" />
                                     }
-                                    text="100+ Ready-to-use Schematics"
+                                    text="100+ Schematics"
                                   />
                                   <Feature
                                     icon={
@@ -599,7 +596,7 @@ export default function NavBar() {
                               onSubmit={handleSignUp}
                             >
                               {" "}
-                              <div className="p-2">
+                              <div className="p-1">
                                 <label className="block text-sm font-medium mb-1">
                                   Email
                                 </label>
@@ -612,7 +609,7 @@ export default function NavBar() {
                                   required
                                 />
                               </div>
-                              <div className="p-2">
+                              <div className="p-1">
                                 <label className="block text-sm font-medium mb-1">
                                   Password
                                 </label>
@@ -684,13 +681,13 @@ export default function NavBar() {
                             Register
                           </TabsTrigger>
                         </TabsList>
-                        <TabsContent value="login" className="p-6 space-y-4">
+                        <TabsContent value="login">
                           <h2 className="text-2xl font-bold text-center">
                             Welcome back!
                           </h2>
 
-                          <form className=" space-y-2" onSubmit={HandleSubmit}>
-                            <div className="p-2">
+                          <form onSubmit={HandleSubmit}>
+                            <div className="p-1">
                               <label className="block text-sm font-medium mb-1">
                                 Email
                               </label>
@@ -703,7 +700,7 @@ export default function NavBar() {
                                 required
                               />
                             </div>
-                            <div className="p-2">
+                            <div className="p-1">
                               <label className="block text-sm font-medium mb-1">
                                 Password
                               </label>
@@ -757,10 +754,7 @@ export default function NavBar() {
                             </Button>
                           </form>
                         </TabsContent>
-                        <TabsContent
-                          value="createAccount"
-                          className="p-6 space-y-4"
-                        >
+                        <TabsContent value="createAccount">
                           <ScrollArea className="h-[500px]">
                             <h2 className="text-xl font-bold text-center text-gray-800">
                               Sign up in seconds and get instant access to:
@@ -768,13 +762,13 @@ export default function NavBar() {
 
                             {/* Features */}
                             <div className="flex justify-center">
-                              <div className="bg-white shadow-md rounded-md p-3 w-full max-w-md space-y-2">
-                                <div className="grid grid-cols-2 gap-1 md:gap-3">
+                              <div className="bg-white rounded-md p-1 w-full max-w-md space-y-2">
+                                <div className="grid grid-cols-2 gap-1">
                                   <Feature
                                     icon={
                                       <CircuitBoardIcon className="text-emerald-600" />
                                     }
-                                    text="100+ Ready-to-use Schematics"
+                                    text="100+ Schematics"
                                   />
                                   <Feature
                                     icon={

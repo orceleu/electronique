@@ -2,7 +2,12 @@
 import React, { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button";
-import { SendIcon, UserIcon } from "lucide-react";
+import {
+  BrainCircuit,
+  BrainCircuitIcon,
+  SendIcon,
+  UserIcon,
+} from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -244,7 +249,7 @@ export default function AiSidechat() {
         <div className="flex justify-end">
           <Sheet>
             <SheetTrigger asChild>
-              <FaQuestion className="text-green-600 size-16 bg-slate-50 p-2 hover:bg-slate-300 rounded-lg" />
+              <BrainCircuitIcon className="text-green-600 size-16 bg-slate-50 p-2 hover:bg-slate-300 rounded-lg" />
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>

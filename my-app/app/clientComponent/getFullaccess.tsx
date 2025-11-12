@@ -216,7 +216,7 @@ export default function GetFullAccess() {
               </Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogTitle className="text-center">get access </DialogTitle>
+              <DialogTitle className="text-center">Get access </DialogTitle>
               <div>
                 <div className="w-full   bg-white ">
                   <Tabs defaultValue="createAccount" className="w-full">
@@ -295,10 +295,7 @@ export default function GetFullAccess() {
                         </Button>
                       </form>
                     </TabsContent>
-                    <TabsContent
-                      value="createAccount"
-                      className="p-6 space-y-4"
-                    >
+                    <TabsContent value="createAccount">
                       <ScrollArea className="h-[500px]">
                         <h2 className="text-xl font-bold text-center text-gray-800">
                           Sign up in seconds and get instant access to:
@@ -306,13 +303,13 @@ export default function GetFullAccess() {
 
                         {/* Features */}
                         <div className="flex justify-center">
-                          <div className="bg-white shadow-md rounded-md p-3 w-full max-w-md space-y-2">
-                            <div className="grid grid-cols-2 gap-1 md:gap-3">
+                          <div className="bg-white  rounded-md  w-full max-w-md ">
+                            <div className="grid grid-cols-2 gap-1">
                               <Feature
                                 icon={
                                   <CircuitBoardIcon className="text-emerald-600" />
                                 }
-                                text="100+ Ready-to-use Schematics"
+                                text="100+ Schematics"
                               />
                               <Feature
                                 icon={
@@ -362,7 +359,7 @@ export default function GetFullAccess() {
 
                         <form className=" space-y-4" onSubmit={handleSignUp}>
                           {" "}
-                          <div className="p-2">
+                          <div className="p-1">
                             <label className="block text-sm font-medium mb-1">
                               Email
                             </label>
@@ -375,7 +372,7 @@ export default function GetFullAccess() {
                               required
                             />
                           </div>
-                          <div className="p-2">
+                          <div className="p-1">
                             <label className="block text-sm font-medium mb-1">
                               Password
                             </label>
