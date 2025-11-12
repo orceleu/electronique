@@ -115,6 +115,7 @@ const ResistanceCalculator = () => {
             <strong> voltage dividers</strong> in and{" "}
             <strong>current-limiting </strong>applications.
           </p>
+          <AutoPromotion />
           <h2 className={h_2}>Parallel Resistors</h2>
           <p className={paragraph_bar}>
             In a <strong>resistor parallel circuit</strong>, the total or
