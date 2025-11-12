@@ -119,9 +119,9 @@ const emailPremiumConfirmation = `
   /* calc page design */
 }
 
-const grid_container = "grid grid-cols-1 md:grid-cols-2 gap-10";
+const grid_container = "grid grid-cols-1 md:grid-cols-2 gap-10 mt-[90px]";
 const text_container =
-  "mx-auto max-w-4xl p-6 text-gray-700 leading-relaxed break-words";
+  "mx-auto max-w-4xl p-2 text-gray-700 leading-relaxed break-words";
 const h_1 = "text-4xl font-bold mb-6 text-center mt-5";
 const h_2 = "text-3xl font-semibold mt-8 mb-4 border-b-2 pb-1 text-gray-800";
 const h_3 = "text-xl font-medium mt-6 mb-2";

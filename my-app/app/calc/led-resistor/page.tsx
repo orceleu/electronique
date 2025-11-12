@@ -1,7 +1,5 @@
-import TopBar from "@/app/component/TopBar";
 import React from "react";
 import LedResistorCalculator from "./Calculation";
-import Footer from "@/app/clientComponent/footer";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -10,16 +8,19 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { PREVIEW_IMG_META, WEBSITE_URL } from "@/app/constKey/constKey";
+import {
+  appName,
+  PREVIEW_IMG_META,
+  WEBSITE_URL,
+} from "@/app/constKey/constKey";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 import RelatedTools from "@/app/clientComponent/RelatedTools";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
-  title:
-    "Circuitskills - LED resistor calculator: Engineering Calculator & Tools",
+  title: "LED resistor calculator",
   description:
-    "Find the right resistor for your LED safely. Just enter Number of LED , Input voltage, LED voltage ,and LED current Find the right resistor for your LED ",
+    "this tool instantly finds the perfect resistor value to achieve the ideal brightness and protect your LEDs. ",
   keywords: ["LED", "LED resistance", "Resistance", "Resistor calculation"],
   alternates: {
     canonical: `${WEBSITE_URL}/calc/led-resistor`,
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     description: "Find the right resistor for your LED safely.",
-    siteName: "Circuitskills",
+    siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}/calc/led-resistor`,
     images: [
@@ -57,14 +58,12 @@ export default function LedResistorCalc() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
+        <Separator className="mt-3" />
         <LedResistorCalculator />
         <Separator />
         <div>
           <RelatedTools />
         </div>
-
-        <br />
-        <br />
       </main>
       <GetFullAccessSEO />
     </>

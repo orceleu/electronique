@@ -31,9 +31,6 @@ const FilterSelector = () => {
 
   return (
     <>
-      <br />
-
-      <br />
       <div className={grid_container}>
         <div className={text_container}>
           {/* MAIN TITLE - H1 */}
@@ -150,10 +147,6 @@ const FilterSelector = () => {
           </div>{" "}
         </div>{" "}
       </div>
-      <br />
-      <br />
-      <br />
-      <br />
     </>
   );
 };

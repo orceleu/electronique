@@ -49,10 +49,10 @@ const ResistorNumberColor = () => {
           Instantly find the{" "}
           <strong>color code that matches your resistor&apos;s value</strong>{" "}
           with our calculator. Enter the desired resistance and see the
-          corresponding color bands. The tool supports 3, 4, 5, and 6-band
-          resistors, along with all standard resistor series E6, E12, E24, E48,
-          E96, and E192. A must-have for anyone designing, repairing, or
-          analyzing electronic circuits with precision.
+          corresponding color bands. The tool supports 3 band, 4 band, 5 band,
+          and 6-band resistors, along with all standard resistor series E6, E12,
+          E24, E48, E96, and E192. A must-have for anyone designing, repairing,
+          or analyzing electronic circuits with precision.
         </p>
 
         <Image

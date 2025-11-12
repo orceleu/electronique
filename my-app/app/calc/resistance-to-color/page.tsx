@@ -69,9 +69,6 @@ const ResistorNumberCol = () => {
         <div>
           <RelatedTools />
         </div>
-
-        <br />
-        <br />
       </main>
       <GetFullAccessSEO />
     </>

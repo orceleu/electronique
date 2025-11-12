@@ -51,11 +51,6 @@ export const metadata: Metadata = {
 export default function Calc() {
   return (
     <>
-      <NavBar />
-      <br />
-      <br />
-      <br />
-      <br />
       <main className="p-2 md:p-[100px] bg-gray-50">
         <Breadcrumb>
           <BreadcrumbList>
@@ -78,12 +73,8 @@ export default function Calc() {
         <div>
           <RelatedTools />
         </div>
-
-        <br />
-        <br />
       </main>
       <GetFullAccessSEO />
-      <Footer />
     </>
   );
 }

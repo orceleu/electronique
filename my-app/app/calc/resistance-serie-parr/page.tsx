@@ -5,8 +5,6 @@ import {
 } from "@/app/constKey/constKey";
 import ResistanceCalculator from "./Calculation";
 import { Metadata } from "next";
-import Footer from "@/app/clientComponent/footer";
-import TopBar from "@/app/component/TopBar";
 import { Separator } from "@/components/ui/separator";
 import {
   Breadcrumb,
@@ -79,9 +77,6 @@ const ResistanceCalc = () => {
         <div>
           <RelatedTools />
         </div>
-
-        <br />
-        <br />
       </main>{" "}
     </>
   );

@@ -33,9 +33,6 @@ export default function Calculation() {
 
   return (
     <>
-      <br />
-      <br />
-
       <div className={grid_container}>
         <div className={text_container}>
           <h1 className={h_1}>Resistor color code calculator</h1>
@@ -44,9 +41,9 @@ export default function Calculation() {
             Quickly identify the <strong>value of your resistors</strong> with
             our color code calculator. This tool helps you decode the colored
             bands printed on resistors to determine their exact value,
-            tolerance, and temperature coefficient for 3-, 4-, 5-, and 6-band
-            resistors. Perfect for students, technicians, and electronics
-            enthusiasts.
+            tolerance, and temperature coefficient for 3 band, 4 band , 5 band ,
+            and 6 band resistors. Perfect for students, technicians, and
+            electronics enthusiasts.
           </p>
 
           <Image

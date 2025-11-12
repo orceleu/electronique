@@ -42,10 +42,6 @@ const FilterSelector = () => {
   ];
   return (
     <>
-      <br />
-
-      <br />
-
       <div className={grid_container}>
         <div className={text_container}>
           <h1 className={h_1}>Speaker Crossover Calculator</h1>

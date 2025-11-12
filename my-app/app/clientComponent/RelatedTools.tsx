@@ -269,7 +269,7 @@ export default function RelatedTools() {
         {calculationList.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
-              className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
+              className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full cursor-pointer"
               onClick={() => {
                 openCalculation(data.id);
                 console.log(index);
@@ -320,7 +320,7 @@ export default function RelatedTools() {
         {component.map((data, index) => (
           <div
             key={index}
-            className="grid gap-2 bg-white  w-full  hover:border-[2px]"
+            className="grid gap-2 bg-white  w-full  hover:border-[2px] cursor-pointer"
             onClick={() => {
               openComponent(index);
             }}

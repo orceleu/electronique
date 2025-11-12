@@ -915,7 +915,7 @@ export default function SelectTab() {
               {filteredDataCalculation.map((data, index) => (
                 <div key={index} className="grid   w-full">
                   <div
-                    className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
+                    className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full cursor-pointer"
                     onClick={() => {
                       openCalculation(data.id);
                       console.log(index);
@@ -1130,6 +1130,7 @@ export default function SelectTab() {
                     onClick={() => {
                       openSchematics(data.name, data.imageUrl, data.desc);
                     }}
+                    className="cursor-pointer"
                   >
                     <Image
                       src={data.imageUrl}
@@ -1252,7 +1253,7 @@ export default function SelectTab() {
               {filteredDataComponent.map((data, index) => (
                 <div
                   key={index}
-                  className="grid gap-2 bg-white  w-full  hover:border-[2px]"
+                  className="grid gap-2 bg-white  w-full  hover:border-[2px] cursor-pointer"
                   onClick={() => {
                     openComponent(index);
                   }}

@@ -11,7 +11,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { FaSpinner } from "react-icons/fa6";
+import { FaQuestion, FaSpinner } from "react-icons/fa6";
 import { RiRobot3Fill } from "react-icons/ri";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { fal } from "@fal-ai/client";
@@ -244,7 +244,7 @@ export default function AiSidechat() {
         <div className="flex justify-end">
           <Sheet>
             <SheetTrigger asChild>
-              <BiBrain className="text-green-600 size-16 hover:bg-slate-100 rounded-md" />
+              <FaQuestion className="text-green-600 size-16 bg-slate-50 p-2 hover:bg-slate-300 rounded-lg" />
             </SheetTrigger>
             <SheetContent>
               <SheetHeader>

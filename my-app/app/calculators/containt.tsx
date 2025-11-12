@@ -217,11 +217,11 @@ export default function Containt() {
         </Button>
         <Separator className="my-5" />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-5   w-full">
         {filteredDataCalculation.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
-              className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full"
+              className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full cursor-pointer"
               onClick={() => {
                 openCalculation(data.id);
                 console.log(index);

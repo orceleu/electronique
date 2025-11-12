@@ -264,7 +264,7 @@ export default function Containt() {
         {filteredDataComponent.map((data, index) => (
           <div
             key={index}
-            className="grid gap-1 bg-white hover:border-[2px]  w-full"
+            className="grid gap-1 bg-white hover:border-[2px]  w-full cursor-pointer"
             onClick={() => {
               openComponent(index);
             }}
