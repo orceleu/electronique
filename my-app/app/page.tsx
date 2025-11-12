@@ -389,7 +389,6 @@ export default function Home() {
           <div className="w-full bg-white">
             <SelectTab />
           </div>
-          <AiSidechat />{" "}
         </div>
         <h2 className="text-xl md:text-4xl text-center font-bold my-10">
           FAQ.

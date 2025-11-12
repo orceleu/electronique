@@ -147,10 +147,16 @@ export default function GetFullAccessSEO() {
       });
     }
   };
+  const res =
+    pathname !== "/calculators" &&
+    pathname !== "/schematics" &&
+    pathname !== "/components"
+      ? "fixed bottom-0"
+      : "fixed top-16";
   return (
     <>
       {!user ? (
-        <div className="flex justify-end bg-yellow-600 w-full fixed top-[62px]">
+        <div className={`flex justify-end bg-yellow-600 w-full ${res}`}>
           <div className="flex items-center gap-2 p-2">
             <div className="grid gap-1">
               <p className="text-white text-[10px] md:text-sm font-bold underline">

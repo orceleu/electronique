@@ -2,7 +2,7 @@
 import React from "react";
 import { useState, useEffect } from "react";
 import { auth } from "../auth/firebase/config";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useToast } from "@/components/hooks/use-toast";
 import {
   signInWithEmailAndPassword,
@@ -41,20 +41,17 @@ import {
   priceIdInitial,
   welcomeEmail,
 } from "../constKey/constKey";
-import TimerClient from "../offre/timerClient";
 import { sendEmail } from "../auth/function/sendEmail";
 import axios from "axios";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [repassword, setRePassword] = useState("");
   const [showPassword, setShowPassword] = useState(true);
   const [isLoginLoading, setIsLoginLoading] = useState(false);
   const { toast } = useToast();
-  const navigate = useRouter();
   const router = useRouter();
-
+  const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -176,9 +173,14 @@ export default function GetFullAccess() {
       });
     }
   };
-
+  const res =
+    pathname !== "/calculators" &&
+    pathname !== "/schematics" &&
+    pathname !== "/components"
+      ? "fixed bottom-0"
+      : "fixed top-16";
   return (
-    <div className="flex justify-end bg-yellow-600 w-full fixed top-16">
+    <div className={`flex justify-end bg-yellow-600 w-full ${res}`}>
       <div className="flex items-center gap-2 p-2">
         <div className="grid gap-1">
           <p className="text-white text-[10px] md:text-sm font-bold underline">
