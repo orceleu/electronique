@@ -36,9 +36,14 @@ import mastercard from "@/public/logo/mastercard.png";
 import securePayment from "@/public/logo/securepayment.png";
 import Image from "next/image";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { instagramPageLink, welcomeEmail } from "../constKey/constKey";
+import {
+  instagramPageLink,
+  priceIdInitial,
+  welcomeEmail,
+} from "../constKey/constKey";
 import TimerClient from "../offre/timerClient";
 import { sendEmail } from "../auth/function/sendEmail";
+import axios from "axios";
 
 export default function GetFullAccess() {
   const [email, setEmail] = useState("");
@@ -62,6 +67,32 @@ export default function GetFullAccess() {
     });
     return () => unsubscribe();
   }, [user]);
+  async function selectPlan(
+    price_id: string,
+    stripeCustomerEmail: string | null,
+    userId: string | null,
+    credit: number,
+    isUpdate: boolean
+  ) {
+    console.log(price_id);
+
+    await axios
+      .post("/api/checkout", {
+        price_Id: price_id,
+        user_Id: userId,
+        customer_Email: stripeCustomerEmail,
+        credits: credit,
+        isUpdate: isUpdate,
+      })
+      .then((res) => {
+        console.log(res.data);
+
+        router.push(`${res.data.session}`);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }
 
   const handleSignUp = async (e: any) => {
     e.preventDefault();
@@ -99,12 +130,21 @@ export default function GetFullAccess() {
     try {
       const res = await createUserWithEmailAndPassword(auth, email, password);
       console.log({ res });
-      setEmail("");
-      setPassword("");
-      // createCustomerId(email);
-      // sessionStorage.setItem("firstSignUp", "yes");
-      sendEmail(email, welcomeEmail);
-      router.push("/calculators");
+      if (res) {
+        setEmail("");
+        setPassword("");
+        // createCustomerId(email);
+        // sessionStorage.setItem("firstSignUp", "yes");
+        sendEmail(email, welcomeEmail);
+        if (priceIdInitial) {
+          selectPlan(priceIdInitial, res.user.email, res.user.uid, 2000, false);
+        } else {
+          console.log("undefined");
+        }
+        router.push("/calculators");
+      } else {
+        console.log("res undefined");
+      }
     } catch (error) {
       console.log("your password length must be up 6 ");
       console.error(error);
@@ -136,6 +176,7 @@ export default function GetFullAccess() {
       });
     }
   };
+
   return (
     <div className="flex justify-end bg-yellow-600 w-full fixed top-16">
       <div className="flex items-center gap-2 p-2">
