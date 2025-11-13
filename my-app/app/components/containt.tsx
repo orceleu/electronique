@@ -260,7 +260,7 @@ export default function Containt() {
         </DialogContent>
       </Dialog>
       <Separator className="my-5" />
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-1 md:gap-3 mb-5">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3 mb-24">
         {filteredDataComponent.map((data, index) => (
           <div
             key={index}

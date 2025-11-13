@@ -261,11 +261,14 @@ export default function RelatedTools() {
   return (
     <>
       {" "}
-      <h2 className="text-2xl font-semibold my-5 md:my-[50px]" id="calculators">
+      <h2
+        className="text-2xl font-semibold mt-24 my-5 md:my-[50px]"
+        id="calculators"
+      >
         {" "}
         Related Tools
       </h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-5 w-full">
         {calculationList.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
@@ -313,10 +316,13 @@ export default function RelatedTools() {
           </div>
         ))}
       </div>
-      <h2 className="text-2xl font-semibold my-5 md:my-[50px]" id="components">
+      <h2
+        className="text-2xl font-semibold mt-24 my-5 md:my-[50px]"
+        id="components"
+      >
         Components,Module & IC.
       </h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-5 w-full">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 md:gap-3 mt-5 w-full mb-24">
         {component.map((data, index) => (
           <div
             key={index}

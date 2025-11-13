@@ -217,7 +217,7 @@ export default function Containt() {
         </Button>
         <Separator className="my-5" />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-5   w-full">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-5 mb-24  w-full">
         {filteredDataCalculation.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
