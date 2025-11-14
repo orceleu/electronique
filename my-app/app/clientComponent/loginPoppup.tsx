@@ -15,6 +15,8 @@ import {
   signInWithEmailAndPassword,
   User,
 } from "firebase/auth";
+import logo from "@/public/logo/circuit_skills_logo.jpg";
+
 import {
   Book,
   CalculatorIcon,
@@ -178,7 +180,16 @@ export default function LoginPoppup({
           </Button>
         </DialogTrigger>
         <DialogContent>
-          <DialogTitle className="text-center ">Get access </DialogTitle>
+          <DialogTitle>
+            {" "}
+            <Image
+              src={logo}
+              alt="Circuitskills logo "
+              title="circuitskills logo"
+              className="size-[30px] md:size-[40px] mx-auto rounded-full"
+              priority
+            />{" "}
+          </DialogTitle>
           <div>
             <div className="w-full   bg-white ">
               <Tabs defaultValue="createAccount" className="w-full">
@@ -245,7 +256,7 @@ export default function LoginPoppup({
 
                     <Button
                       type="submit"
-                      className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
+                      className="w-full mt-4 bg-emerald-600 hover:bg-emerald-500"
                     >
                       {isLoginLoading ? (
                         <>
@@ -256,6 +267,23 @@ export default function LoginPoppup({
                       )}
                     </Button>
                   </form>
+                  <p className="text-sm text-gray-800 mt-10">
+                    This site is protected by reCAPTCHA and the Google{" "}
+                    <a
+                      href="https://policies.google.com/privacy"
+                      className="hover:underline text-emerald-600"
+                    >
+                      Privacy Policy
+                    </a>{" "}
+                    and{" "}
+                    <a
+                      href="https://policies.google.com/terms"
+                      className="hover:underline text-emerald-600"
+                    >
+                      Terms of Service
+                    </a>{" "}
+                    apply.
+                  </p>
                 </TabsContent>
                 <TabsContent value="createAccount">
                   <ScrollArea className="h-[500px]">
@@ -373,7 +401,7 @@ export default function LoginPoppup({
                       </div>
                       <Button
                         type="submit"
-                        className="w-full mt-4 bg-gray-600 hover:bg-gray-500"
+                        className="w-full mt-4 bg-emerald-600 hover:bg-emerald-500"
                       >
                         {isLoginLoading ? (
                           <>
@@ -384,8 +412,23 @@ export default function LoginPoppup({
                         )}
                       </Button>
                     </form>
-                    <br />
-                    <br />
+                    <p className="text-sm text-gray-800 mt-10">
+                      This site is protected by reCAPTCHA and the Google{" "}
+                      <a
+                        href="https://policies.google.com/privacy"
+                        className="hover:underline text-emerald-600"
+                      >
+                        Privacy Policy
+                      </a>{" "}
+                      and{" "}
+                      <a
+                        href="https://policies.google.com/terms"
+                        className="hover:underline text-emerald-600"
+                      >
+                        Terms of Service
+                      </a>{" "}
+                      apply.
+                    </p>
                   </ScrollArea>
                 </TabsContent>
               </Tabs>

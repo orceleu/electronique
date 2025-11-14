@@ -40,6 +40,7 @@ import { auth, db } from "../auth/firebase/config";
 import axios from "axios";
 import { collection, doc, getDoc, getDocs } from "firebase/firestore";
 import LoginPoppup from "./loginPoppup";
+import { sendEmail } from "../auth/function/sendEmail";
 const options = [
   { price: 5, credits: 2000, stripe_priceId: priceId1 },
   {
@@ -75,8 +76,6 @@ export default function NavBar() {
   const pathname = usePathname();
   const price = useRef<number>(0);
   const credit = useRef<number>(0);
-  //   const [user, setUser] = useState<User | null>(null);
-
   const price_id_stripe_selected = useRef("");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const userId = useRef<string | null>("");
@@ -85,7 +84,27 @@ export default function NavBar() {
   const [credits, setCredits] = useState(0);
   const [loading, setLoading] = useState(false);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
+  const [showNav, setShowNav] = useState(true);
+  const lastScrollY = useRef(0);
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+
+      if (currentY > lastScrollY.current) {
+        // Scroll vers le bas → cacher navbar
+        setShowNav(false);
+      } else {
+        // Scroll vers le haut → montrer navbar
+        setShowNav(true);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   const handleClick = (index: number) => {
     const { price: p, credits: c, stripe_priceId: d } = options[index];
     price.current = p;
@@ -220,7 +239,10 @@ export default function NavBar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full bg-white shadow-sm z-50">
+    <header
+      className={`fixed top-0 left-0 w-full bg-white shadow-sm z-50 transition-transform duration-300
+    ${showNav ? "translate-y-0" : "-translate-y-full"}`}
+    >
       <nav
         className="flex justify-between items-center p-3 max-w-7xl mx-auto"
         aria-label="Main navigation"
@@ -234,7 +256,7 @@ export default function NavBar() {
             className="size-[30px] md:size-[40px] rounded-full"
             priority
           />
-          <p className="text-xl font-semibold">{appName}</p>
+          <p className="text-xl text-gray-800 font-semibold">{appName}</p>
         </Link>
 
         {/* Desktop Menu */}
@@ -436,3 +458,131 @@ export default function NavBar() {
     </header>
   );
 }
+// Assurez-vous que cette fonction existe et est correctement typée.
+// Elle est supposée être votre fonction existante utilisant Nodemailer.
+// Exemple de type pour sendEmail:
+type SendEmailFunction = (
+  email: string,
+  htmlTemplate: string
+) => Promise<boolean>;
+
+// Remplacez 'yourSendEmailFunction' par le nom réel de votre fonction Nodemailer
+// (Exemple: const sendEmail = (email, htmlTemplate) => { ... });
+const sendEmail1: SendEmailFunction = async (email, htmlTemplate) => {
+  // --- Votre implémentation Nodemailer existante va ici ---
+  // Exemple d'implémentation simulée:
+  try {
+    console.log(`Tentative d'envoi à: ${email}`);
+    sendEmail(email, htmlTemplate);
+    // Logique Nodemailer pour envoyer l'email
+    // await transporter.sendMail({ to: email, html: htmlTemplate, ... });
+    return true; // Succès
+  } catch (error) {
+    console.error(`Erreur lors de l'envoi à ${email}:`, error);
+    return false; // Échec
+  }
+};
+
+/**
+ * Envoie des e-mails séquentiellement à chaque adresse e-mail de la liste
+ * avec un délai fixe entre chaque envoi.
+ *
+ * @param emailsToSend La liste des adresses e-mail (chaîne de caractères).
+ * @param htmlTemplate Le contenu HTML du corps de l'e-mail.
+ * @param delayInMilliseconds Le délai en millisecondes entre chaque envoi (par défaut 3000ms).
+ * @returns Une promesse qui se résout lorsque tous les e-mails ont été traités.
+ */
+export async function sendEmailsSequentially(
+  emailsToSend: string[],
+  htmlTemplate: string,
+  delayInMilliseconds: number = 3000 // 3 secondes
+): Promise<void> {
+  console.log(
+    `Démarrage de l'envoi séquentiel de ${emailsToSend.length} e-mails...`
+  );
+
+  // Pour stocker les résultats et les erreurs
+  const results: { email: string; success: boolean }[] = [];
+
+  // On utilise une boucle 'for...of' ou une boucle 'for' simple avec await
+  // pour s'assurer que chaque itération attend la précédente.
+  for (const email of emailsToSend) {
+    try {
+      // 1. Appel de votre fonction d'envoi d'e-mail
+      const success = await sendEmail1(email, htmlTemplate);
+      results.push({ email, success });
+
+      if (success) {
+        console.log(`✅ Succès: E-mail envoyé à ${email}`);
+      } else {
+        console.warn(`❌ Échec: Problème d'envoi à ${email}`);
+      }
+    } catch (error) {
+      // Gérer les erreurs inattendues de la fonction sendEmail
+      console.error(
+        `🛑 Erreur critique lors du traitement de ${email}:`,
+        error
+      );
+      results.push({ email, success: false });
+    }
+
+    // 2. Pause de 3 secondes (sauf après le dernier e-mail)
+    // La condition `emailsToSend.indexOf(email) < emailsToSend.length - 1`
+    // garantit que le délai n'est pas appliqué après l'envoi final.
+    if (emailsToSend.indexOf(email) < emailsToSend.length - 1) {
+      console.log(
+        `⏳ Pause de ${delayInMilliseconds / 1000} secondes avant le prochain envoi...`
+      );
+
+      // On utilise une promesse pour 'wrapper' setTimeout
+      await new Promise((resolve) => setTimeout(resolve, delayInMilliseconds));
+    }
+  }
+
+  console.log("--- Envoi terminé ---");
+  console.table(results); // Affiche un tableau récapitulatif dans la console
+}
+/*
+<Button
+          onClick={() => {
+            sendEmailsSequentially(
+              [
+                "orceleu@gmail.com",
+                "woork.zone@gmail.com",
+                "rayngqr08@gmail.com",
+                "oreow@gmail.com",
+                "asyrafaiman634@gmail.com",
+                "muneeranium050090@gmail.com",
+                "uzair63210@gmail.com",
+                "gnjuguna909@gmail.com",
+                "amsmlc@protonmail.com",
+                "windcrest@live.com",
+                "brennodmmartins2004@gmail.com",
+                "cleve6391@gmail.com",
+                "pratikshamathur333@gmail.com",
+                "cimentocu@gmail.com",
+                "ianlam1989@gmail.com",
+                "ali.fathabadi64@gmail.com",
+                "koussay.mannai@insat.ucar.tn",
+                "jowusuansah28@gmail.com",
+                "cimo88@protonmail.com",
+                "roziqiinchoirul@gmail.com",
+                "jasirahmad19@gmail.com",
+                "noel.bada@yahoo.com",
+                "borisyuensbox@gmail.com",
+                "thomsonanto16@gmail.com",
+                "lajos.arva@gmail.com",
+                "eric.ja.shaw@gmail.com",
+                "fowler.torres.3419@gmail.com",
+                "kadakudithilalithavani@gmail.com",
+                "ikramfathurrahman07@gmail.com",
+                "merijimeno@gmail.com",
+                "m.hadzajlic@yahoo.com",
+              ],
+              welcomeEmail
+            );
+          }}
+        >
+          send email
+        </Button>
+       */

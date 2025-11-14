@@ -262,7 +262,7 @@ export default function RelatedTools() {
     <>
       {" "}
       <h2
-        className="text-2xl font-semibold mt-24 my-5 md:my-[50px]"
+        className="text-2xl text-gray-800 font-semibold mt-24 my-5 md:my-[50px]"
         id="calculators"
       >
         {" "}
@@ -272,7 +272,7 @@ export default function RelatedTools() {
         {calculationList.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
-              className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full cursor-pointer"
+              className="flex bg-slate-500 hover:border-[2px] border-emerald-600 justify-between rounded-md w-full cursor-pointer"
               onClick={() => {
                 openCalculation(data.id);
                 console.log(index);
@@ -297,10 +297,7 @@ export default function RelatedTools() {
                   >
                     {data.name}
                   </h2>
-                  <p
-                    className="text-white text-[12px] md:text-sm"
-                    key={index + 5}
-                  >
+                  <p className="text-gray-200 text-[12px]" key={index + 5}>
                     {data.description}
                   </p>
                 </div>
@@ -317,7 +314,7 @@ export default function RelatedTools() {
         ))}
       </div>
       <h2
-        className="text-2xl font-semibold mt-24 my-5 md:my-[50px]"
+        className="text-2xl text-gray-800 font-semibold mt-24 my-5 md:my-[50px]"
         id="components"
       >
         Components,Module & IC.

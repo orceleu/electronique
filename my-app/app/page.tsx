@@ -13,6 +13,7 @@ import {
   staticsLike,
   threadPageLink,
   WEBSITE_URL,
+  welcomeEmail,
 } from "./constKey/constKey";
 import { Button } from "@/components/ui/button";
 import EBooksPub from "./clientComponent/eBooksPub";
@@ -32,6 +33,7 @@ import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 import NewContentAdded from "./clientComponent/newContentAdded";
+import { sendEmail } from "./auth/function/sendEmail";
 export const metadata: Metadata = {
   title: `${appName} - Learn electronics smarter, deeper & faster.`,
   description:

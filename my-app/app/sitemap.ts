@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/components",
     "/calc/resistance-serie-parr",
     "/calc/lcresonance",
+    "/calc/drop-voltage",
     "/calc/led-resistor",
     "/calc/ne555-calculator",
     "/calc/impedance-rlc",

@@ -20,6 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         "/calculators",
         "/schematics",
         "/components",
+        "/calc/drop-voltage",
         "/calc/resistance-serie-parr",
         "/calc/impedance-rlc",
         "/calc/resistance-to-color",

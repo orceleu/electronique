@@ -221,7 +221,7 @@ export default function Containt() {
         {filteredDataCalculation.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
-              className="flex bg-slate-500 hover:border-[2px] justify-between rounded-md w-full cursor-pointer"
+              className="flex bg-slate-500 hover:border-[2px] border-emerald-600 justify-between rounded-md w-full cursor-pointer"
               onClick={() => {
                 openCalculation(data.id);
                 console.log(index);
@@ -246,10 +246,7 @@ export default function Containt() {
                   >
                     {data.name}
                   </h2>
-                  <p
-                    className="text-white text-[12px] md:text-sm"
-                    key={index + 5}
-                  >
+                  <p className="text-gray-200 text-[12px] " key={index + 5}>
                     {data.description}
                   </p>
                 </div>

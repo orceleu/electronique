@@ -15,19 +15,19 @@ import { useAuth } from "../auth/context/AuthContext";
 const Footer: React.FC = () => {
   const { isPro, user } = useAuth();
   return (
-    <footer className="bg-gray-800 text-white py-6 mt-auto">
+    <footer className="bg-gray-800 text-gray-400 py-6 mt-auto">
       <div className="container mx-auto px-4 md:px-10">
         {/* Première ligne : Liens utiles + Copyright */}
         <div className="flex flex-col md:flex-row items-center justify-between border-b border-gray-700 pb-4 mb-4">
           {/* Liens utiles */}
           <div className="flex space-x-4 mb-4 md:mb-0">
-            <Link href="/about" className="hover:text-gray-400">
+            <Link href="/about" className="text-sm hover:text-white">
               about
             </Link>
-            <Link href="/contact" className="hover:text-gray-400">
+            <Link href="/contact" className="text-sm hover:text-white">
               Contact
             </Link>
-            <Link href="/privacy" className="hover:text-gray-400">
+            <Link href="/privacy" className="text-sm hover:text-white">
               Privacy policy.
             </Link>
           </div>
@@ -39,9 +39,11 @@ const Footer: React.FC = () => {
         </div>
 
         {/* Deuxième ligne : Auteur + Suggestions + Réseaux sociaux */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex flex-col md:flex-row text-white items-center justify-between gap-4">
           <div className="grid gap-4">
-            <p className="font-thin">Created by Ing Euler.</p>
+            <p className="font-thin text-sm text-gray-400">
+              Created by Orcel Euler & Djovany Levasseur.
+            </p>
 
             <ReportAndSuggestion
               ispro={isPro}
@@ -51,22 +53,18 @@ const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            <p>Follow us on:</p>
+            <p className="text-sm text-gray-400">Follow us on:</p>
             <a href={facebookPageLink}>
-              <IoLogoFacebook className="md:size-11 text-blue-500 hover:bg-gray-100/50 rounded-md" />
+              <IoLogoFacebook className="md:size-5 text-blue-500 hover:bg-gray-100/50 rounded-md" />
             </a>
             <a href={instagramPageLink}>
-              <IoLogoInstagram className="md:size-11 hover:bg-gray-100/50 rounded-md" />
+              <IoLogoInstagram className="md:size-5 hover:bg-gray-100/50 rounded-md" />
             </a>
             <a href={threadPageLink}>
-              <FaThreads className="md:size-11 hover:bg-gray-100/50 rounded-md" />
+              <FaThreads className="md:size-5 hover:bg-gray-100/50 rounded-md" />
             </a>
           </div>
         </div>
-        <br />
-        <br />
-        <br />
-        <br />
         <br />
         <br />
         <br />

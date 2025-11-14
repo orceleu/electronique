@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useRef } from "react";
 import { useState, useEffect } from "react";
 import { auth } from "../auth/firebase/config";
 import { usePathname, useRouter } from "next/navigation";
@@ -16,6 +16,27 @@ export default function GetFullAccessSEO() {
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
   const { isPro } = useAuth();
+  const [showNav, setShowNav] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentY = window.scrollY;
+
+      if (currentY > lastScrollY.current) {
+        // Scroll vers le bas → cacher navbar
+        setShowNav(false);
+      } else {
+        // Scroll vers le haut → montrer navbar
+        setShowNav(true);
+      }
+
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
@@ -59,9 +80,21 @@ export default function GetFullAccessSEO() {
     pathname !== "/schematics" &&
     pathname !== "/components"
       ? "fixed bottom-0"
-      : "fixed top-16";
+      : ` ${!showNav ? "fixed top-0" : "fixed top-16"}`;
   return (
-    <div className={`flex w-full ${res} `}>
+    <div
+      className={`flex w-full ${res} transition-transform duration-300
+   ${
+     showNav
+       ? "translate-y-0"
+       : pathname !== "/calculators" &&
+           pathname !== "/schematics" &&
+           pathname !== "/components"
+         ? "translate-y-full" // banner en bas
+         : "-translate-y-full" // banner en haut
+   }
+`}
+    >
       {!user ? (
         <div className="flex justify-end bg-yellow-600 w-full ">
           <div className="flex items-center gap-2 p-2">
