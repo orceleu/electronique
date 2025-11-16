@@ -23,7 +23,11 @@ import { fal } from "@fal-ai/client";
 import { Message, useChat } from "@ai-sdk/react";
 import { Input } from "@/components/ui/input";
 import FormattedText from "@/app/clientComponent/formattedText";
-import { IoCloseCircleOutline, IoReloadCircleOutline } from "react-icons/io5";
+import {
+  IoCloseCircleOutline,
+  IoReloadCircleOutline,
+  IoSchool,
+} from "react-icons/io5";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { collection, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
@@ -254,8 +258,8 @@ export default function AiSidechat() {
             <SheetContent>
               <SheetHeader>
                 <SheetTitle className="text-center">
-                  Ai query.
-                  <span className="text-sm text-gray-500">-1/req</span>
+                  <IoSchool className="text-gray-500" /> AI Tutor.
+                  <span className="text-sm text-gray-500 mx-2">(-1/req)</span>
                 </SheetTitle>
                 <SheetDescription className="text-center">
                   Remaining:<span>{credits}</span>

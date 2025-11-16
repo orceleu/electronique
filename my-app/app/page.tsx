@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Footer from "./clientComponent/footer";
 import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
 import { FaThreads } from "react-icons/fa6";
@@ -13,11 +12,9 @@ import {
   staticsLike,
   threadPageLink,
   WEBSITE_URL,
-  welcomeEmail,
 } from "./constKey/constKey";
 import { Button } from "@/components/ui/button";
 import EBooksPub from "./clientComponent/eBooksPub";
-import AiSidechat from "./clientComponent/aiSidechat";
 import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
 import {
   Book,
@@ -27,15 +24,12 @@ import {
   ThumbsUp,
   UploadIcon,
 } from "lucide-react";
-import NavBar from "./clientComponent/navBar";
 import SelectTab from "./clientComponent/selectTab";
 import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
-import NewContentAdded from "./clientComponent/newContentAdded";
-import { sendEmail } from "./auth/function/sendEmail";
 export const metadata: Metadata = {
-  title: `${appName} - Learn electronics smarter, deeper & faster.`,
+  title: `#1 AI Learning Platform for Electronics With Schematic Interpreter & Tutor.`,
   description:
     "Understand electronics like never before — access smart calculators, expert-level schematics,Ebooks and an AI that explains everything.",
   keywords: [
@@ -71,87 +65,101 @@ export const metadata: Metadata = {
     ],
   },
 };
-/*const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "CircuitSkills",
-  url: `${WEBSITE_URL}`,
-};*/
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "WebSite",
-      "@id": `${WEBSITE_URL}/#website`,
-      url: `${WEBSITE_URL}`,
-      name: "CircuitSkills",
-      alternateName: "Learn Electronics easily",
-    },
-
-    {
-      "@type": "EducationalOrganization",
       name: `${appName}`,
       url: `${WEBSITE_URL}`,
+      logo: `${WEBSITE_URL}/logo/circuit_skills_logo.jpg`,
+      sameAs: [
+        "https://www.instagram.com/circuit_skill?igsh=MTEwNDdqcWN2emx2aw==",
+        "https://www.threads.net/@circuit_skill",
+        "https://www.facebook.com/profile.php?id=100084306541864",
+      ],
       description:
         "AI-powered platform for learn electronics. Its goal is to make electronic engineering easier understand through reliable resources and the power of AI.",
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Web",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD",
+        url: `${WEBSITE_URL}/`,
+      },
+      aggregateRating: {
+        "@type": "AggregateRating",
+        ratingValue: "4.9",
+        reviewCount: "250",
+      },
+      author: {
+        "@type": "Organization",
+        name: `${appName}`,
+      },
       founder: {
         "@type": "Person",
         name: "Euler ORCEL",
-      },
-      logo: {
-        "@type": "ImageObject",
-        url: `${WEBSITE_URL}/icon.png`,
       },
       address: {
         "@type": "PostalAddress",
         addressCountry: "EN",
       },
     },
+
+    // ✅ Correct site navigation elements
+    {
+      "@type": "SiteNavigationElement",
+      name: "Home",
+      url: `${WEBSITE_URL}/`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      name: "Schematics",
+      url: `${WEBSITE_URL}/schematics`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      name: "Calculators",
+      url: `${WEBSITE_URL}/calculators`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      name: "Components",
+      url: `${WEBSITE_URL}/components`,
+    },
+    {
+      "@type": "SiteNavigationElement",
+      name: "About",
+      url: `${WEBSITE_URL}/about`,
+    },
+
     {
       "@type": "BreadcrumbList",
       itemListElement: [
         {
           "@type": "ListItem",
           position: 1,
-          name: "About",
-          item: `${WEBSITE_URL}/about`,
+          name: "Calculators",
+          item: `${WEBSITE_URL}/calculators`,
         },
         {
           "@type": "ListItem",
           position: 2,
-          name: "Ohm's law calculator",
-          item: `${WEBSITE_URL}/calc/ohms-law`,
+          name: "Schematics",
+          item: `${WEBSITE_URL}/schematics`,
         },
         {
           "@type": "ListItem",
           position: 3,
-          name: "Resistor code calc",
-          item: `${WEBSITE_URL}/calc/resistance-to-color`,
-        },
-        {
-          "@type": "ListItem",
-          position: 4,
-          name: "Resistor serie/parallel calc",
-          item: `${WEBSITE_URL}/calc/resistance-serie-parr`,
+          name: "Components",
+          item: `${WEBSITE_URL}/components`,
         },
       ],
     },
   ],
 };
-
 export default function Home() {
-  /* const NavBar = dynamic(() => import("./clientComponent/navBar"), {
-    loading: () => <p>Loading...</p>,
-  });
-  const Select = dynamic(() => import("./clientComponent/selectTab"), {
-    loading: () => <p>Loading...</p>,
-  });
-  const GetFullaccess = dynamic(
-    () => import("././clientComponent/getFullaccess"),
-    {
-      loading: () => <p>Loading...</p>,
-    }
-  );*/
   const userComment = [
     {
       names: "James",
@@ -174,23 +182,6 @@ export default function Home() {
       text: "This is a super useful and well-designed tool for exploring a wide variety of electronic circuits, components, and calculations. The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
     },
   ];
-
-  /*
-<div className=" grig gap-1">
-            <div className="flex justify-center md:gap-3 ">
-              <RiStarFill className="text-yellow-500 my-auto text-sm" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-              <RiStarFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />{" "}
-              <RiStarHalfFill className="text-yellow-500 my-auto text-sm md:text-[16px]" />
-            </div>
-            <p className="text-center text-gray-700">
-              <ThumbsUp />
-              <span className="text-sm md:text-[16px]">142</span>
-            </p>
-          </div>
-
-  */
   return (
     <>
       <script
@@ -202,32 +193,35 @@ export default function Home() {
 
       <main className="bg-gray-100">
         <div>
-          <div className="flex justify-between p-5">
+          <div className="flex justify-between p-5 mt-[50px]">
             <Button variant="ghost" className="text-gray-500 font-bold">
               {staticsLike} <ThumbsUp />
             </Button>
 
             <div className="flex items-center gap-3">
-              <p className="text-sm md:text-[16px]">Follow us on:</p>
+              <p className="text-sm md:text-[16px]">Connect With Us:</p>
               <a
                 href={facebookPageLink}
-                className="hover:bg-gray-200 rounded-sm"
+                className="hover:bg-gray-200 rounded-sm text-gray-500"
               >
-                <IoLogoFacebook className="md:size-11 text-blue-500" />
+                <IoLogoFacebook className="md:size-11 text-gray-500" />
               </a>
               <a
                 href={instagramPageLink}
-                className="hover:bg-gray-200 rounded-sm"
+                className="hover:bg-gray-200 rounded-sm text-gray-500"
               >
                 <IoLogoInstagram className="md:size-11" />
               </a>
-              <a href={threadPageLink} className="hover:bg-gray-200 rounded-sm">
+              <a
+                href={threadPageLink}
+                className="hover:bg-gray-200 rounded-sm text-gray-500"
+              >
                 <FaThreads className="md:size-11" />
               </a>
             </div>
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[80px] md:mt-[100px] p-4">
-            understand {"  "}
+          <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[20px] md:mt-[40px] p-4">
+            Understand {"  "}
             <a
               title="electronics"
               href="https://en.wikipedia.org/wiki/Electronics"
@@ -404,6 +398,9 @@ export default function Home() {
               {appName} is a dynamic, AI-powered platform for learning
               electronics. Its goal is to make electronic engineering easier to
               understand through reliable resources and the power of AI.
+              {appName} offers practical learning resources: downloadable
+              eBooks, advanced schematics, component definitions, calculators,
+              and an intelligent assistant for electronics explanations.
             </p>
           </div>
           <div className="grid gap-3  border p-5">

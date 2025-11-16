@@ -44,27 +44,31 @@ const Footer: React.FC = () => {
             <p className="font-thin text-sm text-gray-400">
               Created by Orcel Euler & Djovany Levasseur.
             </p>
-
-            <ReportAndSuggestion
-              ispro={isPro}
-              userEmail={`${user?.email}`}
-              context="filled in footer"
-            />
+            <div className="flex justify-center">
+              <ReportAndSuggestion
+                ispro={isPro}
+                userEmail={`${user?.email}`}
+                context="filled in footer"
+              />
+            </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <p className="text-sm text-gray-400">Follow us on:</p>
+            <p className="text-sm text-gray-400">Connect With Us:</p>
             <a href={facebookPageLink}>
-              <IoLogoFacebook className="md:size-5 text-blue-500 hover:bg-gray-100/50 rounded-md" />
+              <IoLogoFacebook className="md:size-5 text-gray-500 hover:bg-gray-100/50 rounded-md" />
             </a>
             <a href={instagramPageLink}>
-              <IoLogoInstagram className="md:size-5 hover:bg-gray-100/50 rounded-md" />
+              <IoLogoInstagram className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
             </a>
             <a href={threadPageLink}>
-              <FaThreads className="md:size-5 hover:bg-gray-100/50 rounded-md" />
+              <FaThreads className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
             </a>
           </div>
         </div>
+        <br />
+        <br />
+        <br />
         <br />
         <br />
         <br />

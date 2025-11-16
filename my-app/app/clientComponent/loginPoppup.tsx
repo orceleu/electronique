@@ -198,7 +198,7 @@ export default function LoginPoppup({
                   <TabsTrigger value="createAccount">Register</TabsTrigger>
                 </TabsList>
                 <TabsContent value="login">
-                  <h2 className="text-2xl font-bold text-center">
+                  <h2 className="text-2xl font-bold text-center text-gray-700">
                     Welcome back!
                   </h2>
 
@@ -441,7 +441,7 @@ export default function LoginPoppup({
 }
 function Feature({ icon, text }: any) {
   return (
-    <div className="flex items-center gap-2 text-[10px] md:text-sm font-semibold p-2 rounded bg-emerald-50 hover:bg-emerald-100 transition-colors">
+    <div className="flex items-center gap-2 text-[10px] text-gray-700 md:text-sm font-semibold p-2 rounded border">
       {icon} <span>{text}</span>
     </div>
   );

@@ -272,7 +272,7 @@ export default function RelatedTools() {
         {calculationList.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
-              className="flex bg-slate-500 hover:border-[2px] border-emerald-600 justify-between rounded-md w-full cursor-pointer"
+              className="flex bg-slate-500  justify-between rounded-md w-full cursor-pointer"
               onClick={() => {
                 openCalculation(data.id);
                 console.log(index);
@@ -292,12 +292,15 @@ export default function RelatedTools() {
                 <div>
                   {" "}
                   <h2
-                    className="text-white font-semibold md:text-xl"
+                    className="text-white font-semibold md:text-xl select-none hover:underline"
                     key={index + 4}
                   >
                     {data.name}
                   </h2>
-                  <p className="text-gray-200 text-[12px]" key={index + 5}>
+                  <p
+                    className="text-gray-200 text-[12px] select-none"
+                    key={index + 5}
+                  >
                     {data.description}
                   </p>
                 </div>
