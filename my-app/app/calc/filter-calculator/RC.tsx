@@ -238,7 +238,7 @@ const RC = () => {
       <div className="my-4 p-4 bg-white border rounded-md text-center">
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
-            <pre className="text-center text-lg font-bold">
+            <pre className="text-center font-bold">
               {getResult()}
 
               <div>

@@ -652,7 +652,7 @@ export default async function ElectronicsComponent({
               />
             ),
             h3: ({ node, ...props }) => (
-              <h2
+              <p
                 className="text-xl font-semibold text-gray-600 mt-5 mb-3"
                 {...props}
               />

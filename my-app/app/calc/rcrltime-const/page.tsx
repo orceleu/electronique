@@ -1,136 +1,84 @@
-"use client";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import tempRcimg from "@/public/temp_rc.png";
-import { appName } from "@/app/constKey/constKey";
-const UNIT_CONVERSIONS: any = {
-  Ω: 1,
-  kΩ: 1e3,
-  MΩ: 1e6,
-  GΩ: 1e9,
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
+import RelatedTools from "@/app/clientComponent/RelatedTools";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@/components/ui/separator";
+import React from "react";
+import RcTimeConstantCalculator from "./containt";
+import {
+  appName,
+  PREVIEW_IMG_META,
+  WEBSITE_URL,
+} from "@/app/constKey/constKey";
+import { Metadata } from "next";
+export const metadata: Metadata = {
+  title: `${appName} - RC Time Constant Calculator : Engineering Tools`,
+  description:
+    "Calculate RC time constant and capacitor stored energy instantly. Use our RC Time Constant Calculator for precise electronics timing and energy calculations.",
+  keywords: [
+    "RC time constant calculator",
+    "tau calculator",
+    "RC calculator",
+    "time constant calculator",
+    "capacitor energy calculator",
+    "Joules calculator capacitor",
+    "RC circuit calculator",
+    "electronics timing calculator",
+  ],
+  alternates: {
+    canonical: `${WEBSITE_URL}/calc/rcrltime-const`,
+  },
+
+  openGraph: {
+    description:
+      "Compute RC time constant and stored energy in joules instantly. Ideal for timing circuits and electronics design.",
+    siteName: `${appName}`,
+    type: "website",
+    url: `${WEBSITE_URL}/calc/rcrltime-const`,
+    images: [
+      {
+        url: PREVIEW_IMG_META,
+      },
+    ],
+  },
 };
 
-const CAPACITOR_CONVERSIONS: any = {
-  pF: 1e-12,
-  nF: 1e-9,
-  μF: 1e-6,
-  mF: 1e-3,
-};
-
-export default function RcTimeConstantCalculator() {
-  const [resistance, setResistance] = useState("");
-  const [capacitance, setCapacitance] = useState("");
-  const [voltage, setVoltage] = useState("");
-  const [resistanceUnit, setResistanceUnit] = useState("Ω");
-  const [capacitanceUnit, setCapacitanceUnit] = useState("pF");
-  const [result, setResult] = useState<string | null>(null);
-  const route = useRouter();
-  const calculateTimeConstant = () => {
-    try {
-      const R = parseFloat(resistance) * UNIT_CONVERSIONS[resistanceUnit];
-      const C =
-        parseFloat(capacitance) * CAPACITOR_CONVERSIONS[capacitanceUnit];
-      const V = parseFloat(voltage);
-
-      if (isNaN(R) || isNaN(C) || isNaN(V)) {
-        setResult("Entry invalid.");
-        return;
-      }
-
-      const timeConstant = R * C;
-      const energy = 0.5 * C * V * V;
-      setResult(
-        `T: ${timeConstant.toFixed(6)} s\nEnergie: ${energy.toFixed(6)} Joules`
-      );
-    } catch (error) {
-      setResult("Error.");
-    }
-  };
-
+export default function Page() {
   return (
     <>
-      <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-md mt-[100px] shadow-md">
-        <h2 className="text-xl text-center font-bold mb-4">
-          RC time constant.
-        </h2>
-        <div className="mb-2">
-          <label>Resistor:</label>
-          <div className="flex gap-2">
-            <Input
-              type="number"
-              value={resistance}
-              onChange={(e) => setResistance(e.target.value)}
-              className="border p-2 w-full"
-              placeholder="R"
-            />
-            <select
-              value={resistanceUnit}
-              onChange={(e) => setResistanceUnit(e.target.value)}
-              className="border p-2"
-            >
-              {Object.keys(UNIT_CONVERSIONS).map((unit) => (
-                <option key={unit} value={unit}>
-                  {unit}
-                </option>
-              ))}
-            </select>
-          </div>
+      {" "}
+      <GetFullAccessSEO />
+      <main className="p-2 md:p-[100px] bg-gray-50">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>RC-Time-Constant-Calculator</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        <Separator className="mt-3" />
+        <RcTimeConstantCalculator />
+
+        <Separator />
+        <div>
+          <RelatedTools />
         </div>
-        <div className="mb-2">
-          <label>Capacitor:</label>
-          <div className="flex gap-2">
-            <Input
-              type="number"
-              value={capacitance}
-              onChange={(e) => setCapacitance(e.target.value)}
-              className="w-full"
-              placeholder="C"
-            />
-            <select
-              value={capacitanceUnit}
-              onChange={(e) => setCapacitanceUnit(e.target.value)}
-              className="border p-2"
-            >
-              {Object.keys(CAPACITOR_CONVERSIONS).map((unit) => (
-                <option key={unit} value={unit}>
-                  {unit}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-        <div className="mb-2">
-          <label>Voltage (V):</label>
-          <Input
-            type="number"
-            value={voltage}
-            onChange={(e) => setVoltage(e.target.value)}
-            className="w-full"
-            placeholder="V"
-          />
-        </div>
-        <Button
-          onClick={calculateTimeConstant}
-          className="bg-gray-600 text-white p-2 w-full rounded-md mt-2"
-        >
-          Compute
-        </Button>
-        {result && (
-          <div className="mt-4 p-4 bg-white border rounded-md text-center">
-            <pre className="whitespace-pre-wrap font-bold text-center">
-              {result}
-            </pre>
-          </div>
-        )}{" "}
-        <Image src={tempRcimg} alt="" className="my-3 rounded-md" />
-      </div>{" "}
-      <br />
-      <br />
-      <br />
+      </main>{" "}
     </>
   );
 }

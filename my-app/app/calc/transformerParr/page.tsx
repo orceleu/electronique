@@ -1,119 +1,86 @@
-"use client";
+import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
+import RelatedTools from "@/app/clientComponent/RelatedTools";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import { Separator } from "@radix-ui/react-separator";
+import React from "react";
+import TransformerCalculator from "./Calculation";
+import { Metadata } from "next";
+import {
+  appName,
+  PREVIEW_IMG_META,
+  WEBSITE_URL,
+} from "@/app/constKey/constKey";
+export const metadata: Metadata = {
+  title: `${appName} - Ideal Transformer Calculator : Engineering Tools`,
+  description:
+    "Calculate primary or secondary voltage, turn ratio, and winding relationships with our Ideal Transformer Calculator. Fast, accurate, and essential for electronics and power design.",
+  keywords: [
+    "ideal transformer calculator",
+    "transformer turn ratio calculator",
+    "transformer calculator turns",
+    "transformer secondary & primary voltage calculator",
+    "transformer ratio",
+    "primary secondary voltage",
+    "turn ratio calculator",
+    "electronics transformer tool",
+    "transformer calculations",
+  ],
+  alternates: {
+    canonical: `${WEBSITE_URL}/calc/transformerParr`,
+  },
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-import imagetransfo from "@/public/parametre_transformateur.png";
-import { appName } from "@/app/constKey/constKey";
-export default function TransformerCalculator() {
-  const [up, setUp] = useState("");
-  const [us, setUs] = useState("");
-  const [np, setNp] = useState("");
-  const [ns, setNs] = useState("");
-  const [color, setColor] = useState("#0B0303");
-  const route = useRouter();
-  const handleCompute = () => {
-    if (!np && !ns && !up && !us) {
-      alert(
-        "Veuillez remplir au moins trois champs pour calculer le quatrième."
-      );
-      return;
-    }
+  openGraph: {
+    description:
+      "Compute transformer turn ratio, primary/secondary voltage, and ideal transformer parameters instantly.",
+    siteName: `${appName}`,
+    type: "website",
+    url: `${WEBSITE_URL}/calc/transformerPar`,
+    images: [
+      {
+        url: PREVIEW_IMG_META,
+      },
+    ],
+  },
+};
 
-    try {
-      setColor("#F60202");
-      let result;
-
-      if (!np) {
-        result = (parseFloat(ns) * parseFloat(up)) / parseFloat(us);
-        setNp(result.toString());
-      } else if (!ns) {
-        result = (parseFloat(np) * parseFloat(us)) / parseFloat(up);
-        setNs(result.toString());
-      } else if (!us) {
-        result = (parseFloat(up) * parseFloat(ns)) / parseFloat(np);
-        setUs(result.toString());
-      } else if (!up) {
-        result = (parseFloat(us) * parseFloat(np)) / parseFloat(ns);
-        setUp(result.toString());
-      }
-    } catch (e) {
-      alert("Erreur de calcul. Veuillez vérifier les valeurs saisies.");
-    }
-  };
-
-  const handleClear = () => {
-    setColor("#0B0303");
-    setUp("");
-    setUs("");
-    setNp("");
-    setNs("");
-  };
-
+export default function Page() {
   return (
     <>
-      <div className="p-4 max-w-md mx-auto bg-gray-100 mt-[100px] shadow-md rounded-md">
-        <h1 className="text-xl font-bold text-center mb-4">
-          Transformer parameter.
-        </h1>
-        <div className="flex flex-col gap-2">
-          <Input
-            type="number"
-            placeholder="U Primaire"
-            value={up}
-            onChange={(e) => setUp(e.target.value)}
-            className="border p-2 rounded"
-            style={{ color }}
-          />
-          <Input
-            type="number"
-            placeholder="U Secondaire"
-            value={us}
-            onChange={(e) => setUs(e.target.value)}
-            className="w-full"
-            style={{ color }}
-          />
-          <Input
-            type="number"
-            placeholder="N Primaire"
-            value={np}
-            onChange={(e) => setNp(e.target.value)}
-            className="w-full"
-            style={{ color }}
-          />
-          <Input
-            type="number"
-            placeholder="N Secondaire"
-            value={ns}
-            onChange={(e) => setNs(e.target.value)}
-            className="w-full"
-            style={{ color }}
-          />
-        </div>
-        <div className="flex justify-between mt-4">
-          <Button
-            onClick={handleCompute}
-            className="bg-gray-600 text-white px-4 py-2 "
-          >
-            Compute
-          </Button>
-          <Button
-            onClick={handleClear}
-            className="bg-red-500 text-white px-4 py-2 
-        "
-          >
-            reset
-          </Button>
+      <main className="p-2 md:p-[100px] bg-gray-50">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Transformer</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+
+        <Separator className="mt-3" />
+        <TransformerCalculator />
+        <Separator />
+        <div>
+          <RelatedTools />
         </div>
 
-        <Image src={imagetransfo} alt="" className="rounded-md my-5" />
-      </div>
-      <br />
-      <br />
-      <br />
+        <br />
+        <br />
+      </main>
+      <GetFullAccessSEO />
     </>
   );
 }
