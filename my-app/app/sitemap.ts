@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/components",
     "/calc/serie-parr-eq-capacitor",
     "/calc/voltage-divider",
+    "/calc/resistivity",
     "/calc/transformerParr",
     "/calc/rcrltime-const",
     "/calc/resistance-serie-parr",

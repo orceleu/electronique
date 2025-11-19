@@ -22,6 +22,7 @@ export default function robots(): MetadataRoute.Robots {
         "/components",
         "/calc/serie-parr-eq-capacitor",
         "/calc/voltage-divider",
+        "/calc/voltage-divider",
         "/calc/transformerParr",
         "/calc/rcrltime-const",
         "/calc/drop-voltage",

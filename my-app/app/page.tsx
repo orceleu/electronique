@@ -69,7 +69,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebSite",
+      "@type": "SoftwareApplication",
       name: `${appName}`,
       url: `${WEBSITE_URL}`,
       logo: `${WEBSITE_URL}/logo/circuit_skills_logo.jpg`,
