@@ -272,7 +272,7 @@ export default function RelatedTools() {
         {calculationList.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
-              className="flex bg-slate-500  justify-between rounded-md w-full cursor-pointer"
+              className="flex bg-slate-500  justify-between rounded-md w-full cursor-pointer hover:bg-slate-400"
               onClick={() => {
                 openCalculation(data.id);
                 console.log(index);

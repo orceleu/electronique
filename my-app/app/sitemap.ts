@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/calculators",
     "/schematics",
+    "schematics/common-emitter-amplifier",
     "/components",
     "/calc/serie-parr-eq-capacitor",
     "/calc/voltage-divider",

@@ -297,9 +297,8 @@ export default function Home() {
                   AI Assistant:{" "}
                 </h2>
                 <p className="text-center text-gray-700 md:text-xl">
-                  Electronics can be complex , that&apos;s why we built an AI
-                  assistant, designed to help you understand schematics with up
-                  to 97% accuracy.
+                  When electronics get complex, our AI assistant helps you break
+                  down any schematic with clarity.
                 </p>
                 <Separator className="mt-3" />
               </div>
@@ -433,7 +432,7 @@ export default function Home() {
               How well does the AI perform?
             </h3>
             <p className="md:text-xl text-gray-500 text-center">
-              The performance of schematic analysis ranges from 80% to 100%,
+              The performance of schematic analysis ranges from 90% to 100%,
               depending on the complexity of the circuit.{" "}
             </p>
           </div>
