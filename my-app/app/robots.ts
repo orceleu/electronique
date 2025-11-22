@@ -20,7 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         "/calculators",
         "/schematics",
         "/components",
-        "schematics/common-emitter-amplifier",
+        "/schematics/common-emitter-amplifier",
         "/calc/serie-parr-eq-capacitor",
         "/calc/voltage-divider",
         "/calc/voltage-divider",
