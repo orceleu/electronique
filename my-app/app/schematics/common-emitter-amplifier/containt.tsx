@@ -1,6 +1,7 @@
 "use client";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import {
+  formula,
   grid_container,
   h_1,
   h_2,
@@ -153,7 +154,7 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           {returnSubFormula("V", "B")} ). They ensure that the transistor
           remains conductive (turned on).
         </p>
-        <p className="text-xl p-3 bg-white rounded-md">
+        <p className={formula}>
           {returnSubFormula("V", "B")} =<span className="italic ml-1">V</span>
           <sub className="text-sm">CC</sub>
           <span className="mx-1">×</span>(<span className="italic">R</span>
@@ -184,7 +185,7 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           <sub className="text-xs align-baseline">V</sub> for a silicon
           transistor):
         </p>
-        <p className="text-xl p-3 bg-white rounded-md">
+        <p className={formula}>
           <span className="italic">I</span>
           <sub className="text-xs align-baseline">E</sub> ={" "}
           <span className="italic">V</span>

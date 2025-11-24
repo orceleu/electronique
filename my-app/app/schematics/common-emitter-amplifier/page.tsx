@@ -18,7 +18,7 @@ import {
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
 export const metadata: Metadata = {
-  title: `Common Emitter Amplifier: Complete Guide & Analysis`,
+  title: `Common Emitter Amplifier | Bipolar junction transistors`,
   description:
     "Learn everything about the Common Emitter Amplifier: principle, gain, biasing, voltage swing, input/output characteristics, load line, and practical design tips for electronics projects.",
   keywords: [
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
       "Understand the Common Emitter Amplifier: gain, biasing, design rules, load line, AC & DC analysis—all explained clearly.",
     siteName: `${appName}`,
     type: "article",
-    url: `${WEBSITE_URL}/articles/common-emitter-amplifier`,
+    url: `${WEBSITE_URL}/schematics/common-emitter-amplifier`,
     images: [
       {
         url: PREVIEW_IMG_META,

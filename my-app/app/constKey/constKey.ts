@@ -128,6 +128,7 @@ const h_3 = "text-xl font-medium mt-6 mb-2";
 const paragraph_bar = "mb-4 pl-4 border-l-4 border-gray-300";
 const paragraph = "mb-6";
 const paragraph2 = "mb-8";
+const formula = "text-xl p-3 bg-white rounded-md";
 const schematicsFree = [
   {
     name: "Voltage divider",
@@ -321,6 +322,7 @@ const schematicsFree = [
 ];
 
 export {
+  formula,
   emailPremiumConfirmation,
   welcomeEmail,
   paragraph_bar,

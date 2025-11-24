@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calculators",
     "/schematics",
     "/schematics/common-emitter-amplifier",
+    "/schematics/passive-low-pass-filter",
     "/components",
     "/calc/serie-parr-eq-capacitor",
     "/calc/voltage-divider",
