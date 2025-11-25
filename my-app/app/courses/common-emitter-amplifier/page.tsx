@@ -10,34 +10,41 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import React from "react";
+import Containt from "./containt";
 import { Metadata } from "next";
 import {
   appName,
   PREVIEW_IMG_META,
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
-import Containt from "./containt";
 export const metadata: Metadata = {
-  title: `Passive Low Pass Filter | RC & RL Filter Basics`,
+  title: `Common Emitter Amplifier | Bipolar junction transistors`,
   description:
-    "Master the Passive Low Pass Filter: cutoff frequency, RC and RL configurations, frequency response, impedance behavior, phase shift, and practical design tips for audio and signal conditioning applications.",
+    "Learn everything about the Common Emitter Amplifier: principle, gain, biasing, voltage swing, input/output characteristics, load line, and practical design tips for electronics projects.",
   keywords: [
-    "passive low pass filter",
-    "RC low pass filter",
-    "RL low pass filter",
-    "low pass filter",
+    "common emitter amplifier",
+    "CE amplifier",
+    "bipolar transistor amplifier",
+    "BJT amplifier",
+    "voltage gain amplifier",
+    "electronics amplifier",
+    "transistor amplifier tutorial",
+    "amplifier biasing",
+    "small signal analysis",
+    "common emitter configuration",
+    "electronics engineering",
   ],
 
   alternates: {
-    canonical: `${WEBSITE_URL}/schematics/passive-low-pass-filter`,
+    canonical: `${WEBSITE_URL}/schematics/common-emitter-amplifier`,
   },
 
   openGraph: {
     description:
-      "Explore Passive Low Pass Filters: RC/RL versions, cutoff frequency, Bode behavior, real-world applications, and step-by-step design guidance.",
+      "Understand the Common Emitter Amplifier: gain, biasing, design rules, load line, AC & DC analysis—all explained clearly.",
     siteName: `${appName}`,
     type: "article",
-    url: `${WEBSITE_URL}/schematics/passive-low-pass-filter`,
+    url: `${WEBSITE_URL}/schematics/common-emitter-amplifier`,
     images: [
       {
         url: PREVIEW_IMG_META,
@@ -45,6 +52,7 @@ export const metadata: Metadata = {
     ],
   },
 };
+
 export default function Page() {
   return (
     <>
@@ -56,11 +64,11 @@ export default function Page() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/schematics">Schematics</BreadcrumbLink>
+              <BreadcrumbLink href="/courses">courses</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>passive-low-pass-filter</BreadcrumbPage>
+              <BreadcrumbPage>common-emitter-amplifier</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>

@@ -23,8 +23,8 @@ import { Message, useChat } from "@ai-sdk/react";
 import FormattedText from "@/app/clientComponent/formattedText";
 import { IoClose, IoReload } from "react-icons/io5";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
-import { returnSubFormula } from "../formulas";
 import common_emitter_amp from "@/public/schematics/common-emitter-amp.jpg";
+import { returnSubFormula } from "../formulas";
 
 export default function Containt() {
   const [text, setText] = useState("");

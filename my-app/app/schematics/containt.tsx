@@ -15,6 +15,7 @@ import {
   schematicsFree,
   text_container,
   textUpgrade,
+  textUpgradeSimple,
 } from "../constKey/constKey";
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -415,6 +416,17 @@ export default function Containt() {
           </div>
         ))}
       </div>
+      <p
+        className="text-center underline text-emerald-600 cursor-pointer select-none mb-24"
+        onClick={() => {
+          toast({
+            variant: "default",
+            title: `${textUpgradeSimple}`,
+          });
+        }}
+      >
+        SEE more.
+      </p>
     </div>
   );
 }

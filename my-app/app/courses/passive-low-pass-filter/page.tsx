@@ -10,41 +10,34 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import React from "react";
-import Containt from "./containt";
 import { Metadata } from "next";
 import {
   appName,
   PREVIEW_IMG_META,
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
+import Containt from "./containt";
 export const metadata: Metadata = {
-  title: `Common Emitter Amplifier | Bipolar junction transistors`,
+  title: `Passive Low Pass Filter | RC & RL Filter Basics`,
   description:
-    "Learn everything about the Common Emitter Amplifier: principle, gain, biasing, voltage swing, input/output characteristics, load line, and practical design tips for electronics projects.",
+    "Master the Passive Low Pass Filter: cutoff frequency, RC and RL configurations, frequency response, impedance behavior, phase shift, and practical design tips for audio and signal conditioning applications.",
   keywords: [
-    "common emitter amplifier",
-    "CE amplifier",
-    "bipolar transistor amplifier",
-    "BJT amplifier",
-    "voltage gain amplifier",
-    "electronics amplifier",
-    "transistor amplifier tutorial",
-    "amplifier biasing",
-    "small signal analysis",
-    "common emitter configuration",
-    "electronics engineering",
+    "passive low pass filter",
+    "RC low pass filter",
+    "RL low pass filter",
+    "low pass filter",
   ],
 
   alternates: {
-    canonical: `${WEBSITE_URL}/schematics/common-emitter-amplifier`,
+    canonical: `${WEBSITE_URL}/courses/passive-low-pass-filter`,
   },
 
   openGraph: {
     description:
-      "Understand the Common Emitter Amplifier: gain, biasing, design rules, load line, AC & DC analysis—all explained clearly.",
+      "Explore Passive Low Pass Filters: RC/RL versions, cutoff frequency, Bode behavior, real-world applications, and step-by-step design guidance.",
     siteName: `${appName}`,
     type: "article",
-    url: `${WEBSITE_URL}/schematics/common-emitter-amplifier`,
+    url: `${WEBSITE_URL}/courses/passive-low-pass-filter`,
     images: [
       {
         url: PREVIEW_IMG_META,
@@ -52,7 +45,6 @@ export const metadata: Metadata = {
     ],
   },
 };
-
 export default function Page() {
   return (
     <>
@@ -64,11 +56,11 @@ export default function Page() {
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbLink href="/schematics">Schematics</BreadcrumbLink>
+              <BreadcrumbLink href="/courses">courses</BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
-              <BreadcrumbPage>common-emitter-amplifier</BreadcrumbPage>
+              <BreadcrumbPage>passive-low-pass-filter</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>

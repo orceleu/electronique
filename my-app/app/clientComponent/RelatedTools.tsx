@@ -64,6 +64,7 @@ import comp_all_diode from "@/public/component_all_diode.png";
 import comp_all_comp from "@/public/component_all_comparator.png";
 import comp_all_arduino from "@/public/component_all_arduino.png";
 import { calculationList, component } from "./selectTab";
+import CoursesList from "./coursesList";
 
 export default function RelatedTools() {
   const { isPro } = useAuth();
@@ -260,13 +261,20 @@ export default function RelatedTools() {
 
   return (
     <>
-      {" "}
+      <h2
+        className="text-2xl text-gray-800 font-semibold mt-24 my-5 md:my-[50px]"
+        id="courses"
+      >
+        {" "}
+        Courses
+      </h2>
+      <CoursesList />
       <h2
         className="text-2xl text-gray-800 font-semibold mt-24 my-5 md:my-[50px]"
         id="calculators"
       >
         {" "}
-        Related Tools
+        Tools
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-5 w-full">
         {calculationList.map((data, index) => (

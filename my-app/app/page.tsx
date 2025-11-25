@@ -1,9 +1,11 @@
 import Image from "next/image";
 import { IoLogoFacebook } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
-import { FaThreads } from "react-icons/fa6";
+import { FaBoltLightning, FaThreads } from "react-icons/fa6";
 import fluxLogo from "../public/logo/captureflux.png";
 import snapMagic from "../public/logo/capturesnapmagic.png";
+import capt from "@/public/logo/capture_schematicPro.png";
+
 import {
   appName,
   facebookPageLink,
@@ -18,8 +20,11 @@ import EBooksPub from "./clientComponent/eBooksPub";
 import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
 import {
   Book,
+  BookOpen,
+  BotMessageSquare,
   CalculatorIcon,
   CircuitBoardIcon,
+  Cpu,
   DatabaseIcon,
   ThumbsUp,
   UploadIcon,
@@ -220,44 +225,98 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <h1 className="text-4xl md:text-6xl font-bold text-center  mt-[20px] md:mt-[40px] p-4">
-            Understand {"  "}
-            <a
-              title="electronics"
-              href="https://en.wikipedia.org/wiki/Electronics"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Electronics
-            </a>
-            <br />
-            like never before.
-          </h1>
-          <p className=" my-1 md:text-2xl text-center font-semibold  p-4  text-gray-700 mx-5 md:mx-[100px] lg:mx-[150px]">
-            Master Electronics Faster. From beginner to pro, unlock the power of
-            circuit design with AI guidance,schematics, smart calculators,
-            detailed component data, and exclusive eBooks: ALL IN ONE PLATFORM.
-            Learn, build, and create faster than ever with everything you need
-            at your fingertips.
-          </p>
-          <h3 className="text-center my-3 md:my-10 text-gray-400 font-serif">
-            Inspired by:
-          </h3>
-          <div className="flex justify-center md:mt-5">
-            <div className="flex items-center gap-5">
-              <Image src={fluxLogo} alt="flux logo" className="shadow-lg" />
+          <div className="grid gap-8 grid-cols-1 md:grid-cols-2 items-center p-4 md:p-24">
+            <div className="space-y-6 text-center md:text-left">
+              <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
+                Welcome To CircuitSkill!
+              </h1>
+
+              <p className="text-gray-700 text-lg md:text-2xl font-medium">
+                CircuitSkill is the ultimate tool for electronics enthusiasts,
+                combining calculators, diagrams, ebooks, and AI guidance for
+                faster learning.
+              </p>
+            </div>
+
+            <div className="flex justify-center p-4 md:p-6">
               <Image
-                src={snapMagic}
-                alt="snapmagic logo"
-                className="shadow-lg"
+                src={capt}
+                alt="pro user capture"
+                className="w-full max-w-[800px] object-contain"
+                priority
               />
             </div>
           </div>
+          <section className="w-full py-20 bg-white">
+            <div className="max-w-6xl mx-auto px-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 text-center mb-8">
+                How It Works
+              </h2>
+
+              <p className="text-lg text-gray-600 text-center max-w-2xl mx-auto mb-16">
+                CircuitSkill helps you understand electronics faster with tools,
+                guided explanations, and an AI tutor available anytime.
+              </p>
+
+              {/* Steps grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                {/* Step 1 */}
+                <div className="p-6 rounded-2xl bg-gray-50 hover:shadow-md transition">
+                  <FaBoltLightning className="w-12 h-12 text-emerald-600 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    1. Pick a Tool
+                  </h3>
+                  <p className="text-gray-600">
+                    Choose a calculator, a circuit diagram, or a component.
+                    Everything is organized so you find the right tool
+                    instantly.
+                  </p>
+                </div>
+
+                {/* Step 2 */}
+                <div className="p-6 rounded-2xl bg-gray-50 hover:shadow-md transition">
+                  <BookOpen className="w-12 h-12 text-emerald-600 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    2. Learn Instantly
+                  </h3>
+                  <p className="text-gray-600">
+                    Get formulas, explanations, examples, and visual clarity on
+                    every topic. No confusion ,just the info you need.
+                  </p>
+                </div>
+
+                {/* Step 3 */}
+                <div className="p-6 rounded-2xl bg-gray-50 hover:shadow-md transition">
+                  <BotMessageSquare className="w-12 h-12 text-emerald-600 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    3. Ask the AI Tutor
+                  </h3>
+                  <p className="text-gray-600">
+                    Ask anything about circuits, formulas, components. The AI
+                    gives clear answers immediately.
+                  </p>
+                </div>
+
+                {/* Step 4 */}
+                <div className="p-6 rounded-2xl bg-gray-50 hover:shadow-md transition">
+                  <Cpu className="w-12 h-12 text-emerald-600 mb-4" />
+                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
+                    4. Unlock Full Access
+                  </h3>
+                  <p className="text-gray-600">
+                    Get lifetime access to advanced schematics, ebooks, and AI
+                    questions on premium content.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <div className="grid md:my-10  gap-4 mx-5 lg:mx-[100px] lg:my-[50px] ">
-            <h3 className="text-2xl md:text-4xl text-center p-4 font-bold mt-[50px] md:mt-[100px]">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 text-center mb-8 mt-16 md:mt-[100px]">
               Understand electronics with:
-            </h3>{" "}
-            <div className="grid md:grid-cols-2 gap-2 my-4   w-full  border p-4">
+            </h2>
+            <div className="grid md:grid-cols-2 gap-2 my-4   w-full  border rounded-lg p-4">
               <div className="mt-10">
                 <div className="flex justify-center my-5">
                   <CalculatorIcon className="text-emerald-600 size-[50px]" />
@@ -297,8 +356,10 @@ export default function Home() {
                   AI Assistant:{" "}
                 </h2>
                 <p className="text-center text-gray-700 md:text-xl">
-                  When electronics get complex, our AI assistant helps you break
-                  down any schematic with clarity.
+                  When electronics become complex, our AI assistant breaks
+                  everything down for you — from interpreting the schematic to
+                  explaining the underlying concepts, so you always understand
+                  how each stage truly works.
                 </p>
                 <Separator className="mt-3" />
               </div>
@@ -348,7 +409,9 @@ export default function Home() {
             </div>
             <div>
               <h2 className="text-center my-10 font-bold text-xl md:text-2xl md:my-[80px] text-gray-700">
-                🎉 Join over 400 electronics enthusiasts already onboard!
+                🎉 Join over{" "}
+                <span className="text-emerald-600 font-bold">800</span>{" "}
+                electronics enthusiasts already onboard!
               </h2>
               <Separator className="my-3" />
 

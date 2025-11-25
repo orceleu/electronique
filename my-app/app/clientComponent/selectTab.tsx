@@ -1092,27 +1092,6 @@ export default function SelectTab() {
               </div>
             </div>
             <Separator className="my-5" />
-            <div className="mt-[25px] md:mt-[50px]">
-              <div className="flex justify-center m-4">
-                <div className="flex items-center">
-                  <p className="md:text-xl font-bold text-center text-gray-500">
-                    Unlock all features and gain access to all resources by
-                    upgrading to the full version.
-                  </p>
-                  {!isPro && (
-                    <MdWorkspacePremium className="size-9 text-yellow-500" />
-                  )}
-                </div>
-              </div>
-
-              <div className="flex justify-center">
-                <Image
-                  src={capt}
-                  alt="pro user capture "
-                  className="w-full max-w-[700px] shadow-md "
-                />
-              </div>
-            </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5 md:mt-[100px]">
               {filteredDataSchematics.map((data, index) => (
                 <div key={index} className=" bg-white hover:border-[2px]">
@@ -1165,7 +1144,7 @@ export default function SelectTab() {
             </div>
             <br />{" "}
             <p
-              className="text-center underline text-emerald-600 "
+              className="text-center underline text-emerald-600 cursor-pointer select-none"
               onClick={() => {
                 toast({
                   variant: "default",
