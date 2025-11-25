@@ -261,19 +261,20 @@ export default function RelatedTools() {
 
   return (
     <>
+      {/*
+      
       <h2
         className="text-2xl text-gray-800 font-semibold mt-24 my-5 md:my-[50px]"
         id="courses"
       >
-        {" "}
+      
         Courses
       </h2>
-      <CoursesList />
+      <CoursesList />*/}
       <h2
         className="text-2xl text-gray-800 font-semibold mt-24 my-5 md:my-[50px]"
         id="calculators"
       >
-        {" "}
         Tools
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-5 w-full">
