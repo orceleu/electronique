@@ -41,7 +41,6 @@ export default function robots(): MetadataRoute.Robots {
         "/calc/led-resistor",
         "/calc/filter-calculator",
         "/calc/crossover",
-        "/component/q",
         "/component/op-amp",
         "/component/resistance",
         "/component/capacitor",
