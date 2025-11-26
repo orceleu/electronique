@@ -34,24 +34,18 @@ import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 export const metadata: Metadata = {
-  title: `#1 AI Learning Platform for Electronics With Schematic Interpreter & Tutor.`,
+  title: `CircuitSkill – Learn Electronics the Smart Way`,
   description:
-    "Understand electronics like never before — access smart calculators, expert-level schematics,Ebooks and an AI that explains everything.",
+    "CircuitSkill brings calculators, detailed schematics, ebooks, and AI guidance together to make electronic concepts simpler and easier to understand.",
   keywords: [
     "learn electronics",
-    "electronics schematics",
-    "circuit calculator",
-    "electronique",
-    "CircuitSkills",
+    "electronics calculators",
+    "circuit diagrams",
+    "electronics ebooks",
+    "AI electronics tutor",
+    "electronics tools",
+    "schematic explanations",
     "CircuitSkill",
-    "resistor",
-    "Capacitor",
-    "Diode",
-    "Transistor",
-    "MOSFET",
-    "Arduino",
-    "op amp",
-    "electronics",
   ],
   alternates: {
     canonical: `${WEBSITE_URL}/`,
@@ -74,7 +68,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "SoftwareApplication",
+      "@type": "WebApplication",
       name: `${appName}`,
       url: `${WEBSITE_URL}`,
       logo: `${WEBSITE_URL}/logo/circuit_skills_logo.jpg`,
@@ -204,7 +198,9 @@ export default function Home() {
             </Button>
 
             <div className="flex items-center gap-3">
-              <p className="text-sm md:text-[16px]">Connect With Us:</p>
+              <p className="text-sm md:text-[16px] text-gray-500">
+                Connect With Us:
+              </p>
               <a
                 href={facebookPageLink}
                 className="hover:bg-gray-200 rounded-sm text-gray-500"
@@ -232,9 +228,9 @@ export default function Home() {
               </h1>
 
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                CircuitSkill is the ultimate tool for electronics enthusiasts,
-                combining calculators, diagrams, ebooks, and AI guidance for
-                faster learning.
+                CircuitSkill is a complete platform for electronics enthusiasts,
+                offering precise calculators, detailed circuit diagrams,
+                technical ebooks, and AI assistance for faster learning.
               </p>
             </div>
 
@@ -247,6 +243,19 @@ export default function Home() {
               />
             </div>
           </div>
+          <h3 className="text-center my-3 md:my-10 text-gray-400 font-serif">
+            Inspired by:
+          </h3>
+          <div className="flex justify-center md:mt-5 md:mb-16 mb-8">
+            <div className="flex items-center gap-5">
+              <Image src={fluxLogo} alt="flux logo" className="shadow-lg" />
+              <Image
+                src={snapMagic}
+                alt="snapmagic logo"
+                className="shadow-lg"
+              />
+            </div>
+          </div>
           <section className="w-full py-20 bg-white">
             <div className="max-w-6xl mx-auto px-6">
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 text-center mb-8">
@@ -254,8 +263,9 @@ export default function Home() {
               </h2>
 
               <p className="text-lg text-gray-600 text-center max-w-2xl mx-auto mb-16">
-                CircuitSkill helps you understand electronics faster with tools,
-                guided explanations, and an AI tutor available anytime.
+                CircuitSkill helps you understand electronics faster with
+                tools,reliable resources, guided explanations, and an adaptive
+                AI tutor to accelerate your learning.
               </p>
 
               {/* Steps grid */}
@@ -357,7 +367,7 @@ export default function Home() {
                 </h2>
                 <p className="text-center text-gray-700 md:text-xl">
                   When electronics become complex, our AI assistant breaks
-                  everything down for you — from interpreting the schematic to
+                  everything down for you, from interpreting the schematic to
                   explaining the underlying concepts, so you always understand
                   how each stage truly works.
                 </p>

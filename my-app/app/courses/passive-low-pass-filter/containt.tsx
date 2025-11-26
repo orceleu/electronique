@@ -27,7 +27,7 @@ import rl_low_pass_filter from "@/public/schematics/rl-low-pass-filter.png";
 
 import React from "react";
 import Image from "next/image";
-import { returnSubFormula } from "../formulas";
+import { returnSubFormula } from "../returnfunction";
 
 export default function Containt() {
   const schematicUrl = "url";

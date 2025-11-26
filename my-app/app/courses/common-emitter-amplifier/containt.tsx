@@ -24,7 +24,8 @@ import FormattedText from "@/app/clientComponent/formattedText";
 import { IoClose, IoReload } from "react-icons/io5";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
 import common_emitter_amp from "@/public/schematics/common-emitter-amp.jpg";
-import { returnSubFormula } from "../formulas";
+import { returnSubFormula, WhatYouWillLearn } from "../returnfunction";
+import AiTutor from "../aiTutor";
 
 export default function Containt() {
   const [text, setText] = useState("");
@@ -70,7 +71,14 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
       );*/
     },
   });
-
+  const learningList = [
+    { id: "1", text: "What is a Common Emitter Amplifier?" },
+    { id: "2", text: "The Transistor Amplifier and Biasing" },
+    { id: "3", text: "Circuit Analysis: Components and Formulas" },
+    { id: "4", text: "Gain and Phase Inversion" },
+    { id: "5", text: "Voltage Gain Formula" },
+    { id: "6", text: "Practical Exercises" },
+  ];
   return (
     <div className={grid_container}>
       <div className={text_container}>
@@ -84,7 +92,10 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           understanding this circuit is the key to designing high-performance
           audio systems and signal processing circuits.
         </p>
-        <h2 className={h_2}>What is a Common Emitter Amplifier?</h2>
+        <WhatYouWillLearn items={learningList} />
+        <h2 className={h_2} id="1">
+          What is a Common Emitter Amplifier?
+        </h2>
         <Image
           src={common_emitter_amp}
           className="my-5"
@@ -103,7 +114,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           making it a preferred choice for{" "}
           <strong>small signal amplification.</strong>{" "}
         </p>
-        <h2 className={h_2}>The Transistor Amplifier and Biasing</h2>
+        <h2 className={h_2} id="2">
+          The Transistor Amplifier and Biasing
+        </h2>
         <p className={paragraph}>
           Transistor amplifiers amplify an alternating (AC) input signal that
           oscillates between a maximum positive value and an opposite negative
@@ -140,7 +153,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           other words, the output signal must be an exact reproduction of the
           input signal, but larger (amplified).
         </p>
-        <h2 className={h_2}>Circuit Analysis: Components and Formulas</h2>
+        <h2 className={h_2} id="3">
+          Circuit Analysis: Components and Formulas
+        </h2>
         <p className={paragraph}>
           To stabilize the circuit and ensure proper operation, we typically use{" "}
           <strong>voltage divider biasing</strong> . Here are the key elements:
@@ -208,7 +223,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           for AC signals while maintaining the DC stability provided by{" "}
           {returnSubFormula("R", "E")}.
         </p>
-        <h2 className={h_2}>Gain and Phase Inversion</h2>
+        <h2 className={h_2} id="4">
+          Gain and Phase Inversion
+        </h2>
         <p className={paragraph}>
           A unique characteristic of the Common Emitter amplifier is{" "}
           <strong> phase inversion</strong>. When the input voltage increases,
@@ -218,7 +235,7 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           <span className="italic">π</span> radians) phase shift between the
           input and the output.
         </p>
-        <h2 className={h_2}>
+        <h2 className={h_2} id="5">
           Voltage Gain Formula ({returnSubFormula("A", "V")})
         </h2>
         <h3 className={h_3}>
@@ -239,7 +256,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           (The minus sign indicates the phase inversion).
         </p>
         <div className="space-y-8 p-4 bg-white rounded-lg shadow">
-          <h2 className="text-2xl font-semibold">Practical Exercises</h2>
+          <h2 className="text-2xl font-semibold" id="6">
+            Practical Exercises
+          </h2>
 
           <p className="text-gray-700">
             To validate your knowledge of the Common Emitter amplifier, try
@@ -393,167 +412,7 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           </li>
         </ul>
       </div>
-      <div className="flex justify-center  p-3 max-h-[800px]  md:p-[50px]">
-        <div className="grid ">
-          <div className="flex justify-between">
-            <p className="font-bold text-gray-700 text-xl">
-              Any Questions?{" "}
-              <span className="text-sm text-gray-500">(-10/req)</span>
-            </p>
-
-            <p className=" text-gray-300 font-bold">
-              AIcredits:<span className="text-slate-400">{credits}</span>
-            </p>
-          </div>
-          <div className="flex space-x-4 my-5 md:my-10">
-            <button
-              className={`px-4 py-2 border rounded ${
-                responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
-              }`}
-              onClick={() => setResponsePro(true)}
-            >
-              professionnal
-            </button>
-            <button
-              className={`px-4 py-2 border rounded ${
-                !responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
-              }`}
-              onClick={() => setResponsePro(false)}
-            >
-              beginner
-            </button>
-          </div>
-          <div className="grid h-[500px] w-full border rounded-sm p-5 bg-white">
-            <ScrollArea className="h-[400px] w-full rounded-sm ">
-              <div>
-                <p className="text-gray-600 font-thin text-center underline">
-                  Start a conversation with AI tutor.
-                </p>
-                <p className="text-gray-500 font-thin text-center">
-                  Be as direct and precise as possible.
-                </p>
-                <p className="text-sm text-gray-500 font-thin text-center">
-                  (Ex: What is the role of component X in the circuit?, How does
-                  it work?)
-                </p>
-                <div className="grid gap-2 my-5">
-                  <Image
-                    src={logo}
-                    alt="ai logo"
-                    className="size-[30px]  rounded-full"
-                  />
-                  <p className="text-sm">Hi! How can i assist you?</p>
-                </div>
-                {messages.map((m) => (
-                  <div key={m.id} className="whitespace-pre-wrap">
-                    {m.role == "user" ? (
-                      <div className="flex justify-end">
-                        <div className="grid gap-1 mr-5">
-                          <div className="flex justify-end">
-                            <UserIcon className="size-[30px] text-gray-500" />
-                          </div>
-                          <div className="flex items-center p-3  bg-gray-200 rounded-[30px] ">
-                            {m.content}
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="grid gap-1">
-                        <Image
-                          src={logo}
-                          alt="ai logo"
-                          className="size-[30px] text-emerald-500 rounded-full"
-                        />
-                        <div className="flex items-center p-3  ">
-                          <FormattedText text={m.content} />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ))}
-                {isLoading && (
-                  <div className="grid gap-1 mt-5">
-                    <div className="flex justify-center">
-                      <LoaderIcon className="animate-spin" />
-                    </div>
-                    <Button
-                      variant="ghost"
-                      type="button"
-                      onClick={() => stop()}
-                    >
-                      <IoClose className="text-red-500" />
-                    </Button>
-                  </div>
-                )}
-                {error && (
-                  <>
-                    <p className="text-red-500 text-center">
-                      An error occurred.
-                    </p>
-                    <Button
-                      variant="ghost"
-                      type="button"
-                      onClick={() => reload()}
-                    >
-                      <IoReload />
-                    </Button>
-                  </>
-                )}
-              </div>
-            </ScrollArea>
-
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (isPro) {
-                  if (credits >= 10) {
-                    handleSubmit(event, {
-                      body: {
-                        customKey: schematicUrl,
-                        responsePro: responsePro,
-                        helpData: desc,
-                      },
-                    });
-                  } else {
-                    toast({
-                      variant: "default",
-                      title: `increase your credit to continue using this feature.`,
-                    });
-                  }
-                } else {
-                  toast({
-                    variant: "default",
-                    title: `${textUpgrade}`,
-                  });
-                }
-              }}
-            >
-              <div className="sticky bottom-0 bg-gray-200  w-full rounded-lg p-2">
-                <div className=" flex items-center gap-2 ">
-                  <Input
-                    value={input}
-                    placeholder="ask AI something..."
-                    onChange={handleInputChange}
-                    disabled={isLoading}
-                  />
-                  <Button disabled={isLoading} variant="ghost" type="submit">
-                    <SendIcon className="text-emerald-600" />
-                  </Button>
-                </div>
-              </div>
-            </form>
-          </div>
-
-          <br />
-          <br />
-          <br />
-          <br />
-          <br />
-          <br />
-          <br />
-          <br />
-        </div>
-      </div>
+      <AiTutor />
     </div>
   );
 }

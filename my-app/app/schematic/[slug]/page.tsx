@@ -50,7 +50,7 @@ type MessageEntry = {
   created_at: string;
 };
 // ChatMessage attendu par useChat
-function parseMessages(input: string): Message[] {
+export function parseMessages(input: string): Message[] {
   const messages: Message[] = [];
 
   // Nettoyage des ; orphelins
@@ -99,7 +99,7 @@ function parseMessages(input: string): Message[] {
 
   return messages;
 }
-const formatMessages = (messages: Message[]): string => {
+export const formatMessages = (messages: Message[]): string => {
   return messages
     .map((msg) => `id&${msg.id};role&${msg.role};content&${msg.content};`)
     .join("\n\n"); // Deux sauts de ligne entre chaque message
