@@ -29,7 +29,6 @@ import { Separator } from "@/components/ui/separator";
 import { collection, doc, getDoc, setDoc, updateDoc } from "firebase/firestore";
 import { auth, db } from "../auth/firebase/config";
 import { onAuthStateChanged, User } from "firebase/auth";
-import { formatMessages, parseMessages } from "../schematic/[slug]/page";
 function replaceSlashes(input: string): string {
   return input.replace(/\//g, "-");
 }
@@ -45,6 +44,62 @@ export default function AiTutor() {
   const userEmail = useRef<string | null>("");
   const { isPro } = useAuth();
   const pathname = usePathname();
+
+  const parseMessages = (input: string): Message[] => {
+    const messages: Message[] = [];
+
+    // Nettoyage des ; orphelins
+    const fixed = input
+      .split("\n")
+      .map((line, index, arr) => {
+        if (line.trim() === ";" && index > 0) {
+          arr[index - 1] += ";";
+          return null;
+        }
+        return line;
+      })
+      .filter(Boolean)
+      .join("\n");
+
+    // Séparation par messages terminés par un `;`
+    const rawMessages = fixed
+      .split(/;\s*\n/)
+      .map((msg) => msg.trim())
+      .filter((msg) => msg.length > 0);
+
+    for (const raw of rawMessages) {
+      const parts = raw
+        .split(";")
+        .map((p) => p.trim())
+        .filter(Boolean);
+      const obj: Record<string, string> = {};
+
+      for (const part of parts) {
+        const [key, value] = part.split("&");
+        if (key && value !== undefined) {
+          obj[key] = value;
+        }
+      }
+
+      if (!obj.id || !obj.role || !obj.content) {
+        throw new Error("Message incomplet");
+      }
+
+      messages.push({
+        id: obj.id,
+        role: obj.role as "user" | "assistant",
+        content: obj.content,
+      });
+    }
+
+    return messages;
+  };
+  const formatMessages = (messages: Message[]): string => {
+    return messages
+      .map((msg) => `id&${msg.id};role&${msg.role};content&${msg.content};`)
+      .join("\n\n"); // Deux sauts de ligne entre chaque message
+  };
+
   /*
     Tu pourrais passer des heures sur des forums ou des vidéos…
     Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée sur les circuits et explications du site.

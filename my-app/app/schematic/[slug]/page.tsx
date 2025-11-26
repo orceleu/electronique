@@ -50,60 +50,6 @@ type MessageEntry = {
   created_at: string;
 };
 // ChatMessage attendu par useChat
-export const parseMessages = (input: string): Message[] => {
-  const messages: Message[] = [];
-
-  // Nettoyage des ; orphelins
-  const fixed = input
-    .split("\n")
-    .map((line, index, arr) => {
-      if (line.trim() === ";" && index > 0) {
-        arr[index - 1] += ";";
-        return null;
-      }
-      return line;
-    })
-    .filter(Boolean)
-    .join("\n");
-
-  // Séparation par messages terminés par un `;`
-  const rawMessages = fixed
-    .split(/;\s*\n/)
-    .map((msg) => msg.trim())
-    .filter((msg) => msg.length > 0);
-
-  for (const raw of rawMessages) {
-    const parts = raw
-      .split(";")
-      .map((p) => p.trim())
-      .filter(Boolean);
-    const obj: Record<string, string> = {};
-
-    for (const part of parts) {
-      const [key, value] = part.split("&");
-      if (key && value !== undefined) {
-        obj[key] = value;
-      }
-    }
-
-    if (!obj.id || !obj.role || !obj.content) {
-      throw new Error("Message incomplet");
-    }
-
-    messages.push({
-      id: obj.id,
-      role: obj.role as "user" | "assistant",
-      content: obj.content,
-    });
-  }
-
-  return messages;
-};
-export const formatMessages = (messages: Message[]): string => {
-  return messages
-    .map((msg) => `id&${msg.id};role&${msg.role};content&${msg.content};`)
-    .join("\n\n"); // Deux sauts de ligne entre chaque message
-};
 
 interface Document {
   name: string;
@@ -131,6 +77,60 @@ export default function Schematics({
   const [desc, setDesc] = useState("");
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const storedDesc = useRef("");
+  const parseMessages = (input: string): Message[] => {
+    const messages: Message[] = [];
+
+    // Nettoyage des ; orphelins
+    const fixed = input
+      .split("\n")
+      .map((line, index, arr) => {
+        if (line.trim() === ";" && index > 0) {
+          arr[index - 1] += ";";
+          return null;
+        }
+        return line;
+      })
+      .filter(Boolean)
+      .join("\n");
+
+    // Séparation par messages terminés par un `;`
+    const rawMessages = fixed
+      .split(/;\s*\n/)
+      .map((msg) => msg.trim())
+      .filter((msg) => msg.length > 0);
+
+    for (const raw of rawMessages) {
+      const parts = raw
+        .split(";")
+        .map((p) => p.trim())
+        .filter(Boolean);
+      const obj: Record<string, string> = {};
+
+      for (const part of parts) {
+        const [key, value] = part.split("&");
+        if (key && value !== undefined) {
+          obj[key] = value;
+        }
+      }
+
+      if (!obj.id || !obj.role || !obj.content) {
+        throw new Error("Message incomplet");
+      }
+
+      messages.push({
+        id: obj.id,
+        role: obj.role as "user" | "assistant",
+        content: obj.content,
+      });
+    }
+
+    return messages;
+  };
+  const formatMessages = (messages: Message[]): string => {
+    return messages
+      .map((msg) => `id&${msg.id};role&${msg.role};content&${msg.content};`)
+      .join("\n\n"); // Deux sauts de ligne entre chaque message
+  };
 
   const {
     messages,
