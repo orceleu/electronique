@@ -3,6 +3,7 @@ import { usePathname, useRouter } from "next/navigation";
 import React from "react";
 import { Calculator, CircuitBoardIcon, Component } from "lucide-react";
 import Link from "next/link";
+import { IoSchool } from "react-icons/io5";
 
 export default function BottomBar() {
   const router = useRouter();
@@ -27,6 +28,12 @@ export default function BottomBar() {
       label: "Components",
       title: "Go to component section",
       icon: <Component className="text-emerald-600" />,
+    },
+    {
+      href: "/courses",
+      label: "Courses",
+      title: "Go to Courses section",
+      icon: <IoSchool className="text-emerald-600" />,
     },
   ];
 

@@ -44,6 +44,7 @@ import mastercard from "@/public/logo/mastercard.png";
 import securePayment from "@/public/logo/securepayment.png";
 
 import { FaStripe } from "react-icons/fa6";
+import { IoSchool } from "react-icons/io5";
 interface params {
   btn_text: string;
   isSeo: boolean;
@@ -301,12 +302,7 @@ export default function LoginPoppup({
                             }
                             text="100+ Schematics"
                           />
-                          <Feature
-                            icon={
-                              <MessageCircleCodeIcon className="text-emerald-600" />
-                            }
-                            text="AI Tutor Assistance"
-                          />
+
                           <Feature
                             icon={<RiRobot2Line className="text-emerald-600" />}
                             text="2000 AI Credits"
@@ -324,6 +320,10 @@ export default function LoginPoppup({
                           <Feature
                             icon={<MdUpdate className="text-emerald-600" />}
                             text="Regular Updates with New Circuits"
+                          />
+                          <Feature
+                            icon={<IoSchool className="text-emerald-600" />}
+                            text="Structured courses + adaptive AI tutor"
                           />
                         </div>
                       </div>

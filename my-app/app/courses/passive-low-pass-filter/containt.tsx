@@ -27,7 +27,8 @@ import rl_low_pass_filter from "@/public/schematics/rl-low-pass-filter.png";
 
 import React from "react";
 import Image from "next/image";
-import { returnSubFormula } from "../returnfunction";
+import { returnSubFormula, WhatYouWillLearn } from "../returnfunction";
+import AiTutor from "../aiTutor";
 
 export default function Containt() {
   const schematicUrl = "url";
@@ -67,7 +68,16 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
       );*/
     },
   });
-
+  const learningList = [
+    { id: "1", text: "What is a Passive Low Pass Filter?" },
+    { id: "2", text: "RC Low Pass Filter" },
+    { id: "3", text: "RL Low Pass Filter" },
+    { id: "4", text: "Frequency Response & Bode Plot" },
+    { id: "5", text: "Applications of Low Pass Filters" },
+    { id: "6", text: "How to Design a Low Pass Filter" },
+    { id: "7", text: "Advantages of Passive Low Pass Filters" },
+    { id: "8", text: "Limitations" },
+  ];
   return (
     <div className={grid_container}>
       <div className={text_container}>
@@ -85,7 +95,11 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           frequency response, phase shift, and how to design them correctly for
           electronics projects.
         </p>
-        <h2 className={h_2}>1. What is a Passive Low Pass Filter?</h2>
+
+        <WhatYouWillLearn items={learningList} />
+        <h2 className={h_2} id="1">
+          1. What is a Passive Low Pass Filter?
+        </h2>
         <p className={paragraph}>
           A passive low pass filter is built only with passive components
           (resistor, capacitor, or inductor). Its role is to reduce the
@@ -97,7 +111,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
         <Image src={rc_low_pass_filter} alt="RC low pass filter schematics" />
         <h3 className={h_3}>RL Low Pass Filter (Resistor–Inductor)</h3>
         <Image src={rl_low_pass_filter} alt="RL low pass filter schematics" />
-        <h2 className={h_2}>2. RC Low Pass Filter</h2>
+        <h2 className={h_2} id="2">
+          2. RC Low Pass Filter
+        </h2>
         <p>
           {" "}
           This is the most common type. The input signal passes through a
@@ -117,7 +133,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
         <p className={formula}>|H(f)| = 1 / √(1 + (2πfRC)²)</p>
         <h3 className={h_3}>Phase Shift Formula (RC):</h3>
         <p className={formula}>φ(f) = -arctan(2πfRC)</p>
-        <h2 className={h_2}>3. RL Low Pass Filter</h2>
+        <h2 className={h_2} id="3">
+          3. RL Low Pass Filter
+        </h2>
         <p className={paragraph}>
           In an RL low pass filter, the input passes through an inductor, and
           the resistor is connected to ground. Inductors resist high-frequency
@@ -131,7 +149,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
 
         <p className={formula}>φ(f) = -arctan(2πfL / R)</p>
 
-        <h2 className={h_2}>4. Frequency Response & Bode Plot</h2>
+        <h2 className={h_2} id="4">
+          4. Frequency Response & Bode Plot
+        </h2>
 
         <h3>Both RC and RL low pass filters share the same behavior:</h3>
         <ul>
@@ -140,7 +160,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           <li>Phase shifts from 0° to –90° depending on frequency</li>
         </ul>
 
-        <h2 className={h_2}>5. Applications of Low Pass Filters</h2>
+        <h2 className={h_2} id="5">
+          5. Applications of Low Pass Filters
+        </h2>
         <ul>
           <li>Audio smoothing and tone control</li>
           <li>Noise reduction in sensor signals</li>
@@ -149,7 +171,9 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           <li>Signal conditioning in embedded systems</li>
         </ul>
 
-        <h2 className={h_2}>6. How to Design a Low Pass Filter</h2>
+        <h2 className={h_2} id="6">
+          6. How to Design a Low Pass Filter
+        </h2>
         <h3>
           {" "}
           The key is choosing the right cutoff frequency for your application.
@@ -170,14 +194,18 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
 
         <p className={formula}>C = 1 / (2π × 1,000 × 1,000) ≈ 159 nF</p>
 
-        <h3 className={h_3}>7. Advantages of Passive Low Pass Filters</h3>
+        <h2 className={h_2} id="7">
+          7. Advantages of Passive Low Pass Filters
+        </h2>
         <ul>
           <li>Simple and low cost</li>
           <li>No power supply required</li>
           <li>Reliable and easy to build</li>
         </ul>
         <br />
-        <h2 className={h_2}>8. Limitations</h2>
+        <h2 className={h_2} id="8">
+          8. Limitations
+        </h2>
         <ul>
           <li>Cannot provide gain</li>
           <li>Sensitive to load impedance</li>
@@ -190,167 +218,7 @@ Ou tu peux demander directement à l’IA experte de CircuitSkill, entraînée s
           essential control over frequency behavior in your circuits.
         </p>
       </div>
-      <div className="flex justify-center  p-3 max-h-[800px]  md:p-[50px]">
-        <div className="grid ">
-          <div className="flex justify-between">
-            <p className="font-bold text-gray-700 text-xl">
-              Any Questions?{" "}
-              <span className="text-sm text-gray-500">(-10/req)</span>
-            </p>
-
-            <p className=" text-gray-300 font-bold">
-              AIcredits:<span className="text-slate-400">{credits}</span>
-            </p>
-          </div>
-          <div className="flex space-x-4 my-5 md:my-10">
-            <button
-              className={`px-4 py-2 border rounded ${
-                responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
-              }`}
-              onClick={() => setResponsePro(true)}
-            >
-              professionnal
-            </button>
-            <button
-              className={`px-4 py-2 border rounded ${
-                !responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
-              }`}
-              onClick={() => setResponsePro(false)}
-            >
-              beginner
-            </button>
-          </div>
-          <div className="grid h-[500px] w-full border rounded-sm p-5 bg-white">
-            <ScrollArea className="h-[400px] w-full rounded-sm ">
-              <div>
-                <p className="text-gray-600 font-thin text-center underline">
-                  Start a conversation with AI tutor.
-                </p>
-                <p className="text-gray-500 font-thin text-center">
-                  Be as direct and precise as possible.
-                </p>
-                <p className="text-sm text-gray-500 font-thin text-center">
-                  (Ex: What is the role of component X in the circuit?, How does
-                  it work?)
-                </p>
-                <div className="grid gap-2 my-5">
-                  <Image
-                    src={logo}
-                    alt="ai logo"
-                    className="size-[30px]  rounded-full"
-                  />
-                  <p className="text-sm">Hi! How can i assist you?</p>
-                </div>
-                {messages.map((m) => (
-                  <div key={m.id} className="whitespace-pre-wrap">
-                    {m.role == "user" ? (
-                      <div className="flex justify-end">
-                        <div className="grid gap-1 mr-5">
-                          <div className="flex justify-end">
-                            <UserIcon className="size-[30px] text-gray-500" />
-                          </div>
-                          <div className="flex items-center p-3  bg-gray-200 rounded-[30px] ">
-                            {m.content}
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="grid gap-1">
-                        <Image
-                          src={logo}
-                          alt="ai logo"
-                          className="size-[30px] text-emerald-500 rounded-full"
-                        />
-                        <div className="flex items-center p-3  ">
-                          <FormattedText text={m.content} />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ))}
-                {isLoading && (
-                  <div className="grid gap-1 mt-5">
-                    <div className="flex justify-center">
-                      <LoaderIcon className="animate-spin" />
-                    </div>
-                    <Button
-                      variant="ghost"
-                      type="button"
-                      onClick={() => stop()}
-                    >
-                      <IoClose className="text-red-500" />
-                    </Button>
-                  </div>
-                )}
-                {error && (
-                  <>
-                    <p className="text-red-500 text-center">
-                      An error occurred.
-                    </p>
-                    <Button
-                      variant="ghost"
-                      type="button"
-                      onClick={() => reload()}
-                    >
-                      <IoReload />
-                    </Button>
-                  </>
-                )}
-              </div>
-            </ScrollArea>
-
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (isPro) {
-                  if (credits >= 10) {
-                    handleSubmit(event, {
-                      body: {
-                        customKey: schematicUrl,
-                        responsePro: responsePro,
-                        helpData: desc,
-                      },
-                    });
-                  } else {
-                    toast({
-                      variant: "default",
-                      title: `increase your credit to continue using this feature.`,
-                    });
-                  }
-                } else {
-                  toast({
-                    variant: "default",
-                    title: `${textUpgrade}`,
-                  });
-                }
-              }}
-            >
-              <div className="sticky bottom-0 bg-gray-200  w-full rounded-lg p-2">
-                <div className=" flex items-center gap-2 ">
-                  <Input
-                    value={input}
-                    placeholder="ask AI something..."
-                    onChange={handleInputChange}
-                    disabled={isLoading}
-                  />
-                  <Button disabled={isLoading} variant="ghost" type="submit">
-                    <SendIcon className="text-emerald-600" />
-                  </Button>
-                </div>
-              </div>
-            </form>
-          </div>
-
-          <br />
-          <br />
-          <br />
-          <br />
-          <br />
-          <br />
-          <br />
-          <br />
-        </div>
-      </div>
+      <AiTutor />
     </div>
   );
 }

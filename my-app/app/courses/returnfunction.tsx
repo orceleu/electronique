@@ -1,6 +1,11 @@
 import React from "react";
 import Link from "next/link";
-import { common_emitter_amplifier, notFoundData } from "./dataAiContext";
+import {
+  common_collector_amplifier,
+  common_emitter_amplifier,
+  notFoundData,
+  passive_low_pass_filter,
+} from "./dataAiContext";
 type ContentData = {
   img: string;
   text: string;
@@ -77,14 +82,12 @@ const getJsonByPath = (path: string): ContentData => {
   switch (normalizedPath) {
     case "/courses/common-emitter-amplifier":
       return common_emitter_amplifier;
-
-    case "/courses/operational-amplifiers":
-      return common_emitter_amplifier;
-
+    case "/courses/common-collector-amplifier":
+      return common_collector_amplifier;
+    case "/courses/passive-low-pass-filter":
+      return passive_low_pass_filter;
     default:
-      // Gestion du cas où le path ne correspond à rien
       return notFoundData;
-    // ou return null; selon ta préférence
   }
 };
 export { returnSubFormula, WhatYouWillLearn, getJsonByPath };

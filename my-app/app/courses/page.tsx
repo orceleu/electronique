@@ -13,18 +13,13 @@ import Containt from "./containt";
 import { Metadata } from "next";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
 export const metadata: Metadata = {
-  title: `Electronics Courses – Intermediate & Advanced Learning`,
+  title: `Electronics Courses`,
   description:
-    "Explore our curated Electronics Courses at CircuitSkill, designed for intermediate and advanced learners. Master practical circuits like Common Emitter Amplifiers, Passive Low-Pass Filters, Audio Amplifiers, Buck Converters, and more with clear explanations and hands-on guidance.",
+    "Each lesson breaks down complex concepts with clear explanations, diagrams, formulas, and guided exercises to accelerate your understanding. Pair these with our AI assistant for deeper insight whenever needed.",
   keywords: [
     "electronics courses",
     "intermediate electronics",
     "advanced electronics",
-    "common emitter amplifier",
-    "low-pass filter design",
-    "audio amplifier circuits",
-    "buck converter",
-    "circuit design",
     "learn electronics online",
   ],
   alternates: {

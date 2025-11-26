@@ -78,7 +78,8 @@ export default function GetFullAccessSEO() {
   const res =
     pathname !== "/calculators" &&
     pathname !== "/schematics" &&
-    pathname !== "/components"
+    pathname !== "/components" &&
+    pathname !== "/courses"
       ? "fixed bottom-0"
       : ` ${!showNav ? "fixed top-0" : "fixed top-16"}`;
   return (
@@ -89,7 +90,8 @@ export default function GetFullAccessSEO() {
        ? "translate-y-0"
        : pathname !== "/calculators" &&
            pathname !== "/schematics" &&
-           pathname !== "/components"
+           pathname !== "/components" &&
+           pathname !== "/courses"
          ? "translate-y-full" // banner en bas
          : "-translate-y-full" // banner en haut
    }

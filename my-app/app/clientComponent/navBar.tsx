@@ -41,6 +41,7 @@ import axios from "axios";
 import { collection, doc, getDoc, getDocs } from "firebase/firestore";
 import LoginPoppup from "./loginPoppup";
 import { sendEmail } from "../auth/function/sendEmail";
+import { IoSchool } from "react-icons/io5";
 const options = [
   { price: 5, credits: 2000, stripe_priceId: priceId1 },
   {
@@ -229,6 +230,12 @@ export default function NavBar() {
       label: "Components",
       title: "Go to component section",
       icon: <Component className="text-emerald-600" />,
+    },
+    {
+      href: "/courses",
+      label: "Courses",
+      title: "Go to Courses section",
+      icon: <IoSchool className="text-emerald-600" />,
     },
   ];
   const logOut = async () => {

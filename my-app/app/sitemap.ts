@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/calculators",
     "/schematics",
+    "/courses",
+    "/courses/common-collector-amplifier",
     "/courses/common-emitter-amplifier",
     "/courses/passive-low-pass-filter",
     "/components",

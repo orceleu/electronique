@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { IoLogoFacebook } from "react-icons/io5";
+import { IoLogoFacebook, IoSchool } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
 import { FaBoltLightning, FaThreads } from "react-icons/fa6";
 import fluxLogo from "../public/logo/captureflux.png";
@@ -17,7 +17,12 @@ import {
 } from "./constKey/constKey";
 import { Button } from "@/components/ui/button";
 import EBooksPub from "./clientComponent/eBooksPub";
-import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
+import {
+  RiBook2Line,
+  RiDoubleQuotesL,
+  RiDoubleQuotesR,
+  RiRobot2Line,
+} from "react-icons/ri";
 import {
   Book,
   BookOpen,
@@ -228,9 +233,11 @@ export default function Home() {
               </h1>
 
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                CircuitSkill is a complete platform for electronics enthusiasts,
-                offering precise calculators, detailed circuit diagrams,
-                technical ebooks, and AI assistance for faster learning.
+                CircuitSkill is a complete learning system designed to help you
+                master electronics, offering precise calculators, detailed
+                circuit diagrams, <strong>structured courses</strong> ,
+                technical ebooks, and <strong>AI assistance</strong> for faster
+                and clearer progress.
               </p>
             </div>
 
@@ -404,7 +411,26 @@ export default function Home() {
                 </p>
                 <br />
                 <EBooksPub />
+                <Separator className="mt-3" />
               </div>
+              <div>
+                <div className="flex justify-center my-5">
+                  <IoSchool className="text-emerald-600 size-[50px]" />
+                </div>
+                <h2 className="font-bold text-center md:text-2xl">
+                  Structured Courses
+                </h2>
+                <p className="text-center text-gray-700 md:text-xl">
+                  Master electronics step by step with our structured courses,
+                  breaking down complex circuits and components into clear,
+                  manageable lessons. All of this is supported by our AI
+                  assistant for deeper insight whenever needed, from
+                  interpreting schematics to explaining underlying concepts, so
+                  you always understand how each stage truly works.
+                </p>
+                <Separator className="mt-3" />
+              </div>
+
               <div className="mt-10">
                 <div className="flex justify-center my-5">
                   <UploadIcon className="text-emerald-600 size-[50px]" />

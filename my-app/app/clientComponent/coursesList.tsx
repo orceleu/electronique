@@ -1,44 +1,34 @@
 "use client";
 import React from "react";
 import common_emitter_amp from "@/public/schematics/common-emitter-amp.jpg";
+import common_collector_amp from "@/public/schematics/common_collector_amplifier.jpg";
+
+import passive_low_pass_filter from "@/public/schematics/rc_low_pass_filter.png";
+
 import Image from "next/image";
 import Link from "next/link";
 
 export const courses = [
   {
     id: "common-emitter-amplifier",
-    title: "Common Emitter Amplifier basic",
-    level: "Beginner",
+    title: "Common Emitter Amplifier",
+    level: "Intermediate",
     desc: "Learn everything about the Common Emitter Amplifier: principle, gain, biasing, voltage swing, input/output characteristics, load line, and practical design tips for electronics projects.",
     img: common_emitter_amp,
+  },
+  {
+    id: "common-collector-amplifier",
+    title: "Common Collector Amplifier",
+    level: "Intermediate",
+    desc: "Learn everything about the Common Collector Amplifier: principle, gain, biasing, voltage swing, input/output characteristics, load line, and practical design tips for electronics projects.",
+    img: common_collector_amp,
   },
   {
     id: "passive-low-pass-filter",
     title: "Passive Low-Pass Filter – Practical Design",
     level: "Intermediate",
-    desc: "Learn how RC filters shape signals, calculate cut-off frequencies, and apply filtering techniques in audio, sensing, and embedded systems.",
-    img: common_emitter_amp,
-  },
-  {
-    id: "class-ab-audio-amplifier",
-    title: "Class-AB Audio Power Amplifier",
-    level: "Advanced",
-    desc: "Deep dive into crossover distortion, bias thermal stability, and efficient audio power stage design for speakers and high-fidelity systems.",
-    img: common_emitter_amp,
-  },
-  {
-    id: "buck-converter-design",
-    title: "Buck Converter Engineering",
-    level: "Advanced",
-    desc: "Master switch-mode power supply fundamentals: duty cycle, inductor sizing, MOSFET selection, ripple control, and efficiency optimization.",
-    img: common_emitter_amp,
-  },
-  {
-    id: "rf-oscillator-basics",
-    title: "RF Oscillator – High-Frequency Design",
-    level: "Advanced",
-    desc: "Explore LC tanks, stability criteria, phase shift, and design real-world RF oscillators used in transmitters and communication devices.",
-    img: common_emitter_amp,
+    desc: "Master the Passive Low Pass Filter: cutoff frequency, RC and RL configurations, frequency response, impedance behavior, phase shift, and practical design tips for audio and signal conditioning applications.",
+    img: passive_low_pass_filter,
   },
 ];
 export default function CoursesList() {
@@ -51,9 +41,7 @@ export default function CoursesList() {
             key={course.id}
             className="rounded-xl border shadow-sm p-4 bg-transparent hover:shadow-md transition-all"
           >
-            <div className="w-full h-40 relative mb-4 rounded-lg overflow-hidden ">
-              <Image src={course.img} alt={course.title} />
-            </div>
+            <Image src={course.img} alt={course.title} />
 
             <h3 className="text-lg font-semibold mb-2">{course.title}</h3>
             <p className="text-sm text-gray-600 mb-2">

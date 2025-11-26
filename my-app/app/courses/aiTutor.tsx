@@ -248,11 +248,11 @@ export default function AiTutor() {
 
   return (
     <div className="flex justify-center w-full  p-3 max-h-[800px]  md:p-[50px]">
-      <div className="grid ">
+      <div className="grid w-full">
         <div className="flex justify-between">
           <p className="font-bold text-gray-700 text-xl">
-            Any Questions?
-            <span className="text-sm text-gray-500">(-10/req)</span>
+            Need Clarification?
+            <span className="text-sm text-gray-500 mx-2">(-10/req)</span>
           </p>
 
           <p className=" text-gray-300 font-bold">
@@ -289,7 +289,7 @@ export default function AiTutor() {
               selectModel(true);
             }}
           >
-            vison
+            vision
           </button>
           <button
             className={`px-2 py-1 border rounded ${
@@ -303,26 +303,22 @@ export default function AiTutor() {
             llm
           </button>
         </div>
-        <div className="grid h-[500px] w-full border rounded-sm p-5 bg-white">
+        <div className="grid h-[500px] w-full border rounded-sm p-5 bg-white min-w-full">
           <ScrollArea className="h-[400px] w-full rounded-sm ">
             <div>
               <p className="text-gray-600 font-thin text-center underline">
                 Start a conversation with AI tutor.
               </p>
-              <p className="text-gray-500 font-thin text-center">
-                Be as direct and precise as possible.
-              </p>
-              <p className="text-sm text-gray-500 font-thin text-center">
-                (Ex: What is the role of component X in the circuit?, How does
-                it work?)
-              </p>
+
               <div className="grid gap-2 my-5">
                 <Image
                   src={logo}
                   alt="ai logo"
                   className="size-[30px]  rounded-full"
                 />
-                <p className="text-sm">Hi! How can i assist you?</p>
+                <p className="text-sm">
+                  Have Questions? I&apos;ve Got Answers!
+                </p>
               </div>
               {messages.map((m) => (
                 <div key={m.id} className="whitespace-pre-wrap">
@@ -406,7 +402,7 @@ export default function AiTutor() {
               <div className=" flex items-center gap-2 ">
                 <Input
                   value={input}
-                  placeholder="ask AI something..."
+                  placeholder="Your AI Study Buddy"
                   onChange={handleInputChange}
                   disabled={isLoading}
                 />
