@@ -45,6 +45,8 @@ const welcomeEmail = `<div class="email-container" style="font-family: Arial, sa
         </ul>
       </li>
       <li>📚 <strong>7 downloadable eBooks</strong> packed with knowledge to boost your understanding.</li>
+<li>🎓 <strong>Structured Courses</strong> guided step by step through complex circuits, components, and electronics concepts, all supported by our <strong>AI Tutor</strong> for deeper insights whenever you need them.</li>
+
     </ul>
 
     <p style="margin-top: 20px;">Start learning now or upgrade anytime to unlock your full potential:</p>
@@ -91,6 +93,7 @@ const emailPremiumConfirmation = `
         </ul>
       </li>
       <li>📚 <strong>7 downloadable eBooks</strong> to deepen your understanding and accelerate your progress.</li>
+      <li>🎓 <strong>Structured Courses</strong> guided step by step through complex circuits, components, and electronics concepts, all supported by our <strong>AI Tutor</strong> for deeper insights whenever you need them.</li>
       <li>💡 Access to all future updates and resources — <strong>forever included</strong>.</li>
     </ul>
 
