@@ -6,20 +6,8 @@ import {
   PREVIEW_IMG_META,
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
-import Footer from "@/app/clientComponent/footer";
-import TopBar from "@/app/component/TopBar";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
-import NavBar from "@/app/clientComponent/navBar";
 export const metadata: Metadata = {
   title: `${appName} - Filter calculator |RC|LC|RL: Engineering Calculator & Tools`,
   description: "Calculate BandPass,low pass,high pass - RL,RC,LC filters",
@@ -50,31 +38,12 @@ export const metadata: Metadata = {
 
 export default function Calc() {
   return (
-    <>
-      <main className="p-2 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>filter-calculator</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-        <Separator className="mt-3" />
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
         <FilterSelector />
-        <Separator />
-        <div>
-          <RelatedTools />
-        </div>
-      </main>
+        <Separator className="my-10" />
+      </div>
       <GetFullAccessSEO />
-    </>
+    </main>
   );
 }

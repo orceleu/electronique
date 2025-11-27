@@ -1,9 +1,6 @@
 "use client";
 import { useAuth } from "@/app/auth/context/AuthContext";
-import { appName, textUpgradeSimple } from "@/app/constKey/constKey";
-import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { textUpgradeSimple } from "@/app/constKey/constKey";
 import React, { useState, useEffect } from "react";
 
 const PcbTraceCalculator: React.FC = () => {
@@ -17,7 +14,6 @@ const PcbTraceCalculator: React.FC = () => {
   const [voltageDrop, setVoltageDrop] = useState<number | null>(null);
   const [resistance, setResistance] = useState<number | null>(null);
   const [powerLoss, setPowerLoss] = useState<number | null>(null);
-  const route = useRouter();
   const { isPro } = useAuth();
   const allInputsFilled =
     current !== "" &&

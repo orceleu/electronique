@@ -1,23 +1,8 @@
-import {
-  appName,
-  PREVIEW_IMG_META,
-  WEBSITE_URL,
-} from "@/app/constKey/constKey";
+import { appName, WEBSITE_URL } from "@/app/constKey/constKey";
 import { Metadata } from "next";
-import OhmLaw from "./Calculation";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
-import TopBar from "@/app/component/TopBar";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
-import Footer from "@/app/clientComponent/footer";
+import Containt from "./Calculation";
 export const metadata: Metadata = {
   title: `${appName} - Ohm’s Law calculator: Engineering Tools`,
   description:
@@ -43,35 +28,13 @@ export const metadata: Metadata = {
 
 const Ohmlaw = () => {
   return (
-    <>
-      <main className="p-2 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>ohms-law</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-        <OhmLaw />
-        <Separator />
-        <div>
-          <RelatedTools />
-        </div>
-
-        <br />
-        <br />
-      </main>
-
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
+        <Containt />
+        <Separator className="my-10" />
+      </div>
       <GetFullAccessSEO />
-    </>
+    </main>
   );
 };
 

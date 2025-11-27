@@ -5,6 +5,8 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   appName,
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -127,23 +129,24 @@ const ResistorNumberColor = () => {
           </li>
         </ul>
       </div>{" "}
-      <div className="container mx-auto p-3">
-        <h2 className="text-2xl font-bold mb-4 text-center">
-          Resistor color from value.
-        </h2>
-        <select
-          className="border p-2 rounded"
-          value={selectedBand}
-          onChange={(e) => setSelectedBand(Number(e.target.value))}
-        >
-          <option value={0}>3/4 Bands</option>
-          <option value={1}>5 Bands</option>
-          <option value={2}>6 Bands</option>
-        </select>
-        <div className="mt-4 border p-1 rounded-md shadow md">
-          {renderSelectedComponent()}
-        </div>
-      </div>{" "}
+      <div>
+        <div className={calc_wrapper}>
+          <h3 className={calc_h_3_title}>Resistor color from value.</h3>
+
+          <select
+            className="border p-2 rounded"
+            value={selectedBand}
+            onChange={(e) => setSelectedBand(Number(e.target.value))}
+          >
+            <option value={0}>3/4 Bands</option>
+            <option value={1}>5 Bands</option>
+            <option value={2}>6 Bands</option>
+          </select>
+          <div className="mt-4 border p-1 rounded-md shadow md">
+            {renderSelectedComponent()}
+          </div>
+        </div>{" "}
+      </div>
     </div>
   );
 };

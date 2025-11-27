@@ -5,16 +5,6 @@ import ResistorNumberColor from "./CalculationFragment";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 import Footer from "@/app/clientComponent/footer";
 import { Separator } from "@/components/ui/separator";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
-import TopBar from "@/app/component/TopBar";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 export const metadata: Metadata = {
   title: "Resistor Color Code calculator",
   description:
@@ -46,32 +36,13 @@ export const metadata: Metadata = {
 
 const ResistorNumberCol = () => {
   return (
-    <>
-      <main className="p-2 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>resistor-color-code-calculator</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-        <Separator className="mt-3" />
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
         <ResistorNumberColor />
-        <Separator />
-        <div>
-          <RelatedTools />
-        </div>
-      </main>
+        <Separator className="my-10" />
+      </div>
       <GetFullAccessSEO />
-    </>
+    </main>
   );
 };
 

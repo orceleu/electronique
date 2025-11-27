@@ -1,18 +1,14 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import timebatt from "@/public/calculator_batterytime.png";
-import { appName } from "@/app/constKey/constKey";
 const BatteryTimeCalculator: React.FC = () => {
   const [batteryCapacity, setBatteryCapacity] = useState("");
   const [currentConsumption, setCurrentConsumption] = useState("");
   const [dischargePercentage, setDischargePercentage] = useState("");
   const [result, setResult] = useState("");
-  const route = useRouter();
   const computeTime = () => {
     const bc = parseFloat(batteryCapacity) || 0;
     const cc = parseFloat(currentConsumption) || 0;

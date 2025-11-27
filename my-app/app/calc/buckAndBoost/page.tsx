@@ -2,16 +2,9 @@
 import { useState } from "react";
 import Buck from "./Buck";
 import Boost from "./Boost";
-import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
-import { appName } from "@/app/constKey/constKey";
-import { useRouter } from "next/navigation";
-import { useAuth } from "@/app/auth/context/AuthContext";
 
 const BuckBoostSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("Boost");
-  const { isPro, user } = useAuth();
-  const route = useRouter();
   const filters = [
     { value: "Buck", label: " Buck converter" },
     { value: "Boost", label: " Boost converter" },

@@ -1,10 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
-import { appName, textUpgradeSimple } from "@/app/constKey/constKey";
-import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { textUpgradeSimple } from "@/app/constKey/constKey";
 import { useAuth } from "@/app/auth/context/AuthContext";
 
 const frequencyUnitOptions = [
@@ -32,7 +29,6 @@ const DipoleCalculator = () => {
   const [frequencyUnit, setFrequencyUnit] = useState<string>("MHz");
   const [lengthUnit, setLengthUnit] = useState<string>("m");
   const { isPro } = useAuth();
-  const route = useRouter();
   // Vitesse de la lumière en m/s
   const speedOfLight = 299792458;
 

@@ -145,7 +145,7 @@ const LC = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto p-2 bg-gray-100 rounded-sm">
+    <div>
       <div className="mb-4">
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Inductor (L)
@@ -233,10 +233,10 @@ const LC = () => {
           <div className="flex items-center gap-2">
             <pre className="text-center  font-bold">
               {getResult()}
-              <div>
-                <p>Formula: Fc = 1/(2π√(LC))</p>
-                <p>C = 1 /((2πF)^2 × L)</p>
-                <p>L = 1 /((2πF)^2 × C)</p>
+              <div className="mt-3">
+                <p> Fc = 1/(2π√(LC))</p>
+                <p>C = 1 /((2πF)² × L)</p>
+                <p>L = 1 /((2πF)² × C)</p>
               </div>
             </pre>
           </div>{" "}

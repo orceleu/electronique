@@ -1,13 +1,5 @@
 import React from "react";
 import GetFullAccessSEO from "../clientComponent/getFullAccessForSEO";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Separator } from "@/components/ui/separator";
 import Containt from "./containt";
 import BottomBar from "../clientComponent/bottomBar";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
@@ -43,28 +35,13 @@ export const metadata: Metadata = {
 export default function Components() {
   return (
     <div>
-      {" "}
       <div>
         <GetFullAccessSEO />
-        <div className="p-2 mt-[90px] md:mt-0 md:p-[100px]">
+        <div className="p-2 mt-[120px] md:mt-0 md:p-[150px]">
           <main>
-            <Breadcrumb>
-              <BreadcrumbList>
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="/">Home</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-                <BreadcrumbItem>
-                  <BreadcrumbLink href="/components">Components</BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator />
-              </BreadcrumbList>
-            </Breadcrumb>
-
-            <Separator className="mt-3" />
             <Containt />
           </main>
-        </div>{" "}
+        </div>
         <BottomBar />
       </div>
     </div>

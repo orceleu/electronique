@@ -9,6 +9,8 @@ import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   appName,
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -103,84 +105,82 @@ export default function VoltageDivider() {
 
           <AutoPromotion />
         </div>
-        <div className="max-w-md mx-auto p-4 mt-[100px] bg-gray-100 shadow-md rounded-lg max-h-[700px]">
-          <h2 className="text-xl text-center font-bold mb-4">
-            Voltage divider.
-          </h2>
-          <p className="my-3 text-center text-gray-600">
-            (Leave one field empty to compute it&apos;s value)
-          </p>
-          <div className="flex items-center gap-2">
-            <Input
-              type="number"
-              placeholder="R2 (Ω)"
-              value={r1}
-              onChange={(e) => {
-                setR1(e.target.value);
-              }}
-              className="w-full p-2 border mb-2"
-            />
-            <p>R2(Ω)</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Input
-              type="number"
-              placeholder="R1 (Ω)"
-              value={r2}
-              onChange={(e) => {
-                setR2(e.target.value);
-              }}
-              className="w-full p-2 border mb-2"
-            />
-            <p>R1(Ω)</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Input
-              type="number"
-              placeholder="Vin (V)"
-              value={vin}
-              onChange={(e) => {
-                setVin(e.target.value);
-              }}
-              className="w-full p-2 border mb-2"
-            />{" "}
-            <p>Vin</p>
-          </div>
+        <div>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>Voltage divider calculator</h3>
 
-          <div className="flex items-center gap-2">
-            <Input
-              type="number"
-              placeholder="Vout (V)"
-              value={vout}
-              onChange={(e) => {
-                setVout(e.target.value);
+            <p className="my-3 text-center text-gray-600">
+              (Leave one field empty to compute it&apos;s value)
+            </p>
+            <div className="flex items-center gap-2">
+              <Input
+                type="number"
+                placeholder="R2 (Ω)"
+                value={r1}
+                onChange={(e) => {
+                  setR1(e.target.value);
+                }}
+                className="w-full p-2 border mb-2"
+              />
+              <p>R2(Ω)</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Input
+                type="number"
+                placeholder="R1 (Ω)"
+                value={r2}
+                onChange={(e) => {
+                  setR2(e.target.value);
+                }}
+                className="w-full p-2 border mb-2"
+              />
+              <p>R1(Ω)</p>
+            </div>
+            <div className="flex items-center gap-2">
+              <Input
+                type="number"
+                placeholder="Vin (V)"
+                value={vin}
+                onChange={(e) => {
+                  setVin(e.target.value);
+                }}
+                className="w-full p-2 border mb-2"
+              />{" "}
+              <p>Vin</p>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <Input
+                type="number"
+                placeholder="Vout (V)"
+                value={vout}
+                onChange={(e) => {
+                  setVout(e.target.value);
+                }}
+                className="w-full p-2 border mb-2"
+              />
+              <p>Vout</p>
+            </div>
+            <Button
+              className="w-full bg-gray-600 text-white px-4 py-2 "
+              onClick={() => {
+                computeValues();
               }}
-              className="w-full p-2 border mb-2"
-            />
-            <p>Vout</p>
-          </div>
-          <Button
-            className="w-full"
-            onClick={() => {
-              computeValues();
-            }}
-          >
-            compute
-          </Button>
-          <Button
-            onClick={clearFields}
-            className="w-full mt-4 px-4 py-2 bg-red-500 text-white rounded"
-          >
-            reset
-          </Button>
-          <div className="flex justify-center my-5">
-            <Image src={voltageDivider} alt="" className="rounded-md" />
-          </div>
-        </div>{" "}
+            >
+              compute
+            </Button>
+            <Button
+              onClick={clearFields}
+              className="w-full mt-4 px-4 py-2 bg-red-500 text-white rounded"
+            >
+              reset
+            </Button>
+            <div className="flex justify-center my-5">
+              <Image src={voltageDivider} alt="" className="rounded-md" />
+            </div>
+          </div>{" "}
+        </div>
       </div>
-      <br />
-      <br />
-      <br />
     </>
   );
 }

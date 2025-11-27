@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -243,84 +245,62 @@ export default function Ne555Calculator() {
         <Image src={monofr} alt="duty cycle" />
         <AutoPromotion />
       </div>
-      <div className="p-4 max-w-lg mx-auto bg-gray-100 mt-[100px] max-h-[1350px] shadow-lg rounded-md">
-        <h2 className="text-2xl text-center font-bold mb-4 text-gray-800">
-          NE555 Timer Calculator
-        </h2>
-        <p className="my-2 text-center text-sm text-gray-700">
-          (Leave one field empty to compute its value automatically)
-        </p>
+      <div>
+        <div className={calc_wrapper}>
+          <h3 className={calc_h_3_title}>NE555 Timer Calculator</h3>
 
-        <div className="mb-4">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Operating Mode:
-          </label>
-          <select
-            value={mode}
-            onChange={(e) => {
-              setMode(e.target.value as Mode);
-              handleClear();
-            }}
-            className="w-full p-2 border border-gray-300 rounded-md"
-          >
-            <option value="astable">Astable (Oscillator)</option>
-            <option value="monostable">Monostable (Timer)</option>
-          </select>
-        </div>
+          <p className="my-2 text-center text-sm text-gray-700">
+            (Leave one field empty to compute its value automatically)
+          </p>
 
-        {/* INPUTS */}
-        <div className="space-y-3">
-          {/* F / T */}
-          <div className="flex items-center gap-2">
-            <input
-              type="number"
-              placeholder={frequencyLabel}
-              value={fRaw}
-              onChange={(e) => setFRaw(e.target.value)}
-              className="w-full p-2 border border-gray-300 rounded-md"
-            />
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Operating Mode:
+            </label>
             <select
-              value={fUnit}
-              onChange={(e) =>
-                setFUnit(e.target.value as keyof typeof F_FACTORS)
-              }
-              className="p-2 border border-gray-300 rounded-md min-w-[90px]"
-              disabled={mode === "monostable"}
+              value={mode}
+              onChange={(e) => {
+                setMode(e.target.value as Mode);
+                handleClear();
+              }}
+              className="w-full p-2 border border-gray-300 rounded-md"
             >
-              <option value="Hz">Hz</option>
-              <option value="kHz">kHz</option>
+              <option value="astable">Astable (Oscillator)</option>
+              <option value="monostable">Monostable (Timer)</option>
             </select>
           </div>
 
-          {/* R1 */}
-          <div className="flex items-center gap-2">
-            <input
-              type="number"
-              placeholder={mode === "astable" ? "Resistor R1" : "Resistor R"}
-              value={r1Raw}
-              onChange={(e) => setR1Raw(e.target.value)}
-              className="w-full p-2 border border-gray-300 rounded-md"
-            />
-            <select
-              value={rUnit}
-              onChange={(e) =>
-                setRUnit(e.target.value as keyof typeof R_FACTORS)
-              }
-              className="p-2 border border-gray-300 rounded-md min-w-[90px]"
-            >
-              <option value="Ω">Ω</option>
-              <option value="kΩ">kΩ</option>
-            </select>
-          </div>
-
-          {/* R2 */}
-          {showR2 && (
+          {/* INPUTS */}
+          <div className="space-y-3">
+            {/* F / T */}
             <div className="flex items-center gap-2">
               <input
                 type="number"
-                placeholder="Resistor R2"
-                value={r2Raw}
-                onChange={(e) => setR2Raw(e.target.value)}
+                placeholder={frequencyLabel}
+                value={fRaw}
+                onChange={(e) => setFRaw(e.target.value)}
+                className="w-full p-2 border border-gray-300 rounded-md"
+              />
+              <select
+                value={fUnit}
+                onChange={(e) =>
+                  setFUnit(e.target.value as keyof typeof F_FACTORS)
+                }
+                className="p-2 border border-gray-300 rounded-md min-w-[90px]"
+                disabled={mode === "monostable"}
+              >
+                <option value="Hz">Hz</option>
+                <option value="kHz">kHz</option>
+              </select>
+            </div>
+
+            {/* R1 */}
+            <div className="flex items-center gap-2">
+              <input
+                type="number"
+                placeholder={mode === "astable" ? "Resistor R1" : "Resistor R"}
+                value={r1Raw}
+                onChange={(e) => setR1Raw(e.target.value)}
                 className="w-full p-2 border border-gray-300 rounded-md"
               />
               <select
@@ -334,127 +314,150 @@ export default function Ne555Calculator() {
                 <option value="kΩ">kΩ</option>
               </select>
             </div>
-          )}
 
-          {/* C */}
-          <div className="flex items-center gap-2">
-            <input
-              type="number"
-              placeholder="Capacitor C"
-              value={cRaw}
-              onChange={(e) => setCRaw(e.target.value)}
-              className="w-full p-2 border border-gray-300 rounded-md"
-            />
-            <select
-              value={cUnit}
-              onChange={(e) =>
-                setCUnit(e.target.value as keyof typeof C_FACTORS)
-              }
-              className="p-2 border border-gray-300 rounded-md min-w-[90px]"
-            >
-              <option value="F">F</option>
-              <option value="μF">μF</option>
-              <option value="nF">nF</option>
-              <option value="pF">pF</option>
-            </select>
-          </div>
-        </div>
+            {/* R2 */}
+            {showR2 && (
+              <div className="flex items-center gap-2">
+                <input
+                  type="number"
+                  placeholder="Resistor R2"
+                  value={r2Raw}
+                  onChange={(e) => setR2Raw(e.target.value)}
+                  className="w-full p-2 border border-gray-300 rounded-md"
+                />
+                <select
+                  value={rUnit}
+                  onChange={(e) =>
+                    setRUnit(e.target.value as keyof typeof R_FACTORS)
+                  }
+                  className="p-2 border border-gray-300 rounded-md min-w-[90px]"
+                >
+                  <option value="Ω">Ω</option>
+                  <option value="kΩ">kΩ</option>
+                </select>
+              </div>
+            )}
 
-        <hr className="my-5 border-gray-300" />
-        <h3 className="text-lg font-semibold mb-3 text-gray-700">Results</h3>
-
-        {/* Result missing */}
-        {resultValue !== null && resultType && (
-          <div className="flex items-center justify-between bg-white p-3 rounded-md shadow-sm mb-3">
-            <span className="font-medium text-gray-600">
-              Missing value ({resultType}):
-            </span>
+            {/* C */}
             <div className="flex items-center gap-2">
-              <span className="font-bold text-emerald-600">
-                {fromBaseUnit(
-                  resultValue,
-                  resultType === "R"
-                    ? rUnit
-                    : resultType === "C"
-                      ? cUnit
-                      : fUnit,
-                  resultType
-                ).toPrecision(4)}
-              </span>
+              <input
+                type="number"
+                placeholder="Capacitor C"
+                value={cRaw}
+                onChange={(e) => setCRaw(e.target.value)}
+                className="w-full p-2 border border-gray-300 rounded-md"
+              />
               <select
-                value={
-                  resultType === "R"
-                    ? rUnit
-                    : resultType === "C"
-                      ? cUnit
-                      : fUnit
+                value={cUnit}
+                onChange={(e) =>
+                  setCUnit(e.target.value as keyof typeof C_FACTORS)
                 }
-                onChange={(e) => {
-                  if (resultType === "R")
-                    setRUnit(e.target.value as keyof typeof R_FACTORS);
-                  else if (resultType === "C")
-                    setCUnit(e.target.value as keyof typeof C_FACTORS);
-                  else setFUnit(e.target.value as keyof typeof F_FACTORS);
-                }}
-                className="border border-gray-300 rounded-md p-1 text-sm"
+                className="p-2 border border-gray-300 rounded-md min-w-[90px]"
               >
-                {resultType === "R" &&
-                  Object.keys(R_FACTORS).map((u) => (
-                    <option key={u}>{u}</option>
-                  ))}
-                {resultType === "C" &&
-                  Object.keys(C_FACTORS).map((u) => (
-                    <option key={u}>{u}</option>
-                  ))}
-                {resultType === "F" &&
-                  Object.keys(F_FACTORS).map((u) => (
-                    <option key={u}>{u}</option>
-                  ))}
+                <option value="F">F</option>
+                <option value="μF">μF</option>
+                <option value="nF">nF</option>
+                <option value="pF">pF</option>
               </select>
             </div>
           </div>
-        )}
 
-        {period && (
-          <div className="flex justify-between p-2 bg-white rounded-md shadow-sm">
-            <span className="text-gray-600 font-medium">Period (T):</span>
-            <span className="text-emerald-600 font-bold">
-              {formatTimeResult(period)}
-            </span>
-          </div>
-        )}
+          <hr className="my-5 border-gray-300" />
+          <h3 className="text-lg font-semibold mb-3 text-gray-700">Results</h3>
 
-        {dutyCycle && (
-          <div className="flex justify-between p-2 bg-white rounded-md shadow-sm mt-2">
-            <span className="text-gray-600 font-medium">Duty Cycle:</span>
-            <span className="text-emerald-600 font-bold">
-              {dutyCycle.toFixed(2)} %
-            </span>
-          </div>
-        )}
+          {/* Result missing */}
+          {resultValue !== null && resultType && (
+            <div className="flex items-center justify-between bg-white p-3 rounded-md shadow-sm mb-3">
+              <span className="font-medium text-gray-600">
+                Missing value ({resultType}):
+              </span>
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-emerald-600">
+                  {fromBaseUnit(
+                    resultValue,
+                    resultType === "R"
+                      ? rUnit
+                      : resultType === "C"
+                        ? cUnit
+                        : fUnit,
+                    resultType
+                  ).toPrecision(4)}
+                </span>
+                <select
+                  value={
+                    resultType === "R"
+                      ? rUnit
+                      : resultType === "C"
+                        ? cUnit
+                        : fUnit
+                  }
+                  onChange={(e) => {
+                    if (resultType === "R")
+                      setRUnit(e.target.value as keyof typeof R_FACTORS);
+                    else if (resultType === "C")
+                      setCUnit(e.target.value as keyof typeof C_FACTORS);
+                    else setFUnit(e.target.value as keyof typeof F_FACTORS);
+                  }}
+                  className="border border-gray-300 rounded-md p-1 text-sm"
+                >
+                  {resultType === "R" &&
+                    Object.keys(R_FACTORS).map((u) => (
+                      <option key={u}>{u}</option>
+                    ))}
+                  {resultType === "C" &&
+                    Object.keys(C_FACTORS).map((u) => (
+                      <option key={u}>{u}</option>
+                    ))}
+                  {resultType === "F" &&
+                    Object.keys(F_FACTORS).map((u) => (
+                      <option key={u}>{u}</option>
+                    ))}
+                </select>
+              </div>
+            </div>
+          )}
 
-        <button
-          onClick={handleClear}
-          className="mt-6 bg-red-500 hover:bg-red-600 text-white p-2 rounded w-full font-semibold"
-        >
-          Reset All Fields
-        </button>
+          {period && (
+            <div className="flex justify-between p-2 bg-white rounded-md shadow-sm">
+              <span className="text-gray-600 font-medium">Period (T):</span>
+              <span className="text-emerald-600 font-bold">
+                {formatTimeResult(period)}
+              </span>
+            </div>
+          )}
 
-        {mode === "monostable" ? (
-          <div className="relative mt-4">
-            <Image src={monostableformula} alt="monostable formula" />
-            <Image
-              src={monostable}
-              alt="monostable schematic"
-              className="w-full"
-            />
-          </div>
-        ) : (
-          <div className="relative mt-4">
-            <Image src={astableformula} alt="astable formula" />
-            <Image src={astable} alt="astable schematic" className="w-full" />
-          </div>
-        )}
+          {dutyCycle && (
+            <div className="flex justify-between p-2 bg-white rounded-md shadow-sm mt-2">
+              <span className="text-gray-600 font-medium">Duty Cycle:</span>
+              <span className="text-emerald-600 font-bold">
+                {dutyCycle.toFixed(2)} %
+              </span>
+            </div>
+          )}
+
+          <button
+            onClick={handleClear}
+            className="mt-6 bg-red-500 hover:bg-red-600 text-white p-2 rounded w-full font-semibold"
+          >
+            Reset All Fields
+          </button>
+
+          {mode === "monostable" ? (
+            <div className="relative mt-4">
+              <Image src={monostableformula} alt="monostable formula" />
+              <Image
+                src={monostable}
+                alt="monostable schematic"
+                className="w-full"
+              />
+            </div>
+          ) : (
+            <div className="relative mt-4">
+              <Image src={astableformula} alt="astable formula" />
+              <Image src={astable} alt="astable schematic" className="w-full" />
+            </div>
+          )}
+        </div>{" "}
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
 import React from "react";
 import Containt from "./containt";
 import { Separator } from "@/components/ui/separator";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -42,35 +41,12 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <main className="p-2 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>LC-resonance-calculator</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        <Separator className="mt-3" />
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
         <Containt />
-        <Separator />
-        <div>
-          <RelatedTools />
-        </div>
-
-        <br />
-        <br />
-      </main>
+        <Separator className="my-10" />
+      </div>
       <GetFullAccessSEO />
-    </>
+    </main>
   );
 }

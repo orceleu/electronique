@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import {
   appName,
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -225,38 +227,39 @@ const FilterSelector = () => {
             both speakers&apos; response ranges.
           </p>
         </div>{" "}
-        <div className="border p-2 max-w-md max-h-[1100px] mx-auto bg-white shadow-md rounded-md mt-[100px]">
-          <p className="text-center my-5 font-bold md:text-xl">
-            Fill all field to calculate.
-          </p>
-          <div className="mb-6">
-            <label
-              htmlFor="filter-select"
-              className="block text-sm font-medium text-gray-700 mb-2"
-            >
-              Number of speakers:
-            </label>
-            <select
-              id="filter-select"
-              value={selectedFilter}
-              onChange={(e) => setSelectedFilter(e.target.value)}
-              className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-            >
-              {filters.map((filter) => (
-                <option key={filter.value} value={filter.value}>
-                  {filter.label}
-                </option>
-              ))}
-            </select>
-            <p className="text-[9px] font-bold my-1">
-              Choose 2 for a tweeter and a woofer, or 3 for a tweeter, a
-              midrange speaker and a woofer.
-            </p>
-          </div>
+        <div>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>Fill all field to calculate.</h3>
 
-          {selectedFilter === "1" && <SpeakerNbr1 />}
-          {selectedFilter === "2" && <SpeakerNbr2 />}
-          {selectedFilter === "3" && <SpeackerNbr3 />}
+            <div className="mb-6">
+              <label
+                htmlFor="filter-select"
+                className="block text-sm font-medium text-gray-700 mb-2"
+              >
+                Number of speakers:
+              </label>
+              <select
+                id="filter-select"
+                value={selectedFilter}
+                onChange={(e) => setSelectedFilter(e.target.value)}
+                className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              >
+                {filters.map((filter) => (
+                  <option key={filter.value} value={filter.value}>
+                    {filter.label}
+                  </option>
+                ))}
+              </select>
+              <p className="text-[9px] font-bold my-1">
+                Choose 2 for a tweeter and a woofer, or 3 for a tweeter, a
+                midrange speaker and a woofer.
+              </p>
+            </div>
+
+            {selectedFilter === "1" && <SpeakerNbr1 />}
+            {selectedFilter === "2" && <SpeakerNbr2 />}
+            {selectedFilter === "3" && <SpeackerNbr3 />}
+          </div>
         </div>
       </div>
 

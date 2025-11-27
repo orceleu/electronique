@@ -1,5 +1,4 @@
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -52,35 +51,12 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <main className="p-2 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Transformer</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        <Separator className="mt-3" />
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
         <TransformerCalculator />
-        <Separator />
-        <div>
-          <RelatedTools />
-        </div>
-
-        <br />
-        <br />
-      </main>
+        <Separator className="my-10" />
+      </div>
       <GetFullAccessSEO />
-    </>
+    </main>
   );
 }

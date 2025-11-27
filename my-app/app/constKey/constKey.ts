@@ -122,6 +122,10 @@ const emailPremiumConfirmation = `
   /* calc page design */
 }
 
+const calc_wrapper =
+  "border p-2 md:p-6 max-w-md mx-auto bg-white shadow-md rounded-md ";
+const calc_h_3_title = "text-xl font-medium mt-6 mb-2 text-center";
+
 const grid_container = "grid grid-cols-1 md:grid-cols-2 gap-10 mt-[90px]";
 const text_container =
   "mx-auto max-w-4xl p-2 text-gray-700 leading-relaxed break-words";
@@ -325,6 +329,8 @@ const schematicsFree = [
 ];
 
 export {
+  calc_h_3_title,
+  calc_wrapper,
   formula,
   emailPremiumConfirmation,
   welcomeEmail,

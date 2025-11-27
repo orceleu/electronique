@@ -1,11 +1,8 @@
 "use client";
 
-import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import capacitorconcp from "@/public/calculator_condensator_concp.png";
 const CapacitorCalculator = () => {
@@ -18,7 +15,6 @@ const CapacitorCalculator = () => {
   const [convertD, setConvertD] = useState(0.001);
   const [convertC, setConvertC] = useState(1);
   const permitivity = 8.85e-12;
-  const route = useRouter();
   const surfaceOptions = [
     { label: "mm²", value: 0.001 },
     { label: "cm²", value: 0.01 },

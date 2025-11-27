@@ -1,15 +1,12 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const CeramicCapacitorCalculator: React.FC = () => {
   const [inputValue, setInputValue] = useState("");
   const [result, setResult] = useState("");
   const [tolerance, setTolerance] = useState("C"); // Default tolerance
-  const route = useRouter();
   const tolerances = [
     { value: "C", label: "+-0.25pF" },
     { value: "J", label: "+-5%" },

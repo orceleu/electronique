@@ -346,8 +346,9 @@ export const calculationList = [
   {
     id: 33,
     icon: acDcPower,
-    name: "AC/DC power:",
-    description: "Calculate power in AC or DC circuits.",
+    name: "Power factor calculator:",
+    description:
+      "Use our Power Factor Calculator to quickly determine all key AC power parameters",
     pro: false,
   },
 ];
@@ -682,7 +683,7 @@ export default function SelectTab() {
         router.push("/calc/db-calc");
         break;
       case 33:
-        router.push("/calc/ac-dc-power");
+        router.push("/calc/power-factor");
         break;
 
       default:

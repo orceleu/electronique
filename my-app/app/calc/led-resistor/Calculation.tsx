@@ -1,5 +1,7 @@
 "use client";
 import {
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -93,108 +95,112 @@ export default function LedResistorCalculator() {
           </p>
           <AutoPromotion />
         </div>
+        <div>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>LED resistor calculator.</h3>
 
-        <div className="p-4 w-full max-w-md mx-auto mt-[100px] max-h-[750px] bg-gray-100 shadow-lg rounded-xl">
-          <h2 className="text-xl font-bold text-center  mb-4">
-            LED resistor calculator.
-          </h2>
-          <div className="space-y-2">
-            <div className="flex items-center gap-2 w-full">
-              {" "}
-              <Input
-                type="number"
-                placeholder="Tension appliquée (V)"
-                value={tensionAppliquer}
-                onChange={(e) =>
-                  setTensionAppliquer(parseFloat(e.target.value))
-                }
-                className="w-full "
-              />
-              <p>V</p>
-            </div>
-            <div className="flex items-center gap-2 w-full">
-              <Input
-                type="number"
-                placeholder="Nombre de LED"
-                value={nbrdeLed}
-                onChange={(e) => setNbrdeLed(parseFloat(e.target.value))}
-                className="w-full"
-              />
-              <p>LED</p>
-            </div>
-            <div className="flex items-center gap-2 w-full">
-              <Input
-                type="number"
-                placeholder="Intensité (mA)"
-                value={intensiteMa}
-                onChange={(e) => setIntensiteMa(parseFloat(e.target.value))}
-                className="w-full"
-              />
-              <p>ma</p>
-            </div>
-
-            <select
-              value={VTypeDeLed}
-              onChange={(e) => setVTypeDeLed(parseFloat(e.target.value))}
-              className="w-full border rounded p-2"
-            >
-              <option value={1.8}>LED Rouge (1.8V)</option>
-              <option value={3.6}>LED Bleue (3.6V)</option>
-              <option value={3.5}>LED Verte (3.5V)</option>
-              <option value={2.2}>LED Jaune (2.2V)</option>
-              <option value={4.0}>LED Blanche (4.0V)</option>
-              <option value={3.3}>LED 1W Blanche (3.3V)</option>
-            </select>
-            <div className="flex space-x-4">
-              <label>
-                <input
-                  type="radio"
-                  checked={checkTypeMontage}
-                  onChange={() => setCheckTypeMontage(true)}
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 w-full">
+                {" "}
+                <Input
+                  type="number"
+                  placeholder="Tension appliquée (V)"
+                  value={tensionAppliquer}
+                  onChange={(e) =>
+                    setTensionAppliquer(parseFloat(e.target.value))
+                  }
+                  className="w-full "
                 />
-                Serie
-              </label>
-              <label>
-                <input
-                  type="radio"
-                  checked={!checkTypeMontage}
-                  onChange={() => setCheckTypeMontage(false)}
+                <p>V</p>
+              </div>
+              <div className="flex items-center gap-2 w-full">
+                <Input
+                  type="number"
+                  placeholder="Nombre de LED"
+                  value={nbrdeLed}
+                  onChange={(e) => setNbrdeLed(parseFloat(e.target.value))}
+                  className="w-full"
                 />
-                Parallel
-              </label>
-            </div>
-            <Button
-              onClick={handleCompute}
-              className="w-full p-2 bg-gray-600 text-white rounded"
-            >
-              Compute
-            </Button>
-            <Button
-              onClick={() => {
-                setTensionAppliquer(0);
-                setNbrdeLed(1);
-                setIntensiteMa(10);
-                setResult("-");
-              }}
-              className="w-full p-2 bg-red-500 text-white rounded"
-            >
-              reset
-            </Button>
-          </div>
+                <p>LED</p>
+              </div>
+              <div className="flex items-center gap-2 w-full">
+                <Input
+                  type="number"
+                  placeholder="Intensité (mA)"
+                  value={intensiteMa}
+                  onChange={(e) => setIntensiteMa(parseFloat(e.target.value))}
+                  className="w-full"
+                />
+                <p>ma</p>
+              </div>
 
-          {result && (
-            <div className="mt-4 p-4 bg-white border rounded-md text-center">
-              <pre className="whitespace-pre-wrap font-bold text-center">
-                {result}
-              </pre>
+              <select
+                value={VTypeDeLed}
+                onChange={(e) => setVTypeDeLed(parseFloat(e.target.value))}
+                className="w-full border rounded p-2"
+              >
+                <option value={1.8}>LED Rouge (1.8V)</option>
+                <option value={3.6}>LED Bleue (3.6V)</option>
+                <option value={3.5}>LED Verte (3.5V)</option>
+                <option value={2.2}>LED Jaune (2.2V)</option>
+                <option value={4.0}>LED Blanche (4.0V)</option>
+                <option value={3.3}>LED 1W Blanche (3.3V)</option>
+              </select>
+              <div className="flex space-x-4">
+                <label>
+                  <input
+                    type="radio"
+                    checked={checkTypeMontage}
+                    onChange={() => setCheckTypeMontage(true)}
+                  />
+                  Serie
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    checked={!checkTypeMontage}
+                    onChange={() => setCheckTypeMontage(false)}
+                  />
+                  Parallel
+                </label>
+              </div>
+              <Button
+                onClick={handleCompute}
+                className="w-full p-2 bg-gray-600 text-white rounded"
+              >
+                Compute
+              </Button>
+              <Button
+                onClick={() => {
+                  setTensionAppliquer(0);
+                  setNbrdeLed(1);
+                  setIntensiteMa(10);
+                  setResult("-");
+                }}
+                className="w-full p-2 bg-red-500 text-white rounded"
+              >
+                reset
+              </Button>
             </div>
-          )}
-          <Image
-            src={ledResistorFormula}
-            alt="led resistor formula"
-            className="my-3 rounded-md"
-          />
-          <Image src={ledimg} alt="led resistor" className="my-3 rounded-md" />
+
+            {result && (
+              <div className="mt-4 p-4 bg-white border rounded-md text-center">
+                <pre className="whitespace-pre-wrap font-bold text-center">
+                  {result}
+                </pre>
+              </div>
+            )}
+            <Image
+              src={ledResistorFormula}
+              alt="led resistor formula"
+              className="my-3 rounded-md"
+            />
+            <Image
+              src={ledimg}
+              alt="led resistor"
+              className="my-3 rounded-md"
+            />
+          </div>{" "}
         </div>
       </div>
     </>

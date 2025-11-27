@@ -14,7 +14,6 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Metadata } from "next";
 import React from "react";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 import VoltageDivider from "./containt";
 
@@ -53,35 +52,12 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <>
-      <main className="p-2 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>voltage-divider-calculator</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        <Separator className="mt-3" />
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
         <VoltageDivider />
-        <Separator />
-        <div>
-          <RelatedTools />
-        </div>
-
-        <br />
-        <br />
-      </main>
+        <Separator className="my-10" />
+      </div>
       <GetFullAccessSEO />
-    </>
+    </main>
   );
 }

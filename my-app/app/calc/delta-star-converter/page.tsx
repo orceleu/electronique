@@ -1,12 +1,10 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import deldats from "@/public/star_delta.png";
 import Image from "next/image";
-import { appName } from "@/app/constKey/constKey";
 const DeltaToStar = () => {
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");

@@ -1,6 +1,7 @@
 "use client";
 import {
-  appName,
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -10,11 +11,8 @@ import {
 } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import resistanceserieimg from "@/public/resistance_serie_parralelle.png";
-import resistanceserieparrFormula from "@/public/formulaScreen/serieparallelresistor.png";
 import Image from "next/image";
 import AutoPromotion from "@/app/clientComponent/autoPromotion";
 const units = ["Ω", "kΩ", "MΩ"];
@@ -25,7 +23,6 @@ const ResistanceCalculator = () => {
   const [isSerie, setIsSerie] = useState(true);
   const [result, setResult] = useState<number | null>(null);
   const [convertResult, setConvertResult] = useState("");
-  const route = useRouter();
   const handleChange = (index: number, value: string) => {
     const newValues = [...values];
     newValues[index] = value;
@@ -130,72 +127,41 @@ const ResistanceCalculator = () => {
           </p>
           <AutoPromotion />
         </div>
+        <div>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>Resistor equivalent calculator.</h3>
 
-        <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-xl max-h-[800px] mt-[100px] shadow-md space-y-4">
-          <h2 className="text-xl font-semibold text-center">
-            Resistor Calculator.
-          </h2>
-
-          <div className="flex space-x-4">
-            <button
-              className={`px-4 py-2 border rounded ${
-                isSerie ? "bg-emerald-600 text-white" : "bg-gray-200"
-              }`}
-              onClick={() => setIsSerie(true)}
-            >
-              Serie
-            </button>
-            <button
-              className={`px-4 py-2 border rounded ${
-                !isSerie ? "bg-emerald-600 text-white" : "bg-gray-200"
-              }`}
-              onClick={() => setIsSerie(false)}
-            >
-              Parallel
-            </button>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            {values.map((value, index) => (
-              <div key={index} className="flex items-center gap-2">
-                <Input
-                  type="number"
-                  value={value}
-                  onChange={(e) => handleChange(index, e.target.value)}
-                  className="p-2 border rounded w-full"
-                  placeholder={`R${index + 1}`}
-                />
-                <select
-                  value={unitsSelected[index]}
-                  onChange={(e) => handleUnitChange(index, e.target.value)}
-                  className="p-2 border rounded"
-                >
-                  {units.map((unit) => (
-                    <option key={unit} value={unit}>
-                      {unit}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            ))}
-          </div>
-          <Button
-            onClick={clear}
-            className="w-full bg-red-500 text-white py-2 rounded"
-          >
-            Reset
-          </Button>
-          {result !== null && (
-            <div className="my-4 p-4 bg-white border rounded-md text-center">
-              <div className="flex justify-center">
-                <div className="flex items-center gap-2">
-                  <pre className="text-center text-lg font-bold">
-                    {convertresToOhm(result, convertResult)}
-                  </pre>
+            <div className="flex space-x-4 my-5">
+              <button
+                className={`px-4 py-2 border rounded ${
+                  isSerie ? "bg-emerald-600 text-white" : "bg-gray-200"
+                }`}
+                onClick={() => setIsSerie(true)}
+              >
+                Serie
+              </button>
+              <button
+                className={`px-4 py-2 border rounded ${
+                  !isSerie ? "bg-emerald-600 text-white" : "bg-gray-200"
+                }`}
+                onClick={() => setIsSerie(false)}
+              >
+                Parallel
+              </button>
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              {values.map((value, index) => (
+                <div key={index} className="flex items-center gap-2">
+                  <Input
+                    type="number"
+                    value={value}
+                    onChange={(e) => handleChange(index, e.target.value)}
+                    className="p-2 border rounded w-full"
+                    placeholder={`R${index + 1}`}
+                  />
                   <select
-                    value={convertResult}
-                    onChange={(e) => {
-                      setConvertResult(e.target.value);
-                    }}
+                    value={unitsSelected[index]}
+                    onChange={(e) => handleUnitChange(index, e.target.value)}
                     className="p-2 border rounded"
                   >
                     {units.map((unit) => (
@@ -203,28 +169,49 @@ const ResistanceCalculator = () => {
                         {unit}
                       </option>
                     ))}
-                  </select>{" "}
+                  </select>
+                </div>
+              ))}
+            </div>
+            <Button
+              onClick={clear}
+              className="w-full bg-red-500 text-white py-2 my-8 rounded"
+            >
+              Reset
+            </Button>
+            {result !== null && (
+              <div className="my-4 p-4 bg-white border rounded-md text-center">
+                <div className="flex justify-center">
+                  <div className="flex items-center gap-2">
+                    <pre className="text-center text-lg font-bold">
+                      {convertresToOhm(result, convertResult)}
+                    </pre>
+                    <select
+                      value={convertResult}
+                      onChange={(e) => {
+                        setConvertResult(e.target.value);
+                      }}
+                      className="p-2 border rounded"
+                    >
+                      {units.map((unit) => (
+                        <option key={unit} value={unit}>
+                          {unit}
+                        </option>
+                      ))}
+                    </select>{" "}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )}
 
-          <Image
-            src={resistanceserieparrFormula}
-            alt="resistor serie parallel"
-            className="rounded-md my-3"
-          />
-
-          <Image
-            src={resistanceserieimg}
-            alt="resistor serie parallel"
-            className="rounded-md my-3"
-          />
+            <Image
+              src={resistanceserieimg}
+              alt="resistor serie parallel"
+              className="rounded-md my-3"
+            />
+          </div>{" "}
         </div>
       </div>
-      <br />
-      <br />
-      <br />
     </>
   );
 };

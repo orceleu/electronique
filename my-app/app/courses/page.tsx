@@ -43,28 +43,12 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <div>
+    <main>
       <GetFullAccessSEO />
-      <div className="p-2 mt-[90px] md:mt-0 md:p-[100px]">
-        <main>
-          {" "}
-          <Breadcrumb>
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/">Home</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-              <BreadcrumbItem>
-                <BreadcrumbLink href="/courses">courses</BreadcrumbLink>
-              </BreadcrumbItem>
-              <BreadcrumbSeparator />
-            </BreadcrumbList>
-          </Breadcrumb>
-          <Separator className="mt-3" />
-          <Containt />
-        </main>
-      </div>{" "}
+      <div className="p-2 mt-[120px] md:mt-0 md:p-[150px]">
+        <Containt />
+      </div>
       <BottomBar />
-    </div>
+    </main>
   );
 }

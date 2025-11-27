@@ -124,7 +124,7 @@ const ActiveLowPassFilter = () => {
   const calculatedFc = calculateCutoffFrequency();
 
   return (
-    <div className="p-4 bg-gray-100 rounded-md">
+    <div>
       <h2 className="text-lg font-semibold mb-4">Active Low-Pass Filter</h2>
 
       <div className="grid grid-cols-2 gap-4 mb-4">

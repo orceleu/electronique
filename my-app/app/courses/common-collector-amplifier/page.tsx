@@ -1,13 +1,4 @@
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import React from "react";
 import { Metadata } from "next";
@@ -57,28 +48,8 @@ export default function Page() {
   return (
     <>
       <main className="p-2 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/courses">courses</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>common-collector-amplifier</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        <Separator className="mt-3" />
         <Containt />
         <Separator />
-        <div>
-          <RelatedTools />
-        </div>
 
         <br />
         <br />

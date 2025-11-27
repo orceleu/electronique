@@ -251,197 +251,195 @@ const RCBandPass = () => {
   };
 
   return (
-    <>
-      <div className="p-2 bg-white rounded-sm">
-        <h2 className="text-lg font-semibold mb-4">RC Band-Pass Filter</h2>
-        <p className="text-sm text-gray-600 mb-4">
-          Configuration: Low-pass (R1C1) + High-pass (R2C2)
-        </p>
+    <div>
+      <h2 className="text-lg font-semibold mb-4">RC Band-Pass Filter</h2>
+      <p className="text-sm text-gray-600 mb-4">
+        Configuration: Low-pass (R1C1) + High-pass (R2C2)
+      </p>
 
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          {/* Passe-haut section */}
-          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
-            <h3 className="font-semibold mb-2 text-blue-500">
-              Low-pass Section (R1C1)
-            </h3>
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Resistor R1
-              </label>
-              <div className="flex gap-1">
-                <Input
-                  type="number"
-                  value={r1}
-                  onChange={(e) => setR1(e.target.value)}
-                  placeholder="R1"
-                />
-                <select
-                  value={r1Unit}
-                  onChange={(e) => setR1Unit(e.target.value)}
-                  className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-                >
-                  {unitOptions
-                    .filter((u) => u.value.includes("Ω"))
-                    .map((unit) => (
-                      <option key={unit.value} value={unit.value}>
-                        {unit.label}
-                      </option>
-                    ))}
-                </select>
-              </div>
-            </div>
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Capacitor C1
-              </label>
-              <div className="flex gap-1">
-                <Input
-                  type="number"
-                  value={c1}
-                  onChange={(e) => setC1(e.target.value)}
-                  placeholder="C1"
-                />
-                <select
-                  value={c1Unit}
-                  onChange={(e) => setC1Unit(e.target.value)}
-                  className="p-2 border border-gray-300 rounded-r-md focus:ring-2 focus:ring-emerald-600"
-                >
-                  {unitOptions
-                    .filter((u) => u.value.includes("F"))
-                    .map((unit) => (
-                      <option key={unit.value} value={unit.value}>
-                        {unit.label}
-                      </option>
-                    ))}
-                </select>
-              </div>
+      <div className="grid grid-cols-2 gap-4 mb-6">
+        {/* Passe-haut section */}
+        <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+          <h3 className="font-semibold mb-2 text-blue-500">
+            Low-pass Section (R1C1)
+          </h3>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Resistor R1
+            </label>
+            <div className="flex gap-1">
+              <Input
+                type="number"
+                value={r1}
+                onChange={(e) => setR1(e.target.value)}
+                placeholder="R1"
+              />
+              <select
+                value={r1Unit}
+                onChange={(e) => setR1Unit(e.target.value)}
+                className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              >
+                {unitOptions
+                  .filter((u) => u.value.includes("Ω"))
+                  .map((unit) => (
+                    <option key={unit.value} value={unit.value}>
+                      {unit.label}
+                    </option>
+                  ))}
+              </select>
             </div>
           </div>
-
-          {/* Passe-bas section */}
-          <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
-            <h3 className="font-semibold mb-2 text-emerald-500">
-              High-pass section (R2C2)
-            </h3>
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Resistor R2
-              </label>
-              <div className="flex gap-1">
-                <Input
-                  type="number"
-                  value={r2}
-                  onChange={(e) => setR2(e.target.value)}
-                  placeholder="R2"
-                />
-                <select
-                  value={r2Unit}
-                  onChange={(e) => setR2Unit(e.target.value)}
-                  className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-                >
-                  {unitOptions
-                    .filter((u) => u.value.includes("Ω"))
-                    .map((unit) => (
-                      <option key={unit.value} value={unit.value}>
-                        {unit.label}
-                      </option>
-                    ))}
-                </select>
-              </div>
-            </div>
-            <div className="mb-4">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
-                Capacitor C2
-              </label>
-              <div className="flex gap-1">
-                <Input
-                  type="number"
-                  value={c2}
-                  onChange={(e) => setC2(e.target.value)}
-                  placeholder="C2"
-                />
-                <select
-                  value={c2Unit}
-                  onChange={(e) => setC2Unit(e.target.value)}
-                  className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-                >
-                  {unitOptions
-                    .filter((u) => u.value.includes("F"))
-                    .map((unit) => (
-                      <option key={unit.value} value={unit.value}>
-                        {unit.label}
-                      </option>
-                    ))}
-                </select>
-              </div>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Capacitor C1
+            </label>
+            <div className="flex gap-1">
+              <Input
+                type="number"
+                value={c1}
+                onChange={(e) => setC1(e.target.value)}
+                placeholder="C1"
+              />
+              <select
+                value={c1Unit}
+                onChange={(e) => setC1Unit(e.target.value)}
+                className="p-2 border border-gray-300 rounded-r-md focus:ring-2 focus:ring-emerald-600"
+              >
+                {unitOptions
+                  .filter((u) => u.value.includes("F"))
+                  .map((unit) => (
+                    <option key={unit.value} value={unit.value}>
+                      {unit.label}
+                    </option>
+                  ))}
+              </select>
             </div>
           </div>
         </div>
 
-        <div className="mb-6">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
-            Center frequency
-          </label>
-          <div className="flex gap-1">
-            <Input
-              type="number"
-              value={frequency}
-              onChange={(e) => setFrequency(e.target.value)}
-              placeholder="Frequency"
-            />
-            <select
-              value={frequencyUnit}
-              onChange={(e) => setFrequencyUnit(e.target.value)}
-              className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
-            >
-              {frequencyUnitOptions.map((unit) => (
-                <option key={unit.value} value={unit.value}>
-                  {unit.label}
-                </option>
-              ))}
-            </select>
+        {/* Passe-bas section */}
+        <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
+          <h3 className="font-semibold mb-2 text-emerald-500">
+            High-pass section (R2C2)
+          </h3>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Resistor R2
+            </label>
+            <div className="flex gap-1">
+              <Input
+                type="number"
+                value={r2}
+                onChange={(e) => setR2(e.target.value)}
+                placeholder="R2"
+              />
+              <select
+                value={r2Unit}
+                onChange={(e) => setR2Unit(e.target.value)}
+                className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              >
+                {unitOptions
+                  .filter((u) => u.value.includes("Ω"))
+                  .map((unit) => (
+                    <option key={unit.value} value={unit.value}>
+                      {unit.label}
+                    </option>
+                  ))}
+              </select>
+            </div>
           </div>
-        </div>
-
-        {!isFrOk && (
-          <div className="mb-4 p-3 bg-red-50 rounded-md border border-red-200">
-            <p className="text-red-600">
-              For a band-pass filter to work correctly, the low cutoff frequency
-              must be greater than the high cutoff frequency. Otherwise, no
-              frequencies will be allowed to pass.
-            </p>
-          </div>
-        )}
-
-        <div className="my-4 p-4 bg-white border rounded-md text-center">
-          <div className="flex justify-center">
-            <div className="flex items-center gap-2">
-              <pre className="text-center  font-bold">
-                {isPro ? (
-                  getResult()
-                ) : (
-                  <span className="text-gray-500">{textUpgradeSimple}</span>
-                )}{" "}
-                {isPro && (
-                  <>
-                    {" "}
-                    <p>Formula: Fc = Flow-Fhigh</p>
-                    <p>Fhigh = 1 /(2πR1 × C1)</p>
-                    <p>Flow = 1 /(2πR2 × C2)</p>
-                  </>
-                )}
-              </pre>
+          <div className="mb-4">
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Capacitor C2
+            </label>
+            <div className="flex gap-1">
+              <Input
+                type="number"
+                value={c2}
+                onChange={(e) => setC2(e.target.value)}
+                placeholder="C2"
+              />
+              <select
+                value={c2Unit}
+                onChange={(e) => setC2Unit(e.target.value)}
+                className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              >
+                {unitOptions
+                  .filter((u) => u.value.includes("F"))
+                  .map((unit) => (
+                    <option key={unit.value} value={unit.value}>
+                      {unit.label}
+                    </option>
+                  ))}
+              </select>
             </div>
           </div>
         </div>
-
-        <Image
-          src={RCImg}
-          alt="RC Band-Pass Filter Diagram"
-          className="rounded-sm mx-auto"
-        />
       </div>
-    </>
+
+      <div className="mb-6">
+        <label className="block text-sm font-medium text-gray-700 mb-1">
+          Center frequency
+        </label>
+        <div className="flex gap-1">
+          <Input
+            type="number"
+            value={frequency}
+            onChange={(e) => setFrequency(e.target.value)}
+            placeholder="Frequency"
+          />
+          <select
+            value={frequencyUnit}
+            onChange={(e) => setFrequencyUnit(e.target.value)}
+            className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
+          >
+            {frequencyUnitOptions.map((unit) => (
+              <option key={unit.value} value={unit.value}>
+                {unit.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {!isFrOk && (
+        <div className="mb-4 p-3 bg-red-50 rounded-md border border-red-200">
+          <p className="text-red-600">
+            For a band-pass filter to work correctly, the low cutoff frequency
+            must be greater than the high cutoff frequency. Otherwise, no
+            frequencies will be allowed to pass.
+          </p>
+        </div>
+      )}
+
+      <div className="my-4 p-4 bg-white border rounded-md text-center">
+        <div className="flex justify-center">
+          <div className="flex items-center gap-2">
+            <pre className="text-center  font-bold">
+              {isPro ? (
+                getResult()
+              ) : (
+                <span className="text-gray-500">{textUpgradeSimple}</span>
+              )}{" "}
+              {isPro && (
+                <>
+                  {" "}
+                  <p>Formula: Fc = Flow-Fhigh</p>
+                  <p>Fhigh = 1 /(2πR1 × C1)</p>
+                  <p>Flow = 1 /(2πR2 × C2)</p>
+                </>
+              )}
+            </pre>
+          </div>
+        </div>
+      </div>
+
+      <Image
+        src={RCImg}
+        alt="RC Band-Pass Filter Diagram"
+        className="rounded-sm mx-auto"
+      />
+    </div>
   );
 };
 

@@ -8,6 +8,8 @@ import LCBandPass from "./LCBandPass";
 import ActiveLowPassFilter from "./RCActif";
 import AutoPromotion from "@/app/clientComponent/autoPromotion";
 import {
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -112,11 +114,11 @@ const FilterSelector = () => {
             steeper attenuation slopes without requiring inductors.
           </p>
         </div>{" "}
-        <div className="p-2">
-          <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-md ">
-            <p className="text-center my-5 font-bold md:text-xl">
+        <div>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>
               Leave a field blank to calculate its value.
-            </p>
+            </h3>
             <div className="mb-6">
               <label
                 htmlFor="filter-select"
@@ -145,7 +147,7 @@ const FilterSelector = () => {
             {selectedFilter === "LC band pass" && <LCBandPass />}
             {selectedFilter === "Active low pass" && <ActiveLowPassFilter />}
           </div>{" "}
-        </div>{" "}
+        </div>
       </div>
     </>
   );

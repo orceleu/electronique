@@ -1,17 +1,13 @@
 "use client";
 
-import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 
 const DecibelCalculator = () => {
   const [gain, setGain] = useState("");
   const [mode, setMode] = useState("voltage");
   const [result, setResult] = useState("-");
-  const route = useRouter();
   useEffect(() => {
     if (gain) {
       calculateDecibel();

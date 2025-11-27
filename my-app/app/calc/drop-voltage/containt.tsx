@@ -6,9 +6,12 @@ import { useEffect, useState } from "react";
 import chutetension from "@/public/chute_de_tension.png";
 import { useRouter } from "next/navigation";
 import {
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
+  h_3,
   paragraph,
   paragraph_bar,
   text_container,
@@ -168,192 +171,191 @@ export default function VoltageDropCalculator() {
           and compliant.
         </p>
       </div>
+      <div>
+        <div className={calc_wrapper}>
+          <h3 className={calc_h_3_title}>Drop voltage calculator.</h3>
 
-      <div className="p-4 max-w-md mx-auto bg-gray-100 mt-[100px] shadow-md rounded-xl">
-        <h2 className="text-xl font-bold mb-4 text-center underline">
-          Drop voltage calculator.
-        </h2>
-
-        {/* Material */}
-        <label className="block">
-          Conductor material:
-          <select
-            className="w-full p-2 border rounded"
-            value={material}
-            onChange={(e) => setMaterial(e.target.value)}
-          >
-            {Object.keys(resistivityValues).map((mat) => (
-              <option key={mat} value={mat}>
-                {mat}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        {/* Length */}
-        <label className="block mt-2">
-          Length ({lengthUnit}):
-          <Input
-            type="number"
-            className="w-full p-2 border rounded"
-            value={length}
-            onChange={(e) => setLength(e.target.value)}
-          />
-          <select
-            className="w-full p-2 border rounded mt-1"
-            value={lengthUnit}
-            onChange={(e) => setLengthUnit(e.target.value)}
-          >
-            {Object.keys(lengthConversions).map((unit) => (
-              <option key={unit} value={unit}>
-                {unit}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        {/* Diameter / Section */}
-        <label className="block mt-2">
-          Diameter / Section:
-          <div className="flex gap-2 mt-1">
-            <Input
-              type="number"
+          {/* Material */}
+          <label className="block">
+            Conductor material:
+            <select
               className="w-full p-2 border rounded"
-              value={diameterInput}
-              onChange={(e) => setDiameterInput(e.target.value)}
-            />
-
-            <select
-              className="p-2 border rounded"
-              value={sectionUnit}
-              onChange={(e) => setSectionUnit(e.target.value)}
+              value={material}
+              onChange={(e) => setMaterial(e.target.value)}
             >
-              <option value="mm">mm (diameter)</option>
-              <option value="mm2">mm² (section)</option>
-            </select>
-
-            <select
-              className="p-2 border rounded"
-              onChange={(e) => {
-                if (e.target.value !== "") {
-                  const awg = Number(e.target.value);
-                  const mm = awgDiameters[awg];
-                  setDiameterInput(mm.toFixed(3));
-                }
-              }}
-            >
-              <option value="">AWG</option>
-              {Object.keys(awgDiameters).map((awg) => (
-                <option key={awg} value={awg}>
-                  {awg}
+              {Object.keys(resistivityValues).map((mat) => (
+                <option key={mat} value={mat}>
+                  {mat}
                 </option>
               ))}
             </select>
-          </div>
-        </label>
+          </label>
 
-        {/* Load */}
-        <label className="block mt-2">
-          Load:
-          <div className="flex gap-2 mt-1">
+          {/* Length */}
+          <label className="block mt-2">
+            Length ({lengthUnit}):
             <Input
               type="number"
               className="w-full p-2 border rounded"
-              value={current}
-              onChange={(e) => setCurrent(e.target.value)}
+              value={length}
+              onChange={(e) => setLength(e.target.value)}
             />
             <select
-              className="p-2 border rounded"
-              value={currentType}
-              onChange={(e) => setCurrentType(e.target.value as "A" | "W")}
+              className="w-full p-2 border rounded mt-1"
+              value={lengthUnit}
+              onChange={(e) => setLengthUnit(e.target.value)}
             >
-              <option value="A">A</option>
-              <option value="W">W</option>
+              {Object.keys(lengthConversions).map((unit) => (
+                <option key={unit} value={unit}>
+                  {unit}
+                </option>
+              ))}
             </select>
+          </label>
 
-            {currentType === "W" && (
+          {/* Diameter / Section */}
+          <label className="block mt-2">
+            Diameter / Section:
+            <div className="flex gap-2 mt-1">
               <Input
                 type="number"
                 className="w-full p-2 border rounded"
-                value={inputVoltage}
-                onChange={(e) => setInputVoltage(e.target.value)}
-                placeholder="DC Voltage (V)"
+                value={diameterInput}
+                onChange={(e) => setDiameterInput(e.target.value)}
               />
-            )}
-          </div>
-        </label>
 
-        {/* AC / DC */}
-        <label className="block mt-2">
-          Current type:
-          <select
-            className="w-full p-2 border rounded"
-            value={mode}
-            onChange={(e) => setMode(e.target.value as "AC" | "DC")}
+              <select
+                className="p-2 border rounded"
+                value={sectionUnit}
+                onChange={(e) => setSectionUnit(e.target.value)}
+              >
+                <option value="mm">mm (diameter)</option>
+                <option value="mm2">mm² (section)</option>
+              </select>
+
+              <select
+                className="p-2 border rounded"
+                onChange={(e) => {
+                  if (e.target.value !== "") {
+                    const awg = Number(e.target.value);
+                    const mm = awgDiameters[awg];
+                    setDiameterInput(mm.toFixed(3));
+                  }
+                }}
+              >
+                <option value="">AWG</option>
+                {Object.keys(awgDiameters).map((awg) => (
+                  <option key={awg} value={awg}>
+                    {awg}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </label>
+
+          {/* Load */}
+          <label className="block mt-2">
+            Load:
+            <div className="flex gap-2 mt-1">
+              <Input
+                type="number"
+                className="w-full p-2 border rounded"
+                value={current}
+                onChange={(e) => setCurrent(e.target.value)}
+              />
+              <select
+                className="p-2 border rounded"
+                value={currentType}
+                onChange={(e) => setCurrentType(e.target.value as "A" | "W")}
+              >
+                <option value="A">A</option>
+                <option value="W">W</option>
+              </select>
+
+              {currentType === "W" && (
+                <Input
+                  type="number"
+                  className="w-full p-2 border rounded"
+                  value={inputVoltage}
+                  onChange={(e) => setInputVoltage(e.target.value)}
+                  placeholder="DC Voltage (V)"
+                />
+              )}
+            </div>
+          </label>
+
+          {/* AC / DC */}
+          <label className="block mt-2">
+            Current type:
+            <select
+              className="w-full p-2 border rounded"
+              value={mode}
+              onChange={(e) => setMode(e.target.value as "AC" | "DC")}
+            >
+              <option value="DC">DC</option>
+              <option value="AC">AC</option>
+            </select>
+          </label>
+
+          {/* Round trip */}
+          <label className=" mt-4 flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={isRoundTrip}
+              onChange={(e) => setIsRoundTrip(e.target.checked)}
+            />
+            Round trip (go & return)
+          </label>
+
+          <Button
+            onClick={computeVoltageDrop}
+            className="w-full mt-4 p-2 bg-gray-600 text-white rounded"
           >
-            <option value="DC">DC</option>
-            <option value="AC">AC</option>
-          </select>
-        </label>
+            Compute
+          </Button>
 
-        {/* Round trip */}
-        <label className=" mt-4 flex items-center gap-2">
-          <input
-            type="checkbox"
-            checked={isRoundTrip}
-            onChange={(e) => setIsRoundTrip(e.target.checked)}
-          />
-          Round trip (go & return)
-        </label>
+          <Button
+            onClick={() => {
+              setCurrent("");
+              setVoltageDrop(null);
+              setLength("");
+              setDiameterInput("");
+              setPowerLost(null);
+              setPercentLoss(null);
+              setIsRoundTrip(false);
+              setMode("DC");
+              setCurrentType("A");
+              setInputVoltage("230");
+              setResistanceTotal(null);
+            }}
+            className="w-full mt-4 p-2 bg-red-500 text-white rounded"
+          >
+            Reset
+          </Button>
 
-        <Button
-          onClick={computeVoltageDrop}
-          className="w-full mt-4 p-2 bg-gray-600 text-white rounded"
-        >
-          Compute
-        </Button>
+          {/* Results */}
+          <div className="my-4 p-4 bg-white border rounded-md text-center">
+            <div className="font-bold">
+              Voltage drop: {voltageDrop ? voltageDrop.toFixed(3) : "-"} V
+            </div>
 
-        <Button
-          onClick={() => {
-            setCurrent("");
-            setVoltageDrop(null);
-            setLength("");
-            setDiameterInput("");
-            setPowerLost(null);
-            setPercentLoss(null);
-            setIsRoundTrip(false);
-            setMode("DC");
-            setCurrentType("A");
-            setInputVoltage("230");
-            setResistanceTotal(null);
-          }}
-          className="w-full mt-4 p-2 bg-red-500 text-white rounded"
-        >
-          Reset
-        </Button>
+            <div className="font-bold mt-2">
+              Resistance: {resistanceTotal ? resistanceTotal.toFixed(4) : "-"} Ω
+            </div>
 
-        {/* Results */}
-        <div className="my-4 p-4 bg-white border rounded-md text-center">
-          <div className="font-bold">
-            Voltage drop: {voltageDrop ? voltageDrop.toFixed(3) : "-"} V
+            <div className="font-bold mt-2">
+              Power lost:{" "}
+              {powerLost
+                ? powerLost < 1000
+                  ? powerLost.toFixed(2) + " W"
+                  : (powerLost / 1000).toFixed(3) + " kW"
+                : "-"}
+            </div>
           </div>
 
-          <div className="font-bold mt-2">
-            Resistance: {resistanceTotal ? resistanceTotal.toFixed(4) : "-"} Ω
+          <div className="flex justify-center my-5">
+            <Image src={chutetension} alt="" className="rounded-md" />
           </div>
-
-          <div className="font-bold mt-2">
-            Power lost:{" "}
-            {powerLost
-              ? powerLost < 1000
-                ? powerLost.toFixed(2) + " W"
-                : (powerLost / 1000).toFixed(3) + " kW"
-              : "-"}
-          </div>
-        </div>
-
-        <div className="flex justify-center my-5">
-          <Image src={chutetension} alt="" className="rounded-md" />
         </div>
       </div>
     </div>

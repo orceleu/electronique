@@ -37,7 +37,7 @@ export default function robots(): MetadataRoute.Robots {
         "/calc/lcresonance",
         "/calc/led-resistor",
         "/calc/ne555-calculator",
-        "/calc/ac-dc-power",
+        "/calc/power-factor",
         "/calc/inductor-conception",
         "/calc/inductor-serie-parr",
         "/calc/led-resistor",

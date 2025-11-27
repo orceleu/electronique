@@ -5,6 +5,8 @@ import FourBandsColor from "./FourBandsColor";
 import FiveBandsColor from "./FiveBandsColor";
 import SixBandsColor from "./SixBandsColor";
 import {
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -91,31 +93,32 @@ export default function Calculation() {
         </div>
 
         <div>
-          <h2 className="text-2xl font-bold mb-4 text-center">
-            Resistor value from color .
-          </h2>
-          <select
-            className="border p-2 rounded"
-            value={selectedBand}
-            onChange={(e) => setSelectedBand(Number(e.target.value))}
-          >
-            <option value={0}>3/4 Bands</option>
-            <option value={1}>5 Bands</option>
-            <option value={2}>6 Bands</option>
-          </select>
-          <div className="mt-4 border p-1 rounded-md shadow md">
-            {renderSelectedComponent()}
-          </div>
-          <p className="text-gray-500">LEGEND::</p>
-          <ul className="text-sm text-gray-400">
-            <li>1st - Resistor 1 band</li>
-            <li>2nd - Resistor 2 band</li>
-            <li>3rd - Resistor 3 band</li>
-            <li>Multip - Multiplier</li>
-            <li>Tol - Tolerance</li>
-            <li>temp - Temperature coefficient per Degree Celcius</li>
-            <li>ppm - Part per million</li>
-          </ul>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>Resistor value from color .</h3>
+
+            <select
+              className="border p-2 rounded"
+              value={selectedBand}
+              onChange={(e) => setSelectedBand(Number(e.target.value))}
+            >
+              <option value={0}>3/4 Bands</option>
+              <option value={1}>5 Bands</option>
+              <option value={2}>6 Bands</option>
+            </select>
+            <div className="mt-4 border p-1 rounded-md shadow md">
+              {renderSelectedComponent()}
+            </div>
+            <p className="text-gray-500">LEGEND::</p>
+            <ul className="text-sm text-gray-400">
+              <li>1st - Resistor 1 band</li>
+              <li>2nd - Resistor 2 band</li>
+              <li>3rd - Resistor 3 band</li>
+              <li>Multip - Multiplier</li>
+              <li>Tol - Tolerance</li>
+              <li>temp - Temperature coefficient per Degree Celcius</li>
+              <li>ppm - Part per million</li>
+            </ul>
+          </div>{" "}
         </div>
       </div>
     </>

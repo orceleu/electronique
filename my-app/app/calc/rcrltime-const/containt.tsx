@@ -1,13 +1,12 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { ArrowLeftIcon } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import tempRcimg from "@/public/temp_rc.png";
 import {
-  appName,
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -37,7 +36,6 @@ export default function RcTimeConstantCalculator() {
   const [resistanceUnit, setResistanceUnit] = useState("Ω");
   const [capacitanceUnit, setCapacitanceUnit] = useState("pF");
   const [result, setResult] = useState<string | null>(null);
-  const route = useRouter();
   const calculateTimeConstant = () => {
     try {
       const R = parseFloat(resistance) * UNIT_CONVERSIONS[resistanceUnit];
@@ -100,85 +98,86 @@ export default function RcTimeConstantCalculator() {
 
           <AutoPromotion />
         </div>
-        <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-md mt-[100px] shadow-md max-h-[700px]">
-          <h2 className="text-xl text-center font-bold mb-4">
-            RC time constant.
-          </h2>
-          <div className="mb-2">
-            <label>Resistor:</label>
-            <div className="flex gap-2">
-              <Input
-                type="number"
-                value={resistance}
-                onChange={(e) => setResistance(e.target.value)}
-                className="border p-2 w-full"
-                placeholder="R"
-              />
-              <select
-                value={resistanceUnit}
-                onChange={(e) => setResistanceUnit(e.target.value)}
-                className="border p-2"
-              >
-                {Object.keys(UNIT_CONVERSIONS).map((unit) => (
-                  <option key={unit} value={unit}>
-                    {unit}
-                  </option>
-                ))}
-              </select>
+        <div>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>RC time constant Calculator.</h3>
+            <div className="mb-2">
+              <label>Resistor:</label>
+              <div className="flex gap-2">
+                <Input
+                  type="number"
+                  value={resistance}
+                  onChange={(e) => setResistance(e.target.value)}
+                  className="border p-2 w-full"
+                  placeholder="R"
+                />
+                <select
+                  value={resistanceUnit}
+                  onChange={(e) => setResistanceUnit(e.target.value)}
+                  className="border p-2"
+                >
+                  {Object.keys(UNIT_CONVERSIONS).map((unit) => (
+                    <option key={unit} value={unit}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
-          </div>
-          <div className="mb-2">
-            <label>Capacitor:</label>
-            <div className="flex gap-2">
+            <div className="mb-2">
+              <label>Capacitor:</label>
+              <div className="flex gap-2">
+                <Input
+                  type="number"
+                  value={capacitance}
+                  onChange={(e) => setCapacitance(e.target.value)}
+                  className="w-full"
+                  placeholder="C"
+                />
+                <select
+                  value={capacitanceUnit}
+                  onChange={(e) => setCapacitanceUnit(e.target.value)}
+                  className="border p-2"
+                >
+                  {Object.keys(CAPACITOR_CONVERSIONS).map((unit) => (
+                    <option key={unit} value={unit}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div className="mb-2">
+              <label>Voltage (V):</label>
               <Input
                 type="number"
-                value={capacitance}
-                onChange={(e) => setCapacitance(e.target.value)}
+                value={voltage}
+                onChange={(e) => setVoltage(e.target.value)}
                 className="w-full"
-                placeholder="C"
+                placeholder="V"
               />
-              <select
-                value={capacitanceUnit}
-                onChange={(e) => setCapacitanceUnit(e.target.value)}
-                className="border p-2"
-              >
-                {Object.keys(CAPACITOR_CONVERSIONS).map((unit) => (
-                  <option key={unit} value={unit}>
-                    {unit}
-                  </option>
-                ))}
-              </select>
             </div>
-          </div>
-          <div className="mb-2">
-            <label>Voltage (V):</label>
-            <Input
-              type="number"
-              value={voltage}
-              onChange={(e) => setVoltage(e.target.value)}
-              className="w-full"
-              placeholder="V"
+            <Button
+              onClick={calculateTimeConstant}
+              className="bg-gray-600 text-white p-2 w-full rounded-md mt-2"
+            >
+              Compute
+            </Button>
+            {result && (
+              <div className="mt-4 p-4 bg-white border rounded-md text-center">
+                <pre className="whitespace-pre-wrap font-bold text-center">
+                  {result}
+                </pre>
+              </div>
+            )}{" "}
+            <Image
+              src={tempRcimg}
+              alt="The RC time constant represents how long a capacitor takes to charge or discharge to about 63% of its final value."
+              className="my-3 rounded-md"
             />
           </div>
-          <Button
-            onClick={calculateTimeConstant}
-            className="bg-gray-600 text-white p-2 w-full rounded-md mt-2"
-          >
-            Compute
-          </Button>
-          {result && (
-            <div className="mt-4 p-4 bg-white border rounded-md text-center">
-              <pre className="whitespace-pre-wrap font-bold text-center">
-                {result}
-              </pre>
-            </div>
-          )}{" "}
-          <Image src={tempRcimg} alt="" className="my-3 rounded-md" />
-        </div>{" "}
+        </div>
       </div>
-      <br />
-      <br />
-      <br />
     </>
   );
 }

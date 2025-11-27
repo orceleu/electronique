@@ -30,7 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calc/resistance-to-color",
     "/calc/resistor-code",
     "/calc/ohms-law",
-    "/calc/ac-dc-power",
+    "/calc/power-factor",
     "/calc/inductor-conception",
     "/calc/inductor-serie-parr",
     "/calc/led-resistor",
@@ -69,6 +69,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${baseUrl}${route}`,
     lastModified: today,
     changeFrequency: route === "" ? "monthly" : "weekly",
-    priority: route === "" ? 1 : 0.8,
+    priority: route === "" ? 1 : 0.9,
   }));
 }

@@ -6,15 +6,6 @@ import {
 import ResistanceCalculator from "./Calculation";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
   title: `${appName} - Resistor equivalent calculator :Engineering Tools`,
@@ -50,35 +41,13 @@ export const metadata: Metadata = {
 };
 const ResistanceCalc = () => {
   return (
-    <>
-      {" "}
-      <GetFullAccessSEO />
-      <main className="p-2 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>resistance-serie-parr</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-
-        <Separator className="mt-3" />
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
         <ResistanceCalculator />
-
-        <Separator />
-        <div>
-          <RelatedTools />
-        </div>
-      </main>{" "}
-    </>
+        <Separator className="my-10" />
+      </div>
+      <GetFullAccessSEO />
+    </main>
   );
 };
 

@@ -12,6 +12,8 @@ import powertrs from "@/public/formulaScreen/power_tr.png";
 
 import {
   appName,
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -126,67 +128,64 @@ export default function TransformerCalculator() {
             So if voltage goes up, current goes down, and vice versa.
           </p>
         </div>
+        <div>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>Transformer Calculator.</h3>
 
-        <div className="p-4 max-w-md mx-auto bg-gray-100 mt-[100px] max-h-[700px] shadow-md rounded-md">
-          <h2 className="text-xl font-bold text-center mb-4">
-            Transformer parameter.
-          </h2>
-          <div className="flex flex-col gap-2">
-            <Input
-              type="number"
-              placeholder="Vp"
-              value={up}
-              onChange={(e) => setUp(e.target.value)}
-              className="border p-2 rounded"
-              style={{ color }}
-            />
-            <Input
-              type="number"
-              placeholder="Vs"
-              value={us}
-              onChange={(e) => setUs(e.target.value)}
-              className="w-full"
-              style={{ color }}
-            />
-            <Input
-              type="number"
-              placeholder="Np"
-              value={np}
-              onChange={(e) => setNp(e.target.value)}
-              className="w-full"
-              style={{ color }}
-            />
-            <Input
-              type="number"
-              placeholder="Ns"
-              value={ns}
-              onChange={(e) => setNs(e.target.value)}
-              className="w-full"
-              style={{ color }}
-            />
-          </div>
-          <div className="flex justify-between mt-4">
-            <Button
-              onClick={handleCompute}
-              className="bg-gray-600 text-white px-4 py-2 "
-            >
-              Compute
-            </Button>
-            <Button
-              onClick={handleClear}
-              className="bg-red-500 text-white px-4 py-2 
+            <div className="flex flex-col gap-2">
+              <Input
+                type="number"
+                placeholder="Vp"
+                value={up}
+                onChange={(e) => setUp(e.target.value)}
+                className="border p-2 rounded"
+                style={{ color }}
+              />
+              <Input
+                type="number"
+                placeholder="Vs"
+                value={us}
+                onChange={(e) => setUs(e.target.value)}
+                className="w-full"
+                style={{ color }}
+              />
+              <Input
+                type="number"
+                placeholder="Np"
+                value={np}
+                onChange={(e) => setNp(e.target.value)}
+                className="w-full"
+                style={{ color }}
+              />
+              <Input
+                type="number"
+                placeholder="Ns"
+                value={ns}
+                onChange={(e) => setNs(e.target.value)}
+                className="w-full"
+                style={{ color }}
+              />
+            </div>
+            <div className="flex justify-between mt-4">
+              <Button
+                onClick={handleCompute}
+                className="bg-gray-600 text-white px-4 py-2 "
+              >
+                Compute
+              </Button>
+              <Button
+                onClick={handleClear}
+                className="bg-red-500 text-white px-4 py-2 
         "
-            >
-              reset
-            </Button>
-          </div>
+              >
+                reset
+              </Button>
+            </div>
 
-          <Image src={imagetransfo} alt="" className="rounded-md my-5" />
-        </div>
+            <Image src={imagetransfo} alt="" className="rounded-md my-5" />
+          </div>
+        </div>{" "}
       </div>
-      <br />
-      <br />
-      <br />
     </>
   );
 }

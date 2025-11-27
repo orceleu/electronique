@@ -142,7 +142,7 @@ const RL = () => {
   };
 
   return (
-    <div className="p-2 bg-gray-100 rounded-sm">
+    <div>
       <div className="mb-4">
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Resistor (R)
@@ -235,11 +235,11 @@ const RL = () => {
                 <span className="text-gray-500">{textUpgradeSimple}</span>
               )}
               {isPro && (
-                <>
-                  <p>Formula: Fc = R/(2π × L)</p>
+                <div className="mt-3">
+                  <p>Fc = R/(2π × L)</p>
                   <p>L = R /(2π × Fc)</p>
                   <p>R = 2πL × Fc</p>
-                </>
+                </div>
               )}
             </pre>
           </div>

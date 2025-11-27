@@ -1,6 +1,7 @@
 "use client";
 import {
-  appName,
+  calc_h_3_title,
+  calc_wrapper,
   grid_container,
   h_1,
   h_2,
@@ -100,94 +101,95 @@ export default function ResistivityCalculator() {
           <AutoPromotion />
         </div>
 
-        <div className="p-6 max-w-md mx-auto bg-gray-100 mt-[100px] rounded-md shadow-md space-y-4 max-h-[700px]">
-          <h2 className="text-xl font-semibold text-center">
-            Conductor resistance calculator.
-          </h2>
+        <div>
+          <div className={calc_wrapper}>
+            <h3 className={calc_h_3_title}>Conductor resistance calculator.</h3>
 
-          <div>
-            <label className="block font-medium">Conductor material :</label>
-            <select
-              className="w-full p-2 border rounded"
-              value={materialIndex}
-              onChange={(e) => setMaterialIndex(parseInt(e.target.value))}
+            <div>
+              <label className="block font-medium">Conductor material :</label>
+              <select
+                className="w-full p-2 border rounded"
+                value={materialIndex}
+                onChange={(e) => setMaterialIndex(parseInt(e.target.value))}
+              >
+                {materials.map((mat, index) => (
+                  <option key={mat.name} value={index}>
+                    {mat.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label className="block font-medium">Lengh:</label>
+              <div className="flex space-x-2">
+                <Input
+                  type="number"
+                  className="flex-1 p-2 border rounded"
+                  value={length}
+                  onChange={(e) => setLength(e.target.value)}
+                />
+                <select
+                  className="p-2 border rounded"
+                  value={lengthUnitIndex}
+                  onChange={(e) => setLengthUnitIndex(parseInt(e.target.value))}
+                >
+                  {lengthUnits.map((unit, index) => (
+                    <option key={unit} value={index}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label className="block font-medium">Diameter :</label>
+              <div className="flex space-x-2">
+                <Input
+                  type="number"
+                  className="flex-1 p-2 border rounded"
+                  value={section}
+                  onChange={(e) => setSection(e.target.value)}
+                />
+                <select
+                  className="p-2 border rounded"
+                  value={sectionUnitIndex}
+                  onChange={(e) =>
+                    setSectionUnitIndex(parseInt(e.target.value))
+                  }
+                >
+                  {sectionUnits.map((unit, index) => (
+                    <option key={unit} value={index}>
+                      {unit}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+            <Button
+              className="w-full bg-gray-600 text-white my-8 "
+              onClick={computeResistivity}
             >
-              {materials.map((mat, index) => (
-                <option key={mat.name} value={index}>
-                  {mat.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="block font-medium">Lengh:</label>
-            <div className="flex space-x-2">
-              <Input
-                type="number"
-                className="flex-1 p-2 border rounded"
-                value={length}
-                onChange={(e) => setLength(e.target.value)}
-              />
-              <select
-                className="p-2 border rounded"
-                value={lengthUnitIndex}
-                onChange={(e) => setLengthUnitIndex(parseInt(e.target.value))}
-              >
-                {lengthUnits.map((unit, index) => (
-                  <option key={unit} value={index}>
-                    {unit}
-                  </option>
-                ))}
-              </select>
+              Compute
+            </Button>
+            <Button
+              className="w-full bg-red-500 text-white py-2 rounded hover:bg-gray-600"
+              onClick={() => {
+                setLength("");
+                setSection("");
+                setResult(null);
+              }}
+            >
+              Reset
+            </Button>
+            <div className="my-4 p-4 bg-white border rounded-md text-center">
+              <pre className="text-center text-lg font-bold">
+                {result || "-"}
+              </pre>
             </div>
+            <Image src={resistivityimg} alt="" className="rounded-md my-3" />
           </div>
-          <div>
-            <label className="block font-medium">Diameter :</label>
-            <div className="flex space-x-2">
-              <Input
-                type="number"
-                className="flex-1 p-2 border rounded"
-                value={section}
-                onChange={(e) => setSection(e.target.value)}
-              />
-              <select
-                className="p-2 border rounded"
-                value={sectionUnitIndex}
-                onChange={(e) => setSectionUnitIndex(parseInt(e.target.value))}
-              >
-                {sectionUnits.map((unit, index) => (
-                  <option key={unit} value={index}>
-                    {unit}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-          <Button
-            className="w-full bg-gray-600 text-white py-2 "
-            onClick={computeResistivity}
-          >
-            Compute
-          </Button>
-          <Button
-            className="w-full bg-red-500 text-white py-2 rounded hover:bg-gray-600"
-            onClick={() => {
-              setLength("");
-              setSection("");
-              setResult(null);
-            }}
-          >
-            Reset
-          </Button>
-          <div className="my-4 p-4 bg-white border rounded-md text-center">
-            <pre className="text-center text-lg font-bold">{result || "-"}</pre>
-          </div>
-          <Image src={resistivityimg} alt="" className="rounded-md my-3" />
         </div>
       </div>
-      <br />
-      <br />
-      <br />
     </>
   );
 }

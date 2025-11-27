@@ -131,7 +131,7 @@ export default function Containt() {
         router.push("/calc/db-calc");
         break;
       case 33:
-        router.push("/calc/ac-dc-power");
+        router.push("/calc/power-factor");
         break;
 
       default:
@@ -221,7 +221,7 @@ export default function Containt() {
         {filteredDataCalculation.map((data, index) => (
           <div key={index} className="grid   w-full">
             <div
-              className="flex bg-slate-500 justify-between rounded-md w-full cursor-pointer"
+              className="flex bg-slate-500 justify-between rounded-md w-full hover:bg-slate-400 cursor-pointer"
               onClick={() => {
                 openCalculation(data.id);
                 console.log(index);

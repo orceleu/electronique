@@ -308,7 +308,7 @@ export default function FourBandsNumber() {
     }
   };
   return (
-    <div className="p-1 bg-gray-100 rounded-md">
+    <div className="p-1 rounded-md">
       <div className="flex justify-center">
         <div className="flex items-center gap-2">
           <p>
@@ -356,7 +356,7 @@ export default function FourBandsNumber() {
       </div>
 
       <div className="mt-4 p-4 bg-white border  rounded-md text-center">
-        <pre className="text-center text-xl text-gray-700 font-bold my-5 underline">
+        <pre className="text-center text-sm text-gray-700 font-bold my-5 underline">
           <span className="mx-3">{value1}</span>
           <span className="mx-3"> {value2}</span>
           <span className="mx-3"> {multiplierV}</span>

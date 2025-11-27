@@ -370,7 +370,7 @@ export default function AiSidechat() {
                       <div className="end-10 flex items-center gap-2 ">
                         <Input
                           value={input}
-                          placeholder="ask AI something..."
+                          placeholder="Your AI Study Buddy"
                           onChange={handleInputChange}
                           disabled={isLoading}
                           className="h-[40px]"

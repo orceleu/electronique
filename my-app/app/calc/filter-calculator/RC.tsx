@@ -152,7 +152,7 @@ const RC = () => {
   };
 
   return (
-    <div className="p-2 bg-gray-100 rounded-sm">
+    <div>
       <div className="mb-4">
         <label className="block text-sm font-medium text-gray-700 mb-1">
           Resistor (R)
@@ -241,8 +241,8 @@ const RC = () => {
             <pre className="text-center font-bold">
               {getResult()}
 
-              <div>
-                <p>Formula: Fc = 1/(2πRC)</p>
+              <div className="mt-3">
+                <p>Fc = 1/(2πRC)</p>
                 <p>C = 1 /(2πFC)</p>
                 <p>R = 1 /(2πFR)</p>
               </div>

@@ -1,15 +1,10 @@
 "use client";
-import { appName } from "@/app/constKey/constKey";
-import { Button } from "@/components/ui/button";
-import { ArrowLeftIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import WaveLengh from "./WaveLengh";
 import Frequency from "./Frequency";
 
 export default function FrequencyConverter() {
   const [selectedBand, setSelectedBand] = useState<number>(0);
-  const route = useRouter();
   const renderSelectedComponent = () => {
     switch (selectedBand) {
       case 0:
