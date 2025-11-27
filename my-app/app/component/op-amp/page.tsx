@@ -1,10 +1,7 @@
 import { WEBSITE_URL } from "@/app/constKey/constKey";
 import { Metadata } from "next";
 import React from "react";
-import TopBar from "../TopBar";
-import Footer from "@/app/clientComponent/footer";
 import Content from "./Content";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
 import { Separator } from "@/components/ui/separator";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
@@ -25,7 +22,7 @@ export const metadata: Metadata = {
     "LM393",
   ],
   alternates: {
-    canonical: `${WEBSITE_URL}/`,
+    canonical: `${WEBSITE_URL}/op-amp`,
   },
 
   openGraph: {
@@ -44,19 +41,12 @@ export const metadata: Metadata = {
 
 export default function OpAmp() {
   return (
-    <>
-      <TopBar title="Operationnal amplifier." />
-      <br />
-      <br />
-      <main>
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
         <Content />
-      </main>
-      <div className="p-5 md:p-[100px] bg-gray-50">
         <Separator className="my-10" />
-        <RelatedTools />
       </div>
       <GetFullAccessSEO />
-      <Footer />
-    </>
+    </main>
   );
 }

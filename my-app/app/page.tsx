@@ -338,10 +338,10 @@ export default function Home() {
                 <div className="flex justify-center my-5">
                   <CalculatorIcon className="text-emerald-600 size-[50px]" />
                 </div>
-                <h2 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl mb-5">
                   Calculations and conversions:
                 </h2>{" "}
-                <p className="text-center text-gray-700 md:text-xl">
+                <p className="text-center text-gray-700 ">
                   Essential tools for your daily needs. Electronics is, above
                   all, mathematics and where there are numbers, mistakes are
                   bound to happen. With over{" "}
@@ -354,14 +354,13 @@ export default function Home() {
                 <div className="flex justify-center my-5">
                   <CircuitBoardIcon className="text-emerald-600 size-[50px]" />
                 </div>
-                <h2 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl mb-5">
                   Schematic library:{" "}
                 </h2>
-                <p className="text-center text-gray-700  md:text-xl">
+                <p className="text-center text-gray-700 ">
                   The more you analyze electronic circuits, the deeper your
                   understanding will become. Access a curated collection of
-                  popular and professional schematics , practical projects at
-                  your fingertips, designed for learners and enthusiasts alike.
+                  popular and professional schematics.
                 </p>
                 <Separator className="mt-3" />
               </div>
@@ -369,10 +368,10 @@ export default function Home() {
                 <div className="flex justify-center my-5">
                   <RiRobot2Line className="text-emerald-600 size-[50px]" />
                 </div>
-                <h2 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl mb-5">
                   AI Assistant:{" "}
                 </h2>
-                <p className="text-center text-gray-700 md:text-xl">
+                <p className="text-center text-gray-700 ">
                   When electronics become complex, our AI assistant breaks
                   everything down for you, from interpreting the schematic to
                   explaining the underlying concepts, so you always understand
@@ -384,10 +383,10 @@ export default function Home() {
                 <div className="flex justify-center my-5">
                   <DatabaseIcon className="text-emerald-600 size-[50px]" />
                 </div>
-                <h2 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl mb-5">
                   Component database:{" "}
                 </h2>
-                <p className="text-center text-gray-700 md:text-xl">
+                <p className="text-center text-gray-700 ">
                   Basic components, microcontrollers, Arduino boards, and
                   popular integrated circuits for your projects.
                 </p>
@@ -397,10 +396,10 @@ export default function Home() {
                 <div className="flex justify-center my-5">
                   <Book className="text-emerald-600 size-[50px]" />
                 </div>
-                <h2 className="font-bold text-center md:text-2xl">
+                <h2 className="font-bold text-center md:text-2xl mb-5">
                   eBooks,schematics downloads:
                 </h2>
-                <p className="text-center text-gray-700 md:text-xl">
+                <p className="text-center text-gray-700">
                   {" "}
                   Access your resources offline. Looking for more?{" "}
                   <span className="font-bold">
@@ -417,16 +416,14 @@ export default function Home() {
                 <div className="flex justify-center my-5">
                   <IoSchool className="text-emerald-600 size-[50px]" />
                 </div>
-                <h2 className="font-bold text-center md:text-2xl">
-                  Structured Courses
+                <h2 className="font-bold text-center md:text-2xl mb-5">
+                  Courses
                 </h2>
-                <p className="text-center text-gray-700 md:text-xl">
+                <p className="text-center text-gray-700 ">
                   Master electronics step by step with our structured courses,
                   breaking down complex circuits and components into clear,
                   manageable lessons. All of this is supported by our AI
-                  assistant for deeper insight whenever needed, from
-                  interpreting schematics to explaining underlying concepts, so
-                  you always understand how each stage truly works.
+                  assistant for deeper insight whenever needed.
                 </p>
                 <Separator className="mt-3" />
               </div>
