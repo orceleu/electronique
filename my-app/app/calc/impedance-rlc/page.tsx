@@ -1,19 +1,8 @@
 import { PREVIEW_IMG_META, WEBSITE_URL } from "@/app/constKey/constKey";
 import { Metadata } from "next";
 import ImpedanceCalculator from "./ImpedanceCalculator";
-import Footer from "@/app/clientComponent/footer";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
-import RelatedTools from "@/app/clientComponent/RelatedTools";
 import { Separator } from "@/components/ui/separator";
-import TopBar from "@/app/component/TopBar";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 
 export const metadata: Metadata = {
   title: "Circuitskills - Impedance RL/C:",
@@ -49,33 +38,12 @@ export const metadata: Metadata = {
 
 export default function ImpedanceCalc() {
   return (
-    <>
-      <main className="p-5 md:p-[100px] bg-gray-50">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Home</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink href="/">Tools</BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Impedance-rlc-calculator</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
+    <main>
+      <div className="p-2 md:p-[100px] bg-gray-50">
         <ImpedanceCalculator />
-        <Separator />
-        <div>
-          <RelatedTools />
-        </div>
-
-        <br />
-        <br />
-      </main>
+        <Separator className="my-10" />
+      </div>
       <GetFullAccessSEO />
-    </>
+    </main>
   );
 }
