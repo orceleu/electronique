@@ -229,15 +229,25 @@ export default function Home() {
           <div className="grid gap-8 grid-cols-1 md:grid-cols-2 items-center p-4 md:p-24">
             <div className="space-y-6 text-center md:text-left">
               <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
-                Welcome To CircuitSkill!
+                Understand {"  "}
+                <a
+                  title="electronics"
+                  href="https://en.wikipedia.org/wiki/Electronics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Electronics
+                </a>
+                <br />
+                like never before.
               </h1>
 
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                CircuitSkill is a complete learning system designed to help you
-                master electronics, offering precise calculators, detailed
-                circuit diagrams, <strong>structured courses</strong> ,
-                technical ebooks, and <strong>AI assistance</strong> for faster
-                and clearer progress.
+                Master Electronics Faster. From beginner to pro, unlock the
+                power of circuit design with AI guidance,schematics, smart
+                calculators, detailed component data, courses and exclusive
+                eBooks: ALL IN ONE PLATFORM. Learn, build, and create faster
+                than ever with everything you need at your fingertips.
               </p>
             </div>
 
@@ -263,71 +273,6 @@ export default function Home() {
               />
             </div>
           </div>
-          <section className="w-full py-20 bg-white">
-            <div className="max-w-6xl mx-auto px-6">
-              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 text-center mb-8">
-                How It Works
-              </h2>
-
-              <p className="text-lg text-gray-600 text-center max-w-2xl mx-auto mb-16">
-                CircuitSkill helps you understand electronics faster with
-                tools,reliable resources, guided explanations, and an adaptive
-                AI tutor to accelerate your learning.
-              </p>
-
-              {/* Steps grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-                {/* Step 1 */}
-                <div className="p-6 rounded-2xl bg-gray-50 hover:shadow-md transition">
-                  <FaBoltLightning className="w-12 h-12 text-emerald-600 mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    1. Pick a Tool
-                  </h3>
-                  <p className="text-gray-600">
-                    Choose a calculator, a circuit diagram, or a component.
-                    Everything is organized so you find the right tool
-                    instantly.
-                  </p>
-                </div>
-
-                {/* Step 2 */}
-                <div className="p-6 rounded-2xl bg-gray-50 hover:shadow-md transition">
-                  <BookOpen className="w-12 h-12 text-emerald-600 mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    2. Learn Instantly
-                  </h3>
-                  <p className="text-gray-600">
-                    Get formulas, explanations, examples, and visual clarity on
-                    every topic. No confusion ,just the info you need.
-                  </p>
-                </div>
-
-                {/* Step 3 */}
-                <div className="p-6 rounded-2xl bg-gray-50 hover:shadow-md transition">
-                  <BotMessageSquare className="w-12 h-12 text-emerald-600 mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    3. Ask the AI Tutor
-                  </h3>
-                  <p className="text-gray-600">
-                    Ask anything about circuits, formulas, components. The AI
-                    gives clear answers immediately.
-                  </p>
-                </div>
-
-                {/* Step 4 */}
-                <div className="p-6 rounded-2xl bg-gray-50 hover:shadow-md transition">
-                  <Cpu className="w-12 h-12 text-emerald-600 mb-4" />
-                  <h3 className="text-xl font-semibold text-gray-900 mb-2">
-                    4. Unlock Full Access
-                  </h3>
-                  <p className="text-gray-600">
-                    Get lifetime access to advanced schematics, ebooks, and AI
-                    questions on premium content.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
 
           <div className="grid md:my-10  gap-4 mx-5 lg:mx-[100px] lg:my-[50px] ">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-800 text-center mb-8 mt-16 md:mt-[100px]">
