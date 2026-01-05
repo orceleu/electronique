@@ -40,8 +40,9 @@ import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 export const metadata: Metadata = {
   title: `CircuitSkill – Learn Electronics the Smart Way`,
-  description:
-    "CircuitSkill brings calculators, detailed schematics, ebooks, and AI guidance together to make electronic concepts simpler and easier to understand.",
+  description: `Understand and build electronic circuits faster with hundreds of
+                electronic schematics, each explained in detail by AI, plus
+                smart calculators, component data and ebooks.`,
   keywords: [
     "learn electronics",
     "electronics calculators",
@@ -243,11 +244,9 @@ export default function Home() {
               </h1>
 
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                Master Electronics Faster. From beginner to pro, unlock the
-                power of circuit design with AI guidance,schematics, smart
-                calculators, detailed component data, courses and exclusive
-                eBooks: ALL IN ONE PLATFORM. Learn, build, and create faster
-                than ever with everything you need at your fingertips.
+                Understand and build electronic circuits faster with hundreds of
+                electronic schematics, each explained in detail by AI, plus
+                smart calculators, component data and ebooks.
               </p>
             </div>
 
@@ -357,21 +356,6 @@ export default function Home() {
                 <EBooksPub />
                 <Separator className="mt-3" />
               </div>
-              <div>
-                <div className="flex justify-center my-5">
-                  <IoSchool className="text-emerald-600 size-[50px]" />
-                </div>
-                <h2 className="font-bold text-center md:text-2xl mb-5">
-                  Courses
-                </h2>
-                <p className="text-center text-gray-700 ">
-                  Master electronics step by step with our structured courses,
-                  breaking down complex circuits and components into clear,
-                  manageable lessons. All of this is supported by our AI
-                  assistant for deeper insight whenever needed.
-                </p>
-                <Separator className="mt-3" />
-              </div>
 
               <div className="mt-10">
                 <div className="flex justify-center my-5">
@@ -388,7 +372,7 @@ export default function Home() {
             <div>
               <h2 className="text-center my-10 font-bold text-xl md:text-2xl md:my-[80px] text-gray-700">
                 🎉 Join over{" "}
-                <span className="text-emerald-600 font-bold">800</span>{" "}
+                <span className="text-emerald-600 font-bold">1200</span>{" "}
                 electronics enthusiasts already onboard!
               </h2>
               <Separator className="my-3" />

@@ -29,12 +29,6 @@ export default function BottomBar() {
       title: "Go to component section",
       icon: <Component className="text-emerald-600" />,
     },
-    {
-      href: "/courses",
-      label: "Courses",
-      title: "Go to Courses section",
-      icon: <IoSchool className="text-emerald-600" />,
-    },
   ];
 
   return (

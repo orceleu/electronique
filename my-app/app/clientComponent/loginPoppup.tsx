@@ -323,7 +323,7 @@ export default function LoginPoppup({
                           />
                           <Feature
                             icon={<IoSchool className="text-emerald-600" />}
-                            text="Structured courses + adaptive AI tutor"
+                            text="Adaptive AI tutor"
                           />
                         </div>
                       </div>
