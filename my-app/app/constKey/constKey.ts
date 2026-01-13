@@ -16,7 +16,7 @@ const instagramPageLink =
 const threadPageLink = "https://www.threads.net/@circuit_skill";
 const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
 const PREVIEW_IMG_META =
-  "https://circuitskills.app/logo/capture_schematicPro.png";
+  "https://circuitskill.com/logo/capture_schematicPro.png";
 
 const welcomeEmail = `<div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333;">
   <div class="header" style="text-align: center; background-color:  #059669; color: white; padding: 20px 10px; border-radius: 8px;">
@@ -51,12 +51,12 @@ const welcomeEmail = `<div class="email-container" style="font-family: Arial, sa
 
     <p style="margin-top: 20px;">Start learning now or upgrade anytime to unlock your full potential:</p>
     <div style="text-align: center; margin-top: 25px;">
-      <a href="https://circuitskills.app/calculators" 
+      <a href="https://circuitskill.com/calculators" 
          style="background-color:  #059669; color: white; padding: 14px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
          Explore CircuitSkill
       </a>
       <br><br>
-      <a href="https://circuitskills.app/calculators" 
+      <a href="https://circuitskill.com/calculators" 
          style="color:  #059669; font-weight: 600; text-decoration: underline;">
          Upgrade to Premium →
       </a>
