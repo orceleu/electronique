@@ -244,9 +244,19 @@ export default function Home() {
               </h1>
 
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                Understand and build electronic circuits faster with hundreds of
-                electronic schematics, each explained in detail by AI, plus
-                smart calculators, component data and ebooks.
+                Whether you're just starting out or a confirmed electronics
+                enthusiast, master circuit design with a wealth of resources
+                including: <span className="text-emerald-600">AI,</span>{" "}
+                <span className="text-emerald-600">schematics,</span>
+                <span className="text-emerald-600"> components,</span>
+                <span className="text-emerald-600">calculators</span>,
+                <span className="text-emerald-600"> downloadable eBooks</span>,
+                and an{" "}
+                <span className="text-emerald-600">
+                  extensive parts library
+                </span>
+                . All in one platform built for fast learning, building, and
+                progress.
               </p>
             </div>
 

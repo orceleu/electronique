@@ -300,7 +300,7 @@ export default function LoginPoppup({
                             icon={
                               <CircuitBoardIcon className="text-emerald-600" />
                             }
-                            text="100+ Schematics"
+                            text="200+ Schematics"
                           />
 
                           <Feature

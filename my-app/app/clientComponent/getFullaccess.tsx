@@ -39,7 +39,7 @@ export default function GetFullAccess() {
           <p className=" text-[10px] md:text-sm text-gray-100">
             Access to{" "}
             <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-              100+
+              200+
             </span>{" "}
             schematics,
             <span className="text-emerald-600 font-bold bg-gray-50 rounded">
