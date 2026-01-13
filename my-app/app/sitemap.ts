@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const today = new Date().toISOString();
-  const baseUrl = "https://circuitskills.app";
+  const baseUrl = "https://circuitskill.com";
 
   const staticRoutes = [
     "",
