@@ -14,6 +14,8 @@ const facebookPageLink =
 const instagramPageLink =
   "https://www.instagram.com/circuit_skill?igsh=MTEwNDdqcWN2emx2aw==";
 const threadPageLink = "https://www.threads.net/@circuit_skill";
+const tiktokPageLink = "https://www.tiktok.com/@circuitskill";
+
 const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
 const PREVIEW_IMG_META =
   "https://circuitskill.com/logo/capture_schematicPro.png";
@@ -348,6 +350,7 @@ export {
   facebookPageLink,
   instagramPageLink,
   threadPageLink,
+  tiktokPageLink,
   WEBSITE_URL,
   schematicsFree,
   PREVIEW_IMG_META,

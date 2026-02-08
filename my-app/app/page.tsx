@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { IoLogoFacebook, IoSchool } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
-import { FaBoltLightning, FaThreads } from "react-icons/fa6";
+import { FaBoltLightning, FaThreads, FaTiktok } from "react-icons/fa6";
 import fluxLogo from "../public/logo/captureflux.png";
 import snapMagic from "../public/logo/capturesnapmagic.png";
 import capt from "@/public/logo/capture_schematicPro.png";
@@ -13,6 +13,7 @@ import {
   PREVIEW_IMG_META,
   staticsLike,
   threadPageLink,
+  tiktokPageLink,
   WEBSITE_URL,
 } from "./constKey/constKey";
 import { Button } from "@/components/ui/button";
@@ -224,6 +225,12 @@ export default function Home() {
                 className="hover:bg-gray-200 rounded-sm text-gray-500"
               >
                 <FaThreads className="md:size-11" />
+              </a>
+              <a
+                href={tiktokPageLink}
+                className="hover:bg-gray-200 rounded-sm text-gray-500"
+              >
+                <FaTiktok className="md:size-11" />
               </a>
             </div>
           </div>
