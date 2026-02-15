@@ -122,7 +122,7 @@ export default function AiSidechat() {
       createOrUpdateChatDocument(
         userEmail.current,
         formatMessages(messages),
-        docKey.current
+        docKey.current,
       );
     },
   });
@@ -134,14 +134,14 @@ export default function AiSidechat() {
   async function createOrUpdateChatDocument(
     userEmail: string | null,
     data: any,
-    docName: string
+    docName: string,
   ) {
     console.log(data);
     try {
       // Référence à la collection `schematics`
       const schematicsCollection = collection(
         db,
-        `AiChat/${userEmail}/AiGlobal`
+        `AiChat/${userEmail}/AiGlobal`,
       );
 
       // Création d'un document avec ID auto
@@ -162,7 +162,7 @@ export default function AiSidechat() {
     } catch (error) {
       console.error(
         "Erreur lors de la création/mise à jour du document :",
-        error
+        error,
       );
     }
   }
@@ -172,7 +172,7 @@ export default function AiSidechat() {
         docRef,
 
         data,
-        { merge: true }
+        { merge: true },
       );
       console.log("Document mis à jour avec succès !");
     } catch (error) {
@@ -214,7 +214,7 @@ export default function AiSidechat() {
       // Référence à la collection `schematics`
       const schematicsCollection = collection(
         db,
-        `AiChat/${userEmail.current}/AiGlobal`
+        `AiChat/${userEmail.current}/AiGlobal`,
       );
 
       // Création d'un document avec ID auto

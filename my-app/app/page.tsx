@@ -404,17 +404,20 @@ export default function Home() {
                 </p>{" "}
               </div>
             </div>
-            <div>
+            <div className="px-3 sm:px-4">
               <h2 className="text-center my-10 font-bold text-xl md:text-2xl md:my-[80px] text-gray-700">
                 🎉 Join over{" "}
                 <span className="text-emerald-600 font-bold">1200</span>{" "}
                 electronics enthusiasts already onboard!
               </h2>
-              <Image
-                src={screenIg}
-                alt="screen instagram"
-                className="max-w-sm mx-auto"
-              />
+
+              <div className="flex justify-center">
+                <Image
+                  src={screenIg}
+                  alt="screen instagram"
+                  className="w-full max-w-sm h-auto object-contain"
+                />
+              </div>
 
               <Separator className="my-3" />
 
@@ -422,15 +425,16 @@ export default function Home() {
                 {appName} Reviews - A collection of messages from CircuitSkills
                 users.
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {userComment.map((data, i) => (
-                  <div key={i} className="border ">
-                    <div key={i + 1} className="p-5 grid gap-2">
-                      <div key={i + 3} className="flex justify-center ">
+                  <div key={i} className="border rounded-xl overflow-hidden">
+                    <div className="p-3 md:p-5 grid gap-2">
+                      <div className="flex justify-center">
                         <Image
                           src={data.img}
                           alt={data.text}
-                          className="max-w-sm"
+                          className="w-full max-w-sm h-auto object-contain"
                         />
                       </div>
                     </div>
