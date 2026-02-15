@@ -39,6 +39,12 @@ import SelectTab from "./clientComponent/selectTab";
 import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
+import comment2 from "@/public/allscreen/comment22.png";
+import comment3 from "@/public/allscreen/comment33.png";
+import comment4 from "@/public/allscreen/comment44.png";
+import comment5 from "@/public/allscreen/comment55.png";
+import screenIg from "@/public/allscreen/Screenshotig.png";
+
 export const metadata: Metadata = {
   title: `CircuitSkill – Learn Electronics the Smart Way`,
   description: `Understand and build electronic circuits faster with hundreds of
@@ -166,23 +172,35 @@ const jsonLd = {
   ],
 };
 export default function Home() {
+  /*
+ <h3 key={i + 2} className="font-bold">
+                        {data.names}.
+                        <span key={i + 3} className="text-gray-500">
+                          ({data.metier})
+                        </span>
+                      </h3>
+  */
   const userComment = [
     {
+      img: comment2,
       names: "James",
       metier: "Electrical engineer",
       text: "It's absolutely brilliant, can't fault this website one bit, helps me out a lot,specially the AI tutor.",
     },
     {
+      img: comment3,
       names: "Corpes",
       metier: "Electronician",
       text: "it's a personalized AI-powered electronic learning platform.A must have! thanks.",
     },
     {
+      img: comment4,
       names: "Carl",
       metier: "Electronic engineer",
       text: "Crazy shiz.. well finally.. The ever time consuming sea of apps and sites quite nearly bereffed of decent schematics may just end here.. ..just seems to be the most difficult part of electronics these days.this site will give that edge the others CANNOT.",
     },
     {
+      img: comment5,
       names: " Marco",
       metier: "Telecom technician",
       text: "This is a super useful and well-designed tool for exploring a wide variety of electronic circuits, components, and calculations. The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
@@ -280,12 +298,12 @@ export default function Home() {
             Inspired by:
           </h3>
           <div className="flex justify-center md:mt-5 md:mb-16 mb-8">
-            <div className="flex items-center gap-5">
-              <Image src={fluxLogo} alt="flux logo" className="shadow-lg" />
+            <div className="flex items-center gap-5 ">
+              <Image src={fluxLogo} alt="flux logo" className="shadow-lg " />
               <Image
                 src={snapMagic}
                 alt="snapmagic logo"
-                className="shadow-lg"
+                className="shadow-lg "
               />
             </div>
           </div>
@@ -392,6 +410,12 @@ export default function Home() {
                 <span className="text-emerald-600 font-bold">1200</span>{" "}
                 electronics enthusiasts already onboard!
               </h2>
+              <Image
+                src={screenIg}
+                alt="screen instagram"
+                className="max-w-sm mx-auto"
+              />
+
               <Separator className="my-3" />
 
               <h2 className="text-gray-700 text-center font-bold my-5 text-xl">
@@ -402,20 +426,13 @@ export default function Home() {
                 {userComment.map((data, i) => (
                   <div key={i} className="border ">
                     <div key={i + 1} className="p-5 grid gap-2">
-                      <h3 key={i + 2} className="font-bold">
-                        {data.names}.
-                        <span key={i + 3} className="text-gray-500">
-                          ({data.metier})
-                        </span>
-                      </h3>
-                      <p
-                        key={i + 3}
-                        className="italic text-center text-sm md:text-md text-gray-700 "
-                      >
-                        <RiDoubleQuotesL />
-                        {data.text}
-                        <RiDoubleQuotesR />
-                      </p>
+                      <div key={i + 3} className="flex justify-center ">
+                        <Image
+                          src={data.img}
+                          alt={data.text}
+                          className="max-w-sm"
+                        />
+                      </div>
                     </div>
                   </div>
                 ))}
