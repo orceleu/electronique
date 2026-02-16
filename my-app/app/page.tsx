@@ -411,14 +411,6 @@ export default function Home() {
                 electronics enthusiasts already onboard!
               </h2>
 
-              <div className="flex justify-center">
-                <Image
-                  src={screenIg}
-                  alt="screen instagram"
-                  className="w-full max-w-sm h-auto object-contain"
-                />
-              </div>
-
               <Separator className="my-3" />
 
               <h2 className="text-gray-700 text-center font-bold my-5 text-xl">
