@@ -5,10 +5,16 @@ import {
   appName,
   facebookPageLink,
   instagramPageLink,
+  pinterestPageLink,
   threadPageLink,
+  tiktokPageLink,
 } from "../constKey/constKey";
-import { IoLogoFacebook, IoLogoInstagram } from "react-icons/io5";
-import { FaThreads } from "react-icons/fa6";
+import {
+  IoLogoFacebook,
+  IoLogoInstagram,
+  IoLogoPinterest,
+} from "react-icons/io5";
+import { FaThreads, FaTiktok } from "react-icons/fa6";
 import ReportAndSuggestion from "./reportAndSuggestion";
 import { useAuth } from "../auth/context/AuthContext";
 
@@ -55,6 +61,9 @@ const Footer: React.FC = () => {
 
           <div className="flex items-center gap-3">
             <p className="text-sm text-gray-400">Connect With Us:</p>
+            <a href={pinterestPageLink}>
+              <IoLogoPinterest className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
+            </a>
             <a href={facebookPageLink}>
               <IoLogoFacebook className="md:size-5 text-gray-500 hover:bg-gray-100/50 rounded-md" />
             </a>
@@ -63,6 +72,9 @@ const Footer: React.FC = () => {
             </a>
             <a href={threadPageLink}>
               <FaThreads className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
+            </a>
+            <a href={tiktokPageLink}>
+              <FaTiktok className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
             </a>
           </div>
         </div>

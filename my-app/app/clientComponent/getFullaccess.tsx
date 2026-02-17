@@ -37,7 +37,7 @@ export default function GetFullAccess() {
             BUY LIFETIME ACCESS.
           </p>
           <p className=" text-[10px] md:text-sm text-gray-100">
-            Access to{" "}
+            Get Instant access to{" "}
             <span className="text-emerald-600  font-bold bg-gray-50 rounded">
               200+
             </span>{" "}

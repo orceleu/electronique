@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { IoLogoFacebook, IoSchool } from "react-icons/io5";
+import { IoLogoFacebook, IoLogoPinterest, IoSchool } from "react-icons/io5";
 import { IoLogoInstagram } from "react-icons/io";
 import { FaBoltLightning, FaThreads, FaTiktok } from "react-icons/fa6";
 import fluxLogo from "../public/logo/captureflux.png";
@@ -10,6 +10,7 @@ import {
   appName,
   facebookPageLink,
   instagramPageLink,
+  pinterestPageLink,
   PREVIEW_IMG_META,
   staticsLike,
   threadPageLink,
@@ -39,11 +40,6 @@ import SelectTab from "./clientComponent/selectTab";
 import GetFullAccess from "./clientComponent/getFullaccess";
 import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
-import comment2 from "@/public/allscreen/comment22.png";
-import comment3 from "@/public/allscreen/comment33.png";
-import comment4 from "@/public/allscreen/comment44.png";
-import comment5 from "@/public/allscreen/comment55.png";
-import screenIg from "@/public/allscreen/Screenshotig.png";
 
 export const metadata: Metadata = {
   title: `CircuitSkill – Learn Electronics the Smart Way`,
@@ -182,25 +178,21 @@ export default function Home() {
   */
   const userComment = [
     {
-      img: comment2,
       names: "James",
       metier: "Electrical engineer",
       text: "It's absolutely brilliant, can't fault this website one bit, helps me out a lot,specially the AI tutor.",
     },
     {
-      img: comment3,
       names: "Corpes",
       metier: "Electronician",
       text: "it's a personalized AI-powered electronic learning platform.A must have! thanks.",
     },
     {
-      img: comment4,
       names: "Carl",
       metier: "Electronic engineer",
       text: "Crazy shiz.. well finally.. The ever time consuming sea of apps and sites quite nearly bereffed of decent schematics may just end here.. ..just seems to be the most difficult part of electronics these days.this site will give that edge the others CANNOT.",
     },
     {
-      img: comment5,
       names: " Marco",
       metier: "Telecom technician",
       text: "This is a super useful and well-designed tool for exploring a wide variety of electronic circuits, components, and calculations. The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
@@ -226,6 +218,12 @@ export default function Home() {
               <p className="text-sm md:text-[16px] text-gray-500">
                 Connect With Us:
               </p>
+              <a
+                href={pinterestPageLink}
+                className="hover:bg-gray-200 rounded-sm text-gray-500"
+              >
+                <IoLogoPinterest className="md:size-11 text-gray-500" />
+              </a>
               <a
                 href={facebookPageLink}
                 className="hover:bg-gray-200 rounded-sm text-gray-500"
@@ -418,17 +416,24 @@ export default function Home() {
                 users.
               </h2>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
                 {userComment.map((data, i) => (
-                  <div key={i} className="border rounded-xl overflow-hidden">
-                    <div className="p-3 md:p-5 grid gap-2">
-                      <div className="flex justify-center">
-                        <Image
-                          src={data.img}
-                          alt={data.text}
-                          className="w-full max-w-sm h-auto object-contain"
-                        />
-                      </div>
+                  <div key={i} className="border ">
+                    <div key={i + 1} className="p-5 grid gap-2">
+                      <h3 key={i + 2} className="font-bold">
+                        {data.names}.
+                        <span key={i + 3} className="text-gray-500">
+                          ({data.metier})
+                        </span>
+                      </h3>
+                      <p
+                        key={i + 3}
+                        className="italic text-center text-sm md:text-md text-gray-700 "
+                      >
+                        <RiDoubleQuotesL />
+                        {data.text}
+                        <RiDoubleQuotesR />
+                      </p>
                     </div>
                   </div>
                 ))}

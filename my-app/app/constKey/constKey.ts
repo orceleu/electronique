@@ -9,6 +9,8 @@ const priceId4 = process.env.NEXT_PUBLIC_PRICE_ID_4;
 const priceId5 = process.env.NEXT_PUBLIC_PRICE_ID_5;
 const priceId6 = process.env.NEXT_PUBLIC_PRICE_ID_6;
 const staticsLike = "2260";
+const pinterestPageLink = "https://pin.it/6VJz1R61k";
+
 const facebookPageLink =
   "https://www.facebook.com/profile.php?id=100085541012699";
 const instagramPageLink =
@@ -345,6 +347,7 @@ export {
   h_1,
   grid_container,
   appName,
+  pinterestPageLink,
   textUpgrade,
   textUpgradeSimple,
   facebookPageLink,
