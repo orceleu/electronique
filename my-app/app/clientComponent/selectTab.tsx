@@ -850,7 +850,7 @@ export default function SelectTab() {
       {tableSelection && (
         <Tabs
           defaultValue={tableSelection}
-          className="w-full mx-5 mt-5 md:mx-[100px]"
+          className="w-full mx-3 mt-5 md:mx-[100px]"
         >
           <div className="flex justify-center">
             <TabsList className="grid w-full max-w-[500px] grid-cols-4">
@@ -861,7 +861,7 @@ export default function SelectTab() {
                   sessionStorage.setItem("tab", "Calculator");
                 }}
               >
-                Calculators
+                Tools
               </TabsTrigger>
               <TabsTrigger
                 className="font-bold"

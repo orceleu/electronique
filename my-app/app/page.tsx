@@ -201,9 +201,15 @@ const features = [
     desc: "Master electronics from basics to advanced concepts with structured on-demand video content.",
     icon: <Video className="text-emerald-500 w-8 h-8" />,
     extra: (
-      <Button variant="link" className="p-0 h-auto text-emerald-600 font-bold">
-        Learn more <ChevronRight className="w-4 h-4 ml-1" />
-      </Button>
+      <a href="/courses/videos">
+        {" "}
+        <Button
+          variant="link"
+          className="p-0 h-auto text-emerald-600 font-bold"
+        >
+          Learn more <ChevronRight className="w-4 h-4 ml-1" />
+        </Button>
+      </a>
     ),
   },
   {
@@ -218,7 +224,8 @@ const features = [
   },
   {
     title: "Component Database",
-    desc: "Detailed data on Arduino, microcontrollers, and integrated circuits for your DIY projects.",
+    desc: ` Basic components, microcontrollers, Arduino boards, and
+                  popular integrated circuits for your projects.`,
     icon: <Database className="text-emerald-500 w-8 h-8" />,
   },
 ];
@@ -234,13 +241,13 @@ export default function Home() {
       />
 
       {/* --- HEADER / SOCIAL BAR --- */}
-      <header className="mt-24 z-50 w-full border-b bg-white/80 backdrop-blur-md">
+      <header className="mt-16 z-50 w-full border-b bg-white/80 backdrop-blur-md">
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Badge
             variant="outline"
             className="flex items-center gap-2 py-1.5 px-3 border-emerald-200 bg-emerald-50 text-emerald-700"
           >
-            <ThumbsUp className="w-4 h-4" /> {staticsLike} Enthusiasts
+            {staticsLike} <ChevronRight className="w-4 h-4 ml-1" />
           </Badge>
 
           <div className="flex items-center gap-1 sm:gap-3">

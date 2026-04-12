@@ -8,7 +8,7 @@ const priceId3 = process.env.NEXT_PUBLIC_PRICE_ID_3;
 const priceId4 = process.env.NEXT_PUBLIC_PRICE_ID_4;
 const priceId5 = process.env.NEXT_PUBLIC_PRICE_ID_5;
 const priceId6 = process.env.NEXT_PUBLIC_PRICE_ID_6;
-const staticsLike = "2260";
+const staticsLike = "60k+";
 const pinterestPageLink = "https://pin.it/6VJz1R61k";
 
 const facebookPageLink =
