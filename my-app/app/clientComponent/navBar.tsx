@@ -10,6 +10,7 @@ import {
   HomeIcon,
   LogOutIcon,
   MenuIcon,
+  Video,
 } from "lucide-react";
 
 import {
@@ -126,7 +127,7 @@ export default function NavBar() {
     stripeCustomerEmail: string | null,
     userId: string | null,
     credit: number,
-    isUpdate: boolean
+    isUpdate: boolean,
   ) {
     console.log(price_id);
 
@@ -151,7 +152,7 @@ export default function NavBar() {
     if (isPro) {
       const querySnapshot = await getDocs(collection(db, "schema"));
       const docs: Document[] = querySnapshot.docs.map(
-        (doc) => doc.data() as Document
+        (doc) => doc.data() as Document,
       );
       setSchematicsDataPro(docs);
       console.log(docs);
@@ -231,6 +232,12 @@ export default function NavBar() {
       title: "Go to component section",
       icon: <Component className="text-emerald-600" />,
     },
+    {
+      href: "/courses/videos",
+      label: "Courses",
+      title: "Learn by videos",
+      icon: <Video className="text-emerald-800 " />,
+    },
   ];
   const logOut = async () => {
     await signOut(auth);
@@ -257,7 +264,9 @@ export default function NavBar() {
             className="size-[30px] md:size-[40px] rounded-full"
             priority
           />
-          <p className="text-xl text-gray-800 font-semibold">{appName}</p>
+          <span className="text-lg font-bold tracking-tight text-gray-900">
+            CircuitSkill
+          </span>
         </Link>
 
         {/* Desktop Menu */}
@@ -319,7 +328,7 @@ export default function NavBar() {
                         userEmail.current,
                         userId.current,
                         credit.current + Number(credits),
-                        true
+                        true,
                       );
                     }}
                   >
@@ -464,7 +473,7 @@ export default function NavBar() {
 // Exemple de type pour sendEmail:
 type SendEmailFunction = (
   email: string,
-  htmlTemplate: string
+  htmlTemplate: string,
 ) => Promise<boolean>;
 
 // Remplacez 'yourSendEmailFunction' par le nom réel de votre fonction Nodemailer
@@ -496,10 +505,10 @@ const sendEmail1: SendEmailFunction = async (email, htmlTemplate) => {
 export async function sendEmailsSequentially(
   emailsToSend: string[],
   htmlTemplate: string,
-  delayInMilliseconds: number = 3000 // 3 secondes
+  delayInMilliseconds: number = 3000, // 3 secondes
 ): Promise<void> {
   console.log(
-    `Démarrage de l'envoi séquentiel de ${emailsToSend.length} e-mails...`
+    `Démarrage de l'envoi séquentiel de ${emailsToSend.length} e-mails...`,
   );
 
   // Pour stocker les résultats et les erreurs
@@ -522,7 +531,7 @@ export async function sendEmailsSequentially(
       // Gérer les erreurs inattendues de la fonction sendEmail
       console.error(
         `🛑 Erreur critique lors du traitement de ${email}:`,
-        error
+        error,
       );
       results.push({ email, success: false });
     }
@@ -532,7 +541,7 @@ export async function sendEmailsSequentially(
     // garantit que le délai n'est pas appliqué après l'envoi final.
     if (emailsToSend.indexOf(email) < emailsToSend.length - 1) {
       console.log(
-        `⏳ Pause de ${delayInMilliseconds / 1000} secondes avant le prochain envoi...`
+        `⏳ Pause de ${delayInMilliseconds / 1000} secondes avant le prochain envoi...`,
       );
 
       // On utilise une promesse pour 'wrapper' setTimeout

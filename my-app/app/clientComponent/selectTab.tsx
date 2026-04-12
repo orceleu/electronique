@@ -106,6 +106,7 @@ import { MdFavorite, MdWorkspacePremium } from "react-icons/md";
 import boost from "@/public/calc_boost_converter.png";
 import flyback from "@/public/calc_flyback_conv.png";
 import dipole from "@/public/calc_dipole.png";
+import ElectronicsCoursePage from "../courses/videos/LandingPageVido";
 export const calculationList = [
   {
     id: 1,
@@ -809,10 +810,11 @@ export default function SelectTab() {
       setSelectionType("");
     }
   };
+
   useEffect(() => {
     const selectedTabSaved = sessionStorage.getItem("tab");
     if (!selectedTabSaved) {
-      sessionStorage.setItem("tab", "Schematics");
+      sessionStorage.setItem("tab", "Courses");
       setTableSelection("Schematics");
     } else {
       setTableSelection(selectedTabSaved);
@@ -821,21 +823,21 @@ export default function SelectTab() {
   }, []);
   // Fonction pour filtrer les données
   const filteredDataCalculation = calculationList.filter((data) =>
-    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+    data.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const filteredSelectionType = schematicsFree.filter((data) =>
-    data.section.toLowerCase().includes(selectionType.toLowerCase())
+    data.section.toLowerCase().includes(selectionType.toLowerCase()),
   );
 
   const filteredSelection = filteredSelectionType.filter((data) =>
-    data.category.toLowerCase().includes(categorySelected.toLowerCase())
+    data.category.toLowerCase().includes(categorySelected.toLowerCase()),
   );
   const filteredDataSchematics = filteredSelection.filter((data) =>
-    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+    data.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
   const filteredDataComponent = component.filter((data) =>
-    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+    data.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
   const handleDownload = (pdfName: string) => {
     const link = document.createElement("a");
@@ -851,7 +853,7 @@ export default function SelectTab() {
           className="w-full mx-5 mt-5 md:mx-[100px]"
         >
           <div className="flex justify-center">
-            <TabsList className="grid w-full max-w-[500px] grid-cols-3">
+            <TabsList className="grid w-full max-w-[500px] grid-cols-4">
               <TabsTrigger
                 className="font-bold"
                 value="Calculator"
@@ -879,7 +881,16 @@ export default function SelectTab() {
               >
                 Components
               </TabsTrigger>
-            </TabsList>{" "}
+              <TabsTrigger
+                className="font-bold"
+                value="Courses"
+                onClick={() => {
+                  sessionStorage.setItem("tab", "Courses");
+                }}
+              >
+                Courses
+              </TabsTrigger>
+            </TabsList>
           </div>
           <TabsContent value="Calculator">
             <div className="flex justify-center">
@@ -1266,6 +1277,12 @@ export default function SelectTab() {
                 </div>
               ))}
             </div>
+          </TabsContent>
+          <TabsContent value="Courses">
+            <ElectronicsCoursePage />
+            <br />
+            <br />
+            <br />
           </TabsContent>
         </Tabs>
       )}

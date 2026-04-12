@@ -37,7 +37,7 @@ export default function Components() {
     <div>
       <div>
         <GetFullAccessSEO />
-        <div className="p-2 mt-[120px] md:mt-0 md:p-[150px]">
+        <div className="p-2 mt-[160px] md:mt-0 md:p-[150px]">
           <main>
             <Containt />
           </main>

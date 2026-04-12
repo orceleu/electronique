@@ -1,7 +1,7 @@
 "use client";
 import { usePathname, useRouter } from "next/navigation";
 import React from "react";
-import { Calculator, CircuitBoardIcon, Component } from "lucide-react";
+import { Calculator, CircuitBoardIcon, Component, Video } from "lucide-react";
 import Link from "next/link";
 import { IoSchool } from "react-icons/io5";
 
@@ -28,6 +28,12 @@ export default function BottomBar() {
       label: "Components",
       title: "Go to component section",
       icon: <Component className="text-emerald-600" />,
+    },
+    {
+      href: "/courses/videos",
+      label: "",
+      title: "Learn by videos",
+      icon: <Video className="text-emerald-800 " />,
     },
   ];
 

@@ -1,6 +1,10 @@
 "use client";
+
 import React from "react";
 import Link from "next/link";
+import { useAuth } from "../auth/context/AuthContext";
+import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
 import {
   appName,
   facebookPageLink,
@@ -9,84 +13,175 @@ import {
   threadPageLink,
   tiktokPageLink,
 } from "../constKey/constKey";
+
+// Icons
 import {
   IoLogoFacebook,
   IoLogoInstagram,
   IoLogoPinterest,
 } from "react-icons/io5";
 import { FaThreads, FaTiktok } from "react-icons/fa6";
+import { Mail, ShieldCheck, Info } from "lucide-react";
+
+// Components
 import ReportAndSuggestion from "./reportAndSuggestion";
-import { useAuth } from "../auth/context/AuthContext";
 
 const Footer: React.FC = () => {
   const { isPro, user } = useAuth();
+
   return (
-    <footer className="bg-gray-800 text-gray-400 py-6 mt-auto">
-      <div className="container mx-auto px-4 md:px-10">
-        {/* Première ligne : Liens utiles + Copyright */}
-        <div className="flex flex-col md:flex-row items-center justify-between border-b border-gray-700 pb-4 mb-4">
-          {/* Liens utiles */}
-          <div className="flex space-x-4 mb-4 md:mb-0">
-            <Link href="/about" className="text-sm hover:text-white">
-              about
-            </Link>
-            <Link href="/contact" className="text-sm hover:text-white">
-              Contact
-            </Link>
-            <Link href="/privacy" className="text-sm hover:text-white">
-              Privacy policy.
-            </Link>
-          </div>
-
-          {/* Texte de copyright */}
-          <div className="text-sm text-center md:text-right">
-            &copy; {new Date().getFullYear()} {appName}. All right reserved.
-          </div>
-        </div>
-
-        {/* Deuxième ligne : Auteur + Suggestions + Réseaux sociaux */}
-        <div className="flex flex-col md:flex-row text-white items-center justify-between gap-4">
-          <div className="grid gap-4">
-            <p className="font-thin text-sm text-gray-400">
-              Created by Orcel Euler & Djovany Levasseur.
+    <footer className="w-full bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+      <div className="container mx-auto px-4 lg:px-20">
+        {/* --- SECTION PRINCIPALE --- */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+          {/* Branding & Mission */}
+          <div className="space-y-4">
+            <h3 className="text-white text-xl font-bold tracking-tight">
+              {appName}
+              <span className="text-emerald-500">.</span>
+            </h3>
+            <p className="text-sm leading-relaxed text-slate-400 max-w-xs">
+              Empowering electronics enthusiasts with AI-powered tools, expert
+              schematics, and precision calculators. Build the future, one
+              circuit at a time.
             </p>
-            <div className="flex justify-center">
-              <ReportAndSuggestion
-                ispro={isPro}
-                userEmail={`${user?.email}`}
-                context="filled in footer"
-              />
+          </div>
+
+          {/* Quick Links */}
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-3">
+              <h4 className="text-white font-semibold text-sm uppercase tracking-wider">
+                Platform
+              </h4>
+              <ul className="space-y-2">
+                <li>
+                  <FooterLink
+                    href="/about"
+                    label="About Us"
+                    icon={<Info className="w-3 h-3" />}
+                  />
+                </li>
+                <li>
+                  <FooterLink
+                    href="/contact"
+                    label="Contact"
+                    icon={<Mail className="w-3 h-3" />}
+                  />
+                </li>
+              </ul>
+            </div>
+            <div className="space-y-3">
+              <h4 className="text-white font-semibold text-sm uppercase tracking-wider">
+                Legal
+              </h4>
+              <ul className="space-y-2">
+                <li>
+                  <FooterLink
+                    href="/privacy"
+                    label="Privacy Policy"
+                    icon={<ShieldCheck className="w-3 h-3" />}
+                  />
+                </li>
+              </ul>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <p className="text-sm text-gray-400">Connect With Us:</p>
-            <a href={pinterestPageLink}>
-              <IoLogoPinterest className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
-            </a>
-            <a href={facebookPageLink}>
-              <IoLogoFacebook className="md:size-5 text-gray-500 hover:bg-gray-100/50 rounded-md" />
-            </a>
-            <a href={instagramPageLink}>
-              <IoLogoInstagram className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
-            </a>
-            <a href={threadPageLink}>
-              <FaThreads className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
-            </a>
-            <a href={tiktokPageLink}>
-              <FaTiktok className="md:size-5 hover:bg-gray-100/50 rounded-md text-gray-500" />
-            </a>
+          {/* Feedback & Support */}
+          <div className="space-y-4 bg-slate-800/50 p-6 rounded-2xl border border-slate-700/50">
+            <h4 className="text-white font-semibold text-sm">
+              Help us improve
+            </h4>
+            <p className="text-xs text-slate-400">
+              Found a bug or have a suggestion? Let us know!
+            </p>
+            <ReportAndSuggestion
+              ispro={isPro}
+              userEmail={`${user?.email}`}
+              context="filled in footer"
+            />
           </div>
         </div>
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
-        <br />
+
+        <Separator className="bg-slate-800" />
+
+        {/* --- SECTION BAS DE PAGE --- */}
+        <div className="mt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          {/* Copyright & Authors */}
+          <div className="text-center md:text-left space-y-1">
+            <p className="text-sm">
+              &copy; {new Date().getFullYear()}{" "}
+              <span className="text-white font-medium">{appName}</span>. All
+              rights reserved.
+            </p>
+            <p className="text-[11px] text-slate-500 uppercase tracking-widest font-light">
+              Crafted with passion by{" "}
+              <span className="text-slate-400">Orcel Euler</span> &{" "}
+              <span className="text-slate-400">Djovany Levasseur</span>
+            </p>
+          </div>
+
+          {/* Social Media */}
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-medium text-slate-500 mr-2 hidden sm:block">
+              Connect:
+            </span>
+            <div className="flex gap-1">
+              <SocialButton
+                href={pinterestPageLink}
+                icon={<IoLogoPinterest />}
+              />
+              <SocialButton href={facebookPageLink} icon={<IoLogoFacebook />} />
+              <SocialButton
+                href={instagramPageLink}
+                icon={<IoLogoInstagram />}
+              />
+              <SocialButton href={threadPageLink} icon={<FaThreads />} />
+              <SocialButton href={tiktokPageLink} icon={<FaTiktok />} />
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   );
 };
+
+// --- SOUS-COMPOSANTS INTERNES ---
+
+const FooterLink = ({
+  href,
+  label,
+  icon,
+}: {
+  href: string;
+  label: string;
+  icon: React.ReactNode;
+}) => (
+  <Link
+    href={href}
+    className="flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-colors duration-200"
+  >
+    {icon}
+    {label}
+  </Link>
+);
+
+const SocialButton = ({
+  href,
+  icon,
+}: {
+  href: string;
+  icon: React.ReactNode;
+}) => (
+  <Button
+    variant="ghost"
+    size="icon"
+    asChild
+    className="h-9 w-9 text-slate-400 hover:text-white hover:bg-slate-800 rounded-full transition-all"
+  >
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      <span className="text-lg">{icon}</span>
+    </a>
+  </Button>
+);
 
 export default Footer;

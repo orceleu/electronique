@@ -53,7 +53,7 @@ export default function Containt() {
     if (isPro) {
       const querySnapshot = await getDocs(collection(db, "schema"));
       const docs: Document[] = querySnapshot.docs.map(
-        (doc) => doc.data() as Document
+        (doc) => doc.data() as Document,
       );
       setSchematicsDataPro(docs);
       console.log(docs);
@@ -110,7 +110,7 @@ export default function Containt() {
     name: string,
     imgUrl: string,
     desc: string,
-    category: string
+    category: string,
   ) => {
     sessionStorage.setItem("transferredText", `${desc}`);
     sessionStorage.setItem("transferredTextName", `${name}`);
@@ -156,14 +156,14 @@ export default function Containt() {
   //schematicsDataPro
 
   const filteredSelectionType = schematics.filter((data) =>
-    data.section?.toLowerCase().includes(selectionType.toLowerCase())
+    data.section?.toLowerCase().includes(selectionType.toLowerCase()),
   );
 
   const filteredSelection = filteredSelectionType.filter((data) =>
-    data.category?.toLowerCase().includes(categorySelected.toLowerCase())
+    data.category?.toLowerCase().includes(categorySelected.toLowerCase()),
   );
   const filteredDataSchematics = filteredSelection.filter((data) =>
-    data.name?.toLowerCase().includes(searchQuery.toLowerCase())
+    data.name?.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const handleDownload = (pdfName: string) => {
@@ -371,7 +371,7 @@ export default function Containt() {
                 data.name,
                 data.imageUrl,
                 data.desc,
-                data.category
+                data.category,
               );
             }}
           >

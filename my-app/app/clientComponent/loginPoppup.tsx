@@ -45,6 +45,7 @@ import securePayment from "@/public/logo/securepayment.png";
 
 import { FaStripe } from "react-icons/fa6";
 import { IoSchool } from "react-icons/io5";
+import { IoMdVideocam } from "react-icons/io";
 interface params {
   btn_text: string;
   isSeo: boolean;
@@ -88,7 +89,7 @@ export default function LoginPoppup({
     stripeCustomerEmail: string | null,
     userId: string | null,
     credit: number,
-    isUpdate: boolean
+    isUpdate: boolean,
   ) {
     console.log(price_id);
 
@@ -152,7 +153,7 @@ export default function LoginPoppup({
       const userCresidential = await signInWithEmailAndPassword(
         auth,
         email,
-        password
+        password,
       );
       console.log(userCresidential.user);
 
@@ -315,7 +316,7 @@ export default function LoginPoppup({
                             icon={
                               <CalculatorIcon className="text-emerald-600" />
                             }
-                            text="Advanced Calculations & Formulas"
+                            text="Professional-grade tools & Formulas"
                           />
                           <Feature
                             icon={<MdUpdate className="text-emerald-600" />}
@@ -324,6 +325,10 @@ export default function LoginPoppup({
                           <Feature
                             icon={<IoSchool className="text-emerald-600" />}
                             text="Adaptive AI tutor"
+                          />
+                          <Feature
+                            icon={<IoMdVideocam className="text-emerald-600" />}
+                            text="24.5 hours on-demand video"
                           />
                         </div>
                       </div>

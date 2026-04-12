@@ -1,11 +1,37 @@
 import Image from "next/image";
-import { IoLogoFacebook, IoLogoPinterest, IoSchool } from "react-icons/io5";
-import { IoLogoInstagram } from "react-icons/io";
-import { FaBoltLightning, FaThreads, FaTiktok } from "react-icons/fa6";
-import fluxLogo from "../public/logo/captureflux.png";
-import snapMagic from "../public/logo/capturesnapmagic.png";
-import capt from "@/public/logo/capture_schematicPro.png";
+import { Metadata } from "next";
+import {
+  ThumbsUp,
+  Video,
+  Calculator,
+  CircuitBoard,
+  Bot,
+  Database,
+  BookOpen,
+  Upload,
+  ChevronRight,
+  KeyIcon,
+} from "lucide-react";
+import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
+import {
+  IoLogoFacebook,
+  IoLogoPinterest,
+  IoLogoInstagram,
+} from "react-icons/io5";
+import { FaThreads, FaTiktok } from "react-icons/fa6";
 
+// Shadcn UI
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import { Badge } from "@/components/ui/badge";
+
+// Tes composants existants
+import EBooksPub from "./clientComponent/eBooksPub";
+import SelectTab from "./clientComponent/selectTab";
+import GetFullAccess from "./clientComponent/getFullaccess";
+
+// Tes constantes et assets
 import {
   appName,
   facebookPageLink,
@@ -17,29 +43,8 @@ import {
   tiktokPageLink,
   WEBSITE_URL,
 } from "./constKey/constKey";
-import { Button } from "@/components/ui/button";
-import EBooksPub from "./clientComponent/eBooksPub";
-import {
-  RiBook2Line,
-  RiDoubleQuotesL,
-  RiDoubleQuotesR,
-  RiRobot2Line,
-} from "react-icons/ri";
-import {
-  Book,
-  BookOpen,
-  BotMessageSquare,
-  CalculatorIcon,
-  CircuitBoardIcon,
-  Cpu,
-  DatabaseIcon,
-  ThumbsUp,
-  UploadIcon,
-} from "lucide-react";
-import SelectTab from "./clientComponent/selectTab";
-import GetFullAccess from "./clientComponent/getFullaccess";
-import { Metadata } from "next";
-import { Separator } from "@/components/ui/separator";
+import capt from "@/public/logo/capture_schematicPro.png";
+import LoginPoppup from "./clientComponent/loginPoppup";
 
 export const metadata: Metadata = {
   title: `CircuitSkill – Learn Electronics the Smart Way`,
@@ -167,39 +172,60 @@ const jsonLd = {
     },
   ],
 };
+const userComments = [
+  {
+    names: "James",
+    metier: "Electrical engineer",
+    text: "It's absolutely brilliant, can't fault this website one bit, helps me out a lot, specially the AI tutor.",
+  },
+  {
+    names: "Corpes",
+    metier: "Electronician",
+    text: "It's a personalized AI-powered electronic learning platform. A must have! Thanks.",
+  },
+  {
+    names: "Carl",
+    metier: "Electronic engineer",
+    text: "The sea of apps bereft of decent schematics ends here. This site gives that edge others cannot.",
+  },
+  {
+    names: "Marco",
+    metier: "Telecom technician",
+    text: "The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
+  },
+];
+
+const features = [
+  {
+    title: "3h Video Courses",
+    desc: "Master electronics from basics to advanced concepts with structured on-demand video content.",
+    icon: <Video className="text-emerald-500 w-8 h-8" />,
+    extra: (
+      <Button variant="link" className="p-0 h-auto text-emerald-600 font-bold">
+        Learn more <ChevronRight className="w-4 h-4 ml-1" />
+      </Button>
+    ),
+  },
+  {
+    title: "30+ Calculators",
+    desc: "Electronics is math. Avoid mistakes with our full suite of professional conversion and calculation tools.",
+    icon: <Calculator className="text-emerald-500 w-8 h-8" />,
+  },
+  {
+    title: "AI Assistant",
+    desc: "Our AI breaks down complex schematics and explains underlying concepts stage by stage.",
+    icon: <RiRobot2Line className="text-emerald-500 w-8 h-8" />,
+  },
+  {
+    title: "Component Database",
+    desc: "Detailed data on Arduino, microcontrollers, and integrated circuits for your DIY projects.",
+    icon: <Database className="text-emerald-500 w-8 h-8" />,
+  },
+];
+
 export default function Home() {
-  /*
- <h3 key={i + 2} className="font-bold">
-                        {data.names}.
-                        <span key={i + 3} className="text-gray-500">
-                          ({data.metier})
-                        </span>
-                      </h3>
-  */
-  const userComment = [
-    {
-      names: "James",
-      metier: "Electrical engineer",
-      text: "It's absolutely brilliant, can't fault this website one bit, helps me out a lot,specially the AI tutor.",
-    },
-    {
-      names: "Corpes",
-      metier: "Electronician",
-      text: "it's a personalized AI-powered electronic learning platform.A must have! thanks.",
-    },
-    {
-      names: "Carl",
-      metier: "Electronic engineer",
-      text: "Crazy shiz.. well finally.. The ever time consuming sea of apps and sites quite nearly bereffed of decent schematics may just end here.. ..just seems to be the most difficult part of electronics these days.this site will give that edge the others CANNOT.",
-    },
-    {
-      names: " Marco",
-      metier: "Telecom technician",
-      text: "This is a super useful and well-designed tool for exploring a wide variety of electronic circuits, components, and calculations. The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
-    },
-  ];
   return (
-    <>
+    <div className="min-h-screen bg-slate-50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -207,307 +233,238 @@ export default function Home() {
         }}
       />
 
-      <main className="bg-gray-100">
-        <div>
-          <div className="flex justify-between p-5 mt-[50px]">
-            <Button variant="ghost" className="text-gray-500 font-bold">
-              {staticsLike} <ThumbsUp />
-            </Button>
+      {/* --- HEADER / SOCIAL BAR --- */}
+      <header className="mt-24 z-50 w-full border-b bg-white/80 backdrop-blur-md">
+        <div className="container mx-auto flex h-16 items-center justify-between px-4">
+          <Badge
+            variant="outline"
+            className="flex items-center gap-2 py-1.5 px-3 border-emerald-200 bg-emerald-50 text-emerald-700"
+          >
+            <ThumbsUp className="w-4 h-4" /> {staticsLike} Enthusiasts
+          </Badge>
 
-            <div className="flex items-center gap-3">
-              <p className="text-sm md:text-[16px] text-gray-500">
-                Connect With Us:
-              </p>
-              <a
-                href={pinterestPageLink}
-                className="hover:bg-gray-200 rounded-sm text-gray-500"
-              >
-                <IoLogoPinterest className="md:size-11 text-gray-500" />
-              </a>
-              <a
-                href={facebookPageLink}
-                className="hover:bg-gray-200 rounded-sm text-gray-500"
-              >
-                <IoLogoFacebook className="md:size-11 text-gray-500" />
-              </a>
-              <a
-                href={instagramPageLink}
-                className="hover:bg-gray-200 rounded-sm text-gray-500"
-              >
-                <IoLogoInstagram className="md:size-11" />
-              </a>
-              <a
-                href={threadPageLink}
-                className="hover:bg-gray-200 rounded-sm text-gray-500"
-              >
-                <FaThreads className="md:size-11" />
-              </a>
-              <a
-                href={tiktokPageLink}
-                className="hover:bg-gray-200 rounded-sm text-gray-500"
-              >
-                <FaTiktok className="md:size-11" />
-              </a>
-            </div>
+          <div className="flex items-center gap-1 sm:gap-3">
+            <SocialIcon href={pinterestPageLink} icon={<IoLogoPinterest />} />
+            <SocialIcon href={facebookPageLink} icon={<IoLogoFacebook />} />
+            <SocialIcon href={instagramPageLink} icon={<IoLogoInstagram />} />
+            <SocialIcon href={threadPageLink} icon={<FaThreads />} />
+            <SocialIcon href={tiktokPageLink} icon={<FaTiktok />} />
           </div>
-          <div className="grid gap-8 grid-cols-1 md:grid-cols-2 items-center p-4 md:p-24">
+        </div>
+      </header>
+
+      <main>
+        {/* --- HERO SECTION --- */}
+        <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+          <div className="space-y-6 text-center md:text-left">
             <div className="space-y-6 text-center md:text-left">
-              <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
-                Understand {"  "}
-                <a
-                  title="electronics"
-                  href="https://en.wikipedia.org/wiki/Electronics"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Electronics
-                </a>
-                <br />
-                like never before.
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+                Master <span className="text-emerald-600">Electronics</span>{" "}
+                <br className="hidden lg:block" /> without the noise.
               </h1>
+              <p className="text-lg md:text-xl text-slate-600 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                Stop wasting time searching. Get a{" "}
+                <span className="font-bold">complete, structured path</span>{" "}
+                <br />
+                with 3h+ of video courses, AI tutors, schematics and
+                professional tools designed to help you build faster.
+              </p>
+              {/* ... tes boutons ... */}
+            </div>
+            <div className="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
+              <LoginPoppup
+                btn_text={` Get Started`}
+                isSeo={false}
+                variante={false}
+                link={false}
+                text_color="text-white"
+                bg_color="bg-emerald-600"
+                hover_color="bg-emerald-700"
+              />
+              <Button asChild size="sm" variant="outline" className="font-bold">
+                <a href="/courses/videos">View courses</a>
+              </Button>
+            </div>
+          </div>
 
-              <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                Whether you're just starting out or a confirmed electronics
-                enthusiast, master circuit design with a wealth of resources
-                including: <span className="text-emerald-600">AI,</span>{" "}
-                <span className="text-emerald-600">schematics,</span>
-                <span className="text-emerald-600"> components,</span>
-                <span className="text-emerald-600">calculators</span>,
-                <span className="text-emerald-600"> downloadable eBooks</span>,
-                and an{" "}
-                <span className="text-emerald-600">
-                  extensive parts library
-                </span>
-                . All in one platform built for fast learning, building, and
-                progress.
+          <div className="relative flex justify-center lg:justify-end">
+            <div className="absolute -inset-4 bg-emerald-500/10 rounded-full blur-3xl" />
+            <Image
+              src={capt}
+              alt="CircuitSkill Interface"
+              className="relative w-full max-w-[600px] rounded-xl shadow-2xl border border-slate-200 transform hover:scale-[1.02] transition-transform duration-500"
+              priority
+            />
+          </div>
+        </section>
+
+        {/* --- FEATURES GRID --- */}
+        <section className="bg-white py-20 border-y border-slate-200">
+          <div className="container mx-auto px-4">
+            <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+              <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
+                Everything you need to build.
+              </h2>
+              <p className="text-slate-500 text-lg">
+                A complete ecosystem designed for fast learning and reliable
+                engineering.
               </p>
             </div>
 
-            <div className="flex justify-center p-4 md:p-6">
-              <Image
-                src={capt}
-                alt="pro user capture"
-                className="w-full max-w-[800px] object-contain"
-                priority
-              />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {features.map((feature, i) => (
+                <Card
+                  key={i}
+                  className="group hover:border-emerald-500 transition-colors border-slate-100 shadow-sm"
+                >
+                  <CardHeader>
+                    <div className="p-3 w-fit rounded-lg bg-emerald-50 mb-2 group-hover:bg-emerald-100 transition-colors">
+                      {feature.icon}
+                    </div>
+                    <CardTitle className="text-xl font-bold">
+                      {feature.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <p className="text-slate-600 text-sm leading-relaxed">
+                      {feature.desc}
+                    </p>
+                    {feature.extra}
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
-          <h3 className="text-center my-3 md:my-10 text-gray-400 font-serif">
-            Inspired by:
-          </h3>
-          <div className="flex justify-center md:mt-5 md:mb-16 mb-8">
-            <div className="flex items-center gap-5 ">
-              <Image src={fluxLogo} alt="flux logo" className="shadow-lg " />
-              <Image
-                src={snapMagic}
-                alt="snapmagic logo"
-                className="shadow-lg "
-              />
-            </div>
-          </div>
+        </section>
 
-          <div className="grid md:my-10  gap-4 mx-5 lg:mx-[100px] lg:my-[50px] ">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-800 text-center mb-8 mt-16 md:mt-[100px]">
-              Understand electronics with:
-            </h2>
-            <div className="grid md:grid-cols-2 gap-2 my-4   w-full  border rounded-lg p-4">
-              <div className="mt-10">
-                <div className="flex justify-center my-5">
-                  <CalculatorIcon className="text-emerald-600 size-[50px]" />
-                </div>
-                <h2 className="font-bold text-center md:text-2xl mb-5">
-                  Calculations and conversions:
-                </h2>{" "}
-                <p className="text-center text-gray-700 ">
-                  Essential tools for your daily needs. Electronics is, above
-                  all, mathematics and where there are numbers, mistakes are
-                  bound to happen. With over{" "}
-                  <span className="font-bold">30 complete calculators</span>,
-                  you can avoid them effortlessly.
-                </p>
-                <Separator className="mt-3" />
-              </div>
-              <div className="mt-10">
-                <div className="flex justify-center my-5">
-                  <CircuitBoardIcon className="text-emerald-600 size-[50px]" />
-                </div>
-                <h2 className="font-bold text-center md:text-2xl mb-5">
-                  Schematic library:{" "}
-                </h2>
-                <p className="text-center text-gray-700 ">
+        {/* --- EBOOKS & DOWNLOADS (Spécifique) --- */}
+        <section className="container mx-auto px-4 py-20">
+          <div className="grid md:grid-cols-2 gap-12 items-center bg-emerald-900 rounded-3xl p-8 md:p-16 text-white overflow-hidden relative">
+            <div className="space-y-6 relative z-10">
+              <Badge className="bg-emerald-400 text-emerald-950 font-bold">
+                <KeyIcon />
+              </Badge>
+              <h2 className="text-3xl md:text-4xl font-bold">
+                Unlock 7 Exclusive eBooks
+              </h2>
+              <p className="text-emerald-100 text-lg">
+                Packed with essential formulas, offline schematics, and mastery
+                guides. Learn anywhere, even without an internet connection.
+              </p>
+              <EBooksPub />
+            </div>
+            <div className="flex justify-center relative z-10">
+              <div className="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 w-full text-center">
+                <BookOpen className="w-16 h-16 mx-auto mb-4 text-emerald-300" />
+                <h3 className="font-bold text-xl mb-2">Schematic Library</h3>
+                <p className="text-emerald-200 text-sm">
                   The more you analyze electronic circuits, the deeper your
                   understanding will become. Access a curated collection of
                   popular and professional schematics.
                 </p>
-                <Separator className="mt-3" />
-              </div>
-              <div className="mt-10">
-                <div className="flex justify-center my-5">
-                  <RiRobot2Line className="text-emerald-600 size-[50px]" />
-                </div>
-                <h2 className="font-bold text-center md:text-2xl mb-5">
-                  AI Assistant:{" "}
-                </h2>
-                <p className="text-center text-gray-700 ">
-                  When electronics become complex, our AI assistant breaks
-                  everything down for you, from interpreting the schematic to
-                  explaining the underlying concepts, so you always understand
-                  how each stage truly works.
-                </p>
-                <Separator className="mt-3" />
-              </div>
-              <div className="mt-10">
-                <div className="flex justify-center my-5">
-                  <DatabaseIcon className="text-emerald-600 size-[50px]" />
-                </div>
-                <h2 className="font-bold text-center md:text-2xl mb-5">
-                  Component database:{" "}
-                </h2>
-                <p className="text-center text-gray-700 ">
-                  Basic components, microcontrollers, Arduino boards, and
-                  popular integrated circuits for your projects.
-                </p>
-                <Separator className="mt-3" />
-              </div>
-              <div>
-                <div className="flex justify-center my-5">
-                  <Book className="text-emerald-600 size-[50px]" />
-                </div>
-                <h2 className="font-bold text-center md:text-2xl mb-5">
-                  eBooks,schematics downloads:
-                </h2>
-                <p className="text-center text-gray-700">
-                  {" "}
-                  Access your resources offline. Looking for more?{" "}
-                  <span className="font-bold">
-                    Unlock 7 exclusive eBooks
-                  </span>{" "}
-                  including one packed with essential formulas to boost your
-                  learning and deepen your mastery.
-                </p>
-                <br />
-                <EBooksPub />
-                <Separator className="mt-3" />
-              </div>
-
-              <div className="mt-10">
-                <div className="flex justify-center my-5">
-                  <UploadIcon className="text-emerald-600 size-[50px]" />
-                </div>
-                <h2 className="font-bold text-center md:text-2xl">
-                  Upload circuits:
-                </h2>
-                <p className="text-center text-gray-700 underline md:text-xl">
-                  (Coming soon).
-                </p>{" "}
               </div>
             </div>
-            <div className="px-3 sm:px-4">
-              <h2 className="text-center my-10 font-bold text-xl md:text-2xl md:my-[80px] text-gray-700">
-                🎉 Join over{" "}
-                <span className="text-emerald-600 font-bold">1200</span>{" "}
-                electronics enthusiasts already onboard!
-              </h2>
+            {/* Décoration de fond */}
+            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500 rounded-full blur-[100px] opacity-20" />
+          </div>
+        </section>
 
-              <Separator className="my-3" />
+        {/* --- REVIEWS / TESTIMONIALS --- */}
+        <section className="bg-slate-50 py-20">
+          <div className="container mx-auto px-4">
+            <h2 className="text-center text-3xl font-bold mb-4 italic">
+              🎉 Join 1,200+ enthusiasts
+            </h2>
+            <p className="text-center text-slate-500 mb-12 uppercase tracking-widest text-sm font-semibold">
+              Real feedback from our users
+            </p>
 
-              <h2 className="text-gray-700 text-center font-bold my-5 text-xl">
-                {appName} Reviews - A collection of messages from CircuitSkills
-                users.
-              </h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
-                {userComment.map((data, i) => (
-                  <div key={i} className="border ">
-                    <div key={i + 1} className="p-5 grid gap-2">
-                      <h3 key={i + 2} className="font-bold">
-                        {data.names}.
-                        <span key={i + 3} className="text-gray-500">
-                          ({data.metier})
-                        </span>
-                      </h3>
-                      <p
-                        key={i + 3}
-                        className="italic text-center text-sm md:text-md text-gray-700 "
-                      >
-                        <RiDoubleQuotesL />
-                        {data.text}
-                        <RiDoubleQuotesR />
-                      </p>
+            <div className="grid md:grid-cols-2 gap-6">
+              {userComments.map((comment, i) => (
+                <Card key={i} className="border-none shadow-md">
+                  <CardContent className="p-8">
+                    <div className="flex gap-1 text-emerald-500 mb-4 opacity-40 text-2xl">
+                      <RiDoubleQuotesL />
                     </div>
-                  </div>
-                ))}
-              </div>
+                    <p className="text-slate-700 italic leading-relaxed mb-6">
+                      {comment.text}
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700">
+                        {comment.names[0]}
+                      </div>
+                      <div>
+                        <p className="font-bold text-slate-900">
+                          {comment.names}
+                        </p>
+                        <p className="text-xs text-slate-500 font-medium uppercase tracking-tighter">
+                          {comment.metier}
+                        </p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
-          <br id="tab" />
-          <div className="w-full bg-white">
-            <SelectTab />
-          </div>
-        </div>
-        <h2 className="text-xl md:text-4xl text-center font-bold my-10">
-          FAQ.
-        </h2>
-        <div className="grid gap-5 p-5 ">
-          <div className="grid gap-3  border p-5">
-            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
-              What exactly is {appName}?
-            </h3>
-            <p className="md:text-xl text-gray-500 text-center">
-              {appName} is a dynamic, AI-powered platform for learning
-              electronics. Its goal is to make electronic engineering easier to
-              understand through reliable resources and the power of AI.
-              {appName} offers practical learning resources: downloadable
-              eBooks, advanced schematics, component definitions, calculators,
-              and an intelligent assistant for electronics explanations.
-            </p>
-          </div>
-          <div className="grid gap-3  border p-5">
-            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
-              What does the AI tutor actually do?
-            </h3>
-            <p className="md:text-xl text-gray-500 text-center">
-              The AI tutor helps learners by adapting to their skill level. It
-              includes two specialized models: one for analyzing electronic
-              schematics and another for answering electronics-related
-              questions. This level of personalization is impossible to achieve
-              with static websites, videos, or books.
-            </p>
-          </div>
+        </section>
 
-          <div className="grid gap-3  border p-5">
-            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
-              Do I need a subscription to access the AI tutor?
-            </h3>
-            <p className="md:text-xl text-gray-500 text-center">
-              No, there is no subscription required. The AI tutor operates on a
-              credit system, with 2,000 credits included at the initial
-              purchase. Once these are used up, you can easily buy more credits
-              as needed.{" "}
-            </p>
-          </div>
+        {/* --- INTERACTIVE TABS --- */}
+        <section className="bg-white">
+          <SelectTab />
+        </section>
 
-          <div className="grid gap-3 border p-5">
-            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
-              How well does the AI perform?
-            </h3>
-            <p className="md:text-xl text-gray-500 text-center">
-              The performance of schematic analysis ranges from 90% to 100%,
-              depending on the complexity of the circuit.{" "}
-            </p>
+        {/* --- FAQ SECTION --- */}
+        <section className="container mx-auto px-4 py-24 max-w-4xl">
+          <h2 className="text-4xl font-bold text-center mb-16 underline decoration-emerald-500/30">
+            FAQ.
+          </h2>
+          <div className="grid gap-6">
+            <FAQItem
+              q={`What exactly is ${appName}?`}
+              a={`${appName} is a dynamic, AI-powered platform for learning electronics. Its goal is to make engineering easier through reliable resources and AI guidance.`}
+            />
+            <FAQItem
+              q="What does the AI tutor actually do?"
+              a="It adapts to your skill level. One model analyzes schematics and another answers complex technical questions, offering a level of personalization books can't match."
+            />
+            <FAQItem
+              q="Do I need a subscription?"
+              a="No. We use a credit system. 2,000 credits are included at purchase, and you can buy more as needed."
+            />
+            <FAQItem
+              q="Can I perform simulations?"
+              a="No, simulation is not offered at the moment. We focus on theoretical mastery and circuit analysis."
+            />
           </div>
-          <div className="grid gap-3 border p-5">
-            <h3 className="text-xl md:text-2xl text-gray-600 text-center">
-              Can I perform simulations with it?
-            </h3>
-            <p className="md:text-xl text-gray-500 text-center">
-              No, simulation is not offered at the moment.
-            </p>
-          </div>
-        </div>
+        </section>
 
         <GetFullAccess />
       </main>
-    </>
+    </div>
+  );
+}
+
+// --- PETITS COMPOSANTS UTILES ---
+
+function SocialIcon({ href, icon }: { href: string; icon: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all text-xl md:text-2xl"
+    >
+      {icon}
+    </a>
+  );
+}
+
+function FAQItem({ q, a }: { q: string; a: string }) {
+  return (
+    <div className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+      <h3 className="text-xl font-bold text-slate-800 mb-3">{q}</h3>
+      <p className="text-slate-600 leading-relaxed">{a}</p>
+    </div>
   );
 }

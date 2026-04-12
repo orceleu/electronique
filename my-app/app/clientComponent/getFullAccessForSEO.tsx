@@ -10,6 +10,7 @@ import { useAuth } from "../auth/context/AuthContext";
 import axios from "axios";
 import { appName, priceIdInitial } from "../constKey/constKey";
 import LoginPoppup from "./loginPoppup";
+import { Sparkles } from "lucide-react";
 
 export default function GetFullAccessSEO() {
   const pathname = usePathname();
@@ -53,7 +54,7 @@ export default function GetFullAccessSEO() {
     stripeCustomerEmail: string | null,
     userId: string | null,
     credit: number,
-    isUpdate: boolean
+    isUpdate: boolean,
   ) {
     console.log(price_id);
 
@@ -81,7 +82,7 @@ export default function GetFullAccessSEO() {
     pathname !== "/components" &&
     pathname !== "/courses"
       ? "fixed bottom-0"
-      : ` ${!showNav ? "fixed top-0" : "fixed top-16"}`;
+      : ` ${!showNav ? "fixed top-0" : "fixed top-8"}`;
   return (
     <div
       className={`flex w-full ${res} transition-transform duration-300
@@ -98,85 +99,104 @@ export default function GetFullAccessSEO() {
 `}
     >
       {!user ? (
-        <div className="flex justify-end bg-yellow-600 w-full ">
-          <div className="flex items-center gap-2 p-2">
-            <div className="grid gap-1">
-              <p className="text-white text-[10px] md:text-sm font-bold underline">
-                WANT TO MASTER ELECTRONICS?
-              </p>
-              <p className=" text-[10px] md:text-sm text-gray-100">
-                Access to{" "}
-                <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                  200+
-                </span>{" "}
-                schematics,
-                <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                  AI tutor
-                </span>
-                ,
-                <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                  Ebooks
-                </span>
-                ,and more advanced
-                <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                  Calculations.
-                </span>
-                <br />
-                <a className="text-white underline  font-bold" href="/">
-                  learn more...
-                </a>
-              </p>
+        <div
+          className={`w-full bg-slate-900 border-b border-emerald-500/20 z-50 ${res}`}
+        >
+          <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+            {/* Texte de l'offre */}
+            <div className="flex items-center gap-3 text-center md:text-left">
+              <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="text-white text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
+                  LIFETIME ACCESS
+                </p>
+                <p className="text-slate-400 text-[11px] md:text-sm leading-tight">
+                  Get instant access to{" "}
+                  <span className="text-slate-100 font-semibold underline decoration-emerald-500/50">
+                    200+ schematics
+                  </span>{" "}
+                  <br />
+                  Professional-grade tools , AI tutor, ebooks, and video
+                  courses.
+                </p>
+              </div>
             </div>
-            <Separator orientation="vertical" />
-            <div>
-              <LoginPoppup
-                btn_text={`Join ${appName} now`}
-                isSeo={true}
-                variante={false}
-                link={true}
-                text_color="text-emerald-600"
-                bg_color="bg-white"
-                hover_color="bg-gray-50"
+
+            {/* Action & Prix */}
+            <div className="flex items-center gap-6">
+              <div className="hidden lg:block text-right">
+                <p className="text-slate-500 text-xs line-through">$39.00</p>
+                <p className="text-emerald-400 text-sm font-bold tracking-tight">
+                  Limited time offer
+                </p>
+              </div>
+
+              <Separator
+                orientation="vertical"
+                className="hidden md:block h-10 bg-slate-700"
               />
-              <p className="text-center text-[10px] md:text-sm text-gray-300 line-through">
-                Get full access(22$)
-              </p>
-              <p className="text-center text-[10px] md:text-sm text-gray-300">
-                Limited time offer.
-              </p>
+
+              <div className="flex flex-col items-center gap-1">
+                <LoginPoppup
+                  btn_text={`Get full access `}
+                  isSeo={true}
+                  variante={false}
+                  link={false}
+                  text_color="text-slate-950"
+                  bg_color="bg-emerald-400"
+                  hover_color="bg-emerald-300"
+                />
+              </div>
             </div>
           </div>
         </div>
       ) : (
         <>
+          {/*  */}{" "}
           {!isPro && (
-            <div className="flex justify-end bg-yellow-600 w-full">
-              <div className="flex items-center gap-2 p-2">
-                <div className="grid gap-1">
-                  <p className="text-white text-[10px] md:text-sm font-bold underline">
-                    BUY LIFETIME ACCESS.
-                  </p>
-                  <p className=" text-[10px] md:text-sm text-gray-100">
-                    Access to{" "}
-                    <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                      200+
-                    </span>{" "}
-                    schematics,
-                    <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                      AI tutor
-                    </span>{" "}
-                    ,
-                    <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                      Ebooks
-                    </span>{" "}
-                    ,and more advanced{" "}
-                    <span className="text-emerald-600  font-bold bg-gray-50 rounded">
-                      Calculations.
-                    </span>
-                  </p>
+            <div
+              className={`w-full bg-slate-900 border-b border-emerald-500/20 z-50 ${res}`}
+            >
+              <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+                {/* Texte de l'offre */}
+                <div className="flex items-center gap-3 text-center md:text-left">
+                  <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
+                    <Sparkles className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-white text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
+                      LIFETIME ACCESS
+                    </p>
+                    <p className="text-slate-400 text-[11px] md:text-sm leading-tight">
+                      Get instant access to{" "}
+                      <span className="text-slate-100 font-semibold underline decoration-emerald-500/50">
+                        200+ schematics
+                      </span>{" "}
+                      <br />
+                      Professional-grade tools , AI tutor, ebooks, and video
+                      courses.
+                    </p>
+                  </div>
                 </div>
-                <Separator orientation="vertical" />
-                <div>
+
+                {/* Action & Prix */}
+                <div className="flex items-center gap-6">
+                  <div className="hidden lg:block text-right">
+                    <p className="text-slate-500 text-xs line-through">
+                      $39.00
+                    </p>
+                    <p className="text-emerald-400 text-sm font-bold tracking-tight">
+                      Limited time offer
+                    </p>
+                  </div>
+
+                  <Separator
+                    orientation="vertical"
+                    className="hidden md:block h-10 bg-slate-700"
+                  />
+
                   <Button
                     variant="outline"
                     size="sm"
@@ -188,7 +208,7 @@ export default function GetFullAccessSEO() {
                           user.email,
                           user.uid,
                           2000,
-                          false
+                          false,
                         );
                       } else {
                         console.log("undefined");
@@ -198,12 +218,6 @@ export default function GetFullAccessSEO() {
                     Get full access ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
                     $)
                   </Button>
-                  <p className="text-center text-[10px] md:text-sm text-gray-300 line-through">
-                    Get full access(22$)
-                  </p>
-                  <p className="text-center text-[10px] md:text-sm text-gray-300">
-                    Limited time offer.
-                  </p>
                 </div>
               </div>
             </div>
