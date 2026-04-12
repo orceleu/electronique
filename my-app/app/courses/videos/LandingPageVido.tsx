@@ -249,8 +249,11 @@ export default function ElectronicsCoursePage() {
         <ul className="list-disc ml-6 space-y-2">
           <li>A basic understanding of mathematics.</li>
           <li>
-            Patience, this course covers the equivalent of 6 months of BSc
-            knowledge.
+            Patience, Built for beginners to advanced learners, this course
+            condenses over 6 months of BSc-level electronics into a clear,
+            structured learning path. Complex concepts are broken down using
+            real-world analogies and intuitive explanations, so you can
+            understand faster instead of memorizing blindly.
           </li>
           <li>Moderate understanding of English.</li>
         </ul>

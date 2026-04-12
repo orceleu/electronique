@@ -8,7 +8,7 @@ const priceId3 = process.env.NEXT_PUBLIC_PRICE_ID_3;
 const priceId4 = process.env.NEXT_PUBLIC_PRICE_ID_4;
 const priceId5 = process.env.NEXT_PUBLIC_PRICE_ID_5;
 const priceId6 = process.env.NEXT_PUBLIC_PRICE_ID_6;
-const staticsLike = "60k+";
+const staticsLike = "76k+";
 const pinterestPageLink = "https://pin.it/6VJz1R61k";
 
 const facebookPageLink =
@@ -41,6 +41,7 @@ const welcomeEmail = `<div class="email-container" style="font-family: Arial, sa
 
     <p>Want to go further? Unlock <strong>all premium features for life</strong> with a single purchase and enjoy:</p>
     <ul style="line-height: 1.6;">
+      <li>🎥 <strong>3+ hours of structured video courses</strong> designed to simplify complex concepts using clear explanations and real-world analogies.</li>
       <li>⚙️ <strong>Advanced calculators</strong> for precise and complex circuit computations.</li>
       <li>🤖 Two specialized <strong>AI tutors</strong>:
         <ul>
@@ -49,8 +50,6 @@ const welcomeEmail = `<div class="email-container" style="font-family: Arial, sa
         </ul>
       </li>
       <li>📚 <strong>7 downloadable eBooks</strong> packed with knowledge to boost your understanding.</li>
-<li>🎓 <strong>Structured Courses</strong> guided step by step through complex circuits, components, and electronics concepts, all supported by our <strong>AI Tutor</strong> for deeper insights whenever you need them.</li>
-
     </ul>
 
     <p style="margin-top: 20px;">Start learning now or upgrade anytime to unlock your full potential:</p>
@@ -89,6 +88,7 @@ const emailPremiumConfirmation = `
 
     <p>Here’s everything included in your Premium access:</p>
     <ul style="line-height: 1.6;">
+       <li>🎥 <strong>3+ hours of structured video courses</strong> designed to simplify complex concepts using clear explanations and real-world analogies.</li>
       <li>⚙️ <strong>Advanced calculators</strong> for accurate and professional circuit computations.</li>
       <li>🤖 <strong>Two exclusive AI tutors</strong> to guide your learning:
         <ul>
@@ -97,18 +97,17 @@ const emailPremiumConfirmation = `
         </ul>
       </li>
       <li>📚 <strong>7 downloadable eBooks</strong> to deepen your understanding and accelerate your progress.</li>
-      <li>🎓 <strong>Structured Courses</strong> guided step by step through complex circuits, components, and electronics concepts, all supported by our <strong>AI Tutor</strong> for deeper insights whenever you need them.</li>
       <li>💡 Access to all future updates and resources — <strong>forever included</strong>.</li>
     </ul>
 
     <p style="margin-top: 20px;">Your journey to mastering electronics starts now. Dive in and explore all your new tools:</p>
     <div style="text-align: center; margin-top: 25px;">
-      <a href="https://circuitskills.app/calculators" 
+      <a href="https://circuitskill.com/schemaics" 
          style="background-color: #059669; color: white; padding: 14px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
          Access Your Premium Account
       </a>
       <br><br>
-      <a href="https://circuitskills.app/calculators" 
+      <a href="https://circuitskill.com/calculators" 
          style="color: #059669; font-weight: 600; text-decoration: underline;">
          Explore All Premium Tools →
       </a>
