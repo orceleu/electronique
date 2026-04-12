@@ -328,7 +328,7 @@ export default function LoginPoppup({
                           />
                           <Feature
                             icon={<IoMdVideocam className="text-emerald-600" />}
-                            text="24.5 hours on-demand video"
+                            text="3 hours on-demand video"
                           />
                         </div>
                       </div>

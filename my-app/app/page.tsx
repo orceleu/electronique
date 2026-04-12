@@ -295,11 +295,11 @@ export default function Home() {
           </div>
 
           <div className="relative flex justify-center lg:justify-end">
-            <div className="absolute -inset-4 bg-emerald-500/10 rounded-full blur-3xl" />
+            <div className="absolute -inset-4 " />
             <Image
               src={capt}
               alt="CircuitSkill Interface"
-              className="relative w-full max-w-[600px] rounded-xl shadow-2xl border border-slate-200 transform hover:scale-[1.02] transition-transform duration-500"
+              className="relative w-full max-w-[600px] "
               priority
             />
           </div>

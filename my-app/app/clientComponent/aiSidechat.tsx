@@ -249,7 +249,7 @@ export default function AiSidechat() {
   }, [user]);
   return (
     <>
-      <div className="flex flex-col w-full fixed bottom-[130px] end-7 ">
+      <div className="flex flex-col w-full z-10 fixed bottom-[130px] end-7 ">
         <div className="flex justify-end">
           <Sheet>
             <SheetTrigger asChild>
