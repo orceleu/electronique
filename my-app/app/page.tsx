@@ -186,12 +186,12 @@ const userComments = [
   {
     names: "Carl",
     metier: "Electronic engineer",
-    text: "The sea of apps bereft of decent schematics ends here. This site gives that edge others cannot.",
+    text: "Crazy shiz.. well finally.. The ever time consuming sea of apps and sites quite nearly bereffed of decent schematics may just end here.. ..just seems to be the most difficult part of electronics these days.this site will give that edge the others CANNOT.",
   },
   {
     names: "Marco",
     metier: "Telecom technician",
-    text: "The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
+    text: "This is a super useful and well-designed tool for exploring a wide variety of electronic circuits, components, and calculations. The UI is so SMOOTH, it feels just like using a native mobile app, amazing!",
   },
 ];
 
@@ -245,9 +245,9 @@ export default function Home() {
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Badge
             variant="outline"
-            className="flex items-center gap-2 py-1.5 px-3 border-emerald-200 bg-emerald-50 text-emerald-700"
+            className="flex items-center gap-2 py-1.5 px-3 border-gray-200 bg-gray-50 "
           >
-            {staticsLike} <ChevronRight className="w-4 h-4 ml-1" />
+            Follow us <ChevronRight className="w-4 h-4 ml-1" />
           </Badge>
 
           <div className="flex items-center gap-1 sm:gap-3">
@@ -265,16 +265,33 @@ export default function Home() {
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center md:text-left">
             <div className="space-y-6 text-center md:text-left">
-              <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
-                Master <span className="text-emerald-600">Electronics</span>{" "}
-                <br className="hidden lg:block" /> without the noise.
-              </h1>
-              <p className="text-lg md:text-xl text-slate-600 max-w-xl mx-auto md:mx-0 leading-relaxed">
-                Stop wasting time searching. Get a{" "}
-                <span className="font-bold">complete, structured path</span>{" "}
+              <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
+                Understand {"  "}
+                <a
+                  title="electronics"
+                  href="https://en.wikipedia.org/wiki/Electronics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Electronics
+                </a>
                 <br />
-                with 3h+ of video courses, AI tutors, schematics and
-                professional tools designed to help you build faster.
+                like never before.
+              </h1>
+              <p className="text-gray-700 text-lg md:text-2xl font-medium">
+                Whether you're just starting out or a confirmed electronics
+                enthusiast, master circuit design with a wealth of resources
+                including: <span className="text-emerald-600">AI,</span>{" "}
+                <span className="text-emerald-600">schematics,</span>
+                <span className="text-emerald-600"> components,</span>
+                <span className="text-emerald-600">calculators</span>,
+                <span className="text-emerald-600"> downloadable eBooks</span>,
+                <span className="text-emerald-600"> videos</span>, and an{" "}
+                <span className="text-emerald-600">
+                  extensive parts library
+                </span>
+                . All in one platform built for fast learning, building, and
+                progress.
               </p>
               {/* ... tes boutons ... */}
             </div>
@@ -310,7 +327,7 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
               <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
-                Everything you need to build.
+                Understand electronics with:
               </h2>
               <p className="text-slate-500 text-lg">
                 A complete ecosystem designed for fast learning and reliable
@@ -320,12 +337,9 @@ export default function Home() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {features.map((feature, i) => (
-                <Card
-                  key={i}
-                  className="group hover:border-emerald-500 transition-colors border-slate-100 shadow-sm"
-                >
+                <Card key={i} className="group  border-slate-100 ">
                   <CardHeader>
-                    <div className="p-3 w-fit rounded-lg bg-emerald-50 mb-2 group-hover:bg-emerald-100 transition-colors">
+                    <div className="p-3 w-fit rounded-lg bg-gray-50 mb-2 group-hover:bg-gray-100 transition-colors">
                       {feature.icon}
                     </div>
                     <CardTitle className="text-xl font-bold">
@@ -346,15 +360,15 @@ export default function Home() {
 
         {/* --- EBOOKS & DOWNLOADS (Spécifique) --- */}
         <section className="container mx-auto px-4 py-20">
-          <div className="grid md:grid-cols-2 gap-12 items-center bg-emerald-900 rounded-3xl p-8 md:p-16 text-white overflow-hidden relative">
+          <div className="grid md:grid-cols-2 gap-12 items-center  rounded-sm p-8 md:p-16  overflow-hidden relative">
             <div className="space-y-6 relative z-10">
-              <Badge className="bg-emerald-400 text-emerald-950 font-bold">
+              <Badge className=" text-gray-400 bg-slate-50 font-bold">
                 <KeyIcon />
               </Badge>
-              <h2 className="text-3xl md:text-4xl font-bold">
+              <h2 className="text-3xl md:text-4xl text-gray-700 font-bold">
                 Unlock 7 Exclusive eBooks
               </h2>
-              <p className="text-emerald-100 text-lg">
+              <p className=" text-gray-600 text-lg">
                 Packed with essential formulas, offline schematics, and mastery
                 guides. Learn anywhere, even without an internet connection.
               </p>
@@ -362,9 +376,11 @@ export default function Home() {
             </div>
             <div className="flex justify-center relative z-10">
               <div className="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 w-full text-center">
-                <BookOpen className="w-16 h-16 mx-auto mb-4 text-emerald-300" />
-                <h3 className="font-bold text-xl mb-2">Schematic Library</h3>
-                <p className="text-emerald-200 text-sm">
+                <BookOpen className="w-16 h-16 mx-auto mb-4 text-gray-700 " />
+                <h3 className="font-bold text-xl mb-2 text-gray-700">
+                  Schematic Library
+                </h3>
+                <p className="text-gray-600 text-sm">
                   The more you analyze electronic circuits, the deeper your
                   understanding will become. Access a curated collection of
                   popular and professional schematics.
@@ -388,7 +404,7 @@ export default function Home() {
 
             <div className="grid md:grid-cols-2 gap-6">
               {userComments.map((comment, i) => (
-                <Card key={i} className="border-none shadow-md">
+                <Card key={i} className="border-none">
                   <CardContent className="p-8">
                     <div className="flex gap-1 text-emerald-500 mb-4 opacity-40 text-2xl">
                       <RiDoubleQuotesL />
@@ -469,7 +485,7 @@ function SocialIcon({ href, icon }: { href: string; icon: React.ReactNode }) {
 
 function FAQItem({ q, a }: { q: string; a: string }) {
   return (
-    <div className="p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+    <div className="p-6 bg-white rounded-xl border border-slate-100 ">
       <h3 className="text-xl font-bold text-slate-800 mb-3">{q}</h3>
       <p className="text-slate-600 leading-relaxed">{a}</p>
     </div>
