@@ -11,10 +11,10 @@ export default function FacebookPixel() {
     if (typeof window.fbq !== "function") return;
 
     // Par défaut : track PageView
-    window.fbq("track", "PageView");
 
-    // Ensuite, selon la page, on ajoute les events spécifiques
-    if (pathname === "/auth/checkout-success") {
+    if (pathname === "/") {
+      window.fbq("track", "PageView");
+    } else if (pathname === "/auth/checkout-success") {
       window.fbq("track", "Purchase", {
         value: 14.99, // 💰 Montant de l’achat
         currency: "USD",
@@ -22,7 +22,11 @@ export default function FacebookPixel() {
     } else if (pathname === "/calculators") {
       window.fbq("track", "ViewContent");
     } else if (pathname === "/schematics") {
-      window.fbq("track", "InitiateCheckout");
+      window.fbq("track", "ViewContent");
+    } else if (pathname === "/components") {
+      window.fbq("track", "ViewContent");
+    } else if (pathname === "/courses/videos") {
+      window.fbq("track", "ViewContent");
     }
   }, [pathname]);
 
