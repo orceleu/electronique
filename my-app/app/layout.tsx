@@ -8,6 +8,7 @@ import { appName } from "./constKey/constKey";
 import AiSidechat from "./clientComponent/aiSidechat";
 import Footer from "./clientComponent/footer";
 import NavBar from "./clientComponent/navBar";
+import ClientWrapper from "./clientComponent/pixelWrapper";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -33,6 +34,7 @@ export default function RootLayout({
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
+          <ClientWrapper />
           <NavBar />
           {children}
           <AiSidechat />
