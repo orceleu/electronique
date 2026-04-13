@@ -114,7 +114,7 @@ const Footer: React.FC = () => {
               rights reserved.
             </p>
             <p className="text-[11px] text-slate-500 uppercase tracking-widest font-light">
-              Crafted with passion by{" "}
+              Created with passion by{" "}
               <span className="text-slate-400">Orcel Euler</span> &{" "}
               <span className="text-slate-400">Djovany Levasseur</span>
             </p>

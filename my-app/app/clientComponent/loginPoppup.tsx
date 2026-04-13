@@ -413,7 +413,10 @@ export default function LoginPoppup({
                             <LoaderIcon className="animate-spin" />
                           </>
                         ) : (
-                          <p>Sign up</p>
+                          <p>
+                            Get Lifetime Access (
+                            {process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
+                          </p>
                         )}
                       </Button>
                     </form>

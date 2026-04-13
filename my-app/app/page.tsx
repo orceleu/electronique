@@ -337,97 +337,119 @@ export default function Home() {
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {features.map((feature, i) => (
-                <Card key={i} className="group  border-slate-100 ">
-                  <CardHeader>
-                    <div className="p-3 w-fit rounded-lg bg-gray-50 mb-2 group-hover:bg-gray-100 transition-colors">
-                      {feature.icon}
-                    </div>
-                    <CardTitle className="text-xl font-bold">
+                <div
+                  key={i}
+                  className="flex flex-col items-center text-center bg-white border border-slate-200 rounded-xl p-8"
+                >
+                  {/* Conteneur Icône Centré */}
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-slate-700">
+                    {feature.icon}
+                  </div>
+
+                  {/* Contenu Texte Centré */}
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-bold text-slate-900 tracking-tight">
                       {feature.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
+                    </h3>
+
                     <p className="text-slate-600 text-sm leading-relaxed">
                       {feature.desc}
                     </p>
-                    {feature.extra}
-                  </CardContent>
-                </Card>
+
+                    {feature.extra && (
+                      <div className="pt-4 flex justify-center">
+                        {feature.extra}
+                      </div>
+                    )}
+                  </div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         {/* --- EBOOKS & DOWNLOADS (Spécifique) --- */}
-        <section className="container mx-auto px-4 py-20">
-          <div className="grid md:grid-cols-2 gap-12 items-center  rounded-sm p-8 md:p-16  overflow-hidden relative">
-            <div className="space-y-6 relative z-10">
-              <Badge className=" text-gray-400 bg-slate-50 font-bold">
-                <KeyIcon />
-              </Badge>
-              <h2 className="text-3xl md:text-4xl text-gray-700 font-bold">
+        <section className="container mx-auto px-4 py-16">
+          <div className="grid md:grid-cols-2 gap-10 items-center border border-slate-200 rounded-lg p-6 md:p-10 bg-white">
+            {/* Colonne Gauche - Texte principal */}
+            <div className="space-y-4">
+              <div className="text-slate-400">
+                <KeyIcon className="w-6 h-6" />
+              </div>
+              <h2 className="text-3xl font-bold text-slate-800">
                 Unlock 7 Exclusive eBooks
               </h2>
-              <p className=" text-gray-600 text-lg">
-                Packed with essential formulas, offline schematics, and mastery
-                guides. Learn anywhere, even without an internet connection.
+              <p className="text-slate-600 leading-relaxed">
+                including one packed with essential formulas to boost your
+                learning and deepen your mastery.
               </p>
-              <EBooksPub />
-            </div>
-            <div className="flex justify-center relative z-10">
-              <div className="bg-white/10 p-8 rounded-2xl backdrop-blur-sm border border-white/20 w-full text-center">
-                <BookOpen className="w-16 h-16 mx-auto mb-4 text-gray-700 " />
-                <h3 className="font-bold text-xl mb-2 text-gray-700">
-                  Schematic Library
-                </h3>
-                <p className="text-gray-600 text-sm">
-                  The more you analyze electronic circuits, the deeper your
-                  understanding will become. Access a curated collection of
-                  popular and professional schematics.
-                </p>
+              <div className="pt-2">
+                <EBooksPub />
               </div>
             </div>
-            {/* Décoration de fond */}
-            <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-emerald-500 rounded-full blur-[100px] opacity-20" />
+
+            {/* Colonne Droite - Boîte d'info plate */}
+            <div className="bg-slate-50 p-8 rounded-lg border border-slate-100 text-center">
+              <BookOpen className="w-12 h-12 mx-auto mb-4 text-slate-700" />
+              <h3 className="font-bold text-xl mb-2 text-slate-800">
+                Schematic Library
+              </h3>
+              <p className="text-slate-600 text-sm leading-relaxed">
+                The more you analyze electronic circuits, the deeper your
+                understanding will become. Access a curated collection of
+                popular and professional schematics.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* --- REVIEWS / TESTIMONIALS --- */}
         <section className="bg-slate-50 py-20">
           <div className="container mx-auto px-4">
-            <h2 className="text-center text-3xl font-bold mb-4 italic">
-              🎉 Join 1,200+ enthusiasts
-            </h2>
-            <p className="text-center text-slate-500 mb-12 uppercase tracking-widest text-sm font-semibold">
-              Real feedback from our users
-            </p>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              {userComments.map((comment, i) => (
-                <Card key={i} className="border-none">
-                  <CardContent className="p-8">
-                    <div className="flex gap-1 text-emerald-500 mb-4 opacity-40 text-2xl">
+            <div className="max-w-4xl mx-auto">
+              {" "}
+              {/* Conteneur pour limiter la largeur globale */}
+              <h2 className="text-2xl text-center font-bold mb-2 italic text-slate-900">
+                🎉 Join 1,200+ enthusiasts
+              </h2>
+              <p className="text-slate-500 text-center uppercase tracking-widest text-[10px] font-bold mb-10">
+                Real feedback from our users
+              </p>
+              <div className="grid md:grid-cols-2 gap-4">
+                {" "}
+                {/* Gap réduit de 6/8 à 4 */}
+                {userComments.map((comment, i) => (
+                  <div
+                    key={i}
+                    className="bg-white border border-slate-200 rounded-lg p-5 transition-none"
+                  >
+                    {/* Citation plus petite */}
+                    <div className="text-emerald-500 mb-3 opacity-30 text-xl">
                       <RiDoubleQuotesL />
                     </div>
-                    <p className="text-slate-700 italic leading-relaxed mb-6">
+
+                    {/* Texte réduit (text-sm) */}
+                    <p className="text-slate-700 italic leading-relaxed text-sm mb-5">
                       {comment.text}
                     </p>
+
+                    {/* Profil compact */}
                     <div className="flex items-center gap-3">
-                      <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700">
+                      <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700 text-xs border border-emerald-200">
                         {comment.names[0]}
                       </div>
                       <div>
-                        <p className="font-bold text-slate-900">
+                        <p className="font-bold text-slate-900 text-sm leading-tight">
                           {comment.names}
                         </p>
-                        <p className="text-xs text-slate-500 font-medium uppercase tracking-tighter">
+                        <p className="text-[9px] text-slate-400 font-bold uppercase tracking-tight">
                           {comment.metier}
                         </p>
                       </div>
                     </div>
-                  </CardContent>
-                </Card>
-              ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </section>
