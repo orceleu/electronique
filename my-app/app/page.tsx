@@ -45,6 +45,7 @@ import {
 } from "./constKey/constKey";
 import capt from "@/public/logo/capture_schematicPro.png";
 import LoginPoppup from "./clientComponent/loginPoppup";
+import PageView from "./clientComponent/facebookPixel";
 
 export const metadata: Metadata = {
   title: `CircuitSkill – Learn Electronics the Smart Way`,
@@ -242,6 +243,7 @@ export default function Home() {
 
       {/* --- HEADER / SOCIAL BAR --- */}
       <header className="mt-16 z-50 w-full border-b bg-white/80 backdrop-blur-md">
+        <PageView />
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Badge
             variant="outline"

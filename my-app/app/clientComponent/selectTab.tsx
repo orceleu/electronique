@@ -855,7 +855,7 @@ export default function SelectTab() {
           <div className="flex justify-center">
             <TabsList className="grid w-full max-w-[500px] grid-cols-4">
               <TabsTrigger
-                className="font-bold"
+                className="font-bold  text-xs md:text-sm"
                 value="Calculator"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Calculator");
@@ -864,7 +864,7 @@ export default function SelectTab() {
                 Tools
               </TabsTrigger>
               <TabsTrigger
-                className="font-bold"
+                className="font-bold  text-xs md:text-sm"
                 value="Schematics"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Schematics");
@@ -873,7 +873,7 @@ export default function SelectTab() {
                 Schematics
               </TabsTrigger>
               <TabsTrigger
-                className="font-bold"
+                className="font-bold  text-xs md:text-sm"
                 value="Component"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Component");
@@ -882,7 +882,7 @@ export default function SelectTab() {
                 Components
               </TabsTrigger>
               <TabsTrigger
-                className="font-bold"
+                className="font-bold text-xs md:text-sm"
                 value="Courses"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Courses");

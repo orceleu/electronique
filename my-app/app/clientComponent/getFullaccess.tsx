@@ -33,7 +33,7 @@ export default function GetFullAccess() {
 
   return (
     <div
-      className={`w-full bg-slate-900 border-b border-emerald-500/20 z-50 ${res}`}
+      className={`w-full bg-white border-t border-emerald-500/20 z-50 ${res}`}
     >
       <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Texte de l'offre */}
@@ -42,12 +42,12 @@ export default function GetFullAccess() {
             <Sparkles className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-white text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
+            <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
               LIFETIME ACCESS
             </p>
-            <p className="text-slate-400 text-[11px] md:text-sm leading-tight">
+            <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
               Get instant access to{" "}
-              <span className="text-slate-100 font-semibold underline decoration-emerald-500/50">
+              <span className="text-slate-800 font-semibold underline decoration-emerald-500/50">
                 200+ schematics
               </span>{" "}
               <br />
@@ -59,7 +59,7 @@ export default function GetFullAccess() {
         {/* Action & Prix */}
         <div className="flex items-center gap-6">
           <div className="hidden lg:block text-right">
-            <p className="text-slate-500 text-xs line-through">$39.00</p>
+            <p className="text-slate-700 text-xs line-through">$39.00</p>
             <p className="text-emerald-400 text-sm font-bold tracking-tight">
               Limited time offer
             </p>
@@ -72,13 +72,13 @@ export default function GetFullAccess() {
 
           <div className="flex flex-col items-center gap-1">
             <LoginPoppup
-              btn_text={`  Get full access `}
+              btn_text={`Get full access `}
               isSeo={true}
-              variante={false}
+              variante={true}
               link={false}
-              text_color="text-slate-950"
-              bg_color="bg-emerald-400"
-              hover_color="bg-emerald-300"
+              text_color="white"
+              bg_color="bg-emerald-800"
+              hover_color="bg-emerald-500"
             />
           </div>
         </div>
