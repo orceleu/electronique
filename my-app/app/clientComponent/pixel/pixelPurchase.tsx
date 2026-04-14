@@ -1,6 +1,6 @@
 import Script from "next/script";
 import Image from "next/image";
-export default function PageView() {
+export default function Purchase() {
   /*useEffect(() => {
     // Vérifie que fbq est bien chargé
     if (typeof window.fbq !== "function") return;
@@ -58,8 +58,8 @@ src="https://www.facebook.com/tr?id=989596490183749&ev=PageView&noscript=1"
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '989596490183749');
-            fbq('track', 'PageView');
+            fbq('init', '768921352753396');
+            fbq('track', 'Purchase');
           `,
         }}
       />
@@ -70,7 +70,7 @@ src="https://www.facebook.com/tr?id=989596490183749&ev=PageView&noscript=1"
           width={1}
           alt="facebook-pixel"
           style={{ display: "none" }}
-          src="https://www.facebook.com/tr?id=989596490183749&ev=PageView&noscript=1"
+          src="https://www.facebook.com/tr?id=768921352753396&ev=PageView&noscript=1"
         />
       </noscript>
     </>

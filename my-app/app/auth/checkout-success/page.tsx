@@ -8,6 +8,7 @@ import Image from "next/image";
 import { sendEmail } from "../function/sendEmail";
 import { emailPremiumConfirmation } from "@/app/constKey/constKey";
 import { useAuth } from "../context/AuthContext";
+import Purchase from "@/app/clientComponent/pixel/pixelPurchase";
 export default function ThankYouPage() {
   const router = useRouter();
   const { user } = useAuth();
@@ -32,6 +33,7 @@ export default function ThankYouPage() {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-white px-4 text-center">
       {/* Logo */}
+      <Purchase />
       <div className="mb-8">
         <Image src={logo} alt="Logo" className="size-12 rounded-full" />
       </div>
