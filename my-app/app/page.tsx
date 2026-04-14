@@ -215,12 +215,19 @@ const features = [
   },
   {
     title: "30+ Calculators",
-    desc: "Electronics is math. Avoid mistakes with our full suite of professional conversion and calculation tools.",
+    desc: ` Essential tools for your daily needs. Electronics is, above
+                  all, mathematics and where there are numbers, mistakes are
+                  bound to happen. With over
+                  30 complete calculators
+                  you can avoid them effortlessly.`,
     icon: <Calculator className="text-emerald-500 w-8 h-8" />,
   },
   {
     title: "AI Assistant",
-    desc: "Our AI breaks down complex schematics and explains underlying concepts stage by stage.",
+    desc: ` When electronics become complex, our AI assistant breaks
+                  everything down for you, from interpreting the schematic to
+                  explaining the underlying concepts, so you always understand
+                  how each stage truly works`,
     icon: <RiRobot2Line className="text-emerald-500 w-8 h-8" />,
   },
   {
@@ -268,48 +275,14 @@ export default function Home() {
           <div className="space-y-6 text-center md:text-left">
             <div className="space-y-6 text-center md:text-left">
               <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
-                Understand {"  "}
-                <a
-                  title="electronics"
-                  href="https://en.wikipedia.org/wiki/Electronics"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Electronics
-                </a>
-                <br />
-                like never before.
+                Learn Electronics. At Your Pace.
               </h1>
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                Whether you're just starting out or a confirmed electronics
-                enthusiast, master circuit design with a wealth of resources
-                including: <span className="text-emerald-600">AI,</span>{" "}
-                <span className="text-emerald-600">schematics,</span>
-                <span className="text-emerald-600"> components,</span>
-                <span className="text-emerald-600">calculators</span>,
-                <span className="text-emerald-600"> downloadable eBooks</span>,
-                <span className="text-emerald-600"> videos</span>, and an{" "}
-                <span className="text-emerald-600">
-                  extensive parts library
-                </span>
-                . All in one platform built for fast learning, building, and
-                progress.
+                Everything you need to master electronics is here: video
+                courses, tools, schematic library, ebooks, and an AI tutor,all
+                under one roof.
               </p>
               {/* ... tes boutons ... */}
-            </div>
-            <div className="flex flex-wrap gap-4 justify-center md:justify-start pt-4">
-              <LoginPoppup
-                btn_text={` Get Started`}
-                isSeo={false}
-                variante={false}
-                link={false}
-                text_color="text-white"
-                bg_color="bg-emerald-600"
-                hover_color="bg-emerald-700"
-              />
-              <Button asChild size="sm" variant="outline" className="font-bold">
-                <a href="/courses/videos">View courses</a>
-              </Button>
             </div>
           </div>
 
@@ -411,8 +384,8 @@ export default function Home() {
             <div className="max-w-4xl mx-auto">
               {" "}
               {/* Conteneur pour limiter la largeur globale */}
-              <h2 className="text-2xl text-center font-bold mb-2 italic text-slate-900">
-                🎉 Join 1,200+ enthusiasts
+              <h2 className="text-2xl text-center font-bold mb-2  text-slate-900">
+                Join 1,200+ enthusiasts
               </h2>
               <p className="text-slate-500 text-center uppercase tracking-widest text-[10px] font-bold mb-10">
                 Real feedback from our users
