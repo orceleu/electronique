@@ -132,10 +132,7 @@ export default function EBooksPub() {
                     {" "}
                     <div className="flex justify-center" key={i + 1}>
                       <div key={i + 2}>
-                        <p
-                          className="text-center text-emerald-600 font-semibold"
-                          key={i + 3}
-                        >
+                        <p className="text-center" key={i + 3}>
                           {data.name}
                         </p>
                         <Image

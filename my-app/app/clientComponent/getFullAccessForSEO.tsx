@@ -128,7 +128,7 @@ export default function GetFullAccessSEO() {
             <div className="flex items-center gap-6">
               <div className="hidden lg:block text-right">
                 <p className="text-slate-700 text-xs line-through">$39.00</p>
-                <p className="text-emerald-400 text-sm font-bold tracking-tight">
+                <p className="text-emerald-600 text-sm font-bold tracking-tight">
                   Limited time offer
                 </p>
               </div>
@@ -146,7 +146,7 @@ export default function GetFullAccessSEO() {
                   link={false}
                   text_color="text-white"
                   bg_color="bg-emerald-800"
-                  hover_color="bg-emerald-300"
+                  hover_color="bg-emerald-600"
                 />
               </div>
             </div>
@@ -187,7 +187,7 @@ export default function GetFullAccessSEO() {
                     <p className="text-slate-500 text-xs line-through">
                       $39.00
                     </p>
-                    <p className="text-emerald-400 text-sm font-bold tracking-tight">
+                    <p className="text-emerald-600 text-sm font-bold tracking-tight">
                       Limited time offer
                     </p>
                   </div>

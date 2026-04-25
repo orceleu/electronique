@@ -20,6 +20,7 @@ export default function robots(): MetadataRoute.Robots {
         "/schematics",
         "/components",
         "/courses",
+        "/courses/videos",
         "/courses/common-emitter-amplifier",
         "/courses/common-collector-amplifier",
         "/courses/passive-low-pass-filter",

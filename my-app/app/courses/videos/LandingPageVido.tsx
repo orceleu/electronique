@@ -146,7 +146,7 @@ export default function ElectronicsCoursePage() {
               Circuits
             </h1>
             <p className="text-gray-300 mb-4">
-              Over 200+ enrolled! Learn Electronics from Zero To An Advanced
+              Over 1200+ enrolled! Learn Electronics from Zero To An Advanced
               Understanding of How Circuits Work !
             </p>
             <div className="flex items-center gap-4">

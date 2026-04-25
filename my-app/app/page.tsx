@@ -48,13 +48,13 @@ import LoginPoppup from "./clientComponent/loginPoppup";
 import PageView from "./clientComponent/pixel/facebookPixel";
 
 export const metadata: Metadata = {
-  title: `CircuitSkill – Learn Electronics the Smart Way`,
-  description: `Understand and build electronic circuits faster with hundreds of
-                electronic schematics, each explained in detail by AI, plus
-                smart calculators, component data and ebooks.`,
+  title: `CircuitSkill – Learn Electronics. At Your Pace, with AI`,
+  description: `Everything you need to master electronics is here: video courses, tools, schematic library, ebooks, and an AI tutor,all under one roof.`,
   keywords: [
     "learn electronics",
     "electronics calculators",
+    "electronics circuit",
+    "master electronics",
     "circuit diagrams",
     "electronics ebooks",
     "AI electronics tutor",
@@ -68,7 +68,8 @@ export const metadata: Metadata = {
 
   openGraph: {
     description:
-      "Understand electronics like never before — access smart calculators, expert-level schematics, and an AI that explains everything.",
+      "Everything you need to master electronics is here: video courses, tools, schematic library, ebooks, and an AI tutor,all under one roof.",
+
     siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}`,
@@ -279,8 +280,9 @@ export default function Home() {
               </h1>
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
                 Everything you need to master electronics is here: video
-                courses, tools, schematic library, ebooks, and an AI tutor,all
-                under one roof.
+                courses, tools, schematic library, ebooks, and an{" "}
+                <span className="text-emerald-600 font-semibold">AI tutor</span>{" "}
+                <br /> ,all under one roof.
               </p>
               {/* ... tes boutons ... */}
             </div>
@@ -385,7 +387,7 @@ export default function Home() {
               {" "}
               {/* Conteneur pour limiter la largeur globale */}
               <h2 className="text-2xl text-center font-bold mb-2  text-slate-900">
-                Join 1,200+ enthusiasts
+                Join 1200+ enthusiasts
               </h2>
               <p className="text-slate-500 text-center uppercase tracking-widest text-[10px] font-bold mb-10">
                 Real feedback from our users

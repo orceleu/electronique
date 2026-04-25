@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     "learn electronics",
     "circuit schematics",
     "Electronic Schematics",
-    "electronics",
+    "electronics circuits",
     "electronic designs",
     "all electronics schematics",
   ],
