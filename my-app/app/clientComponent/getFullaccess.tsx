@@ -41,6 +41,7 @@ export default function GetFullAccess() {
           <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
             <Sparkles className="w-5 h-5" />
           </div>
+
           <div>
             <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
               LIFETIME ACCESS
@@ -62,6 +63,9 @@ export default function GetFullAccess() {
             <p className="text-slate-700 text-xs line-through">$39.00</p>
             <p className="text-emerald-400 text-sm font-bold tracking-tight">
               Limited time offer
+            </p>
+            <p className="text-white bg-emerald-500 rounded-md p-1 text-sm font-bold tracking-tight">
+              1 Ebook for free
             </p>
           </div>
 

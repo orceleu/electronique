@@ -48,8 +48,8 @@ import LoginPoppup from "./clientComponent/loginPoppup";
 import PageView from "./clientComponent/pixel/facebookPixel";
 
 export const metadata: Metadata = {
-  title: `CircuitSkill – Learn Electronics. At Your Pace, with AI`,
-  description: `Everything you need to master electronics is here: video courses, tools, schematic library, ebooks, and an AI tutor,all under one roof.`,
+  title: `CircuitSkill – Understand Circuits 10x Faster`,
+  description: `Learn with real schematics, smart tools, and an AI tutor that explains everything clearly — even if you're starting from zero.`,
   keywords: [
     "learn electronics",
     "electronics calculators",
@@ -276,13 +276,11 @@ export default function Home() {
           <div className="space-y-6 text-center md:text-left">
             <div className="space-y-6 text-center md:text-left">
               <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
-                Learn Electronics. At Your Pace.
+                Understand Circuits 10x Faster
               </h1>
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                Everything you need to master electronics is here: video
-                courses, tools, schematic library, ebooks, and an{" "}
-                <span className="text-emerald-600 font-semibold">AI tutor</span>{" "}
-                <br /> ,all under one roof.
+                Learn with real schematics, smart tools, and an AI tutor that
+                explains everything clearly — even if you're starting from zero.
               </p>
               {/* ... tes boutons ... */}
             </div>
@@ -362,6 +360,18 @@ export default function Home() {
               </p>
               <div className="pt-2">
                 <EBooksPub />
+              </div>
+
+              <div className="flex flex-col items-center gap-1">
+                <LoginPoppup
+                  btn_text={`Get Your Free Ebook in Your Inbox `}
+                  isSeo={false}
+                  variante={true}
+                  link={false}
+                  text_color="white"
+                  bg_color="bg-emerald-800"
+                  hover_color="bg-emerald-500"
+                />
               </div>
             </div>
 

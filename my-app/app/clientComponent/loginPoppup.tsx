@@ -23,6 +23,7 @@ import {
   CircuitBoardIcon,
   Eye,
   EyeOff,
+  Gift,
   LoaderIcon,
   MessageCircleCodeIcon,
 } from "lucide-react";
@@ -330,6 +331,10 @@ export default function LoginPoppup({
                             icon={<IoMdVideocam className="text-emerald-600" />}
                             text="3 hours on-demand video"
                           />
+                          <Feature
+                            icon={<Gift className="text-yellow-600" />}
+                            text="Get Your Free Ebook in Your Inbox"
+                          />
                         </div>
                       </div>
                     </div>
@@ -400,7 +405,7 @@ export default function LoginPoppup({
                           </Button>
                         </div>
 
-                        <p className="text-sm text-gray-600 my-3 font-semibold">
+                        <p className="text-[8px] text-gray-600 my-1 font-semibold">
                           You can reset your password at anytime.
                         </p>
                       </div>
@@ -413,14 +418,11 @@ export default function LoginPoppup({
                             <LoaderIcon className="animate-spin" />
                           </>
                         ) : (
-                          <p>
-                            Get Lifetime Access (
-                            {process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
-                          </p>
+                          <p>Sign up</p>
                         )}
                       </Button>
                     </form>
-                    <p className="text-sm text-gray-800 mt-10">
+                    <p className="text-[10px] text-gray-800 mt-10">
                       This site is protected by reCAPTCHA and the Google{" "}
                       <a
                         href="https://policies.google.com/privacy"

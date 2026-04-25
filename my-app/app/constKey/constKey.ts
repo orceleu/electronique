@@ -23,7 +23,15 @@ const PREVIEW_IMG_META =
   "https://circuitskill.com/logo/capture_schematicPro.png";
 
 const welcomeEmail = `<div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333;">
-  <div class="header" style="text-align: center; background-color:  #059669; color: white; padding: 20px 10px; border-radius: 8px;">
+  
+  <div style="text-align: center; margin-bottom: 20px;">
+    <a href="https://circuitskill.com/download" 
+       style="background-color: #059669; color: white; padding: 14px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">
+       📥 Download Your Free Ebook
+    </a>
+  </div>
+
+  <div class="header" style="text-align: center; background-color: #059669; color: white; padding: 20px 10px; border-radius: 8px;">
     <h1 style="margin: 0;">Welcome to CircuitSkill!</h1>
   </div>
 
@@ -31,7 +39,7 @@ const welcomeEmail = `<div class="email-container" style="font-family: Arial, sa
     <h2>Hello Dear Engineer 👋</h2>
     <p>Welcome to <strong>CircuitSkill</strong> — your new space to learn, explore, and master electronics!  
     You have access to <strong>free resources</strong> to get started.</p>
-
+    
     <p>Here’s what you can explore today:</p>
     <ul style="line-height: 1.6;">
       <li>📘 Access to free electronic schematics and learning materials.</li>
@@ -53,14 +61,15 @@ const welcomeEmail = `<div class="email-container" style="font-family: Arial, sa
     </ul>
 
     <p style="margin-top: 20px;">Start learning now or upgrade anytime to unlock your full potential:</p>
+    
     <div style="text-align: center; margin-top: 25px;">
       <a href="https://circuitskill.com/calculators" 
-         style="background-color:  #059669; color: white; padding: 14px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
+         style="background-color: #059669; color: white; padding: 14px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
          Explore CircuitSkill
       </a>
       <br><br>
       <a href="https://circuitskill.com/calculators" 
-         style="color:  #059669; font-weight: 600; text-decoration: underline;">
+         style="color: #059669; font-weight: 600; text-decoration: underline;">
          Upgrade to Premium →
       </a>
     </div>
@@ -71,9 +80,7 @@ const welcomeEmail = `<div class="email-container" style="font-family: Arial, sa
     Questions? Contact us at 
     <a href="mailto:orceleu@gmail.com" style="color: #0d6efd; text-decoration: none;">support@circuitskill.com</a>
   </div>
-</div>
-
-`;
+</div>`;
 const emailPremiumConfirmation = `
 
 <div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333;"> 
