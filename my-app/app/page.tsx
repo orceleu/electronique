@@ -86,7 +86,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebApplication",
+      "@type": "WebSite",
       name: `${appName}`,
       url: `${WEBSITE_URL}`,
       logo: `${WEBSITE_URL}/logo/circuit_skills_logo.jpg`,
@@ -98,14 +98,7 @@ const jsonLd = {
       ],
       description:
         "AI-powered platform for learn electronics. Its goal is to make electronic engineering easier understand through reliable resources and the power of AI.",
-      applicationCategory: "EducationalApplication",
-      operatingSystem: "Web",
 
-      aggregateRating: {
-        "@type": "AggregateRating",
-        ratingValue: "4.9",
-        reviewCount: "250",
-      },
       author: {
         "@type": "Organization",
         name: `${appName}`,
@@ -113,10 +106,6 @@ const jsonLd = {
       founder: {
         "@type": "Person",
         name: "Euler ORCEL",
-      },
-      address: {
-        "@type": "PostalAddress",
-        addressCountry: "EN",
       },
     },
 
