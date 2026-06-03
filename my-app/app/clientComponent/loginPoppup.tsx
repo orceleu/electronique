@@ -179,7 +179,11 @@ export default function LoginPoppup({
             className={`${text_color} ${bg_color} ${hover_color} font-bold w-full`}
           >
             {btn_text}{" "}
-            {isSeo && <> ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)</>}
+            {isSeo && (
+              <span data-nosnippet>
+                ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
+              </span>
+            )}
           </Button>
         </DialogTrigger>
         <DialogContent>

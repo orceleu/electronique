@@ -48,7 +48,7 @@ import LoginPoppup from "./clientComponent/loginPoppup";
 import PageView from "./clientComponent/pixel/facebookPixel";
 
 export const metadata: Metadata = {
-  title: `CircuitSkill – Understand Circuits 10x Faster`,
+  title: `CircuitSkill –The Smartest Way to Master Electronics, 10x Faster`,
   description: `Learn with real schematics, smart tools, and an AI tutor that explains everything clearly — even if you're starting from zero.`,
   keywords: [
     "learn electronics",
@@ -61,6 +61,8 @@ export const metadata: Metadata = {
     "electronics tools",
     "schematic explanations",
     "CircuitSkill",
+    "master electronics",
+    "circuit calculator",
   ],
   alternates: {
     canonical: `${WEBSITE_URL}/`,
@@ -92,17 +94,13 @@ const jsonLd = {
         "https://www.instagram.com/circuit_skill?igsh=MTEwNDdqcWN2emx2aw==",
         "https://www.threads.net/@circuit_skill",
         "https://www.facebook.com/profile.php?id=100084306541864",
+        "https://pin.it/6VJz1R61k",
       ],
       description:
         "AI-powered platform for learn electronics. Its goal is to make electronic engineering easier understand through reliable resources and the power of AI.",
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web",
-      offers: {
-        "@type": "Offer",
-        price: "0",
-        priceCurrency: "USD",
-        url: `${WEBSITE_URL}/`,
-      },
+
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: "4.9",
@@ -276,13 +274,13 @@ export default function Home() {
           <div className="space-y-6 text-center md:text-left">
             <div className="space-y-6 text-center md:text-left">
               <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
-                Understand Circuits 10x Faster
+                The Smartest Way to Master Electronics, 10x Faster.
               </h1>
               <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                Learn with real schematics, smart tools, and an AI tutor that
-                explains everything clearly — even if you're starting from zero.
+                Master electronics from scratch. Design with real schematics,
+                use smart tools, and get instant, clear answers from your
+                personal AI tutor..
               </p>
-              {/* ... tes boutons ... */}
             </div>
           </div>
 
