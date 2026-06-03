@@ -73,6 +73,6 @@ export default function robots(): MetadataRoute.Robots {
         "/formulaScreen/",
       ],
     },
-    sitemap: `https://circuitskill.com/sitemap.xml`,
+    sitemap: `https://www.circuitskill.com/sitemap.xml`,
   };
 }
