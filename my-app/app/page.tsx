@@ -48,8 +48,9 @@ import LoginPoppup from "./clientComponent/loginPoppup";
 import PageView from "./clientComponent/pixel/facebookPixel";
 
 export const metadata: Metadata = {
-  title: `CircuitSkill –The Smartest Way to Master Electronics, 10x Faster`,
-  description: `Learn with real schematics, smart tools, and an AI tutor that explains everything clearly — even if you're starting from zero.`,
+  title: `CircuitSkill –Understand electronics
+like never before.`,
+  description: `Whether you're just starting out or a confirmed electronics enthusiast, master circuit design with a wealth of resources.`,
   keywords: [
     "learn electronics",
     "electronics calculators",
@@ -236,7 +237,6 @@ export default function Home() {
         }}
       />
 
-      {/* --- HEADER / SOCIAL BAR --- */}
       <header className="mt-16 z-50 w-full border-b bg-white/80 backdrop-blur-md">
         <PageView />
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
@@ -261,14 +261,53 @@ export default function Home() {
         {/* --- HERO SECTION --- */}
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center md:text-left">
-            <div className="space-y-6 text-center md:text-left">
-              <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
-                The Smartest Way to Master Electronics, 10x Faster.
+            <div className="space-y-6 max-w-4xl mx-auto px-4 text-center">
+              {/* Titre principal */}
+              <h1 className="text-4xl md:text-6xl font-bold mt-[20px] md:mt-[50px] tracking-tight">
+                Understand{" "}
+                <a
+                  title="electronics"
+                  href="https://en.wikipedia.org/wiki/Electronics"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-emerald-500/30 hover:decoration-emerald-500 transition-colors"
+                >
+                  electronics
+                </a>
+                <span className="block mt-2">like never before.</span>
               </h1>
-              <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                Master electronics from scratch. Design with real schematics,
-                use smart tools, and get instant, clear answers from your
-                personal AI tutor..
+
+              {/* Description grisée */}
+              <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                Whether you're just starting out or a confirmed electronics
+                enthusiast, master circuit design with a wealth of resources,
+                including{" "}
+                <span className="font-semibold text-emerald-600">AI</span>,{" "}
+                <span className="font-semibold text-emerald-600">
+                  schematics
+                </span>
+                ,{" "}
+                <span className="font-semibold text-emerald-600">
+                  components
+                </span>
+                ,{" "}
+                <span className="font-semibold text-emerald-600">
+                  calculators
+                </span>
+                ,{" "}
+                <span className="font-semibold text-emerald-600">
+                  downloadable eBooks
+                </span>
+                ,{" "}
+                <span className="font-semibold text-emerald-600">
+                  video course
+                </span>{" "}
+                and an{" "}
+                <span className="font-semibold text-emerald-600">
+                  extensive parts library
+                </span>
+                . All in one platform built for fast learning, building, and
+                progress.
               </p>
             </div>
           </div>
