@@ -281,33 +281,10 @@ export default function Home() {
               <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
                 Whether you're just starting out or a confirmed electronics
                 enthusiast, master circuit design with a wealth of resources,
-                including{" "}
-                <span className="font-semibold text-emerald-600">AI</span>,{" "}
-                <span className="font-semibold text-emerald-600">
-                  schematics
-                </span>
-                ,{" "}
-                <span className="font-semibold text-emerald-600">
-                  components
-                </span>
-                ,{" "}
-                <span className="font-semibold text-emerald-600">
-                  calculators
-                </span>
-                ,{" "}
-                <span className="font-semibold text-emerald-600">
-                  downloadable eBooks
-                </span>
-                ,{" "}
-                <span className="font-semibold text-emerald-600">
-                  video course
-                </span>{" "}
-                and an{" "}
-                <span className="font-semibold text-emerald-600">
-                  extensive parts library
-                </span>
-                . All in one platform built for fast learning, building, and
-                progress.
+                including AI, schematics , components , calculators ,{" "}
+                downloadable eBooks , video course and an extensive parts
+                library . All in one platform built for fast learning, building,
+                and progress.
               </p>
             </div>
           </div>

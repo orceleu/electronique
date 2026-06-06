@@ -64,6 +64,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/componentOpen",
     "/proCalc",
     "/formulaScreen",
+    "/extra/learn-electronics",
+    "/extra/master-electronics",
+    "/extra/master-circuit-design",
   ];
 
   return staticRoutes.map((route) => ({
