@@ -262,29 +262,12 @@ export default function Home() {
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6 text-center md:text-left">
             <div className="space-y-6 max-w-4xl mx-auto px-4 text-center">
-              {/* Titre principal */}
-              <h1 className="text-4xl md:text-6xl font-bold mt-[20px] md:mt-[50px] tracking-tight">
-                Understand{" "}
-                <a
-                  title="electronics"
-                  href="https://en.wikipedia.org/wiki/Electronics"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-emerald-500/30 hover:decoration-emerald-500 transition-colors"
-                >
-                  electronics
-                </a>
-                <span className="block mt-2">like never before.</span>
+              <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
+                Understand Circuits 10x Faster
               </h1>
-
-              {/* Description grisée */}
-              <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-                Whether you're just starting out or a confirmed electronics
-                enthusiast, master circuit design with a wealth of resources,
-                including AI, schematics , components , calculators ,{" "}
-                downloadable eBooks , video course and an extensive parts
-                library . All in one platform built for fast learning, building,
-                and progress.
+              <p className="text-gray-700 text-lg md:text-2xl font-medium">
+                Learn with real schematics, smart tools, and an AI tutor that
+                explains everything clearly — even if you're starting from zero.
               </p>
             </div>
           </div>
