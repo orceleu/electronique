@@ -10,7 +10,7 @@ import FilterSelector from "./Calculation";
 export const metadata: Metadata = {
   title: `${appName} - crossover calculator: Engineering Tools`,
   description:
-    "This speaker crossover calculator will help you design a set of amazing sounding speakers.",
+    "Speaker Crossover Calculator. Design speaker crossovers, calculate crossover frequency, capacitor and inductor values, and improve sound quality.",
   keywords: ["crossOver calculator", "filter"],
   alternates: {
     canonical: `${WEBSITE_URL}/calc/crossover`,
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     description:
-      "This speaker crossover calculator will help you design a set of amazing sounding speakers.",
+      "Speaker Crossover Calculator. Design speaker crossovers, calculate crossover frequency, capacitor and inductor values, and improve sound quality.",
     siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}`,

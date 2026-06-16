@@ -6,17 +6,18 @@ import { Separator } from "@/components/ui/separator";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 
 export const metadata: Metadata = {
-  title:
-    "Circuitskills - Series/Parallel Inductors calculator: Engineering Calculator & Tools",
-  description: "Combine inductors and get the total inductance.",
+  title: "Series/Parallel Inductor Calculator | Total Inductance Tool",
+  description:
+    "Calculate total inductance for inductors connected in series or parallel. Free engineering calculator with instant results and formulas.",
   keywords: ["Inductor", "inductance", "lw", "inductor calculation"],
   alternates: {
     canonical: `${WEBSITE_URL}/calc/inductor-serie-parr`,
   },
 
   openGraph: {
-    description: "Combine inductors and get the total inductance.",
-    siteName: "Circuitskills",
+    description:
+      "Calculate total inductance for inductors connected in series or parallel. Free engineering calculator with instant results and formulas.",
+    siteName: "Circuitskill",
     type: "website",
     url: `${WEBSITE_URL}/calc/inductor-serie-parr`,
     images: [

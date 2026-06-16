@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: `Electronics Courses – Intermediate & Advanced Learning`,
+    title: `Electronics Courses | Intermediate & Advanced Circuit Design Training`,
     description:
       "Master electronics with our intermediate and advanced courses. Learn to design, analyze, and implement practical circuits with step-by-step guidance and expert insights.",
     siteName: `${appName}`,

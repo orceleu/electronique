@@ -18,9 +18,9 @@ import {
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
 export const metadata: Metadata = {
-  title: `Electronics videos Courses`,
+  title: `Electronics Video Courses | Learn Electronics from Beginner to Advanced`,
   description:
-    "Complete Electronics Course, From Fundamentals to Advanced Circuits",
+    "Learn electronics with comprehensive video courses covering circuit fundamentals, analog and digital electronics, components, and advanced circuit design.",
   keywords: [
     "electronics courses",
     "intermediate electronics",
@@ -32,9 +32,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: `Electronics video Courses – Intermediate & Advanced Learning`,
+    title: `Electronics Video Courses | Learn Electronics from Beginner to Advanced`,
     description:
-      "Master electronics with our intermediate and advanced video courses. Learn to design, analyze, and implement practical circuits with step-by-step guidance and expert insights.",
+      "Learn electronics with comprehensive video courses covering circuit fundamentals, analog and digital electronics, components, and advanced circuit design.",
     siteName: `${appName}`,
     type: "website",
     url: `${WEBSITE_URL}/courses`,
