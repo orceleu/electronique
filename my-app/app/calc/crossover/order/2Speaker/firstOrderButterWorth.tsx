@@ -99,9 +99,9 @@ const FirstOrderButterworth = () => {
         <title>Crossover Filter Calculator</title>
       </Head>
       <div className="w-full max-w-xl bg-white p-8 rounded-md ">
-        <h1 className="text-3xl font-bold text-center mb-6 text-gray-800">
+        <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
           Crossover Filter Calculator
-        </h1>
+        </h2>
 
         {/* Woofer Impedance */}
         <div className="mb-4">
@@ -149,7 +149,7 @@ const FirstOrderButterworth = () => {
               value={tweeterImpedance}
               onChange={(e) =>
                 setTweeterImpedance(
-                  e.target.value ? Number(e.target.value) : ""
+                  e.target.value ? Number(e.target.value) : "",
                 )
               }
               className="w-full p-2 "
@@ -182,7 +182,7 @@ const FirstOrderButterworth = () => {
               value={crossoverFrequency}
               onChange={(e) =>
                 setCrossoverFrequency(
-                  e.target.value ? Number(e.target.value) : ""
+                  e.target.value ? Number(e.target.value) : "",
                 )
               }
               className="w-full p-2 "

@@ -1,13 +1,4 @@
 import React from "react";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import { Separator } from "@/components/ui/separator";
-import Containt from "./containt";
 import { Metadata } from "next";
 import CircuitCoursePage from "./containt";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";

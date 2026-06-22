@@ -19,7 +19,7 @@ type ZobelResult = {
 // Function to calculate the Zobel with the updated formula
 const calculateZobel = (
   speakerResistance: number, // Rs in Ohms
-  speakerInductance: number // Ls in Henry
+  speakerInductance: number, // Ls in Henry
 ): ZobelResult => {
   const Rz = 1.25 * speakerResistance;
   const Cz = speakerInductance / (Rz * Rz);
@@ -40,7 +40,7 @@ type LPadResult = {
 // Placeholder function for L-Pad calculation
 const calculateLPad = (
   speakerImpedance: number,
-  attenuation: number
+  attenuation: number,
 ): LPadResult => {
   const rs1 = speakerImpedance * (Math.pow(10, attenuation / 20) - 1);
   const rs2 = speakerImpedance / (1 - Math.pow(10, -attenuation / 20));
@@ -54,13 +54,13 @@ const calculateLPad = (
 const App = () => {
   // State for the selected calculation type
   const [calculationType, setCalculationType] = useState<"zobel" | "l_pad">(
-    "zobel"
+    "zobel",
   );
 
   // States for Zobel calculator
   const [resistanceValue, setResistanceValue] = useState<string>("");
   const [resistanceUnit, setResistanceUnit] = useState<"ohms" | "kohms">(
-    "ohms"
+    "ohms",
   );
   const [inductanceValue, setInductanceValue] = useState<string>("");
   const [inductanceUnit, setInductanceUnit] = useState<"mH" | "H">("mH");
@@ -132,9 +132,9 @@ const App = () => {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4 font-sans">
       <div className="bg-white p-2 md:p-8 rounded-md w-full md:max-w-md">
-        <h1 className="text-3xl font-extrabold text-center text-gray-800 mb-6">
+        <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-6">
           Network Calculator
-        </h1>
+        </h2>
         {/* Radio buttons for selection */}
         <div className="flex justify-center gap-4 mb-8">
           <label className="flex items-center gap-2 cursor-pointer">

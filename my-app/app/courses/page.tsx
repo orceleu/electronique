@@ -13,7 +13,7 @@ import Containt from "./containt";
 import { Metadata } from "next";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
 export const metadata: Metadata = {
-  title: `Electronics Courses`,
+  title: `Interactive Electronics Courses & Lessons | CircuitSkill`,
   description:
     "Each lesson breaks down complex concepts with clear explanations, diagrams, formulas, and guided exercises to accelerate your understanding. Pair these with our AI assistant for deeper insight whenever needed.",
   keywords: [

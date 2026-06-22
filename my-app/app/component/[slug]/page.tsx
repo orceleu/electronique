@@ -35,50 +35,7 @@ import {
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import { Metadata, ResolvingMetadata } from "next";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
-/*export const metadata: Metadata = {
-  title: "Basic Electronic Components – Explained Simply",
-  description:
-    "Learn everything about the most common electronic components: resistors, capacitors, transistors, diodes, inductors, and more. Simple explanations for beginners and makers.",
-  keywords: [
-    "electronic components",
-    "resistor",
-    "capacitor",
-    "transistor",
-    "diode",
-    "inductor",
-    "basic electronics",
-    "learn electronics",
-    "components guide",
-    "circuit building blocks",
-  ],
-  openGraph: {
-    title: "Basic Electronic Components – Explained Simply",
-    description:
-      "Discover the fundamental components in electronics: resistors, capacitors, transistors, and more.",
-    url: `https://circuitskills.app/component/`,
-    type: "website",
-    images: [
-      {
-        url: "https://circuitskills.app/public/component_all_capacitor.png",
-        width: 1200,
-        height: 630,
-        alt: "Basic electronic components illustration",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Basic Electronic Components – Explained Simply",
-    description:
-      "Learn the purpose of resistors, capacitors, diodes, transistors and other key components in electronics.",
-    images: ["https://circuitskills.app/public/component_all_capacitor.png"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
-*/
+
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -86,21 +43,21 @@ type Props = {
 
 export async function generateMetadata(
   { params, searchParams }: Props,
-  parent: ResolvingMetadata
+  parent: ResolvingMetadata,
 ): Promise<Metadata> {
   const slug = (await params).slug;
   let title = "";
   let description = "";
   let keywords: string[] = [];
   let image = "";
-  const baseUrl = "https://www.circuitskills.app"; // Change si ton domaine final est différent
+  const baseUrl = "https://www.circuitskill.com"; // Change si ton domaine final est différent
   const canonicalUrl = `${baseUrl}/component/${slug}`;
   // Tu peux ici étendre le switch pour plus de slugs/pages
   switch (slug) {
     case "resistance":
-      title = "Concept of Resistance";
+      title = "What is Electrical Resistance? | CircuitSkill Guide";
       description =
-        "Resistance is the opposition of a circuit to the flow of electric current. It limits the current flow: the higher the resistance, the more difficult it is for the current (measured in amperes, A) to circulate. This principle is perfectly illustrated by Ohm's Law (V = R × I). The concept can be understood as follows: the greater the resistance (R), the higher the voltage (V) required to allow a given current (I) to flow.";
+        "Learn the concept of electrical resistance, how it limits current flow, and how it applies perfectly to Ohm's Law in electronic circuits.";
       keywords = [
         "resistance",
         "électronique",
@@ -109,12 +66,12 @@ export async function generateMetadata(
         "ohm's law",
         "resistor color code",
       ];
-      image = "https://www.circuitskills.app/component_all_resistance.png";
+      image = "https://www.circuitskill.com/component_all_resistance.png";
       break;
     case "transistor":
-      title = "What's a transistor?";
+      title = "What is a Transistor & How Does It Work? BJT & FET";
       description =
-        "A transistor is a fundamental electronic component that plays a key role in amplifying and switching electrical signals. It is widely used in numerous electronic devices such as computers, televisions, mobile phones, radios, etc. (a processor can contain billions of them at nanometer-scale dimensions). The transistor is composed of three layers of semiconductor materials: N-type (negative), P-type (positive), and again N-type (negative) or vice versa, thus forming two PN junctions. Transistors can be divided into two main types: the bipolar junction transistor (BJT) and the field-effect transistor (FET).";
+        "Discover the fundamentals of transistors. Learn about BJT, FET, NPN vs PNP junctions, and how they amplify or switch electrical signals.";
       keywords = [
         "transistor types",
         "how transistors work",
@@ -127,12 +84,12 @@ export async function generateMetadata(
         "transistor applications",
         "transistor characteristics",
       ];
-      image = "https://www.circuitskills.app/component_all_transistor.png";
+      image = "https://www.circuitskill.com/component_all_transistor.png";
       break;
     case "capacitor":
-      title = "What's a capacitor?";
+      title = "What is a Capacitor? Types, Functions & Symbols";
       description =
-        "A capacitor is a passive electronic component used to store electrical energy in an electric field. It acts as an electricity reservoir and consists of two conductive plates (called electrodes) separated by an insulating material (called a dielectric). When a voltage is applied across the two plates, opposite electric charges accumulate on each, creating an electric field.There are various types of capacitors, differing in composition and operation. Observe the different types along with their corresponding symbols.";
+        "Understand how capacitors store electrical energy in an electric field. Explore the different types, dielectric materials, and schematic symbols.";
       keywords = [
         "capacitor types",
         "capacitor function",
@@ -140,12 +97,12 @@ export async function generateMetadata(
         "ceramic capacitor",
         "how capacitors work",
       ];
-      image = "https://www.circuitskills.app/component_all_capacitor.png";
+      image = "https://www.circuitskill.com/component_all_capacitor.png";
       break;
     case "diode":
-      title = "What's a diode?";
+      title = "What is a Diode? Component Functions & Polarity";
       description =
-        "A diode is an electronic component that allows current to flow in only one direction. It acts like a valve: it lets electricity pass in one direction but blocks it in the other. It consists of two terminals: the anode (positive side) and the cathode (negative side).";
+        "A complete guide to diodes. Learn how this key component acts like a valve to allow electric current to flow in only one direction.";
       keywords = [
         "diode types",
         "how diodes work",
@@ -158,12 +115,12 @@ export async function generateMetadata(
         "fast recovery diode",
         "clamping diode",
       ];
-      image = "https://www.circuitskills.app/component_all_diode.png";
+      image = "https://www.circuitskill.com/component_all_diode.png";
       break;
     case "thyristor":
-      title = "What's a thyristor?";
+      title = "What is a Thyristor? Working Principle & Circuit";
       description =
-        "A thyristor is a unidirectional semiconductor component with three terminals (anode, cathode, gate) that acts as an electronically controlled switch triggered by a brief current applied to its gate. Once triggered by this current, it conducts a large current from the anode to the cathode and remains conductive even after the gate current is removed—until the main current is interrupted or reversed.";
+        "Learn how a thyristor acts as an electronically controlled switch. Explore gate triggering, anode-to-cathode current, and SCR electronics.";
       keywords = [
         "thyristor working principle",
         "SCR circuit",
@@ -175,12 +132,12 @@ export async function generateMetadata(
         "phase control using SCR",
         "thyristor in power electronics",
       ];
-      image = "https://www.circuitskills.app/component_thyristor.png";
+      image = "https://www.circuitskill.com/component_thyristor.png";
       break;
     case "inductor":
-      title = "What's an inductor?";
+      title = "What is an Inductor? Coils, Core & Inductance";
       description =
-        "A coil, or inductor (measured in Henrys), is a passive electrical component made of a conductive wire wound in a spiral around a core (which can be air, iron, ferrite, etc.). In short, it opposes variations in the electric current passing through it by storing energy in the form of a magnetic field.";
+        "Discover how an inductor opposes variations in electric current and stores energy in a magnetic field. Learn about cores and coil types.";
       keywords = [
         "what is an inductor",
         "inductor working principle",
@@ -193,12 +150,12 @@ export async function generateMetadata(
         "choke coil",
         "RL circuit",
       ];
-      image = "https://www.circuitskills.app/component_all_inductor.png";
+      image = "https://www.circuitskill.com/component_all_inductor.png";
       break;
     case "optoCoupler":
-      title = "What's an optocoupler?";
+      title = "What is an Optocoupler? Optical Isolation Guide";
       description =
-        "An optocoupler, also called an opto-isolator or optical coupler, is an electronic component that allows an electrical signal to be transferred between two completely electrically isolated circuits by using light as the transmission medium.";
+        "Learn how optocouplers use light to transfer electrical signals safely between two isolated circuits. Prevent damage to microcontrollers.";
       keywords = [
         "optocoupler working",
         "optocoupler vs relay",
@@ -211,11 +168,12 @@ export async function generateMetadata(
         "optocoupler datasheet",
         "AC to DC isolation",
       ];
-      image = "https://www.circuitskills.app/component_all_optocoupler.png";
+      image = "https://www.circuitskill.com/component_all_optocoupler.png";
       break;
     case "regulator":
-      title = "What's a linear regulator? | 78XX | LM317 | LDO (low dropout)";
-      description = `A linear regulator is an electronic circuit that maintains a constant output voltage despite variations in input voltage, load current, or temperature. It operates by dissipating excess voltage as heat, hence the term "linear."In short, it is a component that takes a variable input voltage and produces a stable, predetermined output voltage.`;
+      title = "Linear Voltage Regulators | 78XX, LM317 & LDO ICs";
+      description =
+        "Everything about linear voltage regulators. Learn how they maintain a stable output voltage despite variations in input or load current.";
       keywords = [
         "voltage regulator",
         "linear regulator",
@@ -228,12 +186,12 @@ export async function generateMetadata(
         "DC voltage stabilizer",
         "LDO regulator",
       ];
-      image = "https://www.circuitskills.app/component_all_regulator.png";
+      image = "https://www.circuitskill.com/component_all_regulator.png";
       break;
     case "hallSensor":
-      title = "What's a Hall Effect Sensor?";
+      title = "What is a Hall Effect Sensor? Magnetic Circuits";
       description =
-        "A Hall effect sensor is a device that detects the presence and intensity of a magnetic field by utilizing the physical phenomenon known as the Hall effect.";
+        "Discover how a Hall effect sensor works to detect the presence and intensity of magnetic fields in digital and speed detection circuits.";
       keywords = [
         "hall effect sensor working",
         "magnetic field sensor",
@@ -246,12 +204,12 @@ export async function generateMetadata(
         "proximity sensor hall",
         "linear hall sensor",
       ];
-      image = "https://www.circuitskills.app/componentt_effet_hall.png";
+      image = "https://www.circuitskill.com/componentt_effet_hall.png";
       break;
     case "diac":
-      title = "What's a DIAC | TRIAC?";
+      title = "What are DIAC & TRIAC Bidirectional Thyristors?";
       description =
-        "A DIAC (Diode for Alternating Current) and a TRIAC (Triode for Alternating Current) are two types of bidirectional thyristors used in alternating current (AC) circuits to control power in electrical devices.";
+        "Explore how DIAC and TRIAC components function as bidirectional switches to control power efficiently in alternating current (AC) circuits.";
       keywords = [
         "DIAC working",
         "DIAC triggering",
@@ -264,12 +222,12 @@ export async function generateMetadata(
         "DIAC datasheet",
         "triggering device",
       ];
-      image = "https://www.circuitskills.app/component_all_diac.png";
+      image = "https://www.circuitskill.com/component_all_diac.png";
       break;
     case "transformer":
-      title = "What's a transformer? ";
+      title = "How Transformers Work | Step-Up & Step-Down AC";
       description =
-        "A transformer is a passive electrical device that transfers electrical energy from one alternating current (AC) circuit to one or more other circuits, either increasing (step-up) or decreasing (step-down) the voltage. It operates on the principle of electromagnetic induction.";
+        "Learn the fundamentals of electrical transformers, electromagnetic induction, and how they change AC voltage levels safely and efficiently.";
       keywords = [
         "transformer working principle",
         "step up transformer",
@@ -282,12 +240,12 @@ export async function generateMetadata(
         "isolation transformer",
         "transformer applications",
       ];
-      image = "https://www.circuitskills.app/component_transfo.png";
+      image = "https://www.circuitskill.com/component_transfo.png";
       break;
     case "ceramic-resonator":
-      title = "What's a ceramic resonator?";
+      title = "What is a Ceramic Resonator? Clock Generation";
       description =
-        "A ceramic resonator is a passive electronic component that uses the piezoelectric properties of certain ceramic materials to create mechanical resonance at a specific frequency. This mechanical resonance is then converted into electrical resonance at the same frequency.";
+        "Understand the piezoelectric properties of ceramic resonators. Learn how they create mechanical resonance for MCU timing circuits.";
       keywords = [
         "ceramic resonator vs quartz",
         "oscillator components",
@@ -301,12 +259,12 @@ export async function generateMetadata(
         "timing component",
       ];
       image =
-        "https://www.circuitskills.app/component_all_ceramic_resonator.png";
+        "https://www.circuitskill.com/component_all_ceramic_resonator.png";
       break;
     case "relay":
-      title = "relay ";
+      title = "What is a Relay Switch & How Does It Work? SPDT";
       description =
-        "A relay is an electromechanical or electronic switch that allows control of a high-power (or high-voltage) circuit using a low-power (or low-voltage) control circuit. In other words, it acts as an intermediary, enabling a small current to control a much larger one.";
+        "Discover electromechanical and electronic relays. Learn how a low-voltage control circuit can safely switch high-power electrical devices.";
       keywords = [
         "how relays work",
         "electromechanical relay",
@@ -319,12 +277,12 @@ export async function generateMetadata(
         "relay vs transistor",
         "relay applications",
       ];
-      image = "https://www.circuitskills.app/component_relais.png";
+      image = "https://www.circuitskill.com/component_relais.png";
       break;
     case "fuse":
-      title = "What's a fuse? ";
+      title = "What is an Electrical Fuse? Circuit Safety Guide";
       description =
-        "A fuse is a single-use electrical safety device designed to protect an electrical circuit against overcurrents (excessive current). Its primary role is to interrupt the circuit by melting a conductive element when an abnormally high current flows through it, thereby preventing damage to equipment, fires, or injuries to people.";
+        "Learn how a fuse protects electrical circuits against dangerous overcurrents by melting a conductive element to prevent fires and damage.";
       keywords = [
         "electrical fuse",
         "how fuses work",
@@ -337,12 +295,12 @@ export async function generateMetadata(
         "fuse in electronics",
         "safety fuse",
       ];
-      image = "https://www.circuitskills.app/component_fusible.png";
+      image = "https://www.circuitskill.com/component_fusible.png";
       break;
     case "electret-micro":
-      title = "Electret Micro";
+      title = "What is an Electret Microphone? Audio Mini Sensors";
       description =
-        "An electret microphone is a type of condenser (or capacitive) microphone that uses an electret material with a permanent electrostatic charge. Unlike traditional condenser microphones that require an external bias voltage, electret microphones have this charge built-in, making them simpler, smaller, and often less expensive. They are extremely widespread in a vast range of applications, from mobile phones to professional recording systems.";
+        "Explore electret condenser microphones. Learn how their built-in electrostatic charge makes them perfect for phones and mobile electronic devices.";
       keywords = [
         "electret microphone working",
         "audio sensor",
@@ -355,12 +313,12 @@ export async function generateMetadata(
         "sound module",
         "small mic sensor",
       ];
-      image = "https://www.circuitskills.app/component_micro.png";
+      image = "https://www.circuitskill.com/component_micro.png";
       break;
     case "quartz":
-      title = "what's a Quartz? | electronics - circuitskills";
+      title = "What is a Quartz Crystal? Precision Oscillators";
       description =
-        "A quartz (or quartz crystal) is an essential passive electronic component primarily used to generate precise and stable clock signals in a wide range of electronic devices. It exploits the physical property of piezoelectricity found in natural or synthetic quartz crystals.";
+        "Discover how quartz crystals use piezoelectricity to generate precise, stable clock signals for microcontrollers and electronic timing devices.";
       keywords = [
         "quartz crystal oscillator",
         "quartz resonator",
@@ -373,12 +331,12 @@ export async function generateMetadata(
         "watch crystal",
         "MHz crystal",
       ];
-      image = "https://www.circuitskills.app/component_all_quartz.png";
+      image = "https://www.circuitskill.com/component_all_quartz.png";
       break;
     case "NE555":
-      title = "NE555 Timer";
+      title = "NE555 Timer IC | Circuits & Pulse Generation Pin";
       description =
-        "The NE555 integrated circuit, more commonly called the 555 timer, is an extremely versatile and popular IC used for a wide variety of timing, delay, pulse generation, and oscillator applications. It was first introduced in 1971 by Signetics (which was later acquired by Philips, and now NXP Semiconductors) and has remained an electronics staple due to its ease of use, low cost, and stability.";
+        "Master the legendary NE555 integrated circuit. Learn how to design astable and monostable circuits for timing, delay, and square waves.";
       keywords = [
         "555 timer IC",
         "NE555 timer projects",
@@ -391,20 +349,19 @@ export async function generateMetadata(
         "timer oscillator",
         "square wave generator",
       ];
-      image = "https://www.circuitskills.app/component_ne555.png";
+      image = "https://www.circuitskill.com/component_ne555.png";
       break;
     case "tl494":
-      title = "TL494 PWM controller";
+      title = "TL494 PWM Controller IC Circuit Guide | SMPS";
       description =
-        "The TL494 is a widely-used and versatile integrated circuit (IC) primarily designed for controlling switch-mode power supplies (SMPS) using pulse-width modulation (PWM). It incorporates all necessary functions for switch-mode power supply control, offering flexibility while reducing the number of required external components.";
+        "An overview of the TL494 integrated circuit, widely used to control switch-mode power supplies (SMPS) through pulse-width modulation.";
       keywords = ["TL494 IC", "Inverter", "PWM IC", "signal", "amplification"];
-      image = "https://www.circuitskills.app/tl494.png";
+      image = "https://www.circuitskill.com/tl494.png";
       break;
-
     case "tda2822":
-      title = "TDA2822 stereo audio amplifier IC.";
+      title = "TDA2822 Stereo Audio Amplifier IC Datasheet Pin";
       description =
-        "The TDA2822 is a low-power audio amplifier integrated circuit (IC) commonly used in battery-powered portable applications. It is a dual amplifier, meaning it contains two independent amplifiers in a single package. It can be configured to operate in stereo mode (to amplify two separate audio channels) or in bridged mode (BTL - Bridge-Tied Load) to deliver more power to a single speaker.";
+        "Learn about the TDA2822 low-power dual audio amplifier IC. Perfect for stereo or bridge mode configurations in battery-powered electronics.";
       keywords = [
         "TDA2822 amplifier",
         "stereo amplifier circuit",
@@ -417,12 +374,12 @@ export async function generateMetadata(
         "audio circuit TDA2822",
         "headphone amplifier",
       ];
-      image = "https://www.circuitskills.app/tda2822.png";
+      image = "https://www.circuitskill.com/tda2822.png";
       break;
     case "lm386":
-      title = "the Lm386.";
+      title = "LM386 Low-Voltage Audio Amplifier Circuits Guide";
       description =
-        "The LM386 is a low-power audio amplifier integrated circuit (IC) that is extremely popular due to its ease of use and minimal external component requirements. It is primarily designed for low-voltage audio applications, typically battery-powered.";
+        "Discover the popular LM386 audio amplifier IC. Learn how to easily build low-voltage, battery-powered sound projects with minimal components.";
       keywords = [
         "LM386 audio amplifier",
         "LM386 circuit diagram",
@@ -435,12 +392,12 @@ export async function generateMetadata(
         "LM386 gain control",
         "microphone amplifier",
       ];
-      image = "https://www.circuitskills.app/lm386.png";
+      image = "https://www.circuitskill.com/lm386.png";
       break;
     case "tda3886":
-      title = "TDA3886 2x 38W audio amplifier";
+      title = "TDA3886 2x 38W Automotive Audio Amplifier Board";
       description =
-        "The LM386 is a low-power audio amplifier integrated circuit (IC) that is extremely popular due to its ease of use and minimal external component requirements. It is primarily designed for low-voltage audio applications, typically battery-powered.";
+        "Explore the TDA3886 high-power automotive audio amplifier. Build a 4-channel or stereo car audio system with high efficiency and power.";
       keywords = [
         "TDA3886 car amplifier",
         "quad audio amplifier",
@@ -453,12 +410,12 @@ export async function generateMetadata(
         "stereo amplifier car",
         "amplifier TDA3886 project",
       ];
-      image = "hhttps://www.circuitskills.app/tda3886.png";
+      image = "https://www.circuitskill.com/tda3886.png";
       break;
     case "serie74hcxx":
-      title = "HC74CXX";
+      title = "74HCxx Digital Logic Gates IC Series & Functions";
       description =
-        "The 74HCxx series refers to a popular family of digital logic integrated circuits using High-speed CMOS (Complementary Metal-Oxide-Semiconductor) technology. They belong to the larger 7400 series of logic ICs, which includes various logic technologies (TTL, LS, HCT, etc.). The 'xx' designation represents a specific number identifying the IC's particular logic function (e.g., 74HC00 is a quad 2-input NAND gate, 74HC04 is a hex inverter, 74HC32 is a quad 2-input OR gate, etc.).";
+        "A guide to the 74HCxx High-speed CMOS family. Learn about logic functions, NAND gates, inverters, and shift registers for digital circuits.";
       keywords = [
         "74HC IC series",
         "logic gate ICs",
@@ -471,25 +428,23 @@ export async function generateMetadata(
         "HC74xx datasheet",
         "logic circuit design",
       ];
-      image = "https://www.circuitskills.app/74hcxx.png";
+      image = "https://www.circuitskill.com/74hcxx.png";
       break;
     case "arduino":
-      title = "What is Arduino ?";
+      title = "What is Arduino? Microcontroller Guide for Beginners";
       description =
-        "Arduino is a microcontroller board that makes it really easy to program electronics. It’s an easy way to get started with microcontrollers that I highly recommend since it lets you jump right into the code and do stuff from the start.";
+        "Get started with Arduino boards. Learn how easy it is to program electronics, write code, and build your very first microcontroller projects.";
       keywords = ["arduino"];
-      image = "https://www.circuitskills.app/arduino/components/board.png";
+      image = "https://www.circuitskill.com/arduino/components/board.png";
       break;
-
     default:
-      title = "Article d’électronique - CircuitSkill";
+      title = "Electronic Components & Circuits Guide | CircuitSkills";
       description =
-        "Explorez les articles détaillés sur les circuits électroniques, composants et calculs essentiels.";
+        "Explore detailed articles on electronic circuits, basic components, essential calculations, and guides to master electronics engineering.";
       keywords = ["électronique", "composants", "schéma", "calcul", "cours"];
-      image = "https://electronique.vercel.app/images/default-thumbnail.png";
+      image = "https://www.circuitskill.com/logo/circuit_skills_logo.jpg";
       break;
   }
-
   return {
     title,
     description,
