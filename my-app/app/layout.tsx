@@ -9,6 +9,7 @@ import AiSidechat from "./clientComponent/aiSidechat";
 import Footer from "./clientComponent/footer";
 import NavBar from "./clientComponent/navBar";
 import Script from "next/script";
+import AdSense from "./clientComponent/Adsense";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -31,13 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Chargement optimisé du script AdSense */}
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9258859375073356"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+        <AdSense pId="ca-pub-9258859375073356" />
       </head>
       <AuthProvider>
         <body

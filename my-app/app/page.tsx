@@ -46,7 +46,7 @@ import {
 import capt from "@/public/logo/capture_schematicPro.png";
 import LoginPoppup from "./clientComponent/loginPoppup";
 import PageView from "./clientComponent/pixel/facebookPixel";
-import AdBanner from "./clientComponent/ads";
+import AdBanner from "./clientComponent/AdsBanner";
 
 export const metadata: Metadata = {
   title: `CircuitSkill –Understand electronics
@@ -257,7 +257,6 @@ export default function Home() {
           </div>
         </div>
       </header>
-
       <main>
         {/* --- HERO SECTION --- */}
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
@@ -376,6 +375,15 @@ export default function Home() {
             </div>
           </div>
         </section>
+        <div className=" flex justify-center p-2 w-full">
+          <div className="w-full">
+            <AdBanner
+              dataAdFormat="auto"
+              dataFullWidthResponsive={true}
+              dataAdSlot="3627639416"
+            />
+          </div>
+        </div>
 
         {/* --- REVIEWS / TESTIMONIALS --- */}
         <section className="bg-slate-50 py-20">

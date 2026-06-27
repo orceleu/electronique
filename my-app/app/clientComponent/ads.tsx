@@ -22,20 +22,22 @@ export default function AdBanner({
   const adRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
-    // On attend que le composant soit bien présent et visible dans le DOM
     if (adRef.current && adRef.current.offsetWidth > 0) {
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      } catch (error) {
-        console.error("Erreur AdSense:", error);
+      // 1. On vérifie si Google a déjà traité cette balise spécifique
+      const isLoaded =
+        adRef.current.getAttribute("data-adsbygoogle-status") === "done";
+
+      if (!isLoaded) {
+        try {
+          (window.adsbygoogle = window.adsbygoogle || []).push({});
+        } catch (error) {
+          console.error("Erreur AdSense:", error);
+        }
       }
     }
-  }, []);
+  }, [adSlot]); // On ajoute adSlot en dépendance au cas où le slot change sur la même page
 
   return (
-    /* On donne une hauteur minimale (ex: min-h-[100px] ou min-h-[250px]) 
-      et on s'assure que le bloc prend toute la largeur disponible (w-full).
-    */
     <div className="w-full min-h-[100px] overflow-hidden my-4 flex justify-center bg-gray-50/50">
       <ins
         ref={adRef}
