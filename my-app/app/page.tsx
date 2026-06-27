@@ -46,6 +46,7 @@ import {
 import capt from "@/public/logo/capture_schematicPro.png";
 import LoginPoppup from "./clientComponent/loginPoppup";
 import PageView from "./clientComponent/pixel/facebookPixel";
+import AdBanner from "./clientComponent/ads";
 
 export const metadata: Metadata = {
   title: `CircuitSkill –Understand electronics

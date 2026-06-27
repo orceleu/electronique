@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 interface AdBannerProps {
   adSlot: string;
@@ -8,7 +8,6 @@ interface AdBannerProps {
   fullWidthResponsive?: boolean;
 }
 
-// Déclaration globale pour TypeScript afin d'éviter l'erreur sur "adsbygoogle"
 declare global {
   interface Window {
     adsbygoogle: any[];
@@ -20,21 +19,29 @@ export default function AdBanner({
   adFormat = "auto",
   fullWidthResponsive = true,
 }: AdBannerProps) {
+  const adRef = useRef<HTMLModElement>(null);
+
   useEffect(() => {
-    try {
-      // Initialise l'annonce dès que le composant est injecté dans le DOM
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (error) {
-      console.error("Erreur lors du chargement de l'annonce AdSense:", error);
+    // On attend que le composant soit bien présent et visible dans le DOM
+    if (adRef.current && adRef.current.offsetWidth > 0) {
+      try {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      } catch (error) {
+        console.error("Erreur AdSense:", error);
+      }
     }
   }, []);
 
   return (
-    <div className="w-full overflow-hidden my-4 flex justify-center">
+    /* On donne une hauteur minimale (ex: min-h-[100px] ou min-h-[250px]) 
+      et on s'assure que le bloc prend toute la largeur disponible (w-full).
+    */
+    <div className="w-full min-h-[100px] overflow-hidden my-4 flex justify-center bg-gray-50/50">
       <ins
+        ref={adRef}
         className="adsbygoogle"
-        style={{ display: "block" }}
-        data-ad-client="ca-pub-9258859375073356" // 👈 Remplace aussi ici !
+        style={{ display: "block", minWidth: "250px" }}
+        data-ad-client="ca-pub-9258859375073356" // 👈 Ton ID éditeur
         data-ad-slot={adSlot}
         data-ad-format={adFormat}
         data-full-width-responsive={fullWidthResponsive ? "true" : "false"}
