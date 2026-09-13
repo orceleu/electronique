@@ -76,7 +76,7 @@ export default function GetFullAccess() {
 
           <div className="flex flex-col items-center gap-1">
             <LoginPoppup
-              btn_text={`Get full access `}
+              btn_text={`Get full access`}
               isSeo={true}
               variante={true}
               link={false}

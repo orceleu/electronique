@@ -260,14 +260,18 @@ export default function Home() {
       <main>
         {/* --- HERO SECTION --- */}
         <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 text-center md:text-left">
-            <div className="space-y-6 max-w-4xl mx-auto px-4 text-center">
-              <h1 className="text-4xl md:text-6xl font-bold leading-tight text-gray-800">
-                Understand Circuits 10x Faster
+          <div className="space-y-4 md:space-y-6 text-center">
+            <div className="space-y-4 md:space-y-6 max-w-4xl mx-auto px-4 sm:px-6">
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight text-gray-800">
+                Understand Electronics{" "}
+                <span className="text-emerald-600">like never before</span>.
               </h1>
-              <p className="text-gray-700 text-lg md:text-2xl font-medium">
-                Learn with real schematics, smart tools, and an AI tutor that
-                explains everything clearly — even if you're starting from zero.
+
+              <p className="text-base sm:text-lg md:text-2xl font-medium leading-relaxed text-gray-700 max-w-3xl mx-auto">
+                Master electronics with clear explanations, real-world
+                schematics, powerful calculators, practical tools, video
+                courses, and an AI tutor designed to help you understand how
+                circuits actually work, from the basics to advanced concepts.
               </p>
             </div>
           </div>
@@ -375,15 +379,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <div className=" flex justify-center p-2 w-full">
-          <div className="w-full">
-            <AdBanner
-              dataAdFormat="auto"
-              dataFullWidthResponsive={true}
-              dataAdSlot="3627639416"
-            />
-          </div>
-        </div>
 
         {/* --- REVIEWS / TESTIMONIALS --- */}
         <section className="bg-slate-50 py-20">

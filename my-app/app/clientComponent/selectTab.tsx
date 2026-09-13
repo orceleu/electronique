@@ -814,7 +814,7 @@ export default function SelectTab() {
   useEffect(() => {
     const selectedTabSaved = sessionStorage.getItem("tab");
     if (!selectedTabSaved) {
-      sessionStorage.setItem("tab", "Courses");
+      sessionStorage.setItem("tab", "Schematics");
       setTableSelection("Schematics");
     } else {
       setTableSelection(selectedTabSaved);
@@ -852,10 +852,11 @@ export default function SelectTab() {
           defaultValue={tableSelection}
           className="w-full mx-3 mt-5 md:mx-[100px]"
         >
-          <div className="flex justify-center">
-            <TabsList className="grid w-full max-w-[500px] grid-cols-4">
+          {/* ==================== TABS NAVIGATION ==================== */}
+          <div className="flex justify-center w-full bg-gray-700 py-3 rounded-xl">
+            <TabsList className="grid w-full max-w-[500px] grid-cols-4 bg-transparent">
               <TabsTrigger
-                className="font-bold  text-xs md:text-sm"
+                className="font-bold text-xs md:text-sm text-white data-[state=active]:bg-white data-[state=active]:text-gray-800"
                 value="Calculator"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Calculator");
@@ -863,8 +864,9 @@ export default function SelectTab() {
               >
                 Tools
               </TabsTrigger>
+
               <TabsTrigger
-                className="font-bold  text-xs md:text-sm"
+                className="font-bold text-xs md:text-sm text-white data-[state=active]:bg-white data-[state=active]:text-gray-800"
                 value="Schematics"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Schematics");
@@ -872,8 +874,9 @@ export default function SelectTab() {
               >
                 Schematics
               </TabsTrigger>
+
               <TabsTrigger
-                className="font-bold  text-xs md:text-sm"
+                className="font-bold text-xs md:text-sm text-white data-[state=active]:bg-white data-[state=active]:text-gray-800"
                 value="Component"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Component");
@@ -881,8 +884,9 @@ export default function SelectTab() {
               >
                 Components
               </TabsTrigger>
+
               <TabsTrigger
-                className="font-bold text-xs md:text-sm"
+                className="font-bold text-xs md:text-sm text-white data-[state=active]:bg-white data-[state=active]:text-gray-800"
                 value="Courses"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Courses");
@@ -892,6 +896,9 @@ export default function SelectTab() {
               </TabsTrigger>
             </TabsList>
           </div>
+
+          {/* ==================== CALCULATOR ==================== */}
+
           <TabsContent value="Calculator">
             <div className="flex justify-center">
               <Input
@@ -901,6 +908,7 @@ export default function SelectTab() {
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
+
             <Separator className="my-5" />
 
             <Button
@@ -917,49 +925,43 @@ export default function SelectTab() {
                 }
               }}
             >
-              <DownloadIcon /> Download All formula.{" "}
+              <DownloadIcon />
+              Download All formula.{" "}
               {!isPro && (
                 <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
               )}
             </Button>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5   w-full">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
               {filteredDataCalculation.map((data, index) => (
-                <div key={index} className="grid   w-full">
+                <div key={index} className="grid w-full">
                   <div
                     className="flex bg-slate-500 justify-between rounded-md w-full cursor-pointer"
                     onClick={() => {
                       openCalculation(data.id);
                       console.log(index);
                     }}
-                    key={index + 1}
                   >
-                    {" "}
                     <Image
                       src={data.icon}
                       width={100}
                       height={100}
                       alt="Electronics Calculations"
                       className="rounded-md"
-                      key={index + 2}
                     />
-                    <div className="flex  mx-auto my-auto p-2" key={index + 3}>
+
+                    <div className="flex mx-auto my-auto p-2">
                       <div>
-                        {" "}
-                        <h2
-                          className="text-white font-semibold md:text-xl hover:underline select-none"
-                          key={index + 4}
-                        >
+                        <h2 className="text-white font-semibold md:text-xl hover:underline select-none">
                           {data.name}
                         </h2>
-                        <p
-                          className="text-gray-200 text-[12px] select-none"
-                          key={index + 5}
-                        >
+
+                        <p className="text-gray-200 text-[12px] select-none">
                           {data.description}
                         </p>
                       </div>
                     </div>
+
                     {data.pro && (
                       <>
                         {!isPro && (
@@ -978,15 +980,19 @@ export default function SelectTab() {
             <br />
             <br />
           </TabsContent>
+
+          {/* ==================== SCHEMATICS ==================== */}
+
           <TabsContent value="Schematics">
-            <div className="flex justify-center ">
+            <div className="flex justify-center">
               <Input
-                className="w-full max-w-[500px]  my-5 md:my-[50px]"
+                className="w-full max-w-[500px] my-5 md:my-[50px]"
                 placeholder="search by type and Category "
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
+
             <div className="flex justify-center p-4">
               <div className="grid w-full max-w-[500px] gap-6">
                 {/* Section Type */}
@@ -994,6 +1000,7 @@ export default function SelectTab() {
                   <p className="text-sm md:text-lg text-gray-600 font-semibold min-w-[80px]">
                     Type:
                   </p>
+
                   <ToggleGroup
                     type="single"
                     className="flex flex-wrap md:flex-nowrap justify-start gap-2 w-full"
@@ -1005,6 +1012,7 @@ export default function SelectTab() {
                     >
                       Main circuit
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="b"
                       onClick={() => selectionTypeFunc("Application")}
@@ -1012,6 +1020,7 @@ export default function SelectTab() {
                     >
                       Application
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="c"
                       onClick={() => selectionTypeFunc("Focus")}
@@ -1027,6 +1036,7 @@ export default function SelectTab() {
                   <p className="text-sm md:text-lg text-gray-600 font-semibold min-w-[80px] md:mt-2">
                     Category:
                   </p>
+
                   <ToggleGroup
                     type="single"
                     className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 w-full"
@@ -1038,6 +1048,7 @@ export default function SelectTab() {
                     >
                       Charger
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="b"
                       onClick={() => categoryFunc("amplifier")}
@@ -1045,6 +1056,7 @@ export default function SelectTab() {
                     >
                       Amplifier
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="c"
                       onClick={() => categoryFunc("detector")}
@@ -1052,6 +1064,7 @@ export default function SelectTab() {
                     >
                       Detector
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="d"
                       onClick={() => categoryFunc("alimentation")}
@@ -1059,6 +1072,7 @@ export default function SelectTab() {
                     >
                       Alim
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="e"
                       onClick={() => categoryFunc("oscillator")}
@@ -1066,6 +1080,7 @@ export default function SelectTab() {
                     >
                       Oscillator
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="f"
                       onClick={() => categoryFunc("led")}
@@ -1073,6 +1088,7 @@ export default function SelectTab() {
                     >
                       Led
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="g"
                       onClick={() => categoryFunc("converter")}
@@ -1080,6 +1096,7 @@ export default function SelectTab() {
                     >
                       Converter
                     </ToggleGroupItem>
+
                     <ToggleGroupItem
                       value="h"
                       onClick={() => categoryFunc("radio")}
@@ -1091,21 +1108,21 @@ export default function SelectTab() {
                 </div>
               </div>
             </div>
+
             <Separator className="my-5" />
+
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5 md:mt-[100px]">
               {filteredDataSchematics.map((data, index) => (
-                <div key={index} className=" bg-white hover:border-[2px]">
-                  <h2 className="text-gray-400 font-bold m-2" key={index + 4}>
+                <div key={index} className="bg-white hover:border-[2px]">
+                  <h2 className="text-gray-400 font-bold m-2">
                     {data.section}
                   </h2>
-                  <h3
-                    className="text-center text-gray-700 font-semibold underline"
-                    key={index + 3}
-                  >
+
+                  <h3 className="text-center text-gray-700 font-semibold underline">
                     {data.name}
                   </h3>
+
                   <div
-                    key={index + 1}
                     onClick={() => {
                       openSchematics(data.name, data.imageUrl, data.desc);
                     }}
@@ -1118,31 +1135,34 @@ export default function SelectTab() {
                       className="w-full max-h-[500px]"
                       width={500}
                       height={500}
-                      key={index + 2}
                     />
                   </div>
-                  <div className="flex justify-end mb-2" key={index + 5}>
-                    <div className="flex items-center gap-2" key={index + 6}>
-                      <Button variant="ghost" key={index + 7}>
-                        <StarIcon className="text-gray-500" key={index + 8} />
+
+                  <div className="flex justify-end mb-2">
+                    <div className="flex items-center gap-2">
+                      <Button variant="ghost">
+                        <StarIcon className="text-gray-500" />
                       </Button>
+
                       <Button
                         className="mr-4"
                         variant="ghost"
                         onClick={() => {
                           downloadImage(data.imageUrl);
                         }}
-                        key={index + 9}
                       >
-                        <Download className="text-gray-500" key={index + 10} />
+                        <Download className="text-gray-500" />
                       </Button>
                     </div>
                   </div>
+
                   <Separator />
                 </div>
               ))}
             </div>
-            <br />{" "}
+
+            <br />
+
             <p
               className="text-center underline text-emerald-600 cursor-pointer select-none"
               onClick={() => {
@@ -1154,11 +1174,15 @@ export default function SelectTab() {
             >
               SEE more.
             </p>
+
             <br />
             <br />
             <br />
             <br />
           </TabsContent>
+
+          {/* ==================== COMPONENTS ==================== */}
+
           <TabsContent value="Component">
             <div className="flex justify-center">
               <Input
@@ -1168,43 +1192,46 @@ export default function SelectTab() {
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
+
             <Separator className="my-5" />
+
             <Dialog>
               <DialogTrigger asChild className="w-full">
                 <Button variant="ghost" className="w-full underline">
-                  <DownloadIcon /> Download eBooks.{" "}
+                  <DownloadIcon />
+                  Download eBooks.{" "}
                   {!isPro && (
                     <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
                   )}
                 </Button>
               </DialogTrigger>
+
               <DialogContent>
                 <DialogTitle className="text-center">
                   Download 6 PDF.
                 </DialogTitle>
+
                 <div>
                   <h2 className="text-2xl font-bold text-center">
                     Choose PDF.
                   </h2>
+
                   <ScrollArea className="h-[400px]">
-                    <div className="grid grid-cols-2 gap-3 my-5 ">
+                    <div className="grid grid-cols-2 gap-3 my-5">
                       {books.map((data, i) => (
                         <div key={i}>
-                          {" "}
-                          <div className="flex justify-center" key={i + 1}>
-                            <div key={i + 2}>
-                              <p className="text-center" key={i + 3}>
-                                {data.name}
-                              </p>
+                          <div className="flex justify-center">
+                            <div>
+                              <p className="text-center">{data.name}</p>
+
                               <Image
                                 src={data.cover}
                                 alt="Electronics Ebooks"
-                                key={i + 4}
                               />
                             </div>
                           </div>
+
                           <Button
-                            key={i + 5}
                             className="w-full bg-green-100"
                             variant="ghost"
                             onClick={() => {
@@ -1218,9 +1245,9 @@ export default function SelectTab() {
                               }
                             }}
                           >
-                            <DownloadIcon key={i + 6} /> {data.pagesNumber}{" "}
-                            {data.mb}.
-                          </Button>{" "}
+                            <DownloadIcon />
+                            {data.pagesNumber} {data.mb}.
+                          </Button>
                         </div>
                       ))}
                     </div>
@@ -1228,46 +1255,44 @@ export default function SelectTab() {
                 </div>
               </DialogContent>
             </Dialog>
+
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-5">
               {filteredDataComponent.map((data, index) => (
                 <div
                   key={index}
-                  className="grid gap-2 bg-white  w-full  hover:border-[2px] cursor-pointer"
+                  className="grid gap-2 bg-white w-full hover:border-[2px] cursor-pointer"
                   onClick={() => {
                     openComponent(index);
                   }}
                 >
-                  <div
-                    key={index + 4}
-                    className="flex justify-end my-2 w-full mx-2"
-                  >
+                  <div className="flex justify-end my-2 w-full mx-2">
                     {data.isIc && (
-                      <>
-                        <CircuitBoardIcon className="text-green-600 mr-5" />
-                      </>
+                      <CircuitBoardIcon className="text-green-600 mr-5" />
                     )}
                   </div>
 
-                  <p
-                    className="text-center text-gray-600 font-bold my-2"
-                    key={index + 1}
-                  >
+                  <p className="text-center text-gray-600 font-bold my-2">
                     {data.name}.
                   </p>
-                  <div key={index + 2} className="flex justify-center">
+
+                  <div className="flex justify-center">
                     <Image
                       src={data.image}
                       alt={`${data.name} | Electronics | Circuitskills`}
-                      key={index + 3}
                     />
                   </div>
+
                   <Separator />
                 </div>
               ))}
             </div>
           </TabsContent>
+
+          {/* ==================== COURSES ==================== */}
+
           <TabsContent value="Courses">
             <ElectronicsCoursePage />
+
             <br />
             <br />
             <br />
