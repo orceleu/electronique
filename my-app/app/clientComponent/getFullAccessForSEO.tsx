@@ -127,7 +127,7 @@ export default function GetFullAccessSEO() {
             {/* Action & Prix */}
             <div className="flex items-center gap-6">
               <div className="hidden lg:block text-right">
-                <p className="text-slate-700 text-xs line-through">$39.00</p>
+                <p className="text-slate-700 text-xs line-through">$19</p>
                 <p className="text-emerald-600 text-sm font-bold tracking-tight">
                   Limited time offer
                 </p>

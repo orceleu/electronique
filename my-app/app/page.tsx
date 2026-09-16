@@ -266,7 +266,6 @@ export default function Home() {
                 Understand Electronics{" "}
                 <span className="text-emerald-600">like never before</span>.
               </h1>
-
               <p className="text-base sm:text-lg md:text-2xl font-medium leading-relaxed text-gray-700 max-w-3xl mx-auto">
                 Master electronics with clear explanations, real-world
                 schematics, powerful calculators, practical tools, video
