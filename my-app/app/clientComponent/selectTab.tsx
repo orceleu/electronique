@@ -915,21 +915,11 @@ export default function SelectTab() {
               variant="ghost"
               className="w-full underline mb-4"
               onClick={() => {
-                if (isPro) {
-                  handleDownload(`allformula.pdf`);
-                } else {
-                  toast({
-                    variant: "default",
-                    title: `Get full access to download`,
-                  });
-                }
+                handleDownload(`allformula.pdf`);
               }}
             >
               <DownloadIcon />
               Download All formula.{" "}
-              {!isPro && (
-                <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
-              )}
             </Button>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
@@ -961,14 +951,6 @@ export default function SelectTab() {
                         </p>
                       </div>
                     </div>
-
-                    {data.pro && (
-                      <>
-                        {!isPro && (
-                          <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
-                        )}
-                      </>
-                    )}
                   </div>
                 </div>
               ))}

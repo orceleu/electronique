@@ -20,7 +20,6 @@ import FourBandsNumber from "./FourBandsNumber";
 import FiveBandsNumber from "./FiveBandsNumber";
 import SixBandsNumber from "./SixBandsNumber";
 import resistor_table from "@/public/resistor_4_5_6_bands.png";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 import Image from "next/image";
 
 const ResistorNumberColor = () => {
@@ -105,7 +104,7 @@ const ResistorNumberColor = () => {
           higher the series number, the greater the precision and variety of
           available resistor values.
         </p>
-        <AutoPromotion />
+
         <h2 className={h_2}>Series and Their Typical Tolerances:</h2>
 
         <ul>

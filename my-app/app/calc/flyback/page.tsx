@@ -1,7 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
-import { useAuth } from "@/app/auth/context/AuthContext";
 import { ArrowLeftIcon } from "lucide-react";
 import { appName, textUpgradeSimple } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
@@ -37,7 +36,6 @@ const FlybackCalculator = () => {
   const [ls, setLs] = useState<number>(0);
   const [ipPeak, setIpPeak] = useState<number>(0);
   const [lp, setLp] = useState<number>(0);
-  const { isPro } = useAuth();
   const route = useRouter();
   // Conversion des unités
   const getFrequencyMultiplier = (unit: string): number => {
@@ -265,81 +263,76 @@ const FlybackCalculator = () => {
           </select>
         </div>
         {/* Résultats */}
-        {isPro ? (
-          <div className="mt-6 space-y-3">
-            <div className="p-3 bg-blue-50 rounded-md">
-              <p className="font-medium">
-                Duty cycle (D):{" "}
-                <span className="font-bold">
-                  {(dutyCycle * 100).toFixed(2)}%
-                </span>
-              </p>
-              <p className="text-[9px] my-1">
-                The fraction of time the power switch stays on during one
-                complete switching period.
-              </p>
-            </div>
-
-            <div className="p-3 bg-blue-50 rounded-md">
-              <p className="font-medium">
-                Switching frequency (fs)
-                <span className="font-bold">
-                  {formatFrequency(
-                    parseFloat(fs) * getFrequencyMultiplier(fsUnit)
-                  )}
-                </span>
-              </p>
-            </div>
-
-            <div className="p-3 bg-green-50 rounded-md">
-              <p className="font-medium">
-                Peak current on the secondary side (Is,Peak):{" "}
-                <span className="font-bold">{isPeak.toFixed(4)} A</span>
-              </p>
-              <p className="text-[9px] my-1">
-                The maximum current flowing through the secondary winding of the
-                transformer and into D1 during the energy transfer phase.
-              </p>
-            </div>
-
-            <div className="p-3 bg-green-50 rounded-md">
-              <p className="font-medium">
-                Inductance on the secondary side (Ls):{" "}
-                <span className="font-bold">{formatInductance(ls)}</span>
-              </p>
-              <p className="text-[9px] my-1">
-                The inductance of the transformer&apos;s secondary winding.
-              </p>
-            </div>
-
-            <div className="p-3 bg-purple-50 rounded-md">
-              <p className="font-medium">
-                Peak current on the primary side (Ip,Peak):{" "}
-                <span className="font-bold">{ipPeak.toFixed(4)} A</span>
-              </p>
-
-              <p className="text-[9px] my-1">
-                {" "}
-                The maximum current flowing through the primary winding of the
-                transformer and Q1 during the switch-on phase of each switching
-                cycle.
-              </p>
-            </div>
-
-            <div className="p-3 bg-purple-50 rounded-md">
-              <p className="font-medium">
-                Inductance on the primary side (Lp):{" "}
-                <span className="font-bold">{formatInductance(lp)}</span>
-              </p>
-              <p className="text-[9px] my-1">
-                {" "}
-                The inductance of the transformer&apos;s primary winding.{" "}
-              </p>
-            </div>
+        <div className="mt-6 space-y-3">
+          <div className="p-3 bg-blue-50 rounded-md">
+            <p className="font-medium">
+              Duty cycle (D):{" "}
+              <span className="font-bold">{(dutyCycle * 100).toFixed(2)}%</span>
+            </p>
+            <p className="text-[9px] my-1">
+              The fraction of time the power switch stays on during one complete
+              switching period.
+            </p>
           </div>
-        ) : (
-          <p className="text-gray-500 text-center my-5">{textUpgradeSimple}</p>
-        )}
+
+          <div className="p-3 bg-blue-50 rounded-md">
+            <p className="font-medium">
+              Switching frequency (fs)
+              <span className="font-bold">
+                {formatFrequency(
+                  parseFloat(fs) * getFrequencyMultiplier(fsUnit),
+                )}
+              </span>
+            </p>
+          </div>
+
+          <div className="p-3 bg-green-50 rounded-md">
+            <p className="font-medium">
+              Peak current on the secondary side (Is,Peak):{" "}
+              <span className="font-bold">{isPeak.toFixed(4)} A</span>
+            </p>
+            <p className="text-[9px] my-1">
+              The maximum current flowing through the secondary winding of the
+              transformer and into D1 during the energy transfer phase.
+            </p>
+          </div>
+
+          <div className="p-3 bg-green-50 rounded-md">
+            <p className="font-medium">
+              Inductance on the secondary side (Ls):{" "}
+              <span className="font-bold">{formatInductance(ls)}</span>
+            </p>
+            <p className="text-[9px] my-1">
+              The inductance of the transformer&apos;s secondary winding.
+            </p>
+          </div>
+
+          <div className="p-3 bg-purple-50 rounded-md">
+            <p className="font-medium">
+              Peak current on the primary side (Ip,Peak):{" "}
+              <span className="font-bold">{ipPeak.toFixed(4)} A</span>
+            </p>
+
+            <p className="text-[9px] my-1">
+              {" "}
+              The maximum current flowing through the primary winding of the
+              transformer and Q1 during the switch-on phase of each switching
+              cycle.
+            </p>
+          </div>
+
+          <div className="p-3 bg-purple-50 rounded-md">
+            <p className="font-medium">
+              Inductance on the primary side (Lp):{" "}
+              <span className="font-bold">{formatInductance(lp)}</span>
+            </p>
+            <p className="text-[9px] my-1">
+              {" "}
+              The inductance of the transformer&apos;s primary winding.{" "}
+            </p>
+          </div>
+        </div>
+
         {/* Formules */}
       </div>
       <br />

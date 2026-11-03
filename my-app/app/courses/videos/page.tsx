@@ -8,6 +8,7 @@ import {
   PREVIEW_IMG_META,
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
+import Footer from "@/app/clientComponent/footer";
 export const metadata: Metadata = {
   title: `Electronics Video Courses | Learn Electronics from Beginner to Advanced`,
   description:
@@ -41,10 +42,10 @@ export default function Page() {
   return (
     <main>
       <GetFullAccessSEO />
-      <div className="p-2 mt-[120px] md:mt-0 md:p-[150px]">
+      <div className="p-2 mt-[100px] ">
         <CircuitCoursePage />
       </div>
-      <BottomBar />
+      <Footer />
     </main>
   );
 }

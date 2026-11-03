@@ -18,7 +18,6 @@ import {
   paragraph_bar,
   text_container,
 } from "@/app/constKey/constKey";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 export default function VoltageDivider() {
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");
@@ -102,8 +101,6 @@ export default function VoltageDivider() {
             . Our calculator automatically computes the unknown variable so you
             can design circuits faster and more accurately.
           </p>
-
-          <AutoPromotion />
         </div>
         <div>
           <div className={calc_wrapper}>

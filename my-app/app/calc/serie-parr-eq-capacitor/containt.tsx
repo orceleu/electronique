@@ -16,7 +16,6 @@ import {
 } from "@/app/constKey/constKey";
 import serieparrcapImg from "@/public/condensateur_serie_parralelle.png";
 import Image from "next/image";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 const unitMultipliers = {
   pF: 1e-12,
   nF: 1e-9,
@@ -35,12 +34,12 @@ export default function Condensator() {
   const route = useRouter();
   useEffect(() => {
     const convertedValues = values.map(
-      ({ value, unit }) => value * unitMultipliers[unit]
+      ({ value, unit }) => value * unitMultipliers[unit],
     );
     setResult(
       mode === "serie"
         ? computeSerie(convertedValues)
-        : computeParr(convertedValues)
+        : computeParr(convertedValues),
     );
   }, [values, mode]);
 
@@ -124,8 +123,6 @@ export default function Condensator() {
             applications where higher capacitance or better ripple filtering is
             required.
           </p>
-
-          <AutoPromotion />
         </div>
 
         <div>
@@ -166,7 +163,7 @@ export default function Condensator() {
                     onChange={(e) =>
                       handleUnitChange(
                         index,
-                        e.target.value as keyof typeof unitMultipliers
+                        e.target.value as keyof typeof unitMultipliers,
                       )
                     }
                     className="border p-2 rounded"
@@ -195,7 +192,7 @@ export default function Condensator() {
                     value={resultUnit}
                     onChange={(e) =>
                       setResultUnit(
-                        e.target.value as keyof typeof unitMultipliers
+                        e.target.value as keyof typeof unitMultipliers,
                       )
                     }
                     className="border p-2 rounded mt-2"

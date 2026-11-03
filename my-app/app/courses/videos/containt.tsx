@@ -1,11 +1,33 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Lock } from "lucide-react";
-import { useAuth } from "@/app/auth/context/AuthContext";
-import ElectronicsCoursePage from "./LandingPageVido";
-import BottomBar from "@/app/clientComponent/bottomBar";
+import { useState, useMemo, useEffect } from "react";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useAuth } from "@/app/auth/context/AuthContext";
+import { useToast } from "@/components/hooks/use-toast";
+import { textUpgrade } from "@/app/constKey/constKey";
+import {
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  Clock3,
+  Download,
+  LockKeyhole,
+  PlayCircle,
+} from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import power_electronic from "@/public/bookCover/power_electronics.png";
+import make_electronic from "@/public/bookCover/make_electronics.png";
+import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.png";
+import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
+import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
+import arduino_project from "@/public/bookCover/arduino_project.png";
 
 type Lesson = {
   id: string;
@@ -20,13 +42,6 @@ type Section = {
   title: string;
   lessons: Lesson[];
 };
-
-/**
- * 🔐 Simule abonnement
- * Remplace plus tard par :
- * const isPro = user?.subscription === "pro"
- */
-const isPro = false;
 
 const courseData: Section[] = [
   {
@@ -434,167 +449,491 @@ const courseData: Section[] = [
     ],
   },
 ];
+const COURSE_STORAGE_KEY = "circuitskill-course-progress-v1";
+
+type SavedCourseProgress = {
+  activeLessonId?: string;
+  completedLessonIds?: string[];
+  recentlyWatchedLessonIds?: string[];
+};
+
+const books = [
+  {
+    name: "Power electronics Basics by Yuriy Rozanov.",
+    cover: power_electronic,
+    namePath: "Power Electronics Basics.pdf",
+    pagesNumber: "478 pages",
+    mb: "9.8MB",
+  },
+  {
+    name: "Make Electronics Learning by Discovery.",
+    cover: make_electronic,
+    namePath: "Make Electronics Learning by Discovery by Charles Platt.pdf",
+    pagesNumber: "552 pages",
+    mb: "10.9MB",
+  },
+  {
+    name: "Electronics Projects for Dummies by Earl Boysen and Nancy Muir.",
+    cover: electronic_for_dummies,
+    namePath:
+      "Electronics Projects for Dummies by Earl Boysen and Nancy Muir.pdf",
+    pagesNumber: "443 pages",
+    mb: "13.1MB",
+  },
+  {
+    name: "Simple Projects, You Can Make At Home",
+    cover: simple_project_at_home,
+    namePath: "Simple Projects, You Can Make At Home.pdf",
+    pagesNumber: "302 pages",
+    mb: "20.5MB",
+  },
+  {
+    name: "Build Your Own Low-Power Transmitters Projects for the Electronics Experimenter by Rudolf F. Graf and William Sheets.",
+    cover: low_power_transmitter,
+    namePath: "Build Your Own Low-Power Transmitters.pdf",
+    pagesNumber: "305 pages",
+    mb: "9.9MB",
+  },
+  {
+    name: "Arduino Project Handbook 25 Practical Projects To Get You Started.",
+    cover: arduino_project,
+    namePath:
+      "Arduino Project Handbook 25 Practical Projects To Get You Started By Mark Geddes.pdf",
+    pagesNumber: "275 pages",
+    mb: "13.8MB",
+  },
+];
 
 export default function CircuitCoursePage() {
-  const [activeLesson, setActiveLesson] = useState<Lesson>(
-    courseData[0].lessons[0],
-  );
   const { isPro } = useAuth();
+  const { toast } = useToast();
+
   const allLessons = useMemo(
     () => courseData.flatMap((section) => section.lessons),
     [],
   );
 
-  const completedLessons = useMemo(() => {
-    const index = allLessons.findIndex((l) => l.id === activeLesson.id);
-    return index + 1;
-  }, [activeLesson, allLessons]);
+  const [activeLesson, setActiveLesson] = useState<Lesson>(
+    courseData[0].lessons[0],
+  );
+  const [completedLessonIds, setCompletedLessonIds] = useState<string[]>([]);
+  const [recentlyWatchedLessonIds, setRecentlyWatchedLessonIds] = useState<
+    string[]
+  >([]);
+  const [progressLoaded, setProgressLoaded] = useState(false);
 
-  const progress = Math.round((completedLessons / allLessons.length) * 100);
+  // Restore the saved course state once on the client.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(COURSE_STORAGE_KEY);
+
+      if (saved) {
+        const parsed = JSON.parse(saved) as SavedCourseProgress;
+
+        setCompletedLessonIds(
+          (parsed.completedLessonIds ?? []).filter((id) =>
+            allLessons.some((lesson) => lesson.id === id),
+          ),
+        );
+
+        setRecentlyWatchedLessonIds(
+          (parsed.recentlyWatchedLessonIds ?? [])
+            .filter((id) => allLessons.some((lesson) => lesson.id === id))
+            .slice(0, 5),
+        );
+
+        const savedLesson = allLessons.find(
+          (lesson) => lesson.id === parsed.activeLessonId,
+        );
+
+        if (savedLesson) setActiveLesson(savedLesson);
+      }
+    } catch (error) {
+      console.error("Could not restore course progress:", error);
+    } finally {
+      setProgressLoaded(true);
+    }
+  }, [allLessons]);
+
+  // Persist progress whenever the active lesson or progress changes.
+  useEffect(() => {
+    if (!progressLoaded) return;
+
+    const data: SavedCourseProgress = {
+      activeLessonId: activeLesson.id,
+      completedLessonIds,
+      recentlyWatchedLessonIds: recentlyWatchedLessonIds.slice(0, 5),
+    };
+
+    localStorage.setItem(COURSE_STORAGE_KEY, JSON.stringify(data));
+  }, [
+    activeLesson.id,
+    completedLessonIds,
+    recentlyWatchedLessonIds,
+    progressLoaded,
+  ]);
+
+  const completedLessons = completedLessonIds.length;
+  const progress = allLessons.length
+    ? Math.round((completedLessons / allLessons.length) * 100)
+    : 0;
+
+  const recentLessons = recentlyWatchedLessonIds
+    .map((id) => allLessons.find((lesson) => lesson.id === id))
+    .filter((lesson): lesson is Lesson => Boolean(lesson));
+
+  const selectLesson = (lesson: Lesson) => {
+    setActiveLesson(lesson);
+  };
+
+  const recordLessonAsWatched = (lesson: Lesson) => {
+    setActiveLesson(lesson);
+    setRecentlyWatchedLessonIds((previous) =>
+      [lesson.id, ...previous.filter((id) => id !== lesson.id)].slice(0, 5),
+    );
+  };
+
+  const completeActiveLesson = () => {
+    setCompletedLessonIds((previous) =>
+      previous.includes(activeLesson.id)
+        ? previous
+        : [...previous, activeLesson.id],
+    );
+  };
+
+  const handleDownload = (pdfName: string) => {
+    const link = document.createElement("a");
+    link.href = `/pdf/${pdfName}`; // Le fichier doit être dans /public
+    link.download = `${pdfName}`; // Nom du fichier à télécharger
+    link.click();
+  };
 
   return (
-    <>
-      {" "}
-      {!isPro ? (
-        <div>
-          <ElectronicsCoursePage />
-        </div>
-      ) : (
-        <div className="flex flex-col lg:flex-row w-full bg-gray-100">
-          {/* ========================= */}
-          {/* DESKTOP SIDEBAR */}
-          {/* ========================= */}
-          <aside className="hidden lg:block w-80 bg-white border-r min-h-screen p-4 overflow-y-auto">
-            <h2 className="text-xl font-bold mb-6 ">Electronics Course</h2>
-            <ScrollArea className="h-[300px]">
-              {courseData.map((section) => (
-                <div key={section.id} className="mb-6">
-                  <h3 className="font-semibold mb-3 text-gray-800">
-                    {section.title}
-                  </h3>
-
-                  <ul className="space-y-2">
-                    {section.lessons.map((lesson) => {
-                      return (
-                        <li
-                          key={lesson.id}
-                          onClick={() => setActiveLesson(lesson)}
-                          className={`flex justify-between items-center cursor-pointer p-2 rounded-lg text-sm transition
-                      ${
-                        activeLesson.id === lesson.id
-                          ? "bg-blue-100 text-blue-600 font-medium"
-                          : "hover:bg-gray-100"
-                      }`}
-                        >
-                          <span>{lesson.title}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ))}
-            </ScrollArea>
-          </aside>
-
-          {/* ========================= */}
-          {/* MAIN CONTENT */}
-          {/* ========================= */}
-          <main className="flex-1 flex flex-col">
-            {/* VIDEO */}
-            <div className="relative bg-black w-full aspect-video ">
-              <video
-                key={activeLesson.videoUrl}
-                controls
-                controlsList="nodownload noremoteplayback"
-                onContextMenu={(e) => e.preventDefault()}
-                className="w-full h-full"
-                src={activeLesson.videoUrl}
+    <div className="min-h-screen w-full bg-slate-50">
+      <div className="mx-auto flex w-full max-w-[1600px] flex-col lg:flex-row">
+        {/* Desktop course navigation */}
+        <aside className="hidden w-72 shrink-0 border-r border-slate-200 bg-white lg:flex lg:min-h-screen lg:flex-col">
+          <div className="border-b border-slate-100 p-5">
+            <div className="mb-2 flex items-center gap-2 text-slate-900">
+              <BookOpen className="h-5 w-5 text-blue-600" />
+              <h2 className="text-lg font-bold">Electronics Course</h2>
+            </div>
+            <p className="text-sm text-slate-500">
+              {completedLessons} of {allLessons.length} lessons completed
+            </p>
+            <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full bg-blue-600 transition-all duration-500"
+                style={{ width: `${progress}%` }}
               />
             </div>
+          </div>
 
-            {/* PROGRESS BAR */}
-            <div className="bg-white px-6 py-4 border-b">
-              <div className="flex justify-between text-sm mb-2">
-                <span>Course Progress</span>
-                <span>{progress}%</span>
+          <ScrollArea className="h-[calc(100vh-125px)] px-4 py-5">
+            {courseData.map((section) => (
+              <div key={section.id} className="mb-7">
+                <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {section.title}
+                </h3>
+                <ul className="space-y-1">
+                  {section.lessons.map((lesson) => {
+                    const isActive = activeLesson.id === lesson.id;
+                    const isCompleted = completedLessonIds.includes(lesson.id);
+
+                    return (
+                      <li key={lesson.id}>
+                        <button
+                          type="button"
+                          onClick={() => selectLesson(lesson)}
+                          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition ${
+                            isActive
+                              ? "bg-blue-50 font-semibold text-blue-700"
+                              : "text-slate-600 hover:bg-slate-50"
+                          }`}
+                        >
+                          {isCompleted ? (
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                          ) : (
+                            <PlayCircle className="h-4 w-4 shrink-0 text-slate-400" />
+                          )}
+                          <span className="min-w-0 flex-1">{lesson.title}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
+            ))}
+          </ScrollArea>
+        </aside>
 
-              <div className="w-full bg-gray-200 h-2 rounded-full">
+        {/* Main content */}
+        <main className="min-w-0 flex-1">
+          <div className="mx-auto w-full max-w-5xl">
+            {/* Video player */}
+            <section className="bg-black">
+              <div className="relative aspect-video w-full overflow-hidden">
+                <video
+                  key={activeLesson.videoUrl}
+                  controls
+                  playsInline
+                  controlsList="nodownload noremoteplayback"
+                  onContextMenu={(event) => event.preventDefault()}
+                  onPlay={() => recordLessonAsWatched(activeLesson)}
+                  onEnded={completeActiveLesson}
+                  className="h-full w-full object-contain"
+                  src={activeLesson.videoUrl}
+                />
+              </div>
+            </section>
+
+            {/* Course progress */}
+            <section className="border-b border-slate-200 bg-white px-4 py-5 sm:px-6">
+              <div className="mb-2 flex items-center justify-between gap-3">
+                <div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    Your course progress
+                  </p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    {completedLessons} / {allLessons.length} lessons completed
+                  </p>
+                </div>
+                <span className="text-lg font-bold tabular-nums text-blue-600">
+                  {progress}%
+                </span>
+              </div>
+              <div
+                className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
+                role="progressbar"
+                aria-valuenow={progress}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Course progress"
+              >
                 <div
-                  className="bg-blue-600 h-2 rounded-full transition-all duration-500"
+                  className="h-full rounded-full bg-blue-600 transition-all duration-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>
-            </div>
+              <p className="mt-2 text-xs text-slate-400">
+                Your progress is saved automatically on this device.
+              </p>
+            </section>
 
-            {/* LESSON INFO */}
-            <div className="p-6 bg-white border-b lg:border-b-0">
-              <h1 className="text-2xl font-bold mb-3">{activeLesson.title}</h1>
+            {/* Active lesson details */}
+            <section className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                  Current lesson
+                </span>
+                {completedLessonIds.includes(activeLesson.id) && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    Completed
+                  </span>
+                )}
+              </div>
 
-              <p className="text-gray-600 mb-4">
-                This lesson is part of a complete electronics training program
-                covering fundamentals to advanced circuit design.
+              <h1 className="mt-3 text-xl font-bold leading-tight text-slate-900 sm:text-2xl">
+                {activeLesson.title}
+              </h1>
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
+                This lesson is part of a complete electronics training program,
+                covering everything from fundamentals to advanced circuit
+                design.
               </p>
 
-              {/* Affichage dynamique des points clés de la leçon active */}
               {activeLesson.description &&
                 activeLesson.description.length > 0 && (
-                  <div className="mt-4">
-                    <h4 className="font-semibold text-gray-800 mb-2">
-                      What you will learn in this lesson:
-                    </h4>
-                    {/* <ul className="list-disc pl-5 space-y-1 text-gray-600 text-sm">
+                  <div className="mt-5">
+                    <h2 className="mb-2 font-semibold text-slate-900">
+                      What you will learn
+                    </h2>
+                    <ul className="list-inside list-disc space-y-1 text-sm text-slate-600">
                       {activeLesson.description.map((point, index) => (
-                        <li key={index}>{point}</li>
+                        <li key={`${activeLesson.id}-point-${index}`}>
+                          {point}
+                        </li>
                       ))}
-                    </ul> */}
+                    </ul>
                   </div>
                 )}
-            </div>
+            </section>
 
-            {/* ========================= */}
-            {/* MOBILE LESSON LIST */}
-            {/* ========================= */}
-            <div className="lg:hidden bg-white border-t p-4">
-              <h2 className="font-semibold mb-4">Course Content</h2>
-              <ScrollArea className="h-[250px]">
+            {/* Recently watched */}
+            <section className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6">
+              <div className="mb-4 flex items-center gap-2">
+                <Clock className="h-5 w-5 text-blue-600" />
+                <div>
+                  <h2 className="font-bold text-slate-900">Recently watched</h2>
+                  <p className="text-xs text-slate-500">
+                    Your last 5 recently played lessons
+                  </p>
+                </div>
+              </div>
+
+              {recentLessons.length > 0 ? (
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {recentLessons.map((lesson, index) => (
+                    <button
+                      key={lesson.id}
+                      type="button"
+                      onClick={() => selectLesson(lesson)}
+                      className={`flex min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition hover:border-blue-300 hover:bg-blue-50 ${
+                        activeLesson.id === lesson.id
+                          ? "border-blue-300 bg-blue-50"
+                          : "border-slate-200 bg-white"
+                      }`}
+                    >
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-600">
+                        {index + 1}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-medium text-slate-800">
+                          {lesson.title}
+                        </span>
+                        <span className="mt-0.5 block text-xs text-slate-500">
+                          {completedLessonIds.includes(lesson.id)
+                            ? "Completed"
+                            : "In progress"}
+                        </span>
+                      </span>
+                      <PlayCircle className="h-4 w-4 shrink-0 text-blue-600" />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500">
+                  Your recently watched lessons will appear here when you start
+                  watching a video.
+                </p>
+              )}
+            </section>
+
+            {/* Mobile lesson navigation */}
+            <section className="bg-white p-4 lg:hidden sm:p-6">
+              <h2 className="mb-4 font-bold text-slate-900">Course content</h2>
+              <ScrollArea className="h-[320px] pr-3">
                 {courseData.map((section) => (
-                  <div key={section.id} className="mb-5">
-                    <h3 className="text-sm font-medium mb-2 text-gray-700">
+                  <div key={section.id} className="mb-6">
+                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
                       {section.title}
                     </h3>
-
-                    <ul className="space-y-2">
+                    <ul className="space-y-1">
                       {section.lessons.map((lesson) => {
-                        const locked = !isPro && !lesson.isFree;
+                        const isActive = activeLesson.id === lesson.id;
+                        const isCompleted = completedLessonIds.includes(
+                          lesson.id,
+                        );
 
                         return (
-                          <li
-                            key={lesson.id}
-                            onClick={() => setActiveLesson(lesson)}
-                            className={`flex justify-between items-center cursor-pointer text-sm p-2 rounded-lg transition
-                        ${
-                          activeLesson.id === lesson.id
-                            ? "bg-blue-100 text-blue-600 font-medium"
-                            : "hover:bg-gray-100"
-                        }`}
-                          >
-                            <span>{lesson.title}</span>
-                            {locked && (
-                              <Lock size={14} className="text-gray-400" />
-                            )}
+                          <li key={lesson.id}>
+                            <button
+                              type="button"
+                              onClick={() => selectLesson(lesson)}
+                              className={`flex w-full items-center gap-2 rounded-lg p-3 text-left text-sm transition ${
+                                isActive
+                                  ? "bg-blue-50 font-semibold text-blue-700"
+                                  : "text-slate-700 hover:bg-slate-50"
+                              }`}
+                            >
+                              {isCompleted ? (
+                                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                              ) : (
+                                <PlayCircle className="h-4 w-4 shrink-0 text-slate-400" />
+                              )}
+                              <span className="min-w-0 flex-1">
+                                {lesson.title}
+                              </span>
+                            </button>
                           </li>
                         );
                       })}
                     </ul>
                   </div>
-                ))}{" "}
+                ))}
               </ScrollArea>
+            </section>
+          </div>
+        </main>
+      </div>
+
+      {/* Downloadable course books */}
+      <section className="relative z-0 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div className="flex items-center gap-2 text-blue-600">
+              <BookOpen className="h-5 w-5" />
+              <span className="text-xs font-bold uppercase tracking-wider">
+                Learning resources
+              </span>
             </div>
-          </main>
+
+            <h2 className="mt-2 text-2xl font-bold text-slate-900">
+              Electronics eBooks
+            </h2>
+
+            <p className="mt-1 max-w-2xl text-sm text-slate-500">
+              Explore additional reading materials to deepen your electronics
+              knowledge.
+            </p>
+          </div>
         </div>
-      )}
-      <BottomBar />
-    </>
+
+        <div className="relative z-0 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+          {books.map((book) => (
+            <div
+              key={book.name}
+              className="relative z-0 group rounded-xl border border-slate-200 bg-white p-3 transition hover:-translate-y-1 hover:shadow-md"
+            >
+              <div className="relative mx-auto aspect-[2/3] w-full max-w-[150px] overflow-hidden rounded-md bg-slate-100">
+                <Image
+                  src={book.cover}
+                  alt={`${book.name} cover`}
+                  fill
+                  sizes="(max-width: 640px) 40vw, 150px"
+                  className="object-cover z-0 transition group-hover:scale-[1.02]"
+                />
+              </div>
+
+              <h3 className="mt-3 line-clamp-3 min-h-[3.75rem] text-xs font-semibold leading-5 text-slate-800 sm:text-sm">
+                {book.name}
+              </h3>
+
+              <p className="mt-1 text-xs text-slate-500">{book.pagesNumber}</p>
+
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="mt-3 w-full gap-1.5 px-2 text-xs"
+                onClick={() => {
+                  if (!isPro) {
+                    toast({
+                      variant: "default",
+                      title: textUpgrade,
+                    });
+                  } else {
+                    handleDownload(book.namePath);
+                  }
+                }}
+              >
+                {isPro ? (
+                  <Download className="h-3.5 w-3.5" />
+                ) : (
+                  <LockKeyhole className="h-3.5 w-3.5" />
+                )}
+                Download
+                {!isPro && (
+                  <span className="ml-auto rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-amber-700">
+                    PRO
+                  </span>
+                )}
+              </Button>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

@@ -220,43 +220,32 @@ const ActiveLowPassFilter = () => {
           </div>
         </div>
       </div>
-      {isPro ? (
-        <div className="my-4 p-4 bg-white border rounded-md text-center">
-          <div className="flex justify-center">
-            <div className="flex items-center gap-2">
-              <pre className="text-center  font-bold">
-                {result && (
-                  <div>
-                    {result.r1 && <p>Calculated R1: {result.r1}</p>}
-                    {result.r2 && <p>Calculated R2: {result.r2}</p>}
-                    {result.c && <p>Calculated C: {result.c}</p>}
-                    {result.gain && <p>Calculated Gain: {result.gain}</p>}
-                  </div>
-                )}
-                {calculatedFc && (
-                  <p>
-                    Cutoff Frequency:{" "}
-                    {(
-                      calculatedFc / getFrequencyMultiplier(frequencyUnit)
-                    ).toFixed(2)}{" "}
-                    {frequencyUnit}
-                  </p>
-                )}
-              </pre>
-            </div>
+
+      <div className="my-4 p-4 bg-white border rounded-md text-center">
+        <div className="flex justify-center">
+          <div className="flex items-center gap-2">
+            <pre className="text-center  font-bold">
+              {result && (
+                <div>
+                  {result.r1 && <p>Calculated R1: {result.r1}</p>}
+                  {result.r2 && <p>Calculated R2: {result.r2}</p>}
+                  {result.c && <p>Calculated C: {result.c}</p>}
+                  {result.gain && <p>Calculated Gain: {result.gain}</p>}
+                </div>
+              )}
+              {calculatedFc && (
+                <p>
+                  Cutoff Frequency:{" "}
+                  {(
+                    calculatedFc / getFrequencyMultiplier(frequencyUnit)
+                  ).toFixed(2)}{" "}
+                  {frequencyUnit}
+                </p>
+              )}
+            </pre>
           </div>
         </div>
-      ) : (
-        <div className="my-4 p-4 bg-white border rounded-md text-center">
-          <div className="flex justify-center">
-            <div className="flex items-center gap-2">
-              <pre className="text-center text-lg font-bold">
-                <span className="text-gray-500">{textUpgradeSimple}</span>
-              </pre>
-            </div>
-          </div>
-        </div>
-      )}
+      </div>
     </div>
   );
 };

@@ -36,7 +36,6 @@ const RCBandPass = () => {
   const [c1Unit, setC1Unit] = useState<string>("µF");
   const [c2Unit, setC2Unit] = useState<string>("µF");
   const [frequencyUnit, setFrequencyUnit] = useState<string>("Hz");
-  const { isPro } = useAuth();
   const [isFrOk, setFrOk] = useState(true);
 
   // Conversion des unités
@@ -124,7 +123,7 @@ const RCBandPass = () => {
 
     const fc = 1 / (2 * Math.PI * Math.sqrt(R1 * R2 * C1 * C2));
     return `${convertFrequency(fc)}\nFhigh:${convertFrequency(
-      fHigh
+      fHigh,
     )}\nFlow:${convertFrequency(fLow)}`;
   };
 
@@ -390,7 +389,10 @@ const RCBandPass = () => {
           />
           <select
             value={frequencyUnit}
-            onChange={(e) => setFrequencyUnit(e.target.value)}
+            onChange={(e) => {
+              setFrequencyUnit(e.target.value);
+              getResult();
+            }}
             className="p-2 border border-gray-300 rounded-r-md focus:outline-none focus:ring-2 focus:ring-emerald-600"
           >
             {frequencyUnitOptions.map((unit) => (
@@ -416,19 +418,13 @@ const RCBandPass = () => {
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
             <pre className="text-center  font-bold">
-              {isPro ? (
-                getResult()
-              ) : (
-                <span className="text-gray-500">{textUpgradeSimple}</span>
-              )}{" "}
-              {isPro && (
-                <>
-                  {" "}
-                  <p>Formula: Fc = Flow-Fhigh</p>
-                  <p>Fhigh = 1 /(2πR1 × C1)</p>
-                  <p>Flow = 1 /(2πR2 × C2)</p>
-                </>
-              )}
+              {getResult()}
+              <>
+                {" "}
+                <p>Formula: Fc = Flow-Fhigh</p>
+                <p>Fhigh = 1 /(2πR1 × C1)</p>
+                <p>Flow = 1 /(2πR2 × C2)</p>
+              </>
             </pre>
           </div>
         </div>

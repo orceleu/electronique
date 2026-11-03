@@ -1,5 +1,4 @@
 "use client";
-import { useAuth } from "@/app/auth/context/AuthContext";
 import { textUpgradeSimple } from "@/app/constKey/constKey";
 import React, { useState, useEffect } from "react";
 
@@ -14,7 +13,6 @@ const PcbTraceCalculator: React.FC = () => {
   const [voltageDrop, setVoltageDrop] = useState<number | null>(null);
   const [resistance, setResistance] = useState<number | null>(null);
   const [powerLoss, setPowerLoss] = useState<number | null>(null);
-  const { isPro } = useAuth();
   const allInputsFilled =
     current !== "" &&
     temperatureRise !== "" &&
@@ -144,7 +142,7 @@ const PcbTraceCalculator: React.FC = () => {
                 value={current}
                 onChange={(e) =>
                   setCurrent(
-                    e.target.value === "" ? "" : parseFloat(e.target.value)
+                    e.target.value === "" ? "" : parseFloat(e.target.value),
                   )
                 }
                 className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
@@ -166,7 +164,7 @@ const PcbTraceCalculator: React.FC = () => {
                 value={temperatureRise}
                 onChange={(e) =>
                   setTemperatureRise(
-                    e.target.value === "" ? "" : parseFloat(e.target.value)
+                    e.target.value === "" ? "" : parseFloat(e.target.value),
                   )
                 }
                 className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
@@ -188,7 +186,7 @@ const PcbTraceCalculator: React.FC = () => {
                 value={traceLength}
                 onChange={(e) =>
                   setTraceLength(
-                    e.target.value === "" ? "" : parseFloat(e.target.value)
+                    e.target.value === "" ? "" : parseFloat(e.target.value),
                   )
                 }
                 className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
@@ -210,7 +208,7 @@ const PcbTraceCalculator: React.FC = () => {
                 value={copperThickness}
                 onChange={(e) =>
                   setCopperThickness(
-                    e.target.value === "" ? "" : parseFloat(e.target.value)
+                    e.target.value === "" ? "" : parseFloat(e.target.value),
                   )
                 }
                 className="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
@@ -246,62 +244,55 @@ const PcbTraceCalculator: React.FC = () => {
           {/* Results Section */}
           <div>
             <h2 className="text-2xl font-semibold mb-4">Results</h2>
-            {isPro ? (
-              <div>
-                <div className="bg-gray-100 p-4 rounded-md mb-4">
-                  <p className="text-lg font-bold text-gray-800">
-                    Estimated Trace Width:
-                    <span className="text-blue-600 ml-2">
-                      {traceWidth !== null
-                        ? `${traceWidth.toFixed(3)} mm (${(
-                            traceWidth / 0.0254
-                          ).toFixed(2)} mils)`
-                        : "-"}
-                    </span>
-                  </p>
-                  {traceWidth !== null && (
-                    <p className="text-gray-600 text-sm mt-1">
-                      (Based on IPC-2221 and copper thickness)
-                    </p>
-                  )}
-                </div>
 
-                <div className="bg-gray-100 p-4 rounded-md mb-4">
-                  <p className="text-lg font-bold text-gray-800">
-                    Trace Resistance:
-                    <span className="text-blue-600 ml-2">
-                      {resistance !== null
-                        ? `${resistance.toExponential(3)} Ω`
-                        : "-"}
-                    </span>
+            <div>
+              <div className="bg-gray-100 p-4 rounded-md mb-4">
+                <p className="text-lg font-bold text-gray-800">
+                  Estimated Trace Width:
+                  <span className="text-blue-600 ml-2">
+                    {traceWidth !== null
+                      ? `${traceWidth.toFixed(3)} mm (${(
+                          traceWidth / 0.0254
+                        ).toFixed(2)} mils)`
+                      : "-"}
+                  </span>
+                </p>
+                {traceWidth !== null && (
+                  <p className="text-gray-600 text-sm mt-1">
+                    (Based on IPC-2221 and copper thickness)
                   </p>
-                </div>
-
-                <div className="bg-gray-100 p-4 rounded-md mb-4">
-                  <p className="text-lg font-bold text-gray-800">
-                    Voltage Drop:
-                    <span className="text-blue-600 ml-2">
-                      {voltageDrop !== null
-                        ? `${voltageDrop.toFixed(4)} V`
-                        : "-"}
-                    </span>
-                  </p>
-                </div>
-
-                <div className="bg-gray-100 p-4 rounded-md mb-4">
-                  <p className="text-lg font-bold text-gray-800">
-                    Power Loss:
-                    <span className="text-blue-600 ml-2">
-                      {powerLoss !== null ? `${powerLoss.toFixed(4)} W` : "-"}
-                    </span>
-                  </p>
-                </div>
+                )}
               </div>
-            ) : (
-              <pre className="text-center text-lg font-bold">
-                <span className="text-gray-500">{textUpgradeSimple}</span>
-              </pre>
-            )}
+
+              <div className="bg-gray-100 p-4 rounded-md mb-4">
+                <p className="text-lg font-bold text-gray-800">
+                  Trace Resistance:
+                  <span className="text-blue-600 ml-2">
+                    {resistance !== null
+                      ? `${resistance.toExponential(3)} Ω`
+                      : "-"}
+                  </span>
+                </p>
+              </div>
+
+              <div className="bg-gray-100 p-4 rounded-md mb-4">
+                <p className="text-lg font-bold text-gray-800">
+                  Voltage Drop:
+                  <span className="text-blue-600 ml-2">
+                    {voltageDrop !== null ? `${voltageDrop.toFixed(4)} V` : "-"}
+                  </span>
+                </p>
+              </div>
+
+              <div className="bg-gray-100 p-4 rounded-md mb-4">
+                <p className="text-lg font-bold text-gray-800">
+                  Power Loss:
+                  <span className="text-blue-600 ml-2">
+                    {powerLoss !== null ? `${powerLoss.toFixed(4)} W` : "-"}
+                  </span>
+                </p>
+              </div>
+            </div>
 
             <div className="mt-8 text-sm text-gray-600">
               <h3 className="font-semibold mb-2">Calculation Notes:</h3>

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
-import { useAuth } from "@/app/auth/context/AuthContext";
 import buck from "@/public/proCalc/main_buck_converter.png";
 import Image from "next/image";
 import { textUpgradeSimple } from "@/app/constKey/constKey";
@@ -39,7 +38,6 @@ const Buck = () => {
   const [fswUnit, setFswUnit] = useState<string>("kHz");
   const [irippleUnit, setIrippleUnit] = useState<string>("A");
   const [inductanceUnit, setInductanceUnit] = useState<string>("µH");
-  const { isPro } = useAuth();
   // Conversion des unités
   const getVoltageMultiplier = (unit: string): number => {
     switch (unit) {
@@ -246,32 +244,30 @@ const Buck = () => {
       </div>
 
       {/* Results */}
-      {isPro ? (
-        <div className="mt-6 space-y-2">
-          <div className="p-3 bg-gray-50 rounded-md">
-            <p className="font-medium">
-              Duty Cycle:{" "}
-              <span className="font-bold">
-                {dutyCycle ? `${(dutyCycle * 100).toFixed(2)}%` : "-"}
-              </span>
-            </p>
-          </div>
-          <div className="p-3 bg-gray-50 rounded-md">
-            <p className="font-medium">
-              Inductance (L1):{" "}
-              <span className="font-bold">
-                {inductance ? convertInductance(inductance) : "-"}
-              </span>
-            </p>
-          </div>
-          <div className="mt-4 text-sm text-gray-600">
-            <p>Formula: L = (Vin - vout) / (fsw × Iripple)*D</p>
-            <p>Where D = Vout / Vin</p>
-          </div>
+
+      <div className="mt-6 space-y-2">
+        <div className="p-3 bg-gray-50 rounded-md">
+          <p className="font-medium">
+            Duty Cycle:{" "}
+            <span className="font-bold">
+              {dutyCycle ? `${(dutyCycle * 100).toFixed(2)}%` : "-"}
+            </span>
+          </p>
         </div>
-      ) : (
-        <p className="text-gray-500 text-center my-5">{textUpgradeSimple}</p>
-      )}
+        <div className="p-3 bg-gray-50 rounded-md">
+          <p className="font-medium">
+            Inductance (L1):{" "}
+            <span className="font-bold">
+              {inductance ? convertInductance(inductance) : "-"}
+            </span>
+          </p>
+        </div>
+        <div className="mt-4 text-sm text-gray-600">
+          <p>Formula: L = (Vin - vout) / (fsw × Iripple)*D</p>
+          <p>Where D = Vout / Vin</p>
+        </div>
+      </div>
+
       <Image src={buck} alt="buck converter" />
     </div>
   );

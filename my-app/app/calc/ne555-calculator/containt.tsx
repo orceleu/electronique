@@ -13,7 +13,6 @@ import {
 } from "@/app/constKey/constKey";
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 import monostable from "@/public/proCalc/ne555_mono.png";
 import monostableformula from "@/public/formulaScreen/ne555mono.png";
 import astable from "@/public/proCalc/ne555astable.png";
@@ -40,7 +39,7 @@ const toBaseUnit = (
     | keyof typeof R_FACTORS
     | keyof typeof C_FACTORS
     | keyof typeof F_FACTORS,
-  type: "R" | "C" | "F"
+  type: "R" | "C" | "F",
 ): number => {
   if (type === "R") return value * R_FACTORS[unit as keyof typeof R_FACTORS];
   if (type === "C") return value * C_FACTORS[unit as keyof typeof C_FACTORS];
@@ -54,7 +53,7 @@ const fromBaseUnit = (
     | keyof typeof R_FACTORS
     | keyof typeof C_FACTORS
     | keyof typeof F_FACTORS,
-  type: "R" | "C" | "F"
+  type: "R" | "C" | "F",
 ): number => {
   if (type === "R") return value / R_FACTORS[unit as keyof typeof R_FACTORS];
   if (type === "C") return value / C_FACTORS[unit as keyof typeof C_FACTORS];
@@ -243,7 +242,6 @@ export default function Ne555Calculator() {
         <h3 className={h_3}>Inverse formulas:</h3>
         <Image src={monofc} alt="duty cycle" />
         <Image src={monofr} alt="duty cycle" />
-        <AutoPromotion />
       </div>
       <div>
         <div className={calc_wrapper}>
@@ -380,7 +378,7 @@ export default function Ne555Calculator() {
                       : resultType === "C"
                         ? cUnit
                         : fUnit,
-                    resultType
+                    resultType,
                   ).toPrecision(4)}
                 </span>
                 <select

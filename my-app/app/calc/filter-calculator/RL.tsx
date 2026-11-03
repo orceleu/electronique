@@ -27,7 +27,6 @@ const RL = () => {
   const [resistanceUnit, setResistanceUnit] = useState<string>("kΩ");
   const [inductanceUnit, setInductanceUnit] = useState<string>("mH");
   const [frequencyUnit, setFrequencyUnit] = useState<string>("Hz");
-  const { isPro } = useAuth();
   const calculateFrequency = () => {
     if (!resistance || !inductance) return null;
 
@@ -229,18 +228,12 @@ const RL = () => {
         <div className="flex justify-center">
           <div className="flex items-center gap-2">
             <pre className="text-center font-bold">
-              {isPro ? (
-                getResult()
-              ) : (
-                <span className="text-gray-500">{textUpgradeSimple}</span>
-              )}
-              {isPro && (
-                <div className="mt-3">
-                  <p>Fc = R/(2π × L)</p>
-                  <p>L = R /(2π × Fc)</p>
-                  <p>R = 2πL × Fc</p>
-                </div>
-              )}
+              {getResult()}
+              <div className="mt-3">
+                <p>Fc = R/(2π × L)</p>
+                <p>L = R /(2π × Fc)</p>
+                <p>R = 2πL × Fc</p>
+              </div>
             </pre>
           </div>
         </div>

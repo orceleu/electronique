@@ -4,6 +4,7 @@ import { Metadata } from "next";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
 import BottomBar from "../clientComponent/bottomBar";
 import GetFullAccessSEO from "../clientComponent/getFullAccessForSEO";
+import Footer from "../clientComponent/footer";
 export const metadata: Metadata = {
   title: `${appName} - All Electronics Calculators. From Ohm's Law to Complex Circuits.`,
   description:
@@ -40,7 +41,7 @@ export default function Calculator() {
       <div className="p-2 mt-[160px] md:mt-0 md:p-[150px]">
         <Containt />
       </div>
-      <BottomBar />
+      <Footer />
     </main>
   );
 }

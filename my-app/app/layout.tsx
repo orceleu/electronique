@@ -31,21 +31,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        <AdSense pId="ca-pub-9258859375073356" />
-      </head>
       <AuthProvider>
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <NavBar />
           {children}
-          <AiSidechat />
+
           <Toaster />
-          <Footer />
         </body>
       </AuthProvider>
       <GoogleAnalytics gaId="G-PGV109QGSL" />
     </html>
   );
 }
+//<AiSidechat />
+//<Footer />

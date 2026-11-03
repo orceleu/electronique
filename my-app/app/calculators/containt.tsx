@@ -21,12 +21,11 @@ import { useToast } from "@/components/hooks/use-toast";
 
 export default function Containt() {
   const router = useRouter();
-  const { isPro, user } = useAuth();
   const [searchQuery, setSearchQuery] = useState("");
   const { toast } = useToast();
 
   const filteredDataCalculation = calculationList.filter((data) =>
-    data.name.toLowerCase().includes(searchQuery.toLowerCase())
+    data.name.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const openCalculation = (calc: number) => {
@@ -187,7 +186,7 @@ export default function Containt() {
           Grab a coffee, start calculating, and enjoy exploring the world of
           electronics
         </p>
-        <h2 className={h_2}>Ouff, finally done!</h2>
+        <h2 className={h_2}></h2>
         <div className="flex justify-center">
           <Input
             className="w-full max-w-[500px] my-5 md:my-[50px]"
@@ -200,20 +199,10 @@ export default function Containt() {
           variant="ghost"
           className="w-full underline my-3"
           onClick={() => {
-            if (isPro) {
-              handleDownload(`allformula.pdf`);
-            } else {
-              toast({
-                variant: "default",
-                title: `Get full access to download`,
-              });
-            }
+            handleDownload(`allformula.pdf`);
           }}
         >
           <DownloadIcon /> Download all formula.{" "}
-          {!isPro && (
-            <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
-          )}
         </Button>
         <Separator className="my-5" />
       </div>
@@ -254,13 +243,6 @@ export default function Containt() {
                   </p>
                 </div>
               </div>
-              {data.pro && (
-                <>
-                  {!isPro && (
-                    <MdWorkspacePremium className="m-1 md:m-3 size-9 text-yellow-500" />
-                  )}
-                </>
-              )}
             </div>
           </div>
         ))}

@@ -150,15 +150,9 @@ export default function ElectronicsCoursePage() {
               Understanding of How Circuits Work !
             </p>
             <div className="flex items-center gap-4">
-              <LoginPoppup
-                btn_text={`Enroll Now`}
-                isSeo={true}
-                variante={false}
-                link={false}
-                text_color="text-emerald-600"
-                bg_color="bg-white"
-                hover_color="bg-gray-50"
-              />
+              <p className="text-white font-bold underline">
+                Login to enroll now for free.
+              </p>
             </div>
           </div>
 

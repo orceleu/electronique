@@ -24,7 +24,6 @@ import {
   text_container,
 } from "@/app/constKey/constKey";
 import React from "react";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 
 export default function Containt() {
   const [frequency, setFrequency] = useState("");
@@ -37,7 +36,6 @@ export default function Containt() {
   const [resultUnit, setResultUnit] = useState(1); // pico, nano, micro, milli, 1, Kilo, Mega, Giga
   const [resultUnitText, setResultUnitText] = useState("");
   const route = useRouter();
-  const { isPro } = useAuth();
 
   const units = {
     frequency: [
@@ -144,7 +142,6 @@ export default function Containt() {
             oscillators, or radio frequency circuits, this calculator saves time
             and ensures precision in your electronic projects.
           </p>
-          <AutoPromotion />
         </div>
         <div>
           <div className={calc_wrapper}>
@@ -263,19 +260,15 @@ export default function Containt() {
             <div className="my-4 p-4 bg-white border rounded-md text-center">
               <div className="flex justify-center">
                 <div className="flex items-center gap-2">
-                  {isPro ? (
-                    result
-                  ) : (
-                    <span className="text-gray-500">{textUpgradeSimple}</span>
-                  )}
+                  {result}
                   <select
                     value={resultUnit}
                     onChange={(e) => {
                       setResultUnit(parseFloat(e.target.value));
                       setResultUnitText(
                         units.result.find(
-                          (unit) => unit.value === parseFloat(e.target.value)
-                        )?.label || ""
+                          (unit) => unit.value === parseFloat(e.target.value),
+                        )?.label || "",
                       );
                     }}
                     className="border border-gray-300 rounded px-3 py-2"
@@ -288,13 +281,12 @@ export default function Containt() {
                   </select>{" "}
                 </div>
               </div>
-              {isPro && (
-                <div className="mt-4 text-sm text-gray-600">
-                  <p>Formula: F = 1/(2π√(LC))</p>
-                  <p>C = 1 /((2πF)^2 × L)</p>
-                  <p>L = 1 /((2πF)^2 × C)</p>
-                </div>
-              )}
+
+              <div className="mt-4 text-sm text-gray-600">
+                <p>Formula: F = 1/(2π√(LC))</p>
+                <p>C = 1 /((2πF)^2 × L)</p>
+                <p>L = 1 /((2πF)^2 × C)</p>
+              </div>
             </div>
 
             <Image src={resonancelc} alt="" className="rounded-md my-5" />

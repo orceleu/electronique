@@ -4,12 +4,14 @@ import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUp,
+  AudioWaveform,
   Calculator,
   CircuitBoardIcon,
   Component,
   HomeIcon,
   LogOutIcon,
   MenuIcon,
+  Signal,
   Video,
 } from "lucide-react";
 
@@ -238,6 +240,12 @@ export default function NavBar() {
       title: "Learn by videos",
       icon: <Video className="text-emerald-800 " />,
     },
+    {
+      href: "/simulators",
+      label: "Simulators",
+      title: "simulate circuit & board",
+      icon: <AudioWaveform className="text-emerald-800 " />,
+    },
   ];
   const logOut = async () => {
     await signOut(auth);
@@ -271,27 +279,55 @@ export default function NavBar() {
 
         {/* Desktop Menu */}
         <ul className="hidden lg:flex items-center gap-3">
-          {links.map(({ href, label, title, icon }) => {
-            const isActive = pathname === href;
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  title={title}
-                  className={`flex items-center gap-2 p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
-                    isActive
-                      ? "bg-slate-100 font-semibold"
-                      : "hover:bg-slate-100"
-                  }`}
-                >
-                  {icon} {label}
-                </Link>
-              </li>
-            );
-          })}
+          {user ? (
+            <>
+              {links.slice(1, 6).map(({ href, label, title, icon }) => {
+                const isActive = pathname === href;
+                return (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      title={title}
+                      className={`flex items-center gap-2 p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
+                        isActive
+                          ? "bg-slate-100 font-semibold"
+                          : "hover:bg-slate-100"
+                      }`}
+                    >
+                      {icon} {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </>
+          ) : (
+            <>
+              {" "}
+              {links.map(({ href, label, title, icon }) => {
+                const isActive = pathname === href;
+                return (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      title={title}
+                      className={`flex items-center gap-2 p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
+                        isActive
+                          ? "bg-slate-100 font-semibold"
+                          : "hover:bg-slate-100"
+                      }`}
+                    >
+                      {icon} {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </>
+          )}
         </ul>
 
-        <div className="flex items-center gap-3">
+        {/*
+
+<div className="flex items-center gap-3">
           {isPro && (
             <Dialog>
               <DialogTrigger asChild>
@@ -356,15 +392,16 @@ export default function NavBar() {
             </p>
           )}
         </div>
+*/}
         {/* Desktop Buttons */}
         <div className="hidden lg:flex justify-center gap-3">
           {user ? (
-            <p>
-              <span>
+            <div className="flex justify-between text-gray-600 gap-2">
+              <p className="my-auto">
                 <MdAccountCircle />
-              </span>
-              {user?.email}
-            </p>
+              </p>
+              <p className=" text-sm my-auto">{user?.email}</p>
+            </div>
           ) : (
             <div className="flex items-center gap-4">
               <LoginPoppup

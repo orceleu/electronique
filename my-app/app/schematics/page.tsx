@@ -4,6 +4,7 @@ import BottomBar from "../clientComponent/bottomBar";
 import GetFullAccessSEO from "../clientComponent/getFullAccessForSEO";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
 import { Metadata } from "next";
+import Footer from "../clientComponent/footer";
 export const metadata: Metadata = {
   title: `${appName} - Electronic Schematics Collection – Explore, Build, and Learn`,
   description:
@@ -41,7 +42,7 @@ export default function Schematics() {
       <div className="p-2 mt-[160px] md:mt-0 md:p-[150px]">
         <Containt />
       </div>
-      <BottomBar />
+      <Footer />
     </main>
   );
 }

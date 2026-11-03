@@ -17,7 +17,6 @@ import {
   text_container,
 } from "@/app/constKey/constKey";
 import { useRouter } from "next/navigation";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 const Containt = () => {
   const [voltage, setVoltage] = useState<string>("");
   const [resistance, setResistance] = useState<string>("");
@@ -86,7 +85,6 @@ const Containt = () => {
             <li>P = I² × R</li>
             <li>P = V² / R</li>
           </ul>
-          <AutoPromotion />
         </div>
         <div>
           <div className={calc_wrapper}>

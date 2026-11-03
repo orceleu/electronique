@@ -12,6 +12,7 @@ import { Separator } from "@/components/ui/separator";
 import Containt from "./containt";
 import { Metadata } from "next";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
+import Footer from "../clientComponent/footer";
 export const metadata: Metadata = {
   title: `Interactive Electronics Courses & Lessons | CircuitSkill`,
   description:
@@ -48,6 +49,7 @@ export default function Page() {
       <div className="p-2 mt-[120px] md:mt-0 md:p-[150px]">
         <Containt />
       </div>
+      <Footer />
       <BottomBar />
     </main>
   );

@@ -3,7 +3,6 @@ import { useState, useEffect } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
-import { useAuth } from "@/app/auth/context/AuthContext";
 import { textUpgradeSimple } from "@/app/constKey/constKey";
 import first_order_butterworth from "@/public/proCalc/first_order_butterwoth.png";
 type Unit = "milli" | "base" | "kilo" | "mega";
@@ -32,7 +31,6 @@ const FirstOrderButterworth = () => {
   const [C1, setC1] = useState<number | null>(null);
   const [L1, setL1] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const { isPro } = useAuth();
   const calculate = () => {
     setError(null);
 
@@ -209,37 +207,33 @@ const FirstOrderButterworth = () => {
           </div>
         )}
 
-        {isPro ? (
-          <>
-            {" "}
-            {C1 !== null && L1 !== null && (
-              <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
-                <h2 className="text-xl font-bold text-gray-800 mb-4">
-                  Results (1st order Butterworth)
-                </h2>
-                <div className="space-y-3">
-                  <p className="text-lg text-gray-700">
-                    <span className="font-semibold text-emerald-600">
-                      C1 (Tweeter):
-                    </span>{" "}
-                    <span className="font-bold">{formatResult(C1, "F")}</span>
-                  </p>
-                  <p className="text-lg text-gray-700">
-                    <span className="font-semibold text-emerald-600">
-                      L1 (Woofer):
-                    </span>{" "}
-                    <span className="font-bold">{formatResult(L1, "H")}</span>
-                  </p>
-                </div>
-                <p className="text-sm text-gray-500 mt-4 italic">
-                  Note: Values are rounded for better readability.
+        <>
+          {" "}
+          {C1 !== null && L1 !== null && (
+            <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
+              <h2 className="text-xl font-bold text-gray-800 mb-4">
+                Results (1st order Butterworth)
+              </h2>
+              <div className="space-y-3">
+                <p className="text-lg text-gray-700">
+                  <span className="font-semibold text-emerald-600">
+                    C1 (Tweeter):
+                  </span>{" "}
+                  <span className="font-bold">{formatResult(C1, "F")}</span>
+                </p>
+                <p className="text-lg text-gray-700">
+                  <span className="font-semibold text-emerald-600">
+                    L1 (Woofer):
+                  </span>{" "}
+                  <span className="font-bold">{formatResult(L1, "H")}</span>
                 </p>
               </div>
-            )}
-          </>
-        ) : (
-          <p className="text-gray-500 text-center">{textUpgradeSimple}</p>
-        )}
+              <p className="text-sm text-gray-500 mt-4 italic">
+                Note: Values are rounded for better readability.
+              </p>
+            </div>
+          )}
+        </>
       </div>
       <Image src={first_order_butterworth} alt="" className="mx-auto" />
     </div>

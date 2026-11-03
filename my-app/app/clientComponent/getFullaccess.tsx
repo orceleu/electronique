@@ -60,12 +60,9 @@ export default function GetFullAccess() {
         {/* Action & Prix */}
         <div className="flex items-center gap-6">
           <div className="hidden lg:block text-right">
-            <p className="text-slate-700 text-xs line-through">$19</p>
+            <p className="text-slate-700 text-xs line-through font-bold">$39</p>
             <p className="text-emerald-400 text-sm font-bold tracking-tight">
               Limited time offer
-            </p>
-            <p className="text-white bg-emerald-500 rounded-md p-1 text-sm font-bold tracking-tight">
-              1 Ebook for free
             </p>
           </div>
 

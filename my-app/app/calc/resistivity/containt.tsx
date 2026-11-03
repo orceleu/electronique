@@ -16,7 +16,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import resistivityimg from "@/public/resistivite.png";
 import Image from "next/image";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 const materials = [
   { name: "Silver", resistivity: 0.0000000159 },
   { name: "Copper", resistivity: 0.0000000168 },
@@ -97,8 +96,6 @@ export default function ResistivityCalculator() {
             automatically adjusts calculations based on the selected material,
             ensuring accurate results for practical applications.
           </p>
-
-          <AutoPromotion />
         </div>
 
         <div>

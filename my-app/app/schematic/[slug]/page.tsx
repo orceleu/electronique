@@ -153,7 +153,7 @@ export default function Schematics({
       createOrUpdateChatDocument(
         userEmail.current,
         formatMessages(messages),
-        docKey.current
+        docKey.current,
       );
     },
   });
@@ -208,7 +208,7 @@ role
   async function deleteConv() {
     const schematicsCollection = collection(
       db,
-      `AiChat/${userEmail}/schematics`
+      `AiChat/${userEmail}/schematics`,
     );
     const newSchematicDocRef = doc(schematicsCollection, docKey.current);
     await updateDoc(newSchematicDocRef, {
@@ -220,7 +220,7 @@ role
       // Référence à la collection `schematics`
       const schematicsCollection = collection(
         db,
-        `AiChat/${userEmail.current}/schematics`
+        `AiChat/${userEmail.current}/schematics`,
       );
 
       // Création d'un document avec ID auto
@@ -241,14 +241,14 @@ role
   async function createOrUpdateChatDocument(
     userEmail: string | null,
     data: any,
-    docName: string
+    docName: string,
   ) {
     console.log(data);
     try {
       // Référence à la collection `schematics`
       const schematicsCollection = collection(
         db,
-        `AiChat/${userEmail}/schematics`
+        `AiChat/${userEmail}/schematics`,
       );
 
       // Création d'un document avec ID auto
@@ -269,7 +269,7 @@ role
     } catch (error) {
       console.error(
         "Erreur lors de la création/mise à jour du document :",
-        error
+        error,
       );
     }
   }
@@ -285,7 +285,7 @@ role
         docRef,
 
         data,
-        { merge: true }
+        { merge: true },
       );
       console.log("Document mis à jour avec succès !");
     } catch (error) {
@@ -312,7 +312,7 @@ role
     }
   };
   const filteredDataSchematics = schematicsDataPro.filter((data) =>
-    data.category?.toLowerCase().includes(storedDesc.current)
+    data.category?.toLowerCase().includes(storedDesc.current),
   );
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
@@ -391,43 +391,7 @@ role
       <br />
       <br />
       <br />
-      <Dialog>
-        <DialogTrigger asChild>
-          <Button
-            variant="ghost"
-            className="text-emerald-600 font-bold underline text-sm"
-          >
-            {" "}
-            AI analysis Accuracy.
-          </Button>
-        </DialogTrigger>
-        <DialogContent>
-          <DialogTitle className="text-center">
-            Estimated Interpretation Accuracy by Circuit Type.
-          </DialogTitle>
-          <div className="overflow-x-auto rounded-2xl shadow-lg border border-gray-200">
-            <table className="min-w-full text-left text-sm text-gray-800 bg-white">
-              <thead className="bg-gray-100 text-gray-700 font-semibold text-base">
-                <tr>
-                  <th className="px-6 py-4">Type of Circuit</th>
-                  <th className="px-6 py-4">Estimated Accuracy</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.map((row, idx) => (
-                  <tr
-                    key={idx}
-                    className={idx % 2 === 0 ? "bg-white" : "bg-gray-50"}
-                  >
-                    <td className="px-6 py-4">{row.type}</td>
-                    <td className="px-6 py-4 font-medium">{row.accuracy}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </DialogContent>
-      </Dialog>
+
       <div className="flex justify-center  p-3 lg:mx-[250px] md:p-[50px]">
         <div className="grid ">
           <p className="text-center text-gray-700 bg-slate-50 p-2 md:p-10 rounded-s-md my-2">
@@ -455,154 +419,6 @@ role
             {" "}
             <Download className="text-gray-500" />
           </Button>
-          <div className="flex justify-between">
-            <p className="font-bold text-gray-700 text-xl">
-              Any Questions?{" "}
-              <span className="text-sm text-gray-500">(-10/req)</span>
-            </p>
-
-            <p className=" text-gray-300 font-bold">
-              AIcredits:<span className="text-slate-400">{credits}</span>
-            </p>
-          </div>
-          <div className="flex space-x-4 my-5 md:my-10">
-            <button
-              className={`px-4 py-2 border rounded ${
-                responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
-              }`}
-              onClick={() => setResponsePro(true)}
-            >
-              professionnal
-            </button>
-            <button
-              className={`px-4 py-2 border rounded ${
-                !responsePro ? "bg-emerald-600 text-white" : "bg-gray-200"
-              }`}
-              onClick={() => setResponsePro(false)}
-            >
-              beginner
-            </button>
-          </div>
-          <div className="grid h-[500px] w-full border rounded-sm p-5 bg-white">
-            <ScrollArea className="h-[400px] w-full rounded-sm ">
-              <div>
-                <p className="text-gray-600 font-thin text-center underline">
-                  Start a conversation with AI tutor.
-                </p>
-                <p className="text-gray-500 font-thin text-center">
-                  Be as direct and precise as possible.
-                </p>
-                <p className="text-sm text-gray-500 font-thin text-center">
-                  (Ex: What is the role of component X in the circuit?, How does
-                  it work?)
-                </p>
-                <div className="grid gap-2 my-5">
-                  <Image
-                    src={logo}
-                    alt="ai logo"
-                    className="size-[30px]  rounded-full"
-                  />
-                  <p className="text-sm">Hi! How can i assist you?</p>
-                </div>
-                {messages.map((m) => (
-                  <div key={m.id} className="whitespace-pre-wrap">
-                    {m.role == "user" ? (
-                      <div className="flex justify-end">
-                        <div className="grid gap-1 mr-5">
-                          <div className="flex justify-end">
-                            <UserIcon className="size-[30px] text-gray-500" />
-                          </div>
-                          <div className="flex items-center p-3  bg-gray-200 rounded-[30px] ">
-                            {m.content}
-                          </div>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="grid gap-1">
-                        <Image
-                          src={logo}
-                          alt="ai logo"
-                          className="size-[30px] text-emerald-500 rounded-full"
-                        />
-                        <div className="flex items-center p-3  ">
-                          <FormattedText text={m.content} />
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ))}
-                {isLoading && (
-                  <div className="grid gap-1 mt-5">
-                    <div className="flex justify-center">
-                      <LoaderIcon className="animate-spin" />
-                    </div>
-                    <Button
-                      variant="ghost"
-                      type="button"
-                      onClick={() => stop()}
-                    >
-                      <IoClose className="text-red-500" />
-                    </Button>
-                  </div>
-                )}
-                {error && (
-                  <>
-                    <p className="text-red-500 text-center">
-                      An error occurred.
-                    </p>
-                    <Button
-                      variant="ghost"
-                      type="button"
-                      onClick={() => reload()}
-                    >
-                      <IoReload />
-                    </Button>
-                  </>
-                )}
-              </div>
-            </ScrollArea>
-
-            <form
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (isPro) {
-                  if (credits >= 10) {
-                    handleSubmit(event, {
-                      body: {
-                        customKey: schematicUrl,
-                        responsePro: responsePro,
-                        helpData: desc,
-                      },
-                    });
-                  } else {
-                    toast({
-                      variant: "default",
-                      title: `increase your credit to continue using this feature.`,
-                    });
-                  }
-                } else {
-                  toast({
-                    variant: "default",
-                    title: `${textUpgrade}`,
-                  });
-                }
-              }}
-            >
-              <div className="sticky bottom-0 bg-gray-200  w-full rounded-lg p-2">
-                <div className=" flex items-center gap-2 ">
-                  <Input
-                    value={input}
-                    placeholder="ask AI something..."
-                    onChange={handleInputChange}
-                    disabled={isLoading}
-                  />
-                  <Button disabled={isLoading} variant="ghost" type="submit">
-                    <SendIcon className="text-emerald-600" />
-                  </Button>
-                </div>
-              </div>
-            </form>
-          </div>
           {isPro ? (
             <div>
               <p className="text-center gap-4 text-xl font-semibold my-10">
@@ -676,6 +492,7 @@ role
           <br />
         </div>
       </div>
+      <Footer />
     </div>
   );
 }

@@ -6,7 +6,6 @@ import RL from "./RL";
 import RCBandPass from "./RCbandPass";
 import LCBandPass from "./LCBandPass";
 import ActiveLowPassFilter from "./RCActif";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 import {
   calc_h_3_title,
   calc_wrapper,
@@ -53,9 +52,6 @@ const FilterSelector = () => {
             <strong>LC bandpass filter</strong> is one of the types of filters
             for which our calculator is optimized.
           </p>
-
-          {/* --- BANDPASS FILTER SECTION --- */}
-          <AutoPromotion />
 
           <h2 className={h_2}>The Bandpass Filter</h2>
           <p className={paragraph}>

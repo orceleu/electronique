@@ -2,7 +2,6 @@
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { textUpgradeSimple } from "@/app/constKey/constKey";
-import { useAuth } from "@/app/auth/context/AuthContext";
 
 const frequencyUnitOptions = [
   { value: "Hz", label: "Hz" },
@@ -28,7 +27,6 @@ const DipoleCalculator = () => {
     useState<boolean>(false);
   const [frequencyUnit, setFrequencyUnit] = useState<string>("MHz");
   const [lengthUnit, setLengthUnit] = useState<string>("m");
-  const { isPro } = useAuth();
   // Vitesse de la lumière en m/s
   const speedOfLight = 299792458;
 
@@ -45,7 +43,7 @@ const DipoleCalculator = () => {
       // Trouver la meilleure unité pour afficher
       const bestUnit = getBestFrequencyUnit(calculatedFrequency);
       setFrequency(
-        (calculatedFrequency / getFrequencyMultiplier(bestUnit)).toFixed(6)
+        (calculatedFrequency / getFrequencyMultiplier(bestUnit)).toFixed(6),
       );
       setFrequencyUnit(bestUnit);
     }
@@ -231,61 +229,54 @@ const DipoleCalculator = () => {
 
           {/* Résultats */}
 
-          {isPro ? (
-            <div className="mt-6 space-y-2">
-              <div className="p-3 bg-gray-50 rounded-md">
-                <p className="font-medium">
-                  Wavelength
-                  <span className="font-bold">
-                    {wavelength
-                      ? `${(
-                          parseFloat(wavelength) *
-                          getLengthMultiplier(lengthUnit)
-                        ).toFixed(6)} ${lengthUnit}`
-                      : "-"}
-                  </span>
-                </p>
-              </div>
-              <div className="p-3 bg-gray-50 rounded-md">
-                <p className="font-medium">
-                  Frequency:{" "}
-                  <span className="font-bold">
-                    {frequency ? `${frequency} ${frequencyUnit}` : "-"}
-                  </span>
-                </p>
-              </div>
-              {useAdjustmentFactor && (
-                <div className="p-3 bg-purple-50 rounded-md">
-                  <p className="font-medium">
-                    Adjustment factor (K):{" "}
-                    <span className="font-bold">
-                      {adjustmentFactor.toFixed(6)}
-                    </span>
-                  </p>
-                </div>
-              )}
-              <div className="p-3 bg-blue-50 rounded-md">
-                <p className="font-medium">
-                  1/2 wavelength:{" "}
-                  <span className="font-bold">
-                    {halfWaveLength} {lengthUnit}
-                  </span>
-                </p>
-              </div>
-              <div className="p-3 bg-blue-50 rounded-md">
-                <p className="font-medium">
-                  1/4 wavelength:{" "}
-                  <span className="font-bold">
-                    {quarterWaveLength} {lengthUnit}
-                  </span>
-                </p>
-              </div>
+          <div className="mt-6 space-y-2">
+            <div className="p-3 bg-gray-50 rounded-md">
+              <p className="font-medium">
+                Wavelength
+                <span className="font-bold">
+                  {wavelength
+                    ? `${(
+                        parseFloat(wavelength) * getLengthMultiplier(lengthUnit)
+                      ).toFixed(6)} ${lengthUnit}`
+                    : "-"}
+                </span>
+              </p>
             </div>
-          ) : (
-            <p className="text-gray-500 text-center my-5">
-              {textUpgradeSimple}
-            </p>
-          )}
+            <div className="p-3 bg-gray-50 rounded-md">
+              <p className="font-medium">
+                Frequency:{" "}
+                <span className="font-bold">
+                  {frequency ? `${frequency} ${frequencyUnit}` : "-"}
+                </span>
+              </p>
+            </div>
+            {useAdjustmentFactor && (
+              <div className="p-3 bg-purple-50 rounded-md">
+                <p className="font-medium">
+                  Adjustment factor (K):{" "}
+                  <span className="font-bold">
+                    {adjustmentFactor.toFixed(6)}
+                  </span>
+                </p>
+              </div>
+            )}
+            <div className="p-3 bg-blue-50 rounded-md">
+              <p className="font-medium">
+                1/2 wavelength:{" "}
+                <span className="font-bold">
+                  {halfWaveLength} {lengthUnit}
+                </span>
+              </p>
+            </div>
+            <div className="p-3 bg-blue-50 rounded-md">
+              <p className="font-medium">
+                1/4 wavelength:{" "}
+                <span className="font-bold">
+                  {quarterWaveLength} {lengthUnit}
+                </span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>{" "}
       <br />

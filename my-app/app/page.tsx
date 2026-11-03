@@ -227,10 +227,24 @@ const features = [
     icon: <Database className="text-emerald-500 w-8 h-8" />,
   },
 ];
+// --- IMPORTS À AJOUTER / VÉRIFIER EN HAUT DU FICHIER ---
+// (garde tes imports existants : Image, Badge, ChevronRight, KeyIcon, BookOpen,
+//  RiDoubleQuotesL, IoLogo*, FaThreads, FaTiktok, PageView, SelectTab,
+//  GetFullAccess, LoginPoppup, EBooksPub, features, userComments, jsonLd, appName, liens sociaux)
+//
+// Tu peux retirer l'import de `capt` (image) s'il n'est plus utilisé ailleurs.
+import { Cpu, Activity, Library, Check } from "lucide-react";
+import Footer from "./clientComponent/footer";
+
+// Place tes vidéos dans /public/videos/ (ou remplace par des URLs CDN)
+const HERO_VIDEO = "/videos/hero-demo.mp4";
+const HERO_POSTER = "/videos/hero-poster.jpg";
+const ANALOG_VIDEO = "/videos/analog-simulation.mp4";
+const ANALOG_POSTER = "/videos/analog-poster.jpg";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-white text-slate-900">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -257,71 +271,165 @@ export default function Home() {
           </div>
         </div>
       </header>
+
       <main>
-        {/* --- HERO SECTION --- */}
-        <section className="container mx-auto px-4 py-12 md:py-24 grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-4 md:space-y-6 text-center">
-            <div className="space-y-4 md:space-y-6 max-w-4xl mx-auto px-4 sm:px-6">
-              <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight text-gray-800">
-                Understand Electronics{" "}
-                <span className="text-emerald-600">like never before</span>.
-              </h1>
-              <p className="text-base sm:text-lg md:text-2xl font-medium leading-relaxed text-gray-700 max-w-3xl mx-auto">
-                Master electronics with clear explanations, real-world
-                schematics, powerful calculators, practical tools, video
-                courses, and an AI tutor designed to help you understand how
-                circuits actually work, from the basics to advanced concepts.
-              </p>
+        {/* --- HERO : TEXTE + VIDÉO AUTOPLAY --- */}
+        <section className="container mx-auto px-4 pt-12 pb-16 md:pt-20 md:pb-24">
+          <div className="mx-auto max-w-4xl text-center space-y-6">
+            <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
+              Analog · Arduino · 200+ schematics
+            </span>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
+              Simulate circuits.{" "}
+              <span className="text-emerald-600">Understand electronics.</span>
+            </h1>
+            <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600">
+              Simulate analog circuits and Arduino microcontroller projects
+              right in your browser, explore a library of 200+ schematics, and
+              learn with an AI tutor that explains how every circuit works.
+            </p>
+            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row pt-2">
+              <LoginPoppup
+                btn_text="Start simulating"
+                isSeo={false}
+                variante={true}
+                link={false}
+                text_color="white"
+                bg_color="bg-emerald-700"
+                hover_color="bg-emerald-600"
+              />
             </div>
           </div>
 
-          <div className="relative flex justify-center lg:justify-end">
-            <div className="absolute -inset-4 " />
-            <Image
-              src={capt}
-              alt="CircuitSkill Interface"
-              className="relative w-full max-w-[600px] "
-              priority
-            />
+          {/* Vidéo hero */}
+          <div className="mx-auto mt-12 max-w-5xl">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-2xl shadow-slate-900/10">
+              <video
+                className="aspect-video w-full object-cover"
+                src={HERO_VIDEO}
+                poster={HERO_POSTER}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label="CircuitSkill circuit simulation demo"
+              />
+            </div>
           </div>
         </section>
 
-        {/* --- FEATURES GRID --- */}
-        <section className="bg-white py-20 border-y border-slate-200">
+        {/* --- SECTION SOMBRE : SIMULATION ANALOGIQUE --- */}
+        <section className="bg-slate-950 py-20 md:py-28 text-white">
           <div className="container mx-auto px-4">
-            <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-              <h2 className="text-3xl md:text-5xl font-bold text-slate-900">
-                Understand electronics with:
+            <div className="grid items-center gap-12 lg:grid-cols-2">
+              <div className="space-y-6">
+                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                  <Activity className="h-3.5 w-3.5" />
+                  Analog simulation
+                </span>
+                <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
+                  See what happens inside your circuit.
+                </h2>
+                <p className="text-lg leading-relaxed text-slate-400">
+                  Build resistor networks, filters, amplifiers, and transistor
+                  stages, then watch voltages, currents, and waveforms respond
+                  in real time. Change a component value and see the result
+                  instantly.
+                </p>
+                <ul className="space-y-3 text-slate-300">
+                  {[
+                    "Voltage, current, and waveform visualization",
+                    "Resistors, capacitors, diodes, transistors, op-amps",
+                    "Instant feedback when you tweak component values",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-emerald-500/5">
+                <video
+                  className="aspect-video w-full object-cover"
+                  src={ANALOG_VIDEO}
+                  poster={ANALOG_POSTER}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Analog circuit simulation demo"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* --- ARDUINO / MICROCONTRÔLEUR + BIBLIOTHÈQUE (3 PILIERS) --- */}
+        <section className="bg-white py-20 md:py-28">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
+                Everything you need to learn by doing
               </h2>
-              <p className="text-slate-500 text-lg">
-                A complete ecosystem designed for fast learning and reliable
-                engineering.
+              <p className="text-lg text-slate-500">
+                Simulate, explore, and understand, all in one place.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid gap-6 md:grid-cols-3">
+              <PillarCard
+                icon={<Activity className="h-6 w-6" />}
+                title="Analog simulation"
+                desc="Test analog circuits and see exactly how signals behave before touching a breadboard."
+              />
+              <PillarCard
+                icon={<Cpu className="h-6 w-6" />}
+                title="Arduino & microcontrollers"
+                desc="Simulate Arduino projects with sensors, LEDs, and displays, and understand how code and hardware work together."
+              />
+              <PillarCard
+                icon={<Library className="h-6 w-6" />}
+                title="200+ schematics"
+                desc="Browse a curated library of popular and professional schematics and study how real circuits are designed."
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* --- FEATURES GRID (existant) --- */}
+        <section className="border-y border-slate-200 bg-slate-50 py-20">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
+              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+                Plus powerful learning tools
+              </h2>
+              <p className="text-lg text-slate-500">
+                Calculators, video courses, and an AI tutor to go further.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {features.map((feature, i) => (
                 <div
                   key={i}
-                  className="flex flex-col items-center text-center bg-white border border-slate-200 rounded-xl p-8"
+                  className="flex flex-col items-center rounded-xl border border-slate-200 bg-white p-8 text-center"
                 >
-                  {/* Conteneur Icône Centré */}
-                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-slate-50 border border-slate-100 text-slate-700">
+                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-slate-100 bg-slate-50 text-slate-700">
                     {feature.icon}
                   </div>
-
-                  {/* Contenu Texte Centré */}
                   <div className="space-y-3">
-                    <h3 className="text-xl font-bold text-slate-900 tracking-tight">
+                    <h3 className="text-xl font-bold tracking-tight text-slate-900">
                       {feature.title}
                     </h3>
-
-                    <p className="text-slate-600 text-sm leading-relaxed">
+                    <p className="text-sm leading-relaxed text-slate-600">
                       {feature.desc}
                     </p>
-
                     {feature.extra && (
-                      <div className="pt-4 flex justify-center">
+                      <div className="flex justify-center pt-4">
                         {feature.extra}
                       </div>
                     )}
@@ -332,28 +440,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* --- EBOOKS & DOWNLOADS (Spécifique) --- */}
-        <section className="container mx-auto px-4 py-16">
-          <div className="grid md:grid-cols-2 gap-10 items-center border border-slate-200 rounded-lg p-6 md:p-10 bg-white">
-            {/* Colonne Gauche - Texte principal */}
+        {/* --- BIBLIOTHÈQUE DE SCHÉMAS + EBOOKS --- */}
+        <section className="container mx-auto px-4 py-20">
+          <div className="grid items-center gap-10 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2 md:p-10">
             <div className="space-y-4">
               <div className="text-slate-400">
-                <KeyIcon className="w-6 h-6" />
+                <KeyIcon className="h-6 w-6" />
               </div>
               <h2 className="text-3xl font-bold text-slate-800">
                 Unlock 7 Exclusive eBooks
               </h2>
-              <p className="text-slate-600 leading-relaxed">
-                including one packed with essential formulas to boost your
+              <p className="leading-relaxed text-slate-600">
+                Including one packed with essential formulas to boost your
                 learning and deepen your mastery.
               </p>
               <div className="pt-2">
                 <EBooksPub />
               </div>
-
-              <div className="flex flex-col items-center gap-1">
+              <div className="flex flex-col items-start gap-1">
                 <LoginPoppup
-                  btn_text={`Get Your Free Ebook in Your Inbox `}
+                  btn_text="Get Your Free Ebook in Your Inbox"
                   isSeo={false}
                   variante={true}
                   link={false}
@@ -364,61 +470,51 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Colonne Droite - Boîte d'info plate */}
-            <div className="bg-slate-50 p-8 rounded-lg border border-slate-100 text-center">
-              <BookOpen className="w-12 h-12 mx-auto mb-4 text-slate-700" />
-              <h3 className="font-bold text-xl mb-2 text-slate-800">
-                Schematic Library
+            <div className="rounded-xl border border-slate-100 bg-slate-50 p-8 text-center">
+              <BookOpen className="mx-auto mb-4 h-12 w-12 text-slate-700" />
+              <h3 className="mb-2 text-xl font-bold text-slate-800">
+                Library of 200+ Schematics
               </h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                The more you analyze electronic circuits, the deeper your
-                understanding will become. Access a curated collection of
-                popular and professional schematics.
+              <p className="text-sm leading-relaxed text-slate-600">
+                The more circuits you analyze, the deeper your understanding.
+                Access a curated collection of popular and professional
+                schematics, from simple amplifiers to Arduino projects.
               </p>
             </div>
           </div>
         </section>
 
-        {/* --- REVIEWS / TESTIMONIALS --- */}
+        {/* --- TÉMOIGNAGES --- */}
         <section className="bg-slate-50 py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto">
-              {" "}
-              {/* Conteneur pour limiter la largeur globale */}
-              <h2 className="text-2xl text-center font-bold mb-2  text-slate-900">
+            <div className="mx-auto max-w-4xl">
+              <h2 className="mb-2 text-center text-2xl font-bold text-slate-900">
                 Join 1200+ enthusiasts
               </h2>
-              <p className="text-slate-500 text-center uppercase tracking-widest text-[10px] font-bold mb-10">
+              <p className="mb-10 text-center text-[10px] font-bold uppercase tracking-widest text-slate-500">
                 Real feedback from our users
               </p>
-              <div className="grid md:grid-cols-2 gap-4">
-                {" "}
-                {/* Gap réduit de 6/8 à 4 */}
+              <div className="grid gap-4 md:grid-cols-2">
                 {userComments.map((comment, i) => (
                   <div
                     key={i}
-                    className="bg-white border border-slate-200 rounded-lg p-5 transition-none"
+                    className="rounded-lg border border-slate-200 bg-white p-5"
                   >
-                    {/* Citation plus petite */}
-                    <div className="text-emerald-500 mb-3 opacity-30 text-xl">
+                    <div className="mb-3 text-xl text-emerald-500 opacity-30">
                       <RiDoubleQuotesL />
                     </div>
-
-                    {/* Texte réduit (text-sm) */}
-                    <p className="text-slate-700 italic leading-relaxed text-sm mb-5">
+                    <p className="mb-5 text-sm italic leading-relaxed text-slate-700">
                       {comment.text}
                     </p>
-
-                    {/* Profil compact */}
                     <div className="flex items-center gap-3">
-                      <div className="h-8 w-8 rounded-full bg-emerald-100 flex items-center justify-center font-bold text-emerald-700 text-xs border border-emerald-200">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-emerald-200 bg-emerald-100 text-xs font-bold text-emerald-700">
                         {comment.names[0]}
                       </div>
                       <div>
-                        <p className="font-bold text-slate-900 text-sm leading-tight">
+                        <p className="text-sm font-bold leading-tight text-slate-900">
                           {comment.names}
                         </p>
-                        <p className="text-[9px] text-slate-400 font-bold uppercase tracking-tight">
+                        <p className="text-[9px] font-bold uppercase tracking-tight text-slate-400">
                           {comment.metier}
                         </p>
                       </div>
@@ -430,20 +526,26 @@ export default function Home() {
           </div>
         </section>
 
-        {/* --- INTERACTIVE TABS --- */}
+        {/* --- ONGLETS INTERACTIFS --- */}
         <section className="bg-white">
           <SelectTab />
         </section>
 
-        {/* --- FAQ SECTION --- */}
-        <section className="container mx-auto px-4 py-24 max-w-4xl">
-          <h2 className="text-4xl font-bold text-center mb-16 underline decoration-emerald-500/30">
-            FAQ.
-          </h2>
-          <div className="grid gap-6">
+        {/* --- FAQ --- */}
+        <section className="container mx-auto max-w-4xl px-4 py-24">
+          <h2 className="mb-16 text-center text-4xl font-bold">FAQ</h2>
+          <div className="grid gap-4">
             <FAQItem
               q={`What exactly is ${appName}?`}
-              a={`${appName} is a dynamic, AI-powered platform for learning electronics. Its goal is to make engineering easier through reliable resources and AI guidance.`}
+              a={`${appName} is an AI-powered platform for learning electronics by simulating analog circuits and Arduino projects, with a library of 200+ schematics and an AI tutor to guide you.`}
+            />
+            <FAQItem
+              q="Can I simulate analog circuits and Arduino projects?"
+              a="Yes. You can simulate analog circuits and microcontroller projects like Arduino, and watch how signals and components behave in real time."
+            />
+            <FAQItem
+              q="What is in the schematic library?"
+              a="A curated collection of 200+ popular and professional schematics that you can explore and analyze to deepen your understanding."
             />
             <FAQItem
               q="What does the AI tutor actually do?"
@@ -453,14 +555,11 @@ export default function Home() {
               q="Do I need a subscription?"
               a="No. We use a credit system. 2,000 credits are included at purchase, and you can buy more as needed."
             />
-            <FAQItem
-              q="Can I perform simulations?"
-              a="No, simulation is not offered at the moment. We focus on theoretical mastery and circuit analysis."
-            />
           </div>
         </section>
 
         <GetFullAccess />
+        <Footer />
       </main>
     </div>
   );
@@ -474,18 +573,38 @@ function SocialIcon({ href, icon }: { href: string; icon: React.ReactNode }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all text-xl md:text-2xl"
+      className="rounded-lg p-2 text-xl text-slate-400 transition-all hover:bg-emerald-50 hover:text-emerald-600 md:text-2xl"
     >
       {icon}
     </a>
   );
 }
 
+function PillarCard({
+  icon,
+  title,
+  desc,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  desc: string;
+}) {
+  return (
+    <div className="rounded-2xl border border-slate-200 bg-white p-8 transition-shadow hover:shadow-lg">
+      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+        {icon}
+      </div>
+      <h3 className="mb-2 text-xl font-bold text-slate-900">{title}</h3>
+      <p className="leading-relaxed text-slate-600">{desc}</p>
+    </div>
+  );
+}
+
 function FAQItem({ q, a }: { q: string; a: string }) {
   return (
-    <div className="p-6 bg-white rounded-xl border border-slate-100 ">
-      <h3 className="text-xl font-bold text-slate-800 mb-3">{q}</h3>
-      <p className="text-slate-600 leading-relaxed">{a}</p>
+    <div className="rounded-xl border border-slate-200 bg-white p-6">
+      <h3 className="mb-3 text-xl font-bold text-slate-800">{q}</h3>
+      <p className="leading-relaxed text-slate-600">{a}</p>
     </div>
   );
 }

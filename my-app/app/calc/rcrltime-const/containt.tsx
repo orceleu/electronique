@@ -14,7 +14,6 @@ import {
   paragraph_bar,
   text_container,
 } from "@/app/constKey/constKey";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 const UNIT_CONVERSIONS: any = {
   Ω: 1,
   kΩ: 1e3,
@@ -51,7 +50,7 @@ export default function RcTimeConstantCalculator() {
       const timeConstant = R * C;
       const energy = 0.5 * C * V * V;
       setResult(
-        `T: ${timeConstant.toFixed(6)} s\nEnergy: ${energy.toFixed(6)} Joules`
+        `T: ${timeConstant.toFixed(6)} s\nEnergy: ${energy.toFixed(6)} Joules`,
       );
     } catch (error) {
       setResult("Error.");
@@ -95,8 +94,6 @@ export default function RcTimeConstantCalculator() {
             , helping you ensure proper component selection and circuit
             performance.
           </p>
-
-          <AutoPromotion />
         </div>
         <div>
           <div className={calc_wrapper}>

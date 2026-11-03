@@ -24,7 +24,6 @@ import {
   text_container,
 } from "@/app/constKey/constKey";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/app/auth/context/AuthContext";
 import SpeakerNbr1 from "./SpeakerNbr1";
 import SpeakerNbr2 from "./SpeakerNbr2";
 import SpeackerNbr3 from "./SpeackerNbr3";
@@ -33,7 +32,6 @@ import two_way_cross_over_formula from "@/public/proCalc/calculate_2_way_crossOv
 import two_way_cross_over_calculation from "@/public/proCalc/2way_cross_over_calculation.png";
 import lpadFormula from "@/public/proCalc/L_pad_formula.png";
 import zobelFormula from "@/public/proCalc/zobel_circuit_formula.png";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 
 const FilterSelector = () => {
   const [selectedFilter, setSelectedFilter] = useState<string>("1");
@@ -75,7 +73,6 @@ const FilterSelector = () => {
             electronic components, you can send only the most suitable
             frequencies to each speaker.
           </p>
-          <AutoPromotion />
 
           {/* Section: Why more speakers */}
           <h2 className={h_2}>Why More Speakers Are Better Than One</h2>

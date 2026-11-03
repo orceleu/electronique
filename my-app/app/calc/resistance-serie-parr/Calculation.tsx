@@ -14,7 +14,6 @@ import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
 import resistanceserieimg from "@/public/resistance_serie_parralelle.png";
 import Image from "next/image";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 const units = ["Ω", "kΩ", "MΩ"];
 
 const ResistanceCalculator = () => {
@@ -68,7 +67,7 @@ const ResistanceCalculator = () => {
 
   const compute = () => {
     const resistances = values.map((v, i) =>
-      convertToOhms(parseFloat(v) || 0, unitsSelected[i])
+      convertToOhms(parseFloat(v) || 0, unitsSelected[i]),
     );
     setResult(isSerie ? computeSerie(resistances) : computeParr(resistances));
   };
@@ -125,7 +124,6 @@ const ResistanceCalculator = () => {
             flow, making it ideal for load sharing and power distribution
             designs.
           </p>
-          <AutoPromotion />
         </div>
         <div>
           <div className={calc_wrapper}>

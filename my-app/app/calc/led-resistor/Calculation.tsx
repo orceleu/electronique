@@ -15,7 +15,6 @@ import Image from "next/image";
 import { useState } from "react";
 import ledimg from "@/public/led_resistance.png";
 import ledResistorFormula from "@/public/formulaScreen/ledResistor.png";
-import AutoPromotion from "@/app/clientComponent/autoPromotion";
 export default function LedResistorCalculator() {
   const [tensionAppliquer, setTensionAppliquer] = useState(12);
   const [nbrdeLed, setNbrdeLed] = useState(1);
@@ -48,7 +47,7 @@ export default function LedResistorCalculator() {
     const resutlOhm = voltsFinal / (intensiteMa * 0.001);
     const nbreWatts = resutlOhm * (intensiteMa * 0.001 * (intensiteMa * 0.001));
     return `Serie...\nResistance: ~${resutlOhm.toFixed(
-      2
+      2,
     )} ohm\nPower Dissipation: ~${nbreWatts.toFixed(4)} W`;
   };
 
@@ -60,7 +59,7 @@ export default function LedResistorCalculator() {
     const nbredeWatts =
       calculFinalLedPar * (intensiteMa * 0.001 * (intensiteMa * 0.001));
     return `Parallel...\nResistance: ~${calculFinalLedPar.toFixed(
-      2
+      2,
     )} ohms\nPower Dissipation: ~${nbredeWatts.toFixed(4)} W`;
   };
 
@@ -93,7 +92,6 @@ export default function LedResistorCalculator() {
             instantly get the resistor value, power dissipation, and total
             circuit voltage making LED design easier than ever.
           </p>
-          <AutoPromotion />
         </div>
         <div>
           <div className={calc_wrapper}>
