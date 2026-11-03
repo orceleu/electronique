@@ -457,17 +457,6 @@ export default function Home() {
               <div className="pt-2">
                 <EBooksPub />
               </div>
-              <div className="flex flex-col items-start gap-1">
-                <LoginPoppup
-                  btn_text="Get Your Free Ebook in Your Inbox"
-                  isSeo={false}
-                  variante={true}
-                  link={false}
-                  text_color="white"
-                  bg_color="bg-emerald-800"
-                  hover_color="bg-emerald-500"
-                />
-              </div>
             </div>
 
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-8 text-center">
