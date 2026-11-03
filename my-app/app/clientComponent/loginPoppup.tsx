@@ -45,7 +45,7 @@ import { MdUpdate } from "react-icons/md";
 import Image from "next/image";
 import mastercard from "@/public/logo/mastercard.png";
 import securePayment from "@/public/logo/securepayment.png";
-
+import { FcGoogle } from "react-icons/fc";
 import { FaStripe, FaGoogle } from "react-icons/fa6";
 import { IoSchool } from "react-icons/io5";
 import { IoMdVideocam } from "react-icons/io";
@@ -274,7 +274,7 @@ export default function LoginPoppup({
                       variant="outline"
                       className="w-full flex items-center justify-center gap-2 border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold py-2"
                     >
-                      <FaGoogle className="text-red-500" />
+                      <FcGoogle className="text-red-500" />
                       Sign in with Google
                     </Button>
                   </div>
@@ -467,7 +467,7 @@ export default function LoginPoppup({
                         variant="outline"
                         className="w-full flex items-center justify-center gap-2 border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold py-2"
                       >
-                        <FaGoogle className="text-red-500" />
+                        <FcGoogle className="text-red-500" />
                         Sign up with Google
                       </Button>
                     </div>

@@ -147,8 +147,8 @@ export default function GetFullAccessSEO() {
                   variante={true}
                   link={false}
                   text_color="text-white"
-                  bg_color="bg-emerald-800"
-                  hover_color="bg-emerald-600"
+                  bg_color="bg-emerald-600"
+                  hover_color="bg-emerald-500"
                 />
               </div>
             </div>

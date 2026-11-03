@@ -352,30 +352,7 @@ export default function Containt() {
         </div>
       </div>
       <Separator className="mt-5" />
-      <div className="mt-[25px] md:mt-[50px]">
-        {!isPro && (
-          <div>
-            <div className="flex justify-center m-4">
-              <div className="flex items-center">
-                <p className="md:text-xl font-bold text-center text-gray-500">
-                  Unlock all features and gain access to all resources by
-                  upgrading to the full version.
-                </p>
 
-                <MdWorkspacePremium className="size-9 text-yellow-500" />
-              </div>
-            </div>
-
-            <div className="flex justify-center">
-              <Image
-                src={capture_pro_screen}
-                alt="pro user capture"
-                className="w-full max-w-[700px] md:mb-[100px] shadow-md "
-              />
-            </div>
-          </div>
-        )}
-      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-3 mt-10 mb-24 w-full">
         {filteredDataSchematics.map((data, index) => (
           <div
@@ -434,7 +411,7 @@ export default function Containt() {
 
       {!isPro && (
         <p
-          className="text-center underline text-emerald-600 cursor-pointer select-none mb-24"
+          className="text-center  p-4  underline text-emerald-600 font-bold cursor-pointer select-none mb-24"
           onClick={() => {
             toast({
               variant: "default",
@@ -442,7 +419,7 @@ export default function Containt() {
             });
           }}
         >
-          SEE more.
+          SEE 228 more.
         </p>
       )}
     </div>

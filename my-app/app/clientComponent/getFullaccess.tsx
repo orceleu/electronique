@@ -78,7 +78,7 @@ export default function GetFullAccess() {
               variante={true}
               link={false}
               text_color="white"
-              bg_color="bg-emerald-800"
+              bg_color="bg-emerald-600"
               hover_color="bg-emerald-500"
             />
           </div>

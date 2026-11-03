@@ -45,6 +45,7 @@ import { collection, doc, getDoc, getDocs } from "firebase/firestore";
 import LoginPoppup from "./loginPoppup";
 import { sendEmail } from "../auth/function/sendEmail";
 import { IoSchool } from "react-icons/io5";
+import { Separator } from "@/components/ui/separator";
 const options = [
   { price: 5, credits: 2000, stripe_priceId: priceId1 },
   {
@@ -238,13 +239,13 @@ export default function NavBar() {
       href: "/courses/videos",
       label: "Courses",
       title: "Learn by videos",
-      icon: <Video className="text-emerald-800 " />,
+      icon: <Video className="text-emerald-600 " />,
     },
     {
       href: "/simulators",
       label: "Simulators",
       title: "simulate circuit & board",
-      icon: <AudioWaveform className="text-emerald-800 " />,
+      icon: <AudioWaveform className="text-emerald-600 " />,
     },
   ];
   const logOut = async () => {
@@ -442,24 +443,51 @@ export default function NavBar() {
             <SheetContent side="right" className="p-6 bg-white">
               <nav aria-label="Mobile navigation">
                 <ul className="grid gap-3 mt-10">
-                  {links.map(({ href, label, icon, title }) => {
-                    const isActive = pathname === href;
-                    return (
-                      <li key={href}>
-                        <Link
-                          href={href}
-                          title={title}
-                          className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
-                            isActive
-                              ? "bg-slate-100 font-semibold"
-                              : "hover:bg-slate-100"
-                          }`}
-                        >
-                          {icon} {label}
-                        </Link>
-                      </li>
-                    );
-                  })}
+                  {user ? (
+                    <>
+                      {" "}
+                      {links.slice(1, 6).map(({ href, label, icon, title }) => {
+                        const isActive = pathname === href;
+                        return (
+                          <li key={href}>
+                            <Link
+                              href={href}
+                              title={title}
+                              className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+                                isActive
+                                  ? "bg-slate-100 font-semibold"
+                                  : "hover:bg-slate-100"
+                              }`}
+                            >
+                              {icon} {label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </>
+                  ) : (
+                    <>
+                      {" "}
+                      {links.map(({ href, label, icon, title }) => {
+                        const isActive = pathname === href;
+                        return (
+                          <li key={href}>
+                            <Link
+                              href={href}
+                              title={title}
+                              className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+                                isActive
+                                  ? "bg-slate-100 font-semibold"
+                                  : "hover:bg-slate-100"
+                              }`}
+                            >
+                              {icon} {label}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </>
+                  )}
                 </ul>
                 {user ? (
                   <div className="flex justify-center gap-3 mt-8">
@@ -480,22 +508,29 @@ export default function NavBar() {
                     ) : null}
                   </div>
                 ) : (
-                  <div className="grid gap-3 mt-8">
-                    <Button
-                      variant="outline"
-                      onClick={() => router.push("/auth")}
-                      aria-label="Register an account"
-                    >
-                      Sign up
-                    </Button>
-                    <Button
-                      onClick={() => router.push("/auth")}
-                      className="bg-emerald-600 hover:bg-emerald-500"
-                      aria-label="Login to your account"
-                    >
-                      Login
-                    </Button>
-                  </div>
+                  <>
+                    <Separator className="my-5" />
+                    <div className="flex w-full items-center gap-4">
+                      <LoginPoppup
+                        btn_text={`Login`}
+                        isSeo={false}
+                        variante={false}
+                        link={false}
+                        text_color="text-white"
+                        bg_color="bg-emerald-600"
+                        hover_color="bg-emerald-500"
+                      />
+                      <LoginPoppup
+                        btn_text={`Sign up`}
+                        isSeo={false}
+                        variante={false}
+                        link={false}
+                        text_color="text-gray-700"
+                        bg_color="bg-white"
+                        hover_color="bg-gray-50"
+                      />
+                    </div>
+                  </>
                 )}
               </nav>
             </SheetContent>
