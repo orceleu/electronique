@@ -630,42 +630,47 @@ export default function CircuitCoursePage() {
               />
             </div>
           </div>
+          <ScrollArea className="h-screen">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5">
+              {courseData.map((section) => (
+                <div key={section.id} className="mb-7">
+                  <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">
+                    {section.title}
+                  </h3>
+                  <ul className="space-y-1">
+                    {section.lessons.map((lesson) => {
+                      const isActive = activeLesson.id === lesson.id;
+                      const isCompleted = completedLessonIds.includes(
+                        lesson.id,
+                      );
 
-          <ScrollArea className="h-[calc(100vh-125px)] px-4 py-5">
-            {courseData.map((section) => (
-              <div key={section.id} className="mb-7">
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">
-                  {section.title}
-                </h3>
-                <ul className="space-y-1">
-                  {section.lessons.map((lesson) => {
-                    const isActive = activeLesson.id === lesson.id;
-                    const isCompleted = completedLessonIds.includes(lesson.id);
-
-                    return (
-                      <li key={lesson.id}>
-                        <button
-                          type="button"
-                          onClick={() => selectLesson(lesson)}
-                          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition ${
-                            isActive
-                              ? "bg-blue-50 font-semibold text-blue-700"
-                              : "text-slate-600 hover:bg-slate-50"
-                          }`}
-                        >
-                          {isCompleted ? (
-                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
-                          ) : (
-                            <PlayCircle className="h-4 w-4 shrink-0 text-slate-400" />
-                          )}
-                          <span className="min-w-0 flex-1">{lesson.title}</span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </div>
-            ))}
+                      return (
+                        <li key={lesson.id}>
+                          <button
+                            type="button"
+                            onClick={() => selectLesson(lesson)}
+                            className={`flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition ${
+                              isActive
+                                ? "bg-blue-50 font-semibold text-blue-700"
+                                : "text-slate-600 hover:bg-slate-50"
+                            }`}
+                          >
+                            {isCompleted ? (
+                              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                            ) : (
+                              <PlayCircle className="h-4 w-4 shrink-0 text-slate-400" />
+                            )}
+                            <span className="min-w-0 flex-1">
+                              {lesson.title}
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </ScrollArea>
           <Separator />
         </aside>
@@ -673,8 +678,8 @@ export default function CircuitCoursePage() {
         {/* Video player */}
         <main className="min-w-0 flex-1">
           <div className="mx-auto w-full max-w-5xl">
-            <section className="bg-black">
-              <div className="relative aspect-video w-full overflow-hidden">
+            <section className="bg-black ">
+              <div className="relative mt-16 aspect-video w-full overflow-hidden">
                 <video
                   key={activeLesson.videoUrl}
                   controls

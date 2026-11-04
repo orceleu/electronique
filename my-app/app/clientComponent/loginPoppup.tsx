@@ -91,7 +91,7 @@ export default function LoginPoppup({
       setUser(currentUser);
       console.log(` urerr: ${currentUser}`);
       if (currentUser != null) {
-        router.replace("/calculators");
+        router.replace("/overview");
         console.log(currentUser?.email);
       }
     });
@@ -145,7 +145,7 @@ export default function LoginPoppup({
             return;
           }
         }
-        router.replace("/calculators");
+        router.replace("/overview");
       }
     } catch (error) {
       console.error(error);
@@ -186,7 +186,7 @@ export default function LoginPoppup({
           console.log("undefined");
         }
 
-        router.replace("/calculators");
+        router.replace("/overview");
       } else {
         console.log("createUserWithEmailAndPassword error");
       }
@@ -212,7 +212,7 @@ export default function LoginPoppup({
       );
       console.log(userCresidential.user);
 
-      router.replace("/calculators");
+      router.replace("/overview");
     } catch (error) {
       console.log(error);
       setIsLoginLoading(false);

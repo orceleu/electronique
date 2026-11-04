@@ -41,7 +41,14 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main>
-      <div className="p-2 mt-[90px] ">
+      <div
+        className="p-2 bg-slate-50 
+      "
+      >
+        {" "}
+        <br />
+        <br />
+        <br />
         <CircuitCoursePage />
         <GetFullAccessSEO />
       </div>

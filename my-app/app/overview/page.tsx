@@ -1,5 +1,22 @@
-import React from "react";
+import GetFullAccessSEO from "../clientComponent/getFullAccessForSEO";
+import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
+import { Metadata } from "next";
+import Footer from "../clientComponent/footer";
+import OverviewPage from "./containt";
+export const metadata: Metadata = {
+  title: `${appName} - Your learning space`,
+  description:
+    "your all-in-one library to explore, understand, and design practical electronic circuits. Each schematic is organized by category, so you can easily find what you need — whether it's a charger, an amplifier, a detector, a power supply, a LED circuit, a converter, or even radio frequency (RF) designs.",
+};
 
 export default function Page() {
-  return <div>page</div>;
+  return (
+    <main className="bg-slate-50">
+      <GetFullAccessSEO />
+      <div className="p-2 mt-[160px] md:mt-0 md:p-[150px]">
+        <OverviewPage />
+      </div>
+      <Footer />
+    </main>
+  );
 }
