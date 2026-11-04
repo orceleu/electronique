@@ -252,69 +252,55 @@ export default function Home() {
         }}
       />
 
-      <header className="mt-16 z-50 w-full border-b bg-white/80 backdrop-blur-md">
-        <PageView />
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <Badge
-            variant="outline"
-            className="flex items-center gap-2 py-1.5 px-3 border-gray-200 bg-gray-50 "
-          >
-            Follow us <ChevronRight className="w-4 h-4 ml-1" />
-          </Badge>
-
-          <div className="flex items-center gap-1 sm:gap-3">
-            <SocialIcon href={pinterestPageLink} icon={<IoLogoPinterest />} />
-            <SocialIcon href={facebookPageLink} icon={<IoLogoFacebook />} />
-            <SocialIcon href={instagramPageLink} icon={<IoLogoInstagram />} />
-            <SocialIcon href={threadPageLink} icon={<FaThreads />} />
-            <SocialIcon href={tiktokPageLink} icon={<FaTiktok />} />
-          </div>
-        </div>
-      </header>
-
       <main>
+        <br />
+        <br />
         {/* --- HERO : TEXTE + VIDÉO AUTOPLAY --- */}
-        <section className="container mx-auto px-4 pt-12 pb-16 md:pt-20 md:pb-24">
-          <div className="mx-auto max-w-4xl text-center space-y-6">
-            <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              Analog · Arduino · 200+ schematics
-            </span>
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
-              Simulate circuits.{" "}
-              <span className="text-emerald-600">Understand electronics.</span>
-            </h1>
-            <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600">
-              Simulate analog circuits and Arduino microcontroller projects
-              right in your browser, explore a library of 200+ schematics, and
-              learn with an AI tutor that explains how every circuit works.
-            </p>
-            <div className="flex flex-col items-center justify-center gap-3 sm:flex-row pt-2">
-              <LoginPoppup
-                btn_text="Start simulating"
-                isSeo={false}
-                variante={true}
-                link={false}
-                text_color="white"
-                bg_color="bg-emerald-700"
-                hover_color="bg-emerald-600"
-              />
+        <section className="pcb-page px-4 pt-12 pb-16 md:pt-20 md:pb-24">
+          <div className="container mx-auto">
+            <div className="mx-auto max-w-4xl text-center space-y-6">
+              <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                Analog · Arduino · 200+ schematics
+              </span>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
+                Simulate circuits.{" "}
+                <span className="text-emerald-600">
+                  Understand electronics.
+                </span>
+              </h1>
+              <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600">
+                Simulate analog circuits and Arduino microcontroller projects
+                right in your browser, explore a library of 200+ schematics, and
+                learn with an AI tutor that explains how every circuit works.
+              </p>
+              <div className="flex flex-col items-center justify-center gap-3 sm:flex-row pt-2">
+                <LoginPoppup
+                  btn_text="Start simulating"
+                  isSeo={false}
+                  variante={true}
+                  link={false}
+                  text_color="white"
+                  bg_color="bg-emerald-700"
+                  hover_color="bg-emerald-600"
+                />
+              </div>
             </div>
-          </div>
 
-          {/* Vidéo hero */}
-          <div className="mx-auto mt-12 max-w-5xl">
-            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-2xl shadow-slate-900/10">
-              <video
-                className="aspect-video w-full object-cover"
-                src={HERO_VIDEO}
-                poster={HERO_POSTER}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="metadata"
-                aria-label="CircuitSkill circuit simulation demo"
-              />
+            {/* Vidéo hero */}
+            <div className="mx-auto mt-12 max-w-5xl">
+              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-2xl shadow-slate-900/10">
+                <video
+                  className="aspect-video w-full object-cover"
+                  src={HERO_VIDEO}
+                  poster={HERO_POSTER}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="CircuitSkill circuit simulation demo"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -448,7 +434,7 @@ export default function Home() {
                 <KeyIcon className="h-6 w-6" />
               </div>
               <h2 className="text-3xl font-bold text-slate-800">
-                Unlock 7 Exclusive eBooks
+                Unlock 6 Exclusive eBooks
               </h2>
               <p className="leading-relaxed text-slate-600">
                 Including one packed with essential formulas to boost your

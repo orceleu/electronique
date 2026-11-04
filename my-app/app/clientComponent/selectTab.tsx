@@ -1120,24 +1120,6 @@ export default function SelectTab() {
                     />
                   </div>
 
-                  <div className="flex justify-end mb-2">
-                    <div className="flex items-center gap-2">
-                      <Button variant="ghost">
-                        <StarIcon className="text-gray-500" />
-                      </Button>
-
-                      <Button
-                        className="mr-4"
-                        variant="ghost"
-                        onClick={() => {
-                          downloadImage(data.imageUrl);
-                        }}
-                      >
-                        <Download className="text-gray-500" />
-                      </Button>
-                    </div>
-                  </div>
-
                   <Separator />
                 </div>
               ))}

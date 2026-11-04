@@ -40,9 +40,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main>
+    <main className="pcb-page">
       <div
-        className="p-2 bg-slate-50 
+        className="p-2
       "
       >
         <br />

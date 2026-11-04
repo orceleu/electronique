@@ -204,7 +204,7 @@ export default function OverviewPage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 pb-16 pt-28 text-slate-900 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-transparent px-4 pb-16  text-slate-900 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl ">
         <header className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">

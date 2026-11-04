@@ -357,7 +357,7 @@ export default function Containt() {
         {filteredDataSchematics.map((data, index) => (
           <div
             key={index}
-            className=" hover:border-[2px]  bg-white cursor-pointer"
+            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-emerald-300 hover:shadow-md cursor-pointer"
             onClick={() => {
               openSchematics(
                 data.name,

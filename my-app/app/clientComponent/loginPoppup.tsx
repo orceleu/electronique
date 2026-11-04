@@ -20,6 +20,7 @@ import {
 import logo from "@/public/logo/circuit_skills_logo.jpg";
 
 import {
+  AudioWaveformIcon,
   Book,
   CalculatorIcon,
   CircuitBoardIcon,
@@ -28,6 +29,7 @@ import {
   Gift,
   LoaderIcon,
   MessageCircleCodeIcon,
+  WavesIcon,
 } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { auth } from "../auth/firebase/config";
@@ -396,40 +398,33 @@ export default function LoginPoppup({
                         <div className="grid grid-cols-2 gap-1">
                           <Feature
                             icon={
-                              <CircuitBoardIcon className="text-emerald-600" />
-                            }
-                            text="200+ Schematics"
-                          />
-
-                          <Feature
-                            icon={<RiRobot2Line className="text-emerald-600" />}
-                            text="2000 AI Credits"
-                          />
-                          <Feature
-                            icon={<Book className="text-emerald-600" />}
-                            text="7 Exclusive eBooks"
-                          />
-                          <Feature
-                            icon={
                               <CalculatorIcon className="text-emerald-600" />
                             }
                             text="Professional-grade tools & Formulas"
                           />
                           <Feature
-                            icon={<MdUpdate className="text-emerald-600" />}
-                            text="Regular Updates with New Circuits"
+                            icon={
+                              <AudioWaveformIcon className="text-yellow-500" />
+                            }
+                            text="Simulators for Circuit Testing"
                           />
                           <Feature
-                            icon={<IoSchool className="text-emerald-600" />}
-                            text="Adaptive AI tutor"
+                            icon={<MdUpdate className="text-emerald-600" />}
+                            text="Regular Updates/Circuits"
                           />
+                          <Feature
+                            icon={
+                              <CircuitBoardIcon className="text-yellow-500" />
+                            }
+                            text="200+ Schematics"
+                          />{" "}
                           <Feature
                             icon={<IoMdVideocam className="text-emerald-600" />}
-                            text="3 hours on-demand video"
+                            text="3 hours Free on-demand video"
                           />
                           <Feature
-                            icon={<Gift className="text-yellow-600" />}
-                            text="Get Your Free Ebook in Your Inbox"
+                            icon={<Book className="text-yellow-500" />}
+                            text="6 Exclusive eBooks"
                           />
                         </div>
                       </div>
@@ -613,7 +608,7 @@ export default function LoginPoppup({
 
 function Feature({ icon, text }: any) {
   return (
-    <div className="flex items-center gap-2 text-[10px] text-gray-700 md:text-sm font-semibold p-2 rounded border">
+    <div className="flex items-center h-[50px] gap-2 text-[10px] text-gray-700 md:text-sm font-semibold p-2 rounded border">
       {icon} <span>{text}</span>
     </div>
   );

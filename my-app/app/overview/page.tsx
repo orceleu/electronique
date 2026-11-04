@@ -11,15 +11,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="bg-slate-50">
+    <div className="pcb-page">
       <br />
       <br />
       <br />
-      <GetFullAccessSEO />
-      <div className="p-2  md:mt-0 md:p-[150px]">
+      <div className="p-2 md:mt-0 md:p-[150px]">
         <OverviewPage />
       </div>
       <Footer />
-    </main>
+    </div>
   );
 }

@@ -135,9 +135,9 @@ export default function ElectronicsCoursePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f9fa] text-gray-900 mt-[40px]">
+    <div className="min-h-screen bg-transparent text-gray-900 mt-[40px]">
       {/* HERO */}
-      <div className="bg-[#1c1d1f] text-white py-10 px-4 md:px-12">
+      <div className="border-y border-emerald-100 bg-emerald-50/70 py-10 px-4 text-slate-900 md:px-12">
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 items-center">
           {/* LEFT */}
           <div>
@@ -145,19 +145,19 @@ export default function ElectronicsCoursePage() {
               Complete Electronics Course, From Fundamentals to Advanced
               Circuits
             </h1>
-            <p className="text-gray-300 mb-4">
+            <p className="text-slate-600 mb-4">
               Over 1200+ enrolled! Learn Electronics from Zero To An Advanced
               Understanding of How Circuits Work !
             </p>
             <div className="flex items-center gap-4">
-              <p className="text-white font-bold underline">
+              <p className="text-emerald-700 font-bold underline">
                 Login to enroll now for free.
               </p>
             </div>
           </div>
 
           {/* RIGHT - VIDEO */}
-          <div className="bg-black aspect-video rounded overflow-hidden shadow-xl">
+          <div className="aspect-video overflow-hidden rounded-2xl border border-emerald-100 bg-black shadow-xl shadow-emerald-900/10">
             <iframe
               className="w-full h-full"
               src="https://7ng8q2aqxj.ufs.sh/f/pDby3eiH4FxcWd8rD1wSBPFIvgfzxoHyZ8qerOt13EG7kYMX"

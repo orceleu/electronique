@@ -33,7 +33,7 @@ export default function GetFullAccess() {
 
   return (
     <div
-      className={`w-full bg-white border-t  border-emerald-500/20 z-50 ${res}`}
+      className={`w-full bg-white border-t border-emerald-500/20 z-50 ${res}`}
     >
       <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Texte de l'offre */}
@@ -50,9 +50,12 @@ export default function GetFullAccess() {
               Get instant access to{" "}
               <span className="text-slate-800 font-semibold underline decoration-emerald-500/50">
                 200+ schematics
-              </span>{" "}
+              </span>
               <br />
-              Professional-grade tools , AI tutor, ebooks, and video courses.
+              Ebooks,&
+              <span className="text-slate-800 font-semibold underline decoration-emerald-500/50">
+                Simulators.{" "}
+              </span>
             </p>
           </div>
         </div>

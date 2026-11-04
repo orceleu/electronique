@@ -36,15 +36,19 @@ export const metadata: Metadata = {
 
 export default function Calculator() {
   return (
-    <main>
+    <div className="pcb-page">
       <br />
       <br />
       <br />
-      <GetFullAccessSEO />
-      <div className="p-2  md:mt-0 md:p-[150px]">
-        <Containt />
+      <div>
+        {" "}
+        <GetFullAccessSEO />
+        <div className="p-2  md:mt-0 md:p-[150px]">
+          <Containt />
+        </div>
       </div>
+
       <Footer />
-    </main>
+    </div>
   );
 }

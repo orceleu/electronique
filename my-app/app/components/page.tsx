@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 export default function Components() {
   return (
-    <div>
+    <div className="pcb-page">
       <br />
       <br />
       <br />
@@ -43,6 +43,7 @@ export default function Components() {
         <GetFullAccessSEO />
         <div className="p-2  md:mt-0 md:p-[150px]">
           <main>
+            {" "}
             <Containt />
           </main>
         </div>

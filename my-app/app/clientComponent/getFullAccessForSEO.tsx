@@ -77,10 +77,10 @@ export default function GetFullAccessSEO() {
   }
 
   const res =
-    pathname !== "/calculators" &&
-    pathname !== "/schematics" &&
-    pathname !== "/components" &&
-    pathname !== "/courses"
+    pathname !== "/calculatorsbbb" &&
+    pathname !== "/schematicsbbb" &&
+    pathname !== "/componentsbbb" &&
+    pathname !== "/coursesbbb"
       ? "fixed bottom-0"
       : ` ${!showNav ? "fixed top-0" : "fixed top-8"}`;
   return (
@@ -118,8 +118,7 @@ export default function GetFullAccessSEO() {
                     200+ schematics
                   </span>{" "}
                   <br />
-                  Professional-grade tools , AI tutor, ebooks, and video
-                  courses.
+                  ,Ebooks & Simulators
                 </p>
               </div>
             </div>
@@ -177,8 +176,7 @@ export default function GetFullAccessSEO() {
                         200+ schematics
                       </span>{" "}
                       <br />
-                      Professional-grade tools , AI tutor, ebooks, and video
-                      courses.
+                      Ebooks, & Simulators.
                     </p>
                   </div>
                 </div>
