@@ -28,6 +28,7 @@ import electronic_for_dummies from "@/public/bookCover/electronic_for_dummies.pn
 import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png";
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
+import { Separator } from "@/components/ui/separator";
 
 type Lesson = {
   id: string;
@@ -609,11 +610,12 @@ export default function CircuitCoursePage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-slate-50">
-      <div className="mx-auto flex w-full max-w-[1600px] flex-col lg:flex-row">
+    <div className="min-h-screen w-full rounded-md bg-slate-50">
+      {/* Top row: desktop lesson navigation + video player */}
+      <div className="mx-auto flex w-full max-w-[1600px] rounded-lg flex-col lg:flex-row">
         {/* Desktop course navigation */}
-        <aside className="hidden w-72 shrink-0 border-r border-slate-200 bg-white lg:flex lg:min-h-screen lg:flex-col">
-          <div className="border-b border-slate-100 p-5">
+        <aside className="hidden w-72 shrink-0 border-r rounded-lg border-slate-200 bg-white lg:flex lg:min-h-screen lg:flex-col">
+          <div className="border-b rounded-lg border-slate-100 p-5">
             <div className="mb-2 flex items-center gap-2 text-slate-900">
               <BookOpen className="h-5 w-5 text-blue-600" />
               <h2 className="text-lg font-bold">Electronics Course</h2>
@@ -665,12 +667,12 @@ export default function CircuitCoursePage() {
               </div>
             ))}
           </ScrollArea>
+          <Separator />
         </aside>
 
-        {/* Main content */}
+        {/* Video player */}
         <main className="min-w-0 flex-1">
           <div className="mx-auto w-full max-w-5xl">
-            {/* Video player */}
             <section className="bg-black">
               <div className="relative aspect-video w-full overflow-hidden">
                 <video
@@ -686,176 +688,171 @@ export default function CircuitCoursePage() {
                 />
               </div>
             </section>
-
-            {/* Course progress */}
-            <section className="border-b border-slate-200 bg-white px-4 py-5 sm:px-6">
-              <div className="mb-2 flex items-center justify-between gap-3">
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">
-                    Your course progress
-                  </p>
-                  <p className="mt-0.5 text-xs text-slate-500">
-                    {completedLessons} / {allLessons.length} lessons completed
-                  </p>
-                </div>
-                <span className="text-lg font-bold tabular-nums text-blue-600">
-                  {progress}%
-                </span>
-              </div>
-              <div
-                className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
-                role="progressbar"
-                aria-valuenow={progress}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-label="Course progress"
-              >
-                <div
-                  className="h-full rounded-full bg-blue-600 transition-all duration-500"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-              <p className="mt-2 text-xs text-slate-400">
-                Your progress is saved automatically on this device.
-              </p>
-            </section>
-
-            {/* Active lesson details */}
-            <section className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                  Current lesson
-                </span>
-                {completedLessonIds.includes(activeLesson.id) && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    Completed
-                  </span>
-                )}
-              </div>
-
-              <h1 className="mt-3 text-xl font-bold leading-tight text-slate-900 sm:text-2xl">
-                {activeLesson.title}
-              </h1>
-              <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
-                This lesson is part of a complete electronics training program,
-                covering everything from fundamentals to advanced circuit
-                design.
-              </p>
-
-              {activeLesson.description &&
-                activeLesson.description.length > 0 && (
-                  <div className="mt-5">
-                    <h2 className="mb-2 font-semibold text-slate-900">
-                      What you will learn
-                    </h2>
-                    <ul className="list-inside list-disc space-y-1 text-sm text-slate-600">
-                      {activeLesson.description.map((point, index) => (
-                        <li key={`${activeLesson.id}-point-${index}`}>
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-            </section>
-
-            {/* Recently watched */}
-            <section className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6">
-              <div className="mb-4 flex items-center gap-2">
-                <Clock className="h-5 w-5 text-blue-600" />
-                <div>
-                  <h2 className="font-bold text-slate-900">Recently watched</h2>
-                  <p className="text-xs text-slate-500">
-                    Your last 5 recently played lessons
-                  </p>
-                </div>
-              </div>
-
-              {recentLessons.length > 0 ? (
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {recentLessons.map((lesson, index) => (
-                    <button
-                      key={lesson.id}
-                      type="button"
-                      onClick={() => selectLesson(lesson)}
-                      className={`flex min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition hover:border-blue-300 hover:bg-blue-50 ${
-                        activeLesson.id === lesson.id
-                          ? "border-blue-300 bg-blue-50"
-                          : "border-slate-200 bg-white"
-                      }`}
-                    >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-600">
-                        {index + 1}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-medium text-slate-800">
-                          {lesson.title}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-slate-500">
-                          {completedLessonIds.includes(lesson.id)
-                            ? "Completed"
-                            : "In progress"}
-                        </span>
-                      </span>
-                      <PlayCircle className="h-4 w-4 shrink-0 text-blue-600" />
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <p className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500">
-                  Your recently watched lessons will appear here when you start
-                  watching a video.
-                </p>
-              )}
-            </section>
-
-            {/* Mobile lesson navigation */}
-            <section className="bg-white p-4 lg:hidden sm:p-6">
-              <h2 className="mb-4 font-bold text-slate-900">Course content</h2>
-              <ScrollArea className="h-[320px] pr-3">
-                {courseData.map((section) => (
-                  <div key={section.id} className="mb-6">
-                    <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
-                      {section.title}
-                    </h3>
-                    <ul className="space-y-1">
-                      {section.lessons.map((lesson) => {
-                        const isActive = activeLesson.id === lesson.id;
-                        const isCompleted = completedLessonIds.includes(
-                          lesson.id,
-                        );
-
-                        return (
-                          <li key={lesson.id}>
-                            <button
-                              type="button"
-                              onClick={() => selectLesson(lesson)}
-                              className={`flex w-full items-center gap-2 rounded-lg p-3 text-left text-sm transition ${
-                                isActive
-                                  ? "bg-blue-50 font-semibold text-blue-700"
-                                  : "text-slate-700 hover:bg-slate-50"
-                              }`}
-                            >
-                              {isCompleted ? (
-                                <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
-                              ) : (
-                                <PlayCircle className="h-4 w-4 shrink-0 text-slate-400" />
-                              )}
-                              <span className="min-w-0 flex-1">
-                                {lesson.title}
-                              </span>
-                            </button>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                ))}
-              </ScrollArea>
-            </section>
           </div>
         </main>
+      </div>
+
+      {/* Full-width course information below the video */}
+      <div className="mx-auto w-full max-w-[1600px]">
+        {/* Course progress */}
+        <section className="border-b border-slate-200 bg-white px-4 py-5 sm:px-6">
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-sm font-semibold text-slate-900">
+                Your course progress
+              </p>
+              <p className="mt-0.5 text-xs text-slate-500">
+                {completedLessons} / {allLessons.length} lessons completed
+              </p>
+            </div>
+            <span className="text-lg font-bold tabular-nums text-blue-600">
+              {progress}%
+            </span>
+          </div>
+          <div
+            className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
+            role="progressbar"
+            aria-valuenow={progress}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-label="Course progress"
+          >
+            <div
+              className="h-full rounded-full bg-blue-600 transition-all duration-500"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <p className="mt-2 text-xs text-slate-400">
+            Your progress is saved automatically on this device.
+          </p>
+        </section>
+
+        {/* Active lesson details */}
+        <section className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+              Current lesson
+            </span>
+            {completedLessonIds.includes(activeLesson.id) && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                <CheckCircle2 className="h-3.5 w-3.5" />
+                Completed
+              </span>
+            )}
+          </div>
+
+          <h1 className="mt-3 text-xl font-bold leading-tight text-slate-900 sm:text-2xl">
+            {activeLesson.title}
+          </h1>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
+            This lesson is part of a complete electronics training program,
+            covering everything from fundamentals to advanced circuit design.
+          </p>
+
+          {activeLesson.description && activeLesson.description.length > 0 && (
+            <div className="mt-5">
+              <h2 className="mb-2 font-semibold text-slate-900">
+                What you will learn
+              </h2>
+              <ul className="list-inside list-disc space-y-1 text-sm text-slate-600">
+                {activeLesson.description.map((point, index) => (
+                  <li key={`${activeLesson.id}-point-${index}`}>{point}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </section>
+
+        {/* Recently watched */}
+        <section className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6">
+          <div className="mb-4 flex items-center gap-2">
+            <Clock className="h-5 w-5 text-blue-600" />
+            <div>
+              <h2 className="font-bold text-slate-900">Recently watched</h2>
+              <p className="text-xs text-slate-500">
+                Your last 5 recently played lessons
+              </p>
+            </div>
+          </div>
+
+          {recentLessons.length > 0 ? (
+            <div className="grid gap-2 sm:grid-cols-2">
+              {recentLessons.map((lesson, index) => (
+                <button
+                  key={lesson.id}
+                  type="button"
+                  onClick={() => selectLesson(lesson)}
+                  className={`flex min-w-0 items-center gap-3 rounded-xl border p-3 text-left transition hover:border-blue-300 hover:bg-blue-50 ${
+                    activeLesson.id === lesson.id
+                      ? "border-blue-300 bg-blue-50"
+                      : "border-slate-200 bg-white"
+                  }`}
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sm font-bold text-slate-600">
+                    {index + 1}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-medium text-slate-800">
+                      {lesson.title}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-slate-500">
+                      {completedLessonIds.includes(lesson.id)
+                        ? "Completed"
+                        : "In progress"}
+                    </span>
+                  </span>
+                  <PlayCircle className="h-4 w-4 shrink-0 text-blue-600" />
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="rounded-xl border border-dashed border-slate-200 px-4 py-6 text-center text-sm text-slate-500">
+              Your recently watched lessons will appear here when you start
+              watching a video.
+            </p>
+          )}
+        </section>
+
+        {/* Mobile lesson navigation */}
+        <section className="bg-white p-4 lg:hidden sm:p-6">
+          <h2 className="mb-4 font-bold text-slate-900">Course content</h2>
+          <ScrollArea className="h-[320px] pr-3">
+            {courseData.map((section) => (
+              <div key={section.id} className="mb-6">
+                <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">
+                  {section.title}
+                </h3>
+                <ul className="space-y-1">
+                  {section.lessons.map((lesson) => {
+                    const isActive = activeLesson.id === lesson.id;
+                    const isCompleted = completedLessonIds.includes(lesson.id);
+
+                    return (
+                      <li key={lesson.id}>
+                        <button
+                          type="button"
+                          onClick={() => selectLesson(lesson)}
+                          className={`flex w-full items-center gap-2 rounded-lg p-3 text-left text-sm transition ${
+                            isActive
+                              ? "bg-blue-50 font-semibold text-blue-700"
+                              : "text-slate-700 hover:bg-slate-50"
+                          }`}
+                        >
+                          {isCompleted ? (
+                            <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-500" />
+                          ) : (
+                            <PlayCircle className="h-4 w-4 shrink-0 text-slate-400" />
+                          )}
+                          <span className="min-w-0 flex-1">{lesson.title}</span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </ScrollArea>
+        </section>
       </div>
 
       {/* Downloadable course books */}
@@ -884,7 +881,7 @@ export default function CircuitCoursePage() {
           {books.map((book) => (
             <div
               key={book.name}
-              className="relative z-0 group rounded-xl border border-slate-200 bg-white p-3 transition hover:-translate-y-1 hover:shadow-md"
+              className="group relative z-0 rounded-xl border border-slate-200 bg-white p-3 transition hover:-translate-y-1 hover:shadow-md"
             >
               <div className="relative mx-auto aspect-[2/3] w-full max-w-[150px] overflow-hidden rounded-md bg-slate-100">
                 <Image
@@ -892,7 +889,7 @@ export default function CircuitCoursePage() {
                   alt={`${book.name} cover`}
                   fill
                   sizes="(max-width: 640px) 40vw, 150px"
-                  className="object-cover z-0 transition group-hover:scale-[1.02]"
+                  className="z-0 object-cover transition group-hover:scale-[1.02]"
                 />
               </div>
 

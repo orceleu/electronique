@@ -33,7 +33,7 @@ export default function GetFullAccess() {
 
   return (
     <div
-      className={`w-full bg-white border-t border-emerald-500/20 z-50 ${res}`}
+      className={`w-full bg-white border-t  border-emerald-500/20 z-50 ${res}`}
     >
       <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Texte de l'offre */}

@@ -8,8 +8,11 @@ import {
   Calculator,
   CircuitBoardIcon,
   Component,
+  CrownIcon,
   HomeIcon,
   LogOutIcon,
+  Share2,
+  ChevronDown,
   MenuIcon,
   Signal,
   Video,
@@ -46,6 +49,14 @@ import LoginPoppup from "./loginPoppup";
 import { sendEmail } from "../auth/function/sendEmail";
 import { IoSchool } from "react-icons/io5";
 import { Separator } from "@/components/ui/separator";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 const options = [
   { price: 5, credits: 2000, stripe_priceId: priceId1 },
   {
@@ -248,10 +259,41 @@ export default function NavBar() {
       icon: <AudioWaveform className="text-emerald-600 " />,
     },
   ];
+
+  const authenticatedLinks = [
+    {
+      href: "/overview",
+      label: "Overview",
+      title: "Go to your dashboard overview",
+      icon: <HomeIcon className="text-emerald-600" />,
+    },
+    ...links.slice(1),
+  ];
+
   const logOut = async () => {
     await signOut(auth);
     if (user == null) {
       router.refresh();
+    }
+  };
+
+  const handleShare = async () => {
+    const shareData = {
+      title: "CircuitSkill",
+      text: "Explore electronics resources, schematics, courses and simulators on CircuitSkill.",
+      url: window.location.origin,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        await navigator.clipboard.writeText(shareData.url);
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name !== "AbortError") {
+        console.error("Could not share CircuitSkill:", error);
+      }
     }
   };
 
@@ -265,7 +307,11 @@ export default function NavBar() {
         aria-label="Main navigation"
       >
         {/* Logo Section */}
-        <Link href="/" className="flex items-center gap-3" title="Circuitskill">
+        <Link
+          href={user ? "/overview" : "/"}
+          className="flex items-center gap-3"
+          title="Circuitskill"
+        >
           <Image
             src={logo}
             alt="Circuitskills logo "
@@ -282,8 +328,10 @@ export default function NavBar() {
         <ul className="hidden lg:flex items-center gap-3">
           {user ? (
             <>
-              {links.slice(1, 6).map(({ href, label, title, icon }) => {
-                const isActive = pathname === href;
+              {authenticatedLinks.map(({ href, label, title, icon }) => {
+                const isActive =
+                  pathname === href ||
+                  (href !== "/" && pathname.startsWith(`${href}/`));
                 return (
                   <li key={href}>
                     <Link
@@ -305,7 +353,9 @@ export default function NavBar() {
             <>
               {" "}
               {links.map(({ href, label, title, icon }) => {
-                const isActive = pathname === href;
+                const isActive =
+                  pathname === href ||
+                  (href !== "/" && pathname.startsWith(`${href}/`));
                 return (
                   <li key={href}>
                     <Link
@@ -396,13 +446,53 @@ export default function NavBar() {
 */}
         {/* Desktop Buttons */}
         <div className="hidden lg:flex justify-center gap-3">
+          {!isPro && (
+            <>
+              {" "}
+              <CrownIcon className="my-auto text-yellow-500 h-5 w-5 " />
+            </>
+          )}
+
           {user ? (
-            <div className="flex justify-between text-gray-600 gap-2">
-              <p className="my-auto">
-                <MdAccountCircle />
-              </p>
-              <p className=" text-sm my-auto">{user?.email}</p>
-            </div>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="flex items-center gap-2 text-gray-600"
+                >
+                  <MdAccountCircle className="h-5 w-5" />
+                  <span className="max-w-[170px] truncate text-sm">
+                    Account
+                  </span>
+                  <ChevronDown className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-64">
+                <DropdownMenuLabel className="font-normal">
+                  <span className="block text-xs text-gray-500">
+                    Signed in as
+                  </span>
+                  <span className="block truncate text-sm font-medium text-gray-900">
+                    {user.email}
+                  </span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  onSelect={handleShare}
+                  className="cursor-pointer"
+                >
+                  <Share2 className="mr-2 h-4 w-4" />
+                  Share
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onSelect={logOut}
+                  className="cursor-pointer text-red-600 focus:text-red-600"
+                >
+                  <LogOutIcon className="mr-2 h-4 w-4" />
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           ) : (
             <div className="flex items-center gap-4">
               <LoginPoppup
@@ -425,14 +515,15 @@ export default function NavBar() {
               />
             </div>
           )}
-          {user ? (
-            <Button onClick={logOut} variant="ghost" className="my-auto">
-              <LogOutIcon />
-            </Button>
-          ) : null}
         </div>
         {/* Mobile Menu */}
         <div className="lg:hidden flex items-center">
+          {isPro && (
+            <>
+              {" "}
+              <CrownIcon className="my-auto text-yellow-500 h-5 w-5 " />
+            </>
+          )}
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" aria-label="Open navigation menu">
@@ -446,30 +537,36 @@ export default function NavBar() {
                   {user ? (
                     <>
                       {" "}
-                      {links.slice(1, 6).map(({ href, label, icon, title }) => {
-                        const isActive = pathname === href;
-                        return (
-                          <li key={href}>
-                            <Link
-                              href={href}
-                              title={title}
-                              className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
-                                isActive
-                                  ? "bg-slate-100 font-semibold"
-                                  : "hover:bg-slate-100"
-                              }`}
-                            >
-                              {icon} {label}
-                            </Link>
-                          </li>
-                        );
-                      })}
+                      {authenticatedLinks.map(
+                        ({ href, label, icon, title }) => {
+                          const isActive =
+                            pathname === href ||
+                            (href !== "/" && pathname.startsWith(`${href}/`));
+                          return (
+                            <li key={href}>
+                              <Link
+                                href={href}
+                                title={title}
+                                className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
+                                  isActive
+                                    ? "bg-slate-100 font-semibold"
+                                    : "hover:bg-slate-100"
+                                }`}
+                              >
+                                {icon} {label}
+                              </Link>
+                            </li>
+                          );
+                        },
+                      )}
                     </>
                   ) : (
                     <>
                       {" "}
                       {links.map(({ href, label, icon, title }) => {
-                        const isActive = pathname === href;
+                        const isActive =
+                          pathname === href ||
+                          (href !== "/" && pathname.startsWith(`${href}/`));
                         return (
                           <li key={href}>
                             <Link
@@ -490,22 +587,47 @@ export default function NavBar() {
                   )}
                 </ul>
                 {user ? (
-                  <div className="flex justify-center gap-3 mt-8">
-                    <p>
-                      <span>
-                        <MdAccountCircle />
-                      </span>
-                      {user?.email}
-                    </p>
-                    {user ? (
-                      <Button
-                        onClick={logOut}
-                        variant="ghost"
-                        className="my-auto"
-                      >
-                        <LogOutIcon />
-                      </Button>
-                    ) : null}
+                  <div className="mt-8">
+                    <Separator className="mb-4" />
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className="w-full justify-start gap-3"
+                        >
+                          <MdAccountCircle className="h-5 w-5 shrink-0" />
+                          <span className="min-w-0 flex-1 truncate text-left">
+                            {user.email}
+                          </span>
+                          <ChevronDown className="h-4 w-4 shrink-0" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end" className="w-64">
+                        <DropdownMenuLabel className="font-normal">
+                          <span className="block text-xs text-gray-500">
+                            Signed in as
+                          </span>
+                          <span className="block truncate text-sm font-medium text-gray-900">
+                            {user.email}
+                          </span>
+                        </DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuItem
+                          onSelect={handleShare}
+                          className="cursor-pointer"
+                        >
+                          <Share2 className="mr-2 h-4 w-4" />
+                          Share
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onSelect={logOut}
+                          className="cursor-pointer text-red-600 focus:text-red-600"
+                        >
+                          <LogOutIcon className="mr-2 h-4 w-4" />
+                          Logout
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
                   </div>
                 ) : (
                   <>
