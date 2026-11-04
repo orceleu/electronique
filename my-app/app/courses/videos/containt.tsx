@@ -617,7 +617,7 @@ export default function CircuitCoursePage() {
         <aside className="hidden w-72 shrink-0 border-r rounded-lg border-slate-200 bg-white lg:flex lg:min-h-screen lg:flex-col">
           <div className="border-b rounded-lg border-slate-100 p-5">
             <div className="mb-2 flex items-center gap-2 text-slate-900">
-              <BookOpen className="h-5 w-5 text-blue-600" />
+              <BookOpen className="h-5 w-5 text-emerald-600" />
               <h2 className="text-lg font-bold">Electronics Course</h2>
             </div>
             <p className="text-sm text-slate-500">
@@ -625,7 +625,7 @@ export default function CircuitCoursePage() {
             </p>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
               <div
-                className="h-full rounded-full bg-blue-600 transition-all duration-500"
+                className="h-full rounded-full bg-emerald-600 transition-all duration-500"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -651,7 +651,7 @@ export default function CircuitCoursePage() {
                             onClick={() => selectLesson(lesson)}
                             className={`flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition ${
                               isActive
-                                ? "bg-blue-50 font-semibold text-blue-700"
+                                ? "bg-emerald-50 font-semibold text-emerald-700"
                                 : "text-slate-600 hover:bg-slate-50"
                             }`}
                           >
@@ -710,7 +710,7 @@ export default function CircuitCoursePage() {
                 {completedLessons} / {allLessons.length} lessons completed
               </p>
             </div>
-            <span className="text-lg font-bold tabular-nums text-blue-600">
+            <span className="text-lg font-bold tabular-nums text-emerald-600">
               {progress}%
             </span>
           </div>
@@ -723,7 +723,7 @@ export default function CircuitCoursePage() {
             aria-label="Course progress"
           >
             <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-500"
+              className="h-full rounded-full bg-emerald-600 transition-all duration-500"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -735,7 +735,7 @@ export default function CircuitCoursePage() {
         {/* Active lesson details */}
         <section className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
               Current lesson
             </span>
             {completedLessonIds.includes(activeLesson.id) && (
@@ -771,7 +771,7 @@ export default function CircuitCoursePage() {
         {/* Recently watched */}
         <section className="border-b border-slate-200 bg-white px-4 py-6 sm:px-6">
           <div className="mb-4 flex items-center gap-2">
-            <Clock className="h-5 w-5 text-blue-600" />
+            <Clock className="h-5 w-5 text-emerald-600" />
             <div>
               <h2 className="font-bold text-slate-900">Recently watched</h2>
               <p className="text-xs text-slate-500">
@@ -806,7 +806,7 @@ export default function CircuitCoursePage() {
                         : "In progress"}
                     </span>
                   </span>
-                  <PlayCircle className="h-4 w-4 shrink-0 text-blue-600" />
+                  <PlayCircle className="h-4 w-4 shrink-0 text-emerald-600" />
                 </button>
               ))}
             </div>
@@ -839,7 +839,7 @@ export default function CircuitCoursePage() {
                           onClick={() => selectLesson(lesson)}
                           className={`flex w-full items-center gap-2 rounded-lg p-3 text-left text-sm transition ${
                             isActive
-                              ? "bg-blue-50 font-semibold text-blue-700"
+                              ? "bg-emerald-50 font-semibold text-emerald-700"
                               : "text-slate-700 hover:bg-slate-50"
                           }`}
                         >
@@ -864,7 +864,7 @@ export default function CircuitCoursePage() {
       <section className="relative z-0 mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="flex items-center gap-2 text-blue-600">
+            <div className="flex items-center gap-2 text-emerald-600">
               <BookOpen className="h-5 w-5" />
               <span className="text-xs font-bold uppercase tracking-wider">
                 Learning resources

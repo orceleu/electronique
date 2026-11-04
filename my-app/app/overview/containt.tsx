@@ -207,7 +207,7 @@ export default function OverviewPage() {
     <main className="min-h-screen bg-slate-50 px-4 pb-16 pt-28 text-slate-900 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl ">
         <header className="mb-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-600">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-600">
             Your learning space
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
@@ -237,7 +237,7 @@ export default function OverviewPage() {
             </div>
             <Link
               href="/courses/videos"
-              className="hidden items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900 sm:flex"
+              className="hidden items-center gap-2 text-sm font-semibold text-slate-700 hover:text-slate-900 sm:flex"
             >
               Open courses <ArrowRight className="h-4 w-4" />
             </Link>
@@ -247,7 +247,7 @@ export default function OverviewPage() {
             <Link
               href="/courses/videos"
               aria-label={`Open video courses, ${completion}% complete`}
-              className="mx-auto flex h-40 w-40 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
+              className="mx-auto flex h-40 w-40 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-600"
             >
               <div className="relative flex h-36 w-36 items-center justify-center">
                 <svg
@@ -270,7 +270,7 @@ export default function OverviewPage() {
                     cy="60"
                     r="52"
                     fill="none"
-                    stroke="#2563eb"
+                    stroke="#10b981"
                     strokeWidth="10"
                     strokeLinecap="round"
                     strokeDasharray={`${(completion / 100) * 2 * Math.PI * 52} ${2 * Math.PI * 52}`}
@@ -298,9 +298,9 @@ export default function OverviewPage() {
                     <li key={`${lesson.id}-${index}`}>
                       <Link
                         href={`/courses/videos?lesson=${encodeURIComponent(lesson.title)}`}
-                        className="flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 px-3 py-2 text-sm transition hover:border-blue-300 hover:bg-blue-50"
+                        className="flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 px-3 py-2 text-sm transition hover:border-emerald-300 hover:bg-emerald-50"
                       >
-                        <Play className="h-4 w-4 shrink-0 text-blue-600" />
+                        <Play className="h-4 w-4 shrink-0 text-slate-600" />
                         <span className="line-clamp-2">{lesson.title}</span>
                       </Link>
                     </li>
@@ -309,7 +309,7 @@ export default function OverviewPage() {
               ) : (
                 <Link
                   href="/courses/videos"
-                  className="flex min-h-24 items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 text-sm text-slate-500 transition hover:border-blue-300 hover:text-blue-700"
+                  className="flex min-h-24 items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 text-sm text-slate-500 transition hover:border-emerald-300 hover:text-emerald-700"
                 >
                   <BookOpen className="h-4 w-4" />
                   Start a video lesson to see it here.
@@ -317,7 +317,7 @@ export default function OverviewPage() {
               )}
               <Link
                 href="/courses/videos"
-                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-900 sm:hidden"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:text-emerald-900 sm:hidden"
               >
                 Open courses <ArrowRight className="h-4 w-4" />
               </Link>
@@ -337,7 +337,7 @@ export default function OverviewPage() {
             </div>
             <Link
               href="/calculators"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-900"
             >
               All calculators <ArrowRight className="h-4 w-4" />
             </Link>
@@ -347,9 +347,9 @@ export default function OverviewPage() {
               <Link
                 key={calculator.id}
                 href={calculatorRoutes[calculator.id]}
-                className="group flex min-h-24 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+                className="group flex min-h-24 items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                   <Image
                     src={calculator.icon}
                     width={100}
@@ -360,14 +360,14 @@ export default function OverviewPage() {
                   />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-semibold text-slate-800 group-hover:text-blue-800">
+                  <span className="block font-semibold text-slate-800 group-hover:text-emerald-800">
                     {calculator.name.replace(/:\s*$/, "")}
                   </span>
                   <span className="mt-1 block line-clamp-1 text-sm text-slate-500">
                     Open calculator
                   </span>
                 </span>
-                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-blue-700" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-emerald-700" />
               </Link>
             ))}
           </div>
@@ -387,7 +387,7 @@ export default function OverviewPage() {
             </div>
             <Link
               href="/schematics"
-              className="inline-flex items-center gap-1 text-sm font-semibold text-blue-700 hover:text-blue-900"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-emerald-700 hover:text-emerald-900"
             >
               Full library <ArrowRight className="h-4 w-4" />
             </Link>
@@ -410,7 +410,7 @@ export default function OverviewPage() {
                   key={`${schematic.name}-${index}`}
                   type="button"
                   onClick={() => openSchematic(schematic)}
-                  className="group grid h-32 w-full min-w-0 grid-cols-[6rem_minmax(0,1fr)] items-center gap-3 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md"
+                  className="group grid h-32 w-full min-w-0 grid-cols-[6rem_minmax(0,1fr)] items-center gap-3 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
                 >
                   <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-xl bg-slate-50">
                     {schematic.imageUrl ? (
@@ -425,7 +425,7 @@ export default function OverviewPage() {
                     )}
                   </div>
                   <div className="min-w-0 overflow-hidden py-1">
-                    <div className="truncate font-semibold text-slate-800 group-hover:text-blue-800">
+                    <div className="truncate font-semibold text-slate-800 group-hover:text-emerald-800">
                       {schematic.name.trim()}
                     </div>
                     <div className="mt-1 flex min-w-0 items-center gap-1 overflow-hidden text-xs text-slate-500">
