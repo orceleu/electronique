@@ -45,7 +45,6 @@ export default function Page() {
         className="p-2 bg-slate-50 
       "
       >
-        {" "}
         <br />
         <br />
         <br />

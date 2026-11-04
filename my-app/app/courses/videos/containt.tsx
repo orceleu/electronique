@@ -57,8 +57,8 @@ const courseData: Section[] = [
         isFree: true,
         description: [
           "Welcome to the course and overview of the program",
-          "What tools and equipment you will need",
-          "Setting up your first workspace",
+          "introduction to electricity",
+          "The story of electricity and how it changed the world",
         ],
       },
       {
@@ -750,10 +750,12 @@ export default function CircuitCoursePage() {
             {activeLesson.title}
           </h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600 sm:text-base">
-            This lesson is part of a complete electronics training program,
-            covering everything from fundamentals to advanced circuit design.
+            This lesson is part of a comprehensive electronics training program
+            designed for beginners and intermediate learners. It covers the
+            fundamentals of electricity, the core principles of electronics, and
+            how electronic components work and interact within circuits.
           </p>
-
+          {/*
           {activeLesson.description && activeLesson.description.length > 0 && (
             <div className="mt-5">
               <h2 className="mb-2 font-semibold text-slate-900">
@@ -766,6 +768,7 @@ export default function CircuitCoursePage() {
               </ul>
             </div>
           )}
+  */}
         </section>
 
         {/* Recently watched */}

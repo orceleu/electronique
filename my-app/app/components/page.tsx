@@ -36,9 +36,12 @@ export const metadata: Metadata = {
 export default function Components() {
   return (
     <div>
+      <br />
+      <br />
+      <br />
       <div>
         <GetFullAccessSEO />
-        <div className="p-2 mt-[160px] md:mt-0 md:p-[150px]">
+        <div className="p-2  md:mt-0 md:p-[150px]">
           <main>
             <Containt />
           </main>

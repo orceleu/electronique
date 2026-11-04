@@ -453,7 +453,7 @@ export default function NavBar() {
           {isPro && (
             <>
               {" "}
-              <CrownIcon className="my-auto text-yellow-500 h-5 w-5 " />
+              <CrownIcon className="my-auto text-yellow-500 h-5 w-5 mx-2 " />
             </>
           )}
           <Sheet>

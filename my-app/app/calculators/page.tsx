@@ -37,8 +37,11 @@ export const metadata: Metadata = {
 export default function Calculator() {
   return (
     <main>
+      <br />
+      <br />
+      <br />
       <GetFullAccessSEO />
-      <div className="p-2 mt-[160px] md:mt-0 md:p-[150px]">
+      <div className="p-2  md:mt-0 md:p-[150px]">
         <Containt />
       </div>
       <Footer />
