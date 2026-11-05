@@ -15,6 +15,7 @@ import pcb_trace from "@/public/pcb_trace.png";
 import calc_cross_over from "@/public/calc_cross_over.png";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
+  ArrowRight,
   CircuitBoardIcon,
   Download,
   DownloadIcon,
@@ -922,37 +923,33 @@ export default function SelectTab() {
               Download All formula.{" "}
             </Button>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 w-full">
-              {filteredDataCalculation.map((data, index) => (
-                <div key={index} className="grid w-full">
-                  <div
-                    className="flex bg-slate-500 justify-between rounded-md w-full cursor-pointer"
-                    onClick={() => {
-                      openCalculation(data.id);
-                      console.log(index);
-                    }}
-                  >
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 w-full">
+              {filteredDataCalculation.map((data) => (
+                <button
+                  key={data.id}
+                  type="button"
+                  onClick={() => openCalculation(data.id)}
+                  className="group flex min-h-24 w-full cursor-pointer items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-emerald-50">
                     <Image
                       src={data.icon}
-                      width={100}
-                      height={100}
-                      alt="Electronics Calculations"
-                      className="rounded-md"
+                      width={44}
+                      height={44}
+                      alt=""
+                      className="h-full w-full object-contain"
                     />
-
-                    <div className="flex mx-auto my-auto p-2">
-                      <div>
-                        <h2 className="text-white font-semibold md:text-xl hover:underline select-none">
-                          {data.name}
-                        </h2>
-
-                        <p className="text-gray-200 text-[12px] select-none">
-                          {data.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-slate-800 group-hover:text-emerald-800">
+                      {data.name.replace(/:\s*$/, "")}
+                    </span>
+                    <span className="mt-1 block line-clamp-2 text-sm text-slate-500">
+                      {data.description}
+                    </span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-emerald-700" />
+                </button>
               ))}
             </div>
 
@@ -1093,23 +1090,21 @@ export default function SelectTab() {
 
             <Separator className="my-5" />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 w-full my-5 md:mt-[100px]">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3 md:gap-3 w-full my-5">
               {filteredDataSchematics.map((data, index) => (
-                <div key={index} className="bg-white hover:border-[2px]">
-                  <h2 className="text-gray-400 font-bold m-2">
-                    {data.section}
-                  </h2>
-
-                  <h3 className="text-center text-gray-700 font-semibold underline">
+                <button
+                  key={`${data.name}-${index}`}
+                  type="button"
+                  onClick={() =>
+                    openSchematics(data.name, data.imageUrl, data.desc)
+                  }
+                  className="cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:border-emerald-300 hover:shadow-md"
+                >
+                  <p className="m-2 font-bold text-gray-400">{data.section}</p>
+                  <p className="text-center font-semibold text-gray-700 underline">
                     {data.name}
-                  </h3>
-
-                  <div
-                    onClick={() => {
-                      openSchematics(data.name, data.imageUrl, data.desc);
-                    }}
-                    className="cursor-pointer"
-                  >
+                  </p>
+                  <div className="flex justify-center p-1">
                     <Image
                       src={data.imageUrl}
                       title={data.name}
@@ -1119,9 +1114,8 @@ export default function SelectTab() {
                       height={500}
                     />
                   </div>
-
                   <Separator />
-                </div>
+                </button>
               ))}
             </div>
 
@@ -1220,22 +1214,23 @@ export default function SelectTab() {
               </DialogContent>
             </Dialog>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 mt-5">
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3 mt-5">
               {filteredDataComponent.map((data, index) => (
-                <div
-                  key={index}
-                  className="grid gap-2 bg-white w-full hover:border-[2px] cursor-pointer"
+                <button
+                  key={`${data.name}-${index}`}
+                  type="button"
                   onClick={() => {
                     openComponent(index);
                   }}
+                  className="grid w-full cursor-pointer gap-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-emerald-300 hover:shadow-md"
                 >
-                  <div className="flex justify-end my-2 w-full mx-2">
+                  <div className="mx-2 my-2 flex w-full justify-end">
                     {data.isIc && (
-                      <CircuitBoardIcon className="text-green-600 mr-5" />
+                      <CircuitBoardIcon className="mr-5 text-green-600" />
                     )}
                   </div>
 
-                  <p className="text-center text-gray-600 font-bold my-2">
+                  <p className="my-2 text-center font-bold text-gray-600">
                     {data.name}.
                   </p>
 
@@ -1243,11 +1238,14 @@ export default function SelectTab() {
                     <Image
                       src={data.image}
                       alt={`${data.name} | Electronics | Circuitskills`}
+                      width={700}
+                      height={700}
+                      className="h-auto w-full object-contain"
                     />
                   </div>
 
                   <Separator />
-                </div>
+                </button>
               ))}
             </div>
           </TabsContent>

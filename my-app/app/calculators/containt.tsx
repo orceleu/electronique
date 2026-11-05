@@ -15,7 +15,7 @@ import { MdWorkspacePremium } from "react-icons/md";
 import { useAuth } from "../auth/context/AuthContext";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
-import { DownloadIcon } from "lucide-react";
+import { ArrowRight, DownloadIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/hooks/use-toast";
 
@@ -206,45 +206,33 @@ export default function Containt() {
         </Button>
         <Separator className="my-5" />
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-5 mb-24  w-full">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3 mb-24 w-full">
         {filteredDataCalculation.map((data, index) => (
-          <div key={index} className="grid   w-full">
-            <div
-              className="flex bg-slate-500 justify-between rounded-md w-full hover:bg-slate-400 cursor-pointer"
-              onClick={() => {
-                openCalculation(data.id);
-                console.log(index);
-              }}
-              key={index + 1}
-            >
-              {" "}
+          <button
+            key={data.id}
+            type="button"
+            onClick={() => openCalculation(data.id)}
+            className="group flex min-h-24 w-full cursor-pointer items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md"
+          >
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-emerald-50">
               <Image
                 src={data.icon}
-                width={100}
-                height={100}
-                alt="Electronics Calculations"
-                className="rounded-md"
-                key={index + 2}
+                width={44}
+                height={44}
+                alt=""
+                className="h-full w-full object-contain"
               />
-              <div className="flex  mx-auto my-auto p-2" key={index + 3}>
-                <div>
-                  {" "}
-                  <h2
-                    className="text-white font-semibold md:text-xl hover:underline select-none"
-                    key={index + 4}
-                  >
-                    {data.name}
-                  </h2>
-                  <p
-                    className="text-gray-200 text-[12px] select-none "
-                    key={index + 5}
-                  >
-                    {data.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold text-slate-800 group-hover:text-emerald-800">
+                {data.name.replace(/:\s*$/, "")}
+              </span>
+              <span className="mt-1 block line-clamp-2 text-sm text-slate-500">
+                {data.description}
+              </span>
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-emerald-700" />
+          </button>
         ))}
       </div>
     </div>
