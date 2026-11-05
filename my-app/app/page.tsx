@@ -12,7 +12,7 @@ import {
   ChevronRight,
   KeyIcon,
 } from "lucide-react";
-import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
+import { RiDoubleQuotesL, RiDoubleQuotesR } from "react-icons/ri";
 import {
   IoLogoFacebook,
   IoLogoPinterest,
@@ -59,7 +59,6 @@ like never before.`,
     "master electronics",
     "circuit diagrams",
     "electronics ebooks",
-    "AI electronics tutor",
     "electronics tools",
     "schematic explanations",
     "CircuitSkill",
@@ -72,7 +71,7 @@ like never before.`,
 
   openGraph: {
     description:
-      "Everything you need to master electronics is here: video courses, tools, schematic library, ebooks, and an AI tutor,all under one roof.",
+      "Everything you need to master electronics is here: a library of 200+ schematics, online analog and microcontroller simulation, video courses, tools, and downloadable ebooks, all under one roof.",
 
     siteName: `${appName}`,
     type: "website",
@@ -99,7 +98,7 @@ const jsonLd = {
         "https://pin.it/6VJz1R61k",
       ],
       description:
-        "AI-powered platform for learn electronics. Its goal is to make electronic engineering easier understand through reliable resources and the power of AI.",
+        "Online platform to learn electronics with a library of 200+ schematics, analog and microcontroller simulation, and downloadable resources. Its goal is to make electronic engineering easier to understand through reliable resources.",
 
       author: {
         "@type": "Organization",
@@ -167,12 +166,12 @@ const userComments = [
   {
     names: "James",
     metier: "Electrical engineer",
-    text: "It's absolutely brilliant, can't fault this website one bit, helps me out a lot, specially the AI tutor.",
+    text: "It's absolutely brilliant, can't fault this website one bit. Browsing the schematics by category saves me a lot of time, and being able to simulate them right in the browser helps me out a lot.",
   },
   {
     names: "Corpes",
     metier: "Electronician",
-    text: "It's a personalized AI-powered electronic learning platform. A must have! Thanks.",
+    text: "A huge library of schematics I can actually simulate online, with nothing to install. The more circuits I analyze, the better I understand. A must have! Thanks.",
   },
   {
     names: "Carl",
@@ -213,12 +212,9 @@ const features = [
     icon: <Calculator className="text-emerald-500 w-8 h-8" />,
   },
   {
-    title: "AI Assistant",
-    desc: ` When electronics become complex, our AI assistant breaks
-                  everything down for you, from interpreting the schematic to
-                  explaining the underlying concepts, so you always understand
-                  how each stage truly works`,
-    icon: <RiRobot2Line className="text-emerald-500 w-8 h-8" />,
+    title: "Downloadable Resources",
+    desc: `Download schematics and eBooks to study offline, keep for your projects, and build a reference library you own for life.`,
+    icon: <Download className="text-emerald-500 w-8 h-8" />,
   },
   {
     title: "Component Database",
@@ -227,20 +223,71 @@ const features = [
     icon: <Database className="text-emerald-500 w-8 h-8" />,
   },
 ];
+
+// Categories de la bibliothèque de schémas
+const schematicCategories = [
+  {
+    title: "Power supplies",
+    desc: "Regulators, converters, chargers and protection circuits.",
+    icon: <Zap className="h-6 w-6" />,
+  },
+  {
+    title: "Amplifiers & audio",
+    desc: "Op-amp stages, transistor amplifiers, preamps and audio circuits.",
+    icon: <Volume2 className="h-6 w-6" />,
+  },
+  {
+    title: "Filters & oscillators",
+    desc: "Active and passive filters, signal generators and timers.",
+    icon: <Waves className="h-6 w-6" />,
+  },
+  {
+    title: "Sensors & measurement",
+    desc: "Temperature, light, motion and signal conditioning circuits.",
+    icon: <Gauge className="h-6 w-6" />,
+  },
+  {
+    title: "Arduino projects",
+    desc: "Sensors, LEDs, displays and motors driven by an Arduino board.",
+    icon: <Cpu className="h-6 w-6" />,
+  },
+  {
+    title: "ESP32 projects",
+    desc: "Wireless and connected projects built around the ESP32.",
+    icon: <Wifi className="h-6 w-6" />,
+  },
+];
 // --- IMPORTS À AJOUTER / VÉRIFIER EN HAUT DU FICHIER ---
 // (garde tes imports existants : Image, Badge, ChevronRight, KeyIcon, BookOpen,
 //  RiDoubleQuotesL, IoLogo*, FaThreads, FaTiktok, PageView, SelectTab,
 //  GetFullAccess, LoginPoppup, EBooksPub, features, userComments, jsonLd, appName, liens sociaux)
 //
 // Tu peux retirer l'import de `capt` (image) s'il n'est plus utilisé ailleurs.
-import { Cpu, Activity, Library, Check } from "lucide-react";
+import {
+  Cpu,
+  Activity,
+  Library,
+  Check,
+  Download,
+  Zap,
+  Volume2,
+  Waves,
+  Gauge,
+  Wifi,
+  Globe,
+} from "lucide-react";
 import Footer from "./clientComponent/footer";
 
 // Place tes vidéos dans /public/videos/ (ou remplace par des URLs CDN)
-const HERO_VIDEO = "/videos/hero-demo.mp4";
-const HERO_POSTER = "/videos/hero-poster.jpg";
+const HERO_VIDEO =
+  "https://7ng8q2aqxj.ufs.sh/f/pDby3eiH4Fxc5ZeisQrEdJxF7trHsmnj31ThSoew5puAGI08";
+const HERO_POSTER =
+  "https://7ng8q2aqxj.ufs.sh/f/pDby3eiH4Fxc5ZeisQrEdJxF7trHsmnj31ThSoew5puAGI08";
 const ANALOG_VIDEO = "/videos/analog-simulation.mp4";
 const ANALOG_POSTER = "/videos/analog-poster.jpg";
+
+// Prix (inclure le symbole de la devise dans la valeur, ex: "$29")
+const BUY_PRICE = process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE;
 
 export default function Home() {
   return (
@@ -260,18 +307,19 @@ export default function Home() {
           <div className="container mx-auto">
             <div className="mx-auto max-w-4xl text-center space-y-6">
               <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                Analog · Arduino · 200+ schematics
+                Analog · Arduino · ESP32 · 200+ schematics
               </span>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
-                Simulate circuits.{" "}
+                Analyze 200+ schematics.{" "}
                 <span className="text-emerald-600">
-                  Understand electronics.
+                  Truly understand electronics.
                 </span>
               </h1>
               <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600">
-                Simulate analog circuits and Arduino microcontroller projects
-                right in your browser, explore a library of 200+ schematics, and
-                learn with an AI tutor that explains how every circuit works.
+                Browse a library of 200+ schematics sorted by category, simulate
+                analog circuits and Arduino or ESP32 projects directly in your
+                browser, and download schematics and eBooks to keep. No
+                installation needed.
               </p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row pt-2">
                 <LoginPoppup
@@ -284,6 +332,22 @@ export default function Home() {
                   hover_color="bg-emerald-600"
                 />
               </div>
+              <ul className="flex flex-col items-center justify-center gap-2 pt-2 text-sm text-slate-600 sm:flex-row sm:gap-6">
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-emerald-600" />
+                  <span>
+                    One-time payment{BUY_PRICE ? ` of ${BUY_PRICE}` : ""}
+                  </span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-emerald-600" />
+                  <span>Lifetime access</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-emerald-600" />
+                  <span>100% online, no installation</span>
+                </li>
+              </ul>
             </div>
 
             {/* Vidéo hero */}
@@ -305,6 +369,37 @@ export default function Home() {
           </div>
         </section>
 
+        {/* --- BIBLIOTHÈQUE DE SCHÉMAS PAR CATÉGORIE --- */}
+        <section className="bg-white py-20 md:py-24">
+          <div className="container mx-auto px-4">
+            <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                <Library className="h-3.5 w-3.5" />
+                Schematic library
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
+                200+ schematics, sorted by category
+              </h2>
+              <p className="text-lg text-slate-500">
+                The more circuits you analyze, the better you understand. Find
+                the right schematic in seconds, study how it works, then
+                simulate it.
+              </p>
+            </div>
+
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {schematicCategories.map((cat) => (
+                <PillarCard
+                  key={cat.title}
+                  icon={cat.icon}
+                  title={cat.title}
+                  desc={cat.desc}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* --- SECTION SOMBRE : SIMULATION ANALOGIQUE --- */}
         <section className="bg-slate-950 py-20 md:py-28 text-white">
           <div className="container mx-auto px-4">
@@ -321,7 +416,8 @@ export default function Home() {
                   Build resistor networks, filters, amplifiers, and transistor
                   stages, then watch voltages, currents, and waveforms respond
                   in real time. Change a component value and see the result
-                  instantly.
+                  instantly. Everything runs in your browser, no installation
+                  needed.
                 </p>
                 <ul className="space-y-3 text-slate-300">
                   {[
@@ -354,7 +450,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* --- ARDUINO / MICROCONTRÔLEUR + BIBLIOTHÈQUE (3 PILIERS) --- */}
+        {/* --- ARDUINO / ESP32 + BIBLIOTHÈQUE (3 PILIERS) --- */}
         <section className="bg-white py-20 md:py-28">
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
@@ -362,7 +458,7 @@ export default function Home() {
                 Everything you need to learn by doing
               </h2>
               <p className="text-lg text-slate-500">
-                Simulate, explore, and understand, all in one place.
+                Analyze, simulate, and understand, all in one place.
               </p>
             </div>
 
@@ -374,8 +470,8 @@ export default function Home() {
               />
               <PillarCard
                 icon={<Cpu className="h-6 w-6" />}
-                title="Arduino & microcontrollers"
-                desc="Simulate Arduino projects with sensors, LEDs, and displays, and understand how code and hardware work together."
+                title="Arduino, ESP32 & microcontrollers"
+                desc="Simulate Arduino and ESP32 projects with sensors, LEDs, and displays, and understand how code and hardware work together."
               />
               <PillarCard
                 icon={<Library className="h-6 w-6" />}
@@ -394,7 +490,8 @@ export default function Home() {
                 Plus powerful learning tools
               </h2>
               <p className="text-lg text-slate-500">
-                Calculators, video courses, and an AI tutor to go further.
+                Calculators, video courses, and downloadable resources to go
+                further.
               </p>
             </div>
 
@@ -426,7 +523,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* --- BIBLIOTHÈQUE DE SCHÉMAS + EBOOKS --- */}
+        {/* --- RESSOURCES TÉLÉCHARGEABLES : SCHÉMAS + EBOOKS --- */}
         <section className="container mx-auto px-4 py-20">
           <div className="grid items-center gap-10 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2 md:p-10">
             <div className="space-y-4">
@@ -437,8 +534,9 @@ export default function Home() {
                 Unlock 6 Exclusive eBooks
               </h2>
               <p className="leading-relaxed text-slate-600">
-                Including one packed with essential formulas to boost your
-                learning and deepen your mastery.
+                Download them and keep them forever. Including one packed with
+                essential formulas to boost your learning and deepen your
+                mastery.
               </p>
               <div className="pt-2">
                 <EBooksPub />
@@ -453,7 +551,8 @@ export default function Home() {
               <p className="text-sm leading-relaxed text-slate-600">
                 The more circuits you analyze, the deeper your understanding.
                 Access a curated collection of popular and professional
-                schematics, from simple amplifiers to Arduino projects.
+                schematics, from simple amplifiers to Arduino and ESP32
+                projects.
               </p>
             </div>
           </div>
@@ -512,23 +611,29 @@ export default function Home() {
           <div className="grid gap-4">
             <FAQItem
               q={`What exactly is ${appName}?`}
-              a={`${appName} is an AI-powered platform for learning electronics by simulating analog circuits and Arduino projects, with a library of 200+ schematics and an AI tutor to guide you.`}
+              a={`${appName} is an online platform for learning electronics. It gives you a library of 200+ schematics sorted by category, analog and microcontroller simulation (Arduino, ESP32), and downloadable resources such as schematics and eBooks.`}
             />
             <FAQItem
-              q="Can I simulate analog circuits and Arduino projects?"
-              a="Yes. You can simulate analog circuits and microcontroller projects like Arduino, and watch how signals and components behave in real time."
+              q="Do I need to install anything?"
+              a="No installation needed. The simulator is 100% online and runs directly in your browser, on desktop or mobile."
+            />
+            <FAQItem
+              q="Can I simulate analog circuits and Arduino or ESP32 projects?"
+              a="Yes. You can simulate analog circuits and microcontroller projects like Arduino and ESP32, and watch how signals and components behave in real time."
             />
             <FAQItem
               q="What is in the schematic library?"
-              a="A curated collection of 200+ popular and professional schematics that you can explore and analyze to deepen your understanding."
+              a="A curated collection of 200+ popular and professional schematics, sorted by category, that you can explore and analyze to deepen your understanding."
             />
             <FAQItem
-              q="What does the AI tutor actually do?"
-              a="It adapts to your skill level. One model analyzes schematics and another answers complex technical questions, offering a level of personalization books can't match."
+              q="Can I download the resources?"
+              a="Yes. Schematics and eBooks are available as downloadable resources, so you can study them offline and keep them for your projects."
             />
             <FAQItem
-              q="Do I need a subscription?"
-              a="No. We use a credit system. 2,000 credits are included at purchase, and you can buy more as needed."
+              q="How much does it cost? Is it a subscription?"
+              a={`No subscription. Pay once${
+                BUY_PRICE ? ` (${BUY_PRICE})` : ""
+              } and get lifetime access to 200+ schematics, downloadable resources, and the 100% online simulator, with no installation needed.`}
             />
           </div>
         </section>
