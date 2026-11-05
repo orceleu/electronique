@@ -36,6 +36,8 @@ import { useAuth } from "@/app/auth/context/AuthContext";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { useToast } from "@/components/hooks/use-toast";
 import { appName, schematicsFree, textUpgrade } from "@/app/constKey/constKey";
+import ContextualAiAssistant from "@/app/clientComponent/contextualAiAssistant";
+import { recordSchematicVisit } from "@/app/clientComponent/schematicHistory";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
 import {
   Dialog,
@@ -293,10 +295,15 @@ role
     }
   }
   const showSlugText = async () => {
-    docKey.current = (await params).slug;
+    const slug = (await params).slug;
+    docKey.current = slug;
     const stored = sessionStorage.getItem("transferredText");
     const storedName = sessionStorage.getItem("transferredTextName");
     const storedDescs = sessionStorage.getItem("transferredCategory");
+    recordSchematicVisit({
+      name: storedName || slug,
+      imageUrl: schematicUrl || "",
+    });
     if (stored) {
       setDesc(stored);
       // sessionStorage.removeItem("transferredText"); // Optionnel si one-time
@@ -493,6 +500,12 @@ role
         </div>
       </div>
       <Footer />
+      <ContextualAiAssistant
+        initialQuestion="Explain this electronic circuit."
+        attachmentUrl={schematicUrl || undefined}
+        attachmentType="image"
+        pageTitle={text || "Electronic schematic"}
+      />
     </div>
   );
 }

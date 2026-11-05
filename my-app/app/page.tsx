@@ -336,7 +336,7 @@ export default function Home() {
                 <li className="flex items-center gap-2">
                   <Check className="h-4 w-4 text-emerald-600" />
                   <span>
-                    One-time payment{BUY_PRICE ? ` of ${BUY_PRICE}` : ""}
+                    One-time payment{BUY_PRICE ? ` of ${BUY_PRICE}$` : ""}
                   </span>
                 </li>
                 <li className="flex items-center gap-2">

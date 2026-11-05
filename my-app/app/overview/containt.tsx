@@ -8,6 +8,7 @@ import {
   BookOpen,
   Calculator,
   CircuitBoard,
+  Clock3,
   Play,
   Tag,
 } from "lucide-react";
@@ -15,6 +16,12 @@ import { collection, getDocs } from "firebase/firestore";
 import { useAuth } from "../auth/context/AuthContext";
 import { db } from "../auth/firebase/config";
 import { calculationList } from "../clientComponent/selectTab";
+import {
+  getSchematicVisitId,
+  readSchematicHistory,
+  SCHEMATIC_HISTORY_KEY,
+  SchematicVisit,
+} from "../clientComponent/schematicHistory";
 import { schematicsFree } from "../constKey/constKey";
 import Image from "next/image";
 
@@ -118,8 +125,23 @@ export default function OverviewPage() {
   const [courseProgress, setCourseProgress] = useState<SavedCourseProgress>({});
   const [greeting, setGreeting] = useState("Good morning");
   const [schematics, setSchematics] = useState<Schematic[]>([]);
+  const [schematicLibrary, setSchematicLibrary] = useState<Schematic[]>([]);
+  const [schematicHistory, setSchematicHistory] = useState<SchematicVisit[]>(
+    [],
+  );
   const [schematicsLoading, setSchematicsLoading] = useState(true);
   const [schematicsError, setSchematicsError] = useState("");
+
+  useEffect(() => {
+    setSchematicHistory(readSchematicHistory());
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === SCHEMATIC_HISTORY_KEY) {
+        setSchematicHistory(readSchematicHistory());
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => window.removeEventListener("storage", handleStorage);
+  }, []);
 
   useEffect(() => {
     try {
@@ -145,6 +167,7 @@ export default function OverviewPage() {
     setSchematicsError("");
 
     if (!isPro) {
+      setSchematicLibrary(schematicsFree);
       setSchematics(pickRandomItems(schematicsFree, 6));
       setSchematicsLoading(false);
       return () => {
@@ -158,12 +181,14 @@ export default function OverviewPage() {
         const library = snapshot.docs
           .map((document) => document.data())
           .filter(isSchematic);
+        setSchematicLibrary(library);
         setSchematics(pickRandomItems(library, 6));
       })
       .catch((error: unknown) => {
         console.error("Could not load Pro schematics for overview:", error);
         if (active) {
           setSchematics([]);
+          setSchematicLibrary([]);
           setSchematicsError(
             "Unable to load schematics right now. Please try again later.",
           );
@@ -188,10 +213,35 @@ export default function OverviewPage() {
     ? Math.round((completedLessons / totalLessons) * 100)
     : 0;
   const recentLessons =
-    courseProgress.recentlyWatchedLessons?.slice(0, 5) ??
+    courseProgress.recentlyWatchedLessons?.slice(0, 6) ??
     (courseProgress.recentlyWatchedLessonIds ?? [])
-      .slice(0, 5)
+      .slice(0, 6)
       .map((id) => ({ id, title: `Lesson ${id}` }));
+  const viewedSchematicIds = new Set(
+    schematicHistory.map((visit) => getSchematicVisitId(visit)),
+  );
+  const viewedSchematicCount = schematicLibrary.filter((schematic) =>
+    viewedSchematicIds.has(getSchematicVisitId(schematic)),
+  ).length;
+  const schematicCompletion = schematicLibrary.length
+    ? Math.round((viewedSchematicCount / schematicLibrary.length) * 100)
+    : 0;
+  const recentSchematics = schematicHistory
+    .map((visit) => ({
+      visit,
+      schematic: schematicLibrary.find(
+        (item) => getSchematicVisitId(item) === getSchematicVisitId(visit),
+      ),
+    }))
+    .filter(
+      (
+        item,
+      ): item is {
+        visit: SchematicVisit;
+        schematic: Schematic;
+      } => Boolean(item.schematic),
+    )
+    .slice(0, 6);
   const firstName = user?.displayName?.trim().split(/\s+/)[0];
 
   const openSchematic = (schematic: Schematic) => {
@@ -289,7 +339,7 @@ export default function OverviewPage() {
               <div className="mb-3 flex items-center justify-between">
                 <h3 className="font-semibold">Recently viewed</h3>
                 <span className="text-xs text-slate-500">
-                  {recentLessons.length} of 5
+                  {recentLessons.length} of 6
                 </span>
               </div>
               {recentLessons.length ? (
@@ -321,6 +371,113 @@ export default function OverviewPage() {
               >
                 Open courses <ArrowRight className="h-4 w-4" />
               </Link>
+            </div>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="schematic-progress-heading"
+          className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+        >
+          <div className="mb-5">
+            <h2
+              id="schematic-progress-heading"
+              className="text-xl font-semibold"
+            >
+              Your schematic library
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Progress and recently viewed schematics, saved on this device.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-[200px_1fr] md:items-center">
+            <div
+              aria-label={`${schematicCompletion}% of ${schematicLibrary.length} schematics viewed`}
+              className="mx-auto flex h-40 w-40 items-center justify-center"
+              role="img"
+            >
+              <div className="relative flex h-36 w-36 items-center justify-center">
+                <svg
+                  aria-hidden="true"
+                  className="-rotate-90"
+                  viewBox="0 0 120 120"
+                  width="144"
+                  height="144"
+                >
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    fill="none"
+                    stroke="#e2e8f0"
+                    strokeWidth="10"
+                  />
+                  <circle
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    fill="none"
+                    stroke="#10b981"
+                    strokeWidth="10"
+                    strokeLinecap="round"
+                    strokeDasharray={`${(schematicCompletion / 100) * 2 * Math.PI * 52} ${2 * Math.PI * 52}`}
+                  />
+                </svg>
+                <div className="absolute inset-4 flex flex-col items-center justify-center rounded-full bg-white">
+                  <span className="text-3xl font-bold text-slate-900">
+                    {schematicCompletion}%
+                  </span>
+                  {/*
+                  <span className="text-center text-xs text-slate-500">
+                    {viewedSchematicCount} of {schematicLibrary.length} viewed
+                  </span>
+                  */}
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className="font-semibold">Recently viewed</h3>
+                <span className="text-xs text-slate-500">
+                  {recentSchematics.length} of 6
+                </span>
+              </div>
+              {recentSchematics.length ? (
+                <ul className="grid gap-2 sm:grid-cols-2">
+                  {recentSchematics.map(({ schematic, visit }) => (
+                    <li key={getSchematicVisitId(schematic)}>
+                      <button
+                        type="button"
+                        onClick={() => openSchematic(schematic)}
+                        className="flex min-h-14 w-full items-center gap-3 rounded-xl border border-slate-200 px-3 py-2 text-left text-sm transition hover:border-emerald-300 hover:bg-emerald-50"
+                      >
+                        <Clock3 className="h-4 w-4 shrink-0 text-slate-600" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block line-clamp-1 font-medium">
+                            {schematic.name}
+                          </span>
+                          <span className="block text-xs text-slate-500">
+                            Viewed{" "}
+                            {new Date(visit.viewedAt).toLocaleDateString()}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <Link
+                  href="/schematics"
+                  className="flex min-h-24 items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 text-sm text-slate-500 transition hover:border-emerald-300 hover:text-emerald-700"
+                >
+                  <CircuitBoard className="h-4 w-4" />
+                  Open a schematic to see your progress here.
+                </Link>
+              )}
+              <p className="mt-3 text-xs text-slate-500">
+                {isPro ? "Pro schematic library" : "Free schematic library"}
+              </p>
             </div>
           </div>
         </section>
