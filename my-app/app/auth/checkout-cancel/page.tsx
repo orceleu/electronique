@@ -31,7 +31,7 @@ export default function CancelPage() {
       {/* Actions */}
       <div className="flex gap-4">
         <button
-          onClick={() => router.push("/")}
+          onClick={() => router.push("/overview")}
           className="px-4 py-2 rounded-lg bg-gray-100 text-gray-800 hover:bg-gray-200 transition"
         >
           Return to home

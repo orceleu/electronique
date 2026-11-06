@@ -16,7 +16,7 @@ export default function ThankYouPage() {
 
   useEffect(() => {
     if (secondsLeft <= 0) {
-      router.push("/calculators");
+      router.push("/overview");
       return;
     }
     const timer = setTimeout(() => {
