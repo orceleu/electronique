@@ -152,7 +152,18 @@ const Footer: React.FC = () => {
               width="175"
               height="55"
             />
-          </a>{" "}
+          </a>
+          <a
+            href="https://turbo0.com/item/circuitskill"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://img.turbo0.com/badge-listed-light.svg"
+              alt="Listed on Turbo0"
+              style={{ height: "54px", width: "auto" }}
+            />
+          </a>
         </div>
       </div>
       <br />
