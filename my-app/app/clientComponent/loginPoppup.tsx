@@ -41,7 +41,7 @@ import {
 import { sendEmail } from "../auth/function/sendEmail";
 import axios from "axios";
 import { useToast } from "@/components/hooks/use-toast";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { RiRobot2Line, RiVisaFill } from "react-icons/ri";
 import { MdUpdate } from "react-icons/md";
 import Image from "next/image";
@@ -83,22 +83,15 @@ export default function LoginPoppup({
   const [showEmailRegister, setShowEmailRegister] = useState(false);
 
   const { toast } = useToast();
-  const pathname = usePathname();
-  const navigate = useRouter();
   const router = useRouter();
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       setUser(currentUser);
-      console.log(` urerr: ${currentUser}`);
-      if (currentUser != null) {
-        router.replace("/overview");
-        console.log(currentUser?.email);
-      }
     });
     return () => unsubscribe();
-  }, [router, pathname]);
+  }, []);
 
   async function selectPlan(
     price_id: string,

@@ -7,7 +7,6 @@ import {
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
-  User,
 } from "firebase/auth";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -23,18 +22,14 @@ export default function Auth() {
   const { toast } = useToast();
   const navigate = useRouter();
   const router = useRouter();
-  const [user, setUser] = useState<User | null>(null);
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      console.log(` urerr: ${user}`);
-      if (user != null) {
+      if (currentUser != null) {
         router.replace("/calculators");
-        console.log(currentUser?.email);
       }
     });
     return () => unsubscribe();
-  }, [user]);
+  }, [router]);
 
   const handleSignUp = async (e: any) => {
     e.preventDefault();

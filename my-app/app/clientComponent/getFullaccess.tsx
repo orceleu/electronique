@@ -1,30 +1,15 @@
 "use client";
 import React from "react";
 import { useState, useEffect } from "react";
-import { auth } from "../auth/firebase/config";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useToast } from "@/components/hooks/use-toast";
-import { onAuthStateChanged, User } from "firebase/auth";
 import { Separator } from "@/components/ui/separator";
 import LoginPoppup from "./loginPoppup";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { MdWorkspacePremium } from "react-icons/md";
 
 export default function GetFullAccess() {
-  const router = useRouter();
   const pathname = usePathname();
-  const [user, setUser] = useState<User | null>(null);
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      console.log(` urerr: ${user}`);
-      if (user != null) {
-        router.push("/calculators");
-        console.log(currentUser?.email);
-      }
-    });
-    return () => unsubscribe();
-  }, [user]);
   const res =
     pathname !== "/calculators" &&
     pathname !== "/schematics" &&

@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { onAuthStateChanged, User } from "firebase/auth";
+import { onAuthStateChanged } from "firebase/auth";
 import { ArrowLeftIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
@@ -12,20 +12,13 @@ interface RouteType {
 }
 export default function TopBar({ title }: RouteType) {
   const route = useRouter();
-  const [user, setUser] = useState<User | null>(null);
   const [showTopBarLoggedIn, setShowTopBarLoggedIn] = useState(false);
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      console.log(` urerr: ${user}`);
-      if (user != null) {
-        setShowTopBarLoggedIn(false);
-      } else {
-        setShowTopBarLoggedIn(true);
-      }
+      setShowTopBarLoggedIn(currentUser == null);
     });
     return () => unsubscribe();
-  }, [user]);
+  }, []);
 
   return (
     <>

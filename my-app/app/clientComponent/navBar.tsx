@@ -203,23 +203,17 @@ export default function NavBar() {
   };
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      //setUser(currentUser);
-
-      if (user !== null && user !== undefined) {
-        if (user.email !== null) {
-          getCustomerdata(user.email);
-        }
-
-        userId.current = user.uid;
-        userEmail.current = user.email;
-
-        //checkFirstSignUp();
-      } /*else {
-        router.replace("/auth"); bug aller retour entre auth et user/auth
-      }*/
+      if (currentUser?.email) {
+        getCustomerdata(currentUser.email);
+        userId.current = currentUser.uid;
+        userEmail.current = currentUser.email;
+      } else {
+        userId.current = null;
+        userEmail.current = null;
+      }
     });
     return () => unsubscribe();
-  }, [user]);
+  }, []);
 
   const links = [
     {

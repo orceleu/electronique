@@ -1,9 +1,7 @@
 "use client";
 import React, { useRef } from "react";
 import { useState, useEffect } from "react";
-import { auth } from "../auth/firebase/config";
 import { usePathname, useRouter } from "next/navigation";
-import { onAuthStateChanged, User } from "firebase/auth";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useAuth } from "../auth/context/AuthContext";
@@ -16,8 +14,7 @@ import { MdWorkspacePremium } from "react-icons/md";
 export default function GetFullAccessSEO() {
   const pathname = usePathname();
   const router = useRouter();
-  const [user, setUser] = useState<User | null>(null);
-  const { isPro } = useAuth();
+  const { user, isPro } = useAuth();
   const [showNav, setShowNav] = useState(true);
   const lastScrollY = useRef(0);
 
@@ -39,17 +36,6 @@ export default function GetFullAccessSEO() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-      console.log(` urerr: ${user}`);
-      if (user != null) {
-        router.replace(pathname);
-        console.log(currentUser?.email);
-      }
-    });
-    return () => unsubscribe();
-  }, [user]);
   async function selectPlan(
     price_id: string,
     stripeCustomerEmail: string | null,
