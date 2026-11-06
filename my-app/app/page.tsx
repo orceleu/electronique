@@ -187,7 +187,7 @@ const userComments = [
 
 const features = [
   {
-    title: "3h Video Courses",
+    title: "3h FREE Video Courses",
     desc: "Master electronics from basics to advanced concepts with structured on-demand video content.",
     icon: <Video className="text-emerald-500 w-8 h-8" />,
     extra: (
@@ -221,6 +221,11 @@ const features = [
     desc: ` Basic components, microcontrollers, Arduino boards, and
                   popular integrated circuits for your projects.`,
     icon: <Database className="text-emerald-500 w-8 h-8" />,
+  },
+  {
+    title: "ChatGPT integration",
+    desc: `Have questions or need clarification? Ask ChatGPT to guide you through complex electronic calculators or break down schematics step-by-step.`,
+    icon: <PiOpenAiLogoBold className="text-emerald-500 w-8 h-8" />,
   },
 ];
 
@@ -277,14 +282,15 @@ import {
   Globe,
 } from "lucide-react";
 import Footer from "./clientComponent/footer";
+import { PiOpenAiLogoBold } from "react-icons/pi";
 
 // Place tes vidéos dans /public/videos/ (ou remplace par des URLs CDN)
 const HERO_VIDEO =
-  "https://7ng8q2aqxj.ufs.sh/f/pDby3eiH4Fxc5ZeisQrEdJxF7trHsmnj31ThSoew5puAGI08";
-const HERO_POSTER =
-  "https://7ng8q2aqxj.ufs.sh/f/pDby3eiH4Fxc5ZeisQrEdJxF7trHsmnj31ThSoew5puAGI08";
-const ANALOG_VIDEO = "/videos/analog-simulation.mp4";
-const ANALOG_POSTER = "/videos/analog-poster.jpg";
+  "https://7ng8q2aqxj.ufs.sh/f/pDby3eiH4FxcAalT63jnYLOy9qweGWXmjuMdbog6sSt2I8Tc";
+const HERO_POSTER = "";
+const ANALOG_VIDEO =
+  "https://7ng8q2aqxj.ufs.sh/f/pDby3eiH4FxcfxAJQ1uLDAMwpnuV2a9BIHoQRNmUb5tSizgq";
+const ANALOG_POSTER = "";
 
 // Prix (inclure le symbole de la devise dans la valeur, ex: "$29")
 const BUY_PRICE = process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE;
@@ -490,8 +496,8 @@ export default function Home() {
                 Plus powerful learning tools
               </h2>
               <p className="text-lg text-slate-500">
-                Calculators, video courses, and downloadable resources to go
-                further.
+                Calculators, video courses, AI integration and downloadable
+                resources to go further.
               </p>
             </div>
 

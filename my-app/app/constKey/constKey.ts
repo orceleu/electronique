@@ -22,115 +22,197 @@ const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
 const PREVIEW_IMG_META =
   "https://circuitskill.com/logo/capture_schematicPro.png";
 
-const welcomeEmail = `<div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333;">
-  
-  <div style="text-align: center; margin-bottom: 20px;">
-    <a href="https://circuitskill.com/download" 
-       style="background-color: #059669; color: white; padding: 14px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">
-       📥 Download Your Free Ebook
+const welcomeEmail = `
+<div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333; max-width: 650px; margin: auto;">
+
+  <div class="header" style="text-align: center; background-color: #059669; color: white; padding: 30px 15px; border-radius: 8px;">
+    <h1 style="margin: 0;">Welcome to CircuitSkill!</h1>
+    <p style="margin: 10px 0 0; color: #ecfdf5;">Learn, simulate, and explore electronics.</p>
+  </div>
+
+  <div class="body-content" style="background-color: white; margin-top: 20px; padding: 25px; border-radius: 8px;">
+
+    <h2>Hello, Future Engineer!</h2>
+
+    <p>
+      Welcome to <strong>CircuitSkill</strong> — your all-in-one platform
+      for learning electronics, exploring real-world circuit designs,
+      and experimenting with interactive simulations.
+    </p>
+
+    <p>
+      Whether you're a beginner or an electronics enthusiast,
+      CircuitSkill gives you the tools and resources to understand
+      how electronic circuits work.
+    </p>
+
+    <h3 style="color: #059669;">Here's what you can explore for free:</h3>
+
+    <ul style="line-height: 1.9; padding-left: 20px;">
+      <li><strong>30+ Electronics Calculators:</strong> Calculate circuit parameters, analyze filters, and solve common electronics problems.</li>
+      <li><strong>3+ Hours of Video Courses:</strong> Learn electronics fundamentals, components, and essential engineering concepts through structured lessons.</li>
+      <li><strong>Free Schematic Previews:</strong> Explore a selection of practical electronic circuit diagrams.</li>
+    </ul>
+
+    <h3 style="color: #059669;">Unlock the Complete CircuitSkill Experience</h3>
+
+    <p>
+      Get access to a complete collection of resources and interactive
+      tools designed to help you move from theory to practical electronics.
+    </p>
+
+    <ul style="line-height: 1.9; padding-left: 20px;">
+      <li><strong>200+ Electronic Schematics:</strong> Explore a growing library of carefully organized circuit diagrams.</li>
+      <li><strong>Analog Circuit Simulator:</strong> Experiment with RC and LC circuits, operational amplifiers (Op-Amps), and other analog electronics.</li>
+      <li><strong>Digital Electronics Simulator:</strong> Explore binary counters, logic gates, half adders, full adders, and digital circuits.</li>
+      <li><strong>Microcontroller Simulator:</strong> Experiment with Arduino, ESP32, and other microcontroller-based projects.</li>
+      <li><strong>6 Downloadable eBooks:</strong> Deepen your electronics knowledge with practical learning resources.</li>
+      <li><strong>ChatGPT Integration:</strong> Send questions and learning content to ChatGPT for additional explanations and clarification.</li>
+    </ul>
+
+    <p>
+      Everything you need to understand circuits, experiment with
+      electronics, and develop practical engineering skills is in one place.
+    </p>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="https://circuitskill.com/overview"
+         style="background-color: #059669; color: white; padding: 15px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">
+         Explore CircuitSkill
+      </a>
+    </div>
+
+    <p style="margin-top: 25px;">
+      Happy learning and experimenting!<br>
+      <strong>The CircuitSkill Team</strong>
+    </p>
+
+  </div>
+
+  <div class="footer" style="text-align: center; margin-top: 25px; font-size: 12px; color: #777;">
+    &copy; 2026 CircuitSkill. All rights reserved.<br>
+    Questions? Contact us at
+    <a href="mailto:orceleu@gmail.com" style="color: #059669; text-decoration: none;">
+      support@circuitskill.com
     </a>
   </div>
 
-  <div class="header" style="text-align: center; background-color: #059669; color: white; padding: 20px 10px; border-radius: 8px;">
-    <h1 style="margin: 0;">Welcome to CircuitSkill!</h1>
-  </div>
-
-  <div class="body-content" style="background-color: white; margin-top: 20px; padding: 20px; border-radius: 8px;">
-    <h2>Hello Dear Engineer 👋</h2>
-    <p>Welcome to <strong>CircuitSkill</strong> — your new space to learn, explore, and master electronics!  
-    You have access to <strong>free resources</strong> to get started.</p>
-    
-    <p>Here’s what you can explore today:</p>
-    <ul style="line-height: 1.6;">
-      <li>📘 Access to free electronic schematics and learning materials.</li>
-      <li>🧮 Basic calculators for quick and easy circuit analysis.</li>
-      <li>💡 Beginner-friendly contents.</li>
-    </ul>
-
-    <p>Want to go further? Unlock <strong>all premium features for life</strong> with a single purchase and enjoy:</p>
-    <ul style="line-height: 1.6;">
-      <li>🎥 <strong>3+ hours of structured video courses</strong> designed to simplify complex concepts using clear explanations and real-world analogies.</li>
-      <li>⚙️ <strong>Advanced calculators</strong> for precise and complex circuit computations.</li>
-      <li>🤖 Two specialized <strong>AI tutors</strong>:
-        <ul>
-          <li>One for answering your questions about electronics concepts.</li>
-          <li>Another that <strong>interprets circuit schematics</strong> with clear and detailed explanations (over 100 schematics available).</li>
-        </ul>
-      </li>
-      <li>📚 <strong>7 downloadable eBooks</strong> packed with knowledge to boost your understanding.</li>
-    </ul>
-
-    <p style="margin-top: 20px;">Start learning now or upgrade anytime to unlock your full potential:</p>
-    
-    <div style="text-align: center; margin-top: 25px;">
-      <a href="https://circuitskill.com/calculators" 
-         style="background-color: #059669; color: white; padding: 14px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
-         Explore CircuitSkill
-      </a>
-      <br><br>
-      <a href="https://circuitskill.com/calculators" 
-         style="color: #059669; font-weight: 600; text-decoration: underline;">
-         Upgrade to Premium →
-      </a>
-    </div>
-  </div>
-
-  <div class="footer" style="text-align: center; margin-top: 30px; font-size: 13px; color: #777;">
-    &copy; 2025 CircuitSkill. All rights reserved.<br>
-    Questions? Contact us at 
-    <a href="mailto:orceleu@gmail.com" style="color: #0d6efd; text-decoration: none;">support@circuitskill.com</a>
-  </div>
 </div>`;
-const emailPremiumConfirmation = `
 
-<div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333;"> 
-  <div class="header" style="text-align: center; background-color: #059669; color: white; padding: 20px 10px; border-radius: 8px;">
-    <h1 style="margin: 0;">Premium Access Confirmed 🎉</h1>
+const emailPremiumConfirmation = `
+<div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333; max-width: 650px; margin: auto;">
+
+  <div class="header" style="text-align: center; background-color: #059669; color: white; padding: 30px 15px; border-radius: 8px;">
+    <h1 style="margin: 0;">Your Premium Access Is Active!</h1>
+    <p style="margin: 10px 0 0; color: #ecfdf5;">Welcome to the complete CircuitSkill experience.</p>
   </div>
 
-  <div class="body-content" style="background-color: white; margin-top: 20px; padding: 20px; border-radius: 8px;">
-    <h2>Welcome to the Premium Experience 👋</h2>
-    <p>Congratulations! You now have <strong>lifetime access</strong> to all <strong>CircuitSkill Premium</strong> features.  
-    You’ve just unlocked the complete toolkit to master electronics like a pro!</p>
+  <div class="body-content" style="background-color: white; margin-top: 20px; padding: 25px; border-radius: 8px;">
 
-    <p>Here’s everything included in your Premium access:</p>
-    <ul style="line-height: 1.6;">
-       <li>🎥 <strong>3+ hours of structured video courses</strong> designed to simplify complex concepts using clear explanations and real-world analogies.</li>
-      <li>⚙️ <strong>Advanced calculators</strong> for accurate and professional circuit computations.</li>
-      <li>🤖 <strong>Two exclusive AI tutors</strong> to guide your learning:
-        <ul>
-          <li>One for answering your questions about electronics theory and practice.</li>
-          <li>Another specialized in <strong>interpreting circuit schematics</strong> with clear and detailed explanations (over 100 schematics available).</li>
-        </ul>
+    <h2>Congratulations, Engineer  🎉!</h2>
+
+    <p>
+      Your payment was successful, and your
+      <strong>CircuitSkill Premium access is now active.</strong>
+    </p>
+
+    <p>
+      You've unlocked a complete collection of electronic schematics,
+      interactive simulators, educational resources, and practical
+      engineering tools.
+    </p>
+
+    <h3 style="color: #059669;">Here's everything included in your Premium access:</h3>
+
+    <ul style="line-height: 1.9; padding-left: 20px;">
+
+      <li>
+        <strong>200+ Electronic Schematics:</strong>
+        Access the complete schematic library and explore practical
+        electronic circuit designs.
       </li>
-      <li>📚 <strong>7 downloadable eBooks</strong> to deepen your understanding and accelerate your progress.</li>
-      <li>💡 Access to all future updates and resources — <strong>forever included</strong>.</li>
+
+      <li>
+        <strong>Analog Circuit Simulator:</strong>
+        Experiment with RC and LC circuits, operational amplifiers
+        (Op-Amps), filters, and other analog circuit configurations.
+      </li>
+
+      <li>
+        <strong>Digital Electronics Simulator:</strong>
+        Build and explore logic gates, binary counters, half adders,
+        full adders, and other digital logic circuits.
+      </li>
+
+      <li>
+        <strong>Microcontroller Simulator:</strong>
+        Experiment with Arduino, ESP32, and microcontroller-based
+        electronic projects.
+      </li>
+
+      <li>
+        <strong>6 Downloadable eBooks:</strong>
+        Access practical educational resources to strengthen your
+        electronics knowledge.
+      </li>
+      <li>
+        <strong>ChatGPT Integration:</strong>
+        Send your questions and learning materials to ChatGPT
+        for additional explanations, technical clarification,
+        and deeper understanding.
+      </li>
+
     </ul>
 
-    <p style="margin-top: 20px;">Your journey to mastering electronics starts now. Dive in and explore all your new tools:</p>
-    <div style="text-align: center; margin-top: 25px;">
-      <a href="https://circuitskill.com/schemaics" 
-         style="background-color: #059669; color: white; padding: 14px 24px; border-radius: 6px; text-decoration: none; font-weight: bold;">
-         Access Your Premium Account
-      </a>
-      <br><br>
-      <a href="https://circuitskill.com/calculators" 
-         style="color: #059669; font-weight: 600; text-decoration: underline;">
-         Explore All Premium Tools →
-      </a>
+    <div style="background-color: #ecfdf5; padding: 18px; border-radius: 8px; margin-top: 25px;">
+      <h3 style="color: #047857; margin-top: 0;">Your Electronics Learning Toolkit Is Ready</h3>
+      <p style="margin-bottom: 0;">
+        Move beyond theory. Explore real circuits, experiment with
+        simulations, understand electronic components, and develop
+        practical engineering skills at your own pace.
+      </p>
     </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+
+      <a href="https://circuitskill.com/overview"
+         style="background-color: #059669; color: white; padding: 15px 28px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">
+         Access Your Premium Dashboard
+      </a>
+
+      <br><br>
+
+      <a href="https://circuitskill.com/schematics"
+         style="color: #059669; font-weight: 600; text-decoration: underline;">
+         Explore the Schematic Library →
+      </a>
+
+      <br><br>
+
+      <a href="https://circuitskill.com/calculators"
+         style="color: #059669; font-weight: 600; text-decoration: underline;">
+         Explore Electronics Calculators →
+      </a>
+
+    </div>
+
+    <p style="margin-top: 30px;">
+      Thank you for choosing CircuitSkill.<br>
+      <strong>The CircuitSkill Team</strong>
+    </p>
+
   </div>
 
-  <div class="footer" style="text-align: center; margin-top: 30px; font-size: 13px; color: #777;">
-    &copy; 2025 CircuitSkill. All rights reserved.<br>
-    Need help? Contact us at 
-    <a href="mailto:orceleu@gmail.com" style="color: #059669; text-decoration: none;">support@circuitskill.com</a>
+  <div class="footer" style="text-align: center; margin-top: 25px; font-size: 12px; color: #777;">
+    &copy; 2026 CircuitSkill. All rights reserved.<br>
+    Need help? Contact us at
+    <a href="mailto:orceleu@gmail.com" style="color: #059669; text-decoration: none;">
+      support@circuitskill.com
+    </a>
   </div>
+
 </div>
 `;
-{
-  /* calc page design */
-}
 
 const calc_wrapper =
   "border p-2 md:p-6 max-w-md mx-auto bg-white shadow-md rounded-md ";

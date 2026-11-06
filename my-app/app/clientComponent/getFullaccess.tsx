@@ -8,6 +8,7 @@ import { onAuthStateChanged, User } from "firebase/auth";
 import { Separator } from "@/components/ui/separator";
 import LoginPoppup from "./loginPoppup";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { MdWorkspacePremium } from "react-icons/md";
 
 export default function GetFullAccess() {
   const router = useRouter();
@@ -38,8 +39,8 @@ export default function GetFullAccess() {
       <div className="container mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
         {/* Texte de l'offre */}
         <div className="flex items-center gap-3 text-center md:text-left">
-          <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400">
-            <Sparkles className="w-5 h-5" />
+          <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-yellow-500/10 text-yellow-500">
+            <MdWorkspacePremium className="h-5 w-5 text-yellow-500" />
           </div>
 
           <div>
