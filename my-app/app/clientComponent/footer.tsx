@@ -140,6 +140,20 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
+        <div className="grid grid-cols-2 gap-3 mt-5">
+          <a
+            href="https://findly.tools/circuitskill?utm_source=circuitskill"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://findly.tools/badges/findly-tools-badge-light.svg"
+              alt="Featured on Findly.tools"
+              width="175"
+              height="55"
+            />
+          </a>{" "}
+        </div>
       </div>
       <br />
       <br />
