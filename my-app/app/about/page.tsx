@@ -15,8 +15,8 @@ import { RiShadowLine } from "react-icons/ri";
 import { IoReturnDownBack } from "react-icons/io5";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: `${appName} - learn electronics with the power of AI. Featuring numerous schematics,resources, and calculators.`,
+  title: `${appName} - About`,
+  description: `${appName} - learn electronics with the power of AI, simulators, Featuring numerous schematics,resources, and calculators.`,
   alternates: {
     canonical: `${WEBSITE_URL}/about`,
   },
@@ -50,14 +50,15 @@ export default function About() {
           Our website {appName}:
         </h1>
         <section className="text-gray-700 text-center md:text-xl">
-          {appName} is a dynamic, AI-powered platform for learning electronics.
-          Its goal is to make electronic engineering easier to understand
-          through reliable resources and the power of AI. we provide various
-          types of calculators like color code calculator, 555 timers,
-          filters,LC resonance ,buck & boost converter, Flyback converter,
-          Dipole antenna, PCB trace width ,Resistor
-          serie/parallel,resistivity,voltage divider,Ohm's law,LED resistor,
-          volrage drop,and many more..., schematics, ebooks and resources.
+          {appName} is an all-in-one online platform for learning electronics,
+          combining powerful circuit simulators with everything you need to
+          understand and experiment with electronics. It features analog and
+          microcontroller simulations (Arduino, ESP32), a library of reliable
+          electronic schematics, interactive calculators, video courses, and
+          downloadable resources such as schematics and eBooks. With integrated
+          ChatGPT AI assistance, users can get further explanations, ask
+          follow-up questions, and clarify complex concepts or circuit
+          operations whenever they don't fully understand something.
         </section>
         <div className="grid grid-cols-2 md:grid-cols-3 md:gap-10 gap-4 my-5 md:my-10">
           {ressources.map((data, i) => (
@@ -77,11 +78,8 @@ export default function About() {
           Our mission:
         </h2>
         <section className="text-gray-700 text-center md:text-xl ">
-          Our mission is to provide knowledge to the peoples, solve their
-          problems. We create tools which can make peoples life easy. peoples
-          like students, creators, and enthusiasts who love electronics and want
-          to learn various concepts and hacks of electronics We are mainly
-          focused on them.
+          Our goal is to make electronics easier to learn by bringing all the
+          essential tools and resources together in one place.
         </section>
         <h2 className="text-center text-gray-700 my-10 text-2xl font-bold">
           Our team:

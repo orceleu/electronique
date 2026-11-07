@@ -380,7 +380,7 @@ export default function LoginPoppup({
 
                 {/* --- REGISTER TAB --- */}
                 <TabsContent value="createAccount">
-                  <ScrollArea className="h-[500px]">
+                  <ScrollArea className="h-[450px]">
                     <h2 className="text-xl my-2 font-bold text-center text-gray-800">
                       Sign up in seconds and get instant access to:
                     </h2>
@@ -399,7 +399,7 @@ export default function LoginPoppup({
                             icon={
                               <AudioWaveformIcon className="text-yellow-500" />
                             }
-                            text="Simulators for Circuit Testing"
+                            text="Simulators for Circuit Testing (PRO)"
                           />
                           <Feature
                             icon={<MdUpdate className="text-emerald-600" />}
@@ -409,15 +409,15 @@ export default function LoginPoppup({
                             icon={
                               <CircuitBoardIcon className="text-yellow-500" />
                             }
-                            text="200+ Schematics"
+                            text="200+ Schematics (PRO)"
                           />{" "}
                           <Feature
                             icon={<IoMdVideocam className="text-emerald-600" />}
-                            text="3 hours Free on-demand video"
+                            text="3+ Hours of On-Demand Video Lessons"
                           />
                           <Feature
                             icon={<Book className="text-yellow-500" />}
-                            text="6 Exclusive eBooks"
+                            text="6 Exclusive eBooks (PRO)"
                           />
                         </div>
                       </div>

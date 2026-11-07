@@ -20,6 +20,16 @@ import {
 } from "react-icons/io5";
 import { FaThreads, FaTiktok } from "react-icons/fa6";
 
+import {
+  AlertTriangle,
+  FolderOpen,
+  Brain,
+  ShieldCheck,
+  Sparkles,
+  MonitorPlay,
+  ArrowRight,
+} from "lucide-react";
+import screen_demo from "@/public/allscreen/screen-demo.png";
 // Shadcn UI
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -49,8 +59,7 @@ import PageView from "./clientComponent/pixel/facebookPixel";
 import AdBanner from "./clientComponent/AdsBanner";
 
 export const metadata: Metadata = {
-  title: `CircuitSkill –Understand electronics
-like never before.`,
+  title: `CircuitSkill –simulators, schematics, calculators, and resources to master electronics.`,
   description: `Whether you're just starting out or a confirmed electronics enthusiast, master circuit design with a wealth of resources.`,
   keywords: [
     "learn electronics",
@@ -216,12 +225,7 @@ const features = [
     desc: `Download schematics and eBooks to study offline, keep for your projects, and build a reference library you own for life.`,
     icon: <Download className="text-emerald-500 w-8 h-8" />,
   },
-  {
-    title: "Component Database",
-    desc: ` Basic components, microcontrollers, Arduino boards, and
-                  popular integrated circuits for your projects.`,
-    icon: <Database className="text-emerald-500 w-8 h-8" />,
-  },
+
   {
     title: "ChatGPT integration",
     desc: `Have questions or need clarification? Ask ChatGPT to guide you through complex electronic calculators or break down schematics step-by-step.`,
@@ -229,39 +233,49 @@ const features = [
   },
 ];
 
-// Categories de la bibliothèque de schémas
-const schematicCategories = [
+const items = [
   {
-    title: "Power supplies",
-    desc: "Regulators, converters, chargers and protection circuits.",
-    icon: <Zap className="h-6 w-6" />,
+    problemTitle: "Unreliable Electronic Schematics",
+    problem:
+      "The internet is full of poorly documented, unverified, or non-functional schematics. AI-generated circuits can make this problem even worse.",
+    solutionTitle: "A Library of Reliable Schematics",
+    solution:
+      "Explore a curated library of reliable electronic schematics, helping you learn from practical circuits you can trust.",
+    problemIcon: AlertTriangle,
+    solutionIcon: ShieldCheck,
   },
   {
-    title: "Amplifiers & audio",
-    desc: "Op-amp stages, transistor amplifiers, preamps and audio circuits.",
-    icon: <Volume2 className="h-6 w-6" />,
+    problemTitle: "Learning Resources Scattered Everywhere",
+    problem:
+      "Finding quality schematics, tutorials, courses, and learning materials across multiple websites wastes time and slows down learning.",
+    solutionTitle: "Everything in One Place",
+    solution:
+      "Access electronic schematics, video courses, eBooks, and downloadable learning resources from a single platform.",
+    problemIcon: FolderOpen,
+    solutionIcon: BookOpen,
   },
   {
-    title: "Filters & oscillators",
-    desc: "Active and passive filters, signal generators and timers.",
-    icon: <Waves className="h-6 w-6" />,
+    problemTitle: "Complex Concepts Are Hard to Understand",
+    problem:
+      "Technical explanations and complex circuit diagrams can be overwhelming. Sometimes, a standard explanation simply isn't enough.",
+    solutionTitle: "AI-Powered Personalized Explanations",
+    solution:
+      "Get integrated ChatGPT assistance to simplify complex concepts, explain schematics, adapt explanations to your knowledge level, and answer follow-up questions whenever you need clarification.",
+    problemIcon: Brain,
+    solutionIcon: Sparkles,
   },
   {
-    title: "Sensors & measurement",
-    desc: "Temperature, light, motion and signal conditioning circuits.",
-    icon: <Gauge className="h-6 w-6" />,
-  },
-  {
-    title: "Arduino projects",
-    desc: "Sensors, LEDs, displays and motors driven by an Arduino board.",
-    icon: <Cpu className="h-6 w-6" />,
-  },
-  {
-    title: "ESP32 projects",
-    desc: "Wireless and connected projects built around the ESP32.",
-    icon: <Wifi className="h-6 w-6" />,
+    problemTitle: "Not Enough Opportunities to Practice",
+    problem:
+      "Learning electronics through theory alone is limiting. Physical components and equipment can also be expensive or difficult to access.",
+    solutionTitle: "Powerful Online Circuit Simulators",
+    solution:
+      "Experiment directly in your browser with two online simulators, from simple LED circuits to advanced Arduino and ESP32 projects.",
+    problemIcon: Cpu,
+    solutionIcon: MonitorPlay,
   },
 ];
+
 // --- IMPORTS À AJOUTER / VÉRIFIER EN HAUT DU FICHIER ---
 // (garde tes imports existants : Image, Badge, ChevronRight, KeyIcon, BookOpen,
 //  RiDoubleQuotesL, IoLogo*, FaThreads, FaTiktok, PageView, SelectTab,
@@ -309,132 +323,256 @@ export default function Home() {
         <br />
         <br />
         {/* --- HERO : TEXTE + VIDÉO AUTOPLAY --- */}
-        <section className="pcb-page px-4 pt-12 pb-16 md:pt-20 md:pb-24">
+        <section className="pcb-page px-4 md:px-16 pt-12 pb-16 md:pt-20 md:pb-24">
           <div className="container mx-auto">
-            <div className="mx-auto max-w-4xl text-center space-y-6">
-              <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                Analog · Arduino · ESP32 · 200+ schematics
-              </span>
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
-                Learn Electronics by Understanding,{" "}
-                <span className="text-emerald-600">
-                  {" "}
-                  Building, and Simulating.
+            <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+              {/* LEFT: HERO CONTENT */}
+              <div className="space-y-6 text-center lg:text-left">
+                <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                  Analog · Arduino · ESP32 · 200+ schematics
                 </span>
-              </h1>
-              <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600">
-                Learn, explore, and simulate electronics with reliable circuit
-                schematics, interactive circuit simulators, powerful
-                calculators, AI-powered tools, and practical learning resources.
-              </p>
-              <div className="flex flex-col items-center justify-center gap-3 sm:flex-row pt-2">
-                <LoginPoppup
-                  btn_text="Start simulating"
-                  isSeo={false}
-                  variante={true}
-                  link={false}
-                  text_color="white"
-                  bg_color="bg-emerald-700"
-                  hover_color="bg-emerald-600"
-                />
-              </div>
-            </div>
 
-            {/* Vidéo hero */}
-            <div className="mx-auto mt-12 max-w-5xl">
-              <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-2xl shadow-slate-900/10">
-                <video
-                  className="aspect-video w-full object-cover"
-                  src={HERO_VIDEO}
-                  poster={HERO_POSTER}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label="CircuitSkill circuit simulation demo"
-                />
+                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
+                  Learn Electronics by Understanding,{" "}
+                  <span className="text-emerald-600">
+                    Building, and Simulating.
+                  </span>
+                </h1>
+
+                <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
+                  Learn, explore, and simulate electronics with reliable circuit
+                  schematics, interactive circuit simulators, powerful
+                  calculators, AI-powered tools, and practical learning
+                  resources.
+                </p>
+
+                <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row lg:justify-start">
+                  <LoginPoppup
+                    btn_text="Start simulating"
+                    isSeo={false}
+                    variante={true}
+                    link={false}
+                    text_color="white"
+                    bg_color="bg-emerald-700"
+                    hover_color="bg-emerald-600"
+                  />
+                </div>
+              </div>
+
+              {/* RIGHT: DEMO IMAGE */}
+              <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
+                {/* Decorative background */}
+                <div className="absolute -inset-4 rounded-3xl bg-emerald-100/60 blur-2xl" />
+
+                <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
+                  <Image
+                    src={screen_demo}
+                    alt="CircuitSkill electronics simulator showing an interactive circuit simulation"
+                    width={1200}
+                    height={800}
+                    priority
+                    className="h-auto w-full object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* --- BIBLIOTHÈQUE DE SCHÉMAS PAR CATÉGORIE --- */}
-        <section className="bg-white py-20 md:py-24">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                <Library className="h-3.5 w-3.5" />
-                Schematic library
+        <section className="py-20 md:py-28 bg-white">
+          <div className="max-w-6xl mx-auto px-5 sm:px-6">
+            {/* Header */}
+            <div className="max-w-2xl mx-auto text-center mb-14">
+              <span className="inline-flex items-center rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-medium text-emerald-700 mb-5">
+                Why CircuitSkill?
               </span>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
-                200+ schematics, sorted by category
+
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-gray-900">
+                Learning electronics shouldn't be this difficult.
               </h2>
-              <p className="text-lg text-slate-500">
-                The more circuits you analyze, the better you understand. Find
-                the right schematic in seconds, study how it works, then
-                simulate it.
+
+              <p className="mt-5 text-gray-500 text-base md:text-lg leading-relaxed">
+                We identified the biggest challenges electronics learners face
+                and built one platform to solve them.
               </p>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {schematicCategories.map((cat) => (
-                <PillarCard
-                  key={cat.title}
-                  icon={cat.icon}
-                  title={cat.title}
-                  desc={cat.desc}
-                />
-              ))}
+            {/* Problem / Solution Cards */}
+            <div className="space-y-5">
+              {items.map((item, index) => {
+                const ProblemIcon = item.problemIcon;
+                const SolutionIcon = item.solutionIcon;
+
+                return (
+                  <div
+                    key={item.problemTitle}
+                    className="grid md:grid-cols-2 gap-5 rounded-2xl border border-gray-200 p-5 md:p-7 hover:border-emerald-200 transition-colors"
+                  >
+                    {/* Problem */}
+                    <div className="flex gap-4">
+                      <div className="shrink-0 w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center">
+                        <ProblemIcon className="w-5 h-5 text-red-500" />
+                      </div>
+
+                      <div>
+                        <span className="text-xs font-semibold uppercase tracking-wider text-red-500">
+                          The Problem
+                        </span>
+
+                        <h3 className="text-lg font-semibold text-gray-900 mt-1">
+                          {item.problemTitle}
+                        </h3>
+
+                        <p className="text-sm md:text-base text-gray-500 leading-relaxed mt-2">
+                          {item.problem}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Solution */}
+                    <div className="flex gap-4 md:border-l md:border-gray-100 md:pl-7">
+                      <div className="shrink-0 w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center">
+                        <SolutionIcon className="w-5 h-5 text-emerald-600" />
+                      </div>
+
+                      <div>
+                        <span className="text-xs font-semibold uppercase tracking-wider text-emerald-600">
+                          Our Solution
+                        </span>
+
+                        <h3 className="text-lg font-semibold text-gray-900 mt-1">
+                          {item.solutionTitle}
+                        </h3>
+
+                        <p className="text-sm md:text-base text-gray-500 leading-relaxed mt-2">
+                          {item.solution}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>
 
-        {/* --- SECTION SOMBRE : SIMULATION ANALOGIQUE --- */}
+        {/* --- SECTION SOMBRE : SIMULATION ANALOGIQUE & MICROCONTROLLER --- */}
         <section className="bg-slate-950 py-20 md:py-28 text-white">
           <div className="container mx-auto px-4">
-            <div className="grid items-center gap-12 lg:grid-cols-2">
-              <div className="space-y-6">
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                  <Activity className="h-3.5 w-3.5" />
-                  Analog simulation
-                </span>
-                <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
-                  See what happens inside your circuit.
-                </h2>
-                <p className="text-lg leading-relaxed text-slate-400">
-                  Build resistor networks, filters, amplifiers, and transistor
-                  stages, then watch voltages, currents, and waveforms respond
-                  in real time. Change a component value and see the result
-                  instantly. Everything runs in your browser, no installation
-                  needed.
-                </p>
-                <ul className="space-y-3 text-slate-300">
-                  {[
-                    "Voltage, current, and waveform visualization",
-                    "Resistors, capacitors, diodes, transistors, op-amps",
-                    "Instant feedback when you tweak component values",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="mx-auto mb-16 max-w-3xl text-center">
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                <Activity className="h-3.5 w-3.5" />
+                Interactive simulation
+              </span>
+
+              <h2 className="mt-5 text-3xl font-bold tracking-tight md:text-5xl">
+                Learn by building. Understand by experimenting.
+              </h2>
+
+              <p className="mt-5 text-lg leading-relaxed text-slate-400">
+                From analog electronics to programmable microcontrollers,
+                explore, build, and test circuits directly in your browser. No
+                physical components or installation required.
+              </p>
+            </div>
+
+            <div className="mx-auto max-w-7xl space-y-20">
+              {/* ANALOG SIMULATION: TEXT | VIDEO */}
+              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                <div className="space-y-6">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                    <Activity className="h-3.5 w-3.5" />
+                    Analog simulation
+                  </span>
+
+                  <h3 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+                    See what happens inside your circuit.
+                  </h3>
+
+                  <p className="text-lg leading-relaxed text-slate-400">
+                    Build resistor networks, filters, amplifiers, and transistor
+                    stages, then watch voltages, currents, and waveforms respond
+                    in real time. Change a component value and see the result
+                    instantly. Everything runs in your browser, no installation
+                    needed.
+                  </p>
+
+                  <ul className="space-y-3 text-slate-300">
+                    {[
+                      "Voltage, current, and waveform visualization",
+                      "Resistors, capacitors, diodes, transistors, op-amps",
+                      "Instant feedback when you tweak component values",
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-emerald-500/5">
+                  <video
+                    className="aspect-video w-full object-cover"
+                    src={ANALOG_VIDEO}
+                    poster={ANALOG_POSTER}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label="Analog circuit simulation demo"
+                  />
+                </div>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-emerald-500/5">
-                <video
-                  className="aspect-video w-full object-cover"
-                  src={ANALOG_VIDEO}
-                  poster={ANALOG_POSTER}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  preload="metadata"
-                  aria-label="Analog circuit simulation demo"
-                />
+              {/* MICROCONTROLLER SIMULATION: VIDEO | TEXT */}
+              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+                <div className="order-2 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-emerald-500/5 lg:order-1">
+                  <video
+                    className="aspect-video w-full object-cover"
+                    src={HERO_VIDEO}
+                    poster={HERO_POSTER}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label="Arduino and ESP32 microcontroller simulation demo"
+                  />
+                </div>
+
+                <div className="order-1 space-y-6 lg:order-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-400">
+                    <Cpu className="h-3.5 w-3.5" />
+                    Microcontroller simulation
+                  </span>
+
+                  <h3 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
+                    Bring your ideas to life with Arduino and ESP32.
+                  </h3>
+
+                  <p className="text-lg leading-relaxed text-slate-400">
+                    Build and simulate microcontroller projects directly in your
+                    browser. From blinking LEDs and reading sensors to more
+                    advanced embedded systems, experiment with real-world
+                    components and code without physical hardware.
+                  </p>
+
+                  <ul className="space-y-3 text-slate-300">
+                    {[
+                      "Arduino and ESP32 simulation",
+                      "Test code and interact with electronic components",
+                      "Build projects from simple circuits to advanced applications",
+                    ].map((item) => (
+                      <li key={item} className="flex items-start gap-3">
+                        <Check className="mt-1 h-4 w-4 shrink-0 text-cyan-400" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
@@ -601,7 +739,9 @@ export default function Home() {
           <div className="grid gap-4">
             <FAQItem
               q={`What exactly is ${appName}?`}
-              a={`${appName} is an online platform for learning electronics. It gives you a library of 200+ schematics sorted by category, analog and microcontroller simulation (Arduino, ESP32), and downloadable resources such as schematics and eBooks.`}
+              a={`${appName} is an all-in-one online platform for learning electronics, combining powerful circuit simulators with everything you need to understand and experiment with electronics. It features analog and microcontroller simulations (Arduino, ESP32), a library of reliable electronic schematics, interactive calculators, video courses, and downloadable resources such as schematics and eBooks.
+
+With integrated ChatGPT AI assistance, users can get further explanations, ask follow-up questions, and clarify complex concepts or circuit operations whenever they don't fully understand something. `}
             />
             <FAQItem
               q="Do I need to install anything?"

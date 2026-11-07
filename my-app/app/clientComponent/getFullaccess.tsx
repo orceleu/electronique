@@ -30,18 +30,12 @@ export default function GetFullAccess() {
 
           <div>
             <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
-              LIFETIME ACCESS
+              ONE PAYMENT. FOREVER YOURS.
             </p>
             <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
-              Get instant access to{" "}
-              <span className="text-slate-800 font-semibold underline decoration-emerald-500/50">
-                200+ schematics
-              </span>
-              <br />
-              Ebooks,&
-              <span className="text-slate-800 font-semibold underline decoration-emerald-500/50">
-                Simulators.{" "}
-              </span>
+              Unlock 200+ reliable schematics, eBooks, and powerful simulators.
+              Your electronics toolbox just got a serious upgrade. No monthly
+              bills, no drama!
             </p>
           </div>
         </div>
