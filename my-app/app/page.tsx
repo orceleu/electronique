@@ -323,12 +323,9 @@ export default function Home() {
                 </span>
               </h1>
               <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600">
-                Master electronics with practical explanations, real-world
-                circuit schematics, interactive simulators, powerful
-                calculators, AI-powered learning tools, and educational
-                resources. From your first circuit to advanced electronics,
-                everything you need to learn, experiment, and bring your ideas
-                to life is in one place.
+                Learn, explore, and simulate electronics with reliable circuit
+                schematics, interactive circuit simulators, powerful
+                calculators, AI-powered tools, and practical learning resources.
               </p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row pt-2">
                 <LoginPoppup
