@@ -316,16 +316,19 @@ export default function Home() {
                 Analog · Arduino · ESP32 · 200+ schematics
               </span>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
-                Analyze 200+ schematics.{" "}
+                Learn Electronics by Understanding,{" "}
                 <span className="text-emerald-600">
-                  Truly understand electronics.
+                  {" "}
+                  Building, and Simulating.
                 </span>
               </h1>
               <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600">
-                Browse a library of 200+ schematics sorted by category, simulate
-                analog circuits and Arduino or ESP32 projects directly in your
-                browser, and download schematics and eBooks to keep. No
-                installation needed.
+                Master electronics with practical explanations, real-world
+                circuit schematics, interactive simulators, powerful
+                calculators, AI-powered learning tools, and educational
+                resources. From your first circuit to advanced electronics,
+                everything you need to learn, experiment, and bring your ideas
+                to life is in one place.
               </p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row pt-2">
                 <LoginPoppup
@@ -338,22 +341,6 @@ export default function Home() {
                   hover_color="bg-emerald-600"
                 />
               </div>
-              <ul className="flex flex-col items-center justify-center gap-2 pt-2 text-sm text-slate-600 sm:flex-row sm:gap-6">
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-emerald-600" />
-                  <span>
-                    One-time payment{BUY_PRICE ? ` of ${BUY_PRICE}$` : ""}
-                  </span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-emerald-600" />
-                  <span>Lifetime access</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-emerald-600" />
-                  <span>100% online, no installation</span>
-                </li>
-              </ul>
             </div>
 
             {/* Vidéo hero */}
