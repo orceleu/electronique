@@ -175,12 +175,12 @@ const userComments = [
   {
     names: "James",
     metier: "Electrical engineer",
-    text: "It's absolutely brilliant, can't fault this website one bit. Browsing the schematics by category saves me a lot of time, and being able to simulate them right in the browser helps me out a lot.",
+    text: "It's absolutely brilliant, can't fault this website one bit. saves me a lot of time, and being able to simulate them right in the browser is pretty cool",
   },
   {
     names: "Corpes",
     metier: "Electronician",
-    text: "A huge library of schematics I can actually simulate online, with nothing to install. The more circuits I analyze, the better I understand. A must have! Thanks.",
+    text: "A huge library of schematics and can actually simulate online,A must have! Thanks.",
   },
   {
     names: "Carl",
@@ -196,7 +196,7 @@ const userComments = [
 
 const features = [
   {
-    title: "3h FREE Video Courses",
+    title: "3h Video Courses",
     desc: "Master electronics from basics to advanced concepts with structured on-demand video content.",
     icon: <Video className="text-emerald-500 w-8 h-8" />,
     extra: (
@@ -318,10 +318,26 @@ export default function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+      <header className="mt-16 z-50 w-full border-b bg-white/80 backdrop-blur-md">
+        <PageView />
+        <div className="container mx-auto flex h-16 items-center justify-between px-4">
+          <Badge
+            variant="outline"
+            className="flex items-center gap-2 py-1.5 px-3 border-gray-200 bg-gray-50 "
+          >
+            Follow us <ChevronRight className="w-4 h-4 ml-1" />
+          </Badge>
 
+          <div className="flex items-center gap-1 sm:gap-3">
+            <SocialIcon href={pinterestPageLink} icon={<IoLogoPinterest />} />
+            <SocialIcon href={facebookPageLink} icon={<IoLogoFacebook />} />
+            <SocialIcon href={instagramPageLink} icon={<IoLogoInstagram />} />
+            <SocialIcon href={threadPageLink} icon={<FaThreads />} />
+            <SocialIcon href={tiktokPageLink} icon={<FaTiktok />} />
+          </div>
+        </div>
+      </header>
       <main>
-        <br />
-        <br />
         {/* --- HERO : TEXTE + VIDÉO AUTOPLAY --- */}
         <section className="pcb-page px-4 md:px-16 pt-12 pb-16 md:pt-20 md:pb-24">
           <div className="container mx-auto">
@@ -339,9 +355,8 @@ export default function Home() {
 
                 <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
                   Learn, explore, and simulate electronics with reliable circuit
-                  schematics, interactive circuit simulators, powerful
-                  calculators, AI-powered tools, and practical learning
-                  resources.
+                  schematics, interactive circuit simulators, calculators,
+                  AI-powered tools, and Structured Videos courses.
                 </p>
 
                 <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row lg:justify-start">
@@ -377,10 +392,10 @@ export default function Home() {
             </div>
           </div>
         </section>
-
+        {/*  
         <section className="py-20 md:py-28 bg-white">
           <div className="max-w-6xl mx-auto px-5 sm:px-6">
-            {/* Header */}
+            
             <div className="max-w-2xl mx-auto text-center mb-14">
               <span className="inline-flex items-center rounded-full bg-emerald-50 px-4 py-1.5 text-sm font-medium text-emerald-700 mb-5">
                 Why CircuitSkill?
@@ -396,7 +411,7 @@ export default function Home() {
               </p>
             </div>
 
-            {/* Problem / Solution Cards */}
+            
             <div className="space-y-5">
               {items.map((item, index) => {
                 const ProblemIcon = item.problemIcon;
@@ -407,7 +422,7 @@ export default function Home() {
                     key={item.problemTitle}
                     className="grid md:grid-cols-2 gap-5 rounded-2xl border border-gray-200 p-5 md:p-7 hover:border-emerald-200 transition-colors"
                   >
-                    {/* Problem */}
+                    
                     <div className="flex gap-4">
                       <div className="shrink-0 w-11 h-11 rounded-xl bg-red-50 flex items-center justify-center">
                         <ProblemIcon className="w-5 h-5 text-red-500" />
@@ -428,7 +443,7 @@ export default function Home() {
                       </div>
                     </div>
 
-                    {/* Solution */}
+                 
                     <div className="flex gap-4 md:border-l md:border-gray-100 md:pl-7">
                       <div className="shrink-0 w-11 h-11 rounded-xl bg-emerald-50 flex items-center justify-center">
                         <SolutionIcon className="w-5 h-5 text-emerald-600" />
@@ -454,7 +469,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-
+*/}
         {/* --- SECTION SOMBRE : SIMULATION ANALOGIQUE & MICROCONTROLLER --- */}
         <section className="bg-slate-950 py-20 md:py-28 text-white">
           <div className="container mx-auto px-4">

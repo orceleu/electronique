@@ -151,7 +151,7 @@ export default function ElectronicsCoursePage() {
             </p>
             <div className="flex items-center gap-4">
               <p className="text-emerald-700 font-bold underline">
-                Login to enroll now for free.
+                Sign up to enroll now.
               </p>
             </div>
           </div>

@@ -30,12 +30,16 @@ export default function GetFullAccess() {
 
           <div>
             <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
-              ONE PAYMENT. FOREVER YOURS.
+              GET FULL ACCESS.
             </p>
             <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
-              Unlock 200+ reliable schematics, eBooks, and powerful simulators.
-              Your electronics toolbox just got a serious upgrade. No monthly
-              bills, no drama!
+              Unlock 200+{" "}
+              <span className="underline font-bold">Reliable Schematics,</span>{" "}
+              <span className="underline font-bold">EBooks,</span>{" "}
+              <span className="underline font-bold">
+                Structured Videos courses,
+              </span>
+              and <span className="underline font-bold  ">Simulators</span>.
             </p>
           </div>
         </div>

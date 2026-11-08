@@ -97,12 +97,13 @@ export default function GetFullAccessSEO() {
               </div>
               <div>
                 <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
-                  ONE PAYMENT. FOREVER YOURS.
+                  GET FULL ACCESS.
                 </p>
                 <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
-                  Unlock 200+ reliable schematics, eBooks, and powerful
-                  simulators. Your electronics toolbox just got a serious
-                  upgrade. No monthly bills, no drama!
+                  Unlock 200+{" "}
+                  <span className="underline ">reliable schematics,</span>{" "}
+                  <span className="underline ">eBooks,</span> and
+                  <span className="underline ">simulators</span>.
                 </p>
               </div>
             </div>
@@ -152,12 +153,13 @@ export default function GetFullAccessSEO() {
                   </div>
                   <div>
                     <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
-                      ONE PAYMENT. FOREVER YOURS.
+                      GET FULL ACCESS.
                     </p>
                     <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
-                      Unlock 200+ reliable schematics, eBooks, and powerful
-                      simulators. Your electronics toolbox just got a serious
-                      upgrade. No monthly bills, no drama!
+                      Unlock 200+{" "}
+                      <span className="underline ">reliable schematics,</span>{" "}
+                      <span className="underline ">eBooks,</span> and
+                      <span className="underline ">simulators</span>.
                     </p>
                   </div>
                 </div>
