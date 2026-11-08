@@ -20,9 +20,11 @@ import {
 import logo from "@/public/logo/circuit_skills_logo.jpg";
 
 import {
+  Activity,
   AudioWaveformIcon,
   Book,
   CalculatorIcon,
+  CircuitBoard,
   CircuitBoardIcon,
   Eye,
   EyeOff,
@@ -47,7 +49,7 @@ import { MdUpdate } from "react-icons/md";
 import Image from "next/image";
 import mastercard from "@/public/logo/mastercard.png";
 import securePayment from "@/public/logo/securepayment.png";
-import { FcGoogle } from "react-icons/fc";
+import { FcCircuit, FcGoogle } from "react-icons/fc";
 import { FaStripe, FaGoogle } from "react-icons/fa6";
 import { IoSchool } from "react-icons/io5";
 import { IoMdVideocam } from "react-icons/io";
@@ -393,22 +395,18 @@ export default function LoginPoppup({
                             icon={
                               <CalculatorIcon className="text-emerald-600" />
                             }
-                            text="Professional-grade tools & Formulas"
+                            text="Calculators"
                           />
                           <Feature
-                            icon={
-                              <AudioWaveformIcon className="text-yellow-500" />
-                            }
+                            icon={<Activity className="text-yellow-500" />}
                             text="Simulators for Circuit Testing (PRO)"
                           />
                           <Feature
-                            icon={<MdUpdate className="text-emerald-600" />}
-                            text="Regular Updates/Circuits"
+                            icon={<FcCircuit className="text-emerald-600" />}
+                            text="Basics Circuits"
                           />
                           <Feature
-                            icon={
-                              <CircuitBoardIcon className="text-yellow-500" />
-                            }
+                            icon={<CircuitBoard className="text-yellow-500" />}
                             text="200+ Schematics (PRO)"
                           />{" "}
                           <Feature

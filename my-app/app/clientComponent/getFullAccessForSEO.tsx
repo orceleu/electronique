@@ -196,7 +196,7 @@ export default function GetFullAccessSEO() {
                       }
                     }}
                   >
-                    Get full access ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
+                    Get full access({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}
                     $)
                   </Button>
                 </div>

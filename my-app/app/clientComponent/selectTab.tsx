@@ -897,9 +897,7 @@ export default function SelectTab() {
               </TabsTrigger>
             </TabsList>
           </div>
-
           {/* ==================== CALCULATOR ==================== */}
-
           <TabsContent value="Calculator">
             <div className="flex justify-center">
               <Input
@@ -959,9 +957,7 @@ export default function SelectTab() {
             <br />
             <br />
           </TabsContent>
-
           {/* ==================== SCHEMATICS ==================== */}
-
           <TabsContent value="Schematics">
             <div className="flex justify-center">
               <Input
@@ -1120,27 +1116,25 @@ export default function SelectTab() {
             </div>
 
             <br />
-
-            <p
-              className="text-center underline text-emerald-600 cursor-pointer select-none"
-              onClick={() => {
-                toast({
-                  variant: "default",
-                  title: `${textUpgradeSimple}`,
-                });
-              }}
-            >
-              SEE more.
-            </p>
-
+            <div className="flex justify-center">
+              <Button
+                variant={"outline"}
+                onClick={() => {
+                  toast({
+                    variant: "default",
+                    title: `${textUpgradeSimple}`,
+                  });
+                }}
+              >
+                See more.
+              </Button>
+            </div>
             <br />
             <br />
             <br />
             <br />
           </TabsContent>
-
           {/* ==================== COMPONENTS ==================== */}
-
           <TabsContent value="Component">
             <div className="flex justify-center">
               <Input
@@ -1249,16 +1243,15 @@ export default function SelectTab() {
               ))}
             </div>
           </TabsContent>
-
           {/* ==================== COURSES ==================== */}
-
           <TabsContent value="Courses">
             <ElectronicsCoursePage />
 
             <br />
             <br />
             <br />
-          </TabsContent>
+          </TabsContent>{" "}
+          <Separator />
         </Tabs>
       )}
     </div>

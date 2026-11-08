@@ -333,10 +333,8 @@ export default function Home() {
                 </span>
 
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
-                  Learn Electronics by Understanding,{" "}
-                  <span className="text-emerald-600">
-                    Building, and Simulating.
-                  </span>
+                  Understand Electronics{" "}
+                  <span className="text-emerald-600">Like never before.</span>
                 </h1>
 
                 <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
@@ -364,7 +362,7 @@ export default function Home() {
                 {/* Decorative background */}
                 <div className="absolute -inset-4 rounded-3xl bg-emerald-100/60 blur-2xl" />
 
-                <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
+                <div className="relative overflow-hidden rounded-md border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
                   <Image
                     src={screen_demo}
                     alt="CircuitSkill electronics simulator showing an interactive circuit simulation"
@@ -461,19 +459,13 @@ export default function Home() {
         <section className="bg-slate-950 py-20 md:py-28 text-white">
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-16 max-w-3xl text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                <Activity className="h-3.5 w-3.5" />
-                Interactive simulation
-              </span>
-
               <h2 className="mt-5 text-3xl font-bold tracking-tight md:text-5xl">
                 Learn by building. Understand by experimenting.
               </h2>
 
               <p className="mt-5 text-lg leading-relaxed text-slate-400">
                 From analog electronics to programmable microcontrollers,
-                explore, build, and test circuits directly in your browser. No
-                physical components or installation required.
+                explore, build, and test circuits directly in your browser.
               </p>
             </div>
 
@@ -574,38 +566,6 @@ export default function Home() {
                   </ul>
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* --- ARDUINO / ESP32 + BIBLIOTHÈQUE (3 PILIERS) --- */}
-        <section className="bg-white py-20 md:py-28">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight">
-                Everything you need to learn by doing
-              </h2>
-              <p className="text-lg text-slate-500">
-                Analyze, simulate, and understand, all in one place.
-              </p>
-            </div>
-
-            <div className="grid gap-6 md:grid-cols-3">
-              <PillarCard
-                icon={<Activity className="h-6 w-6" />}
-                title="Analog simulation"
-                desc="Test analog circuits and see exactly how signals behave before touching a breadboard."
-              />
-              <PillarCard
-                icon={<Cpu className="h-6 w-6" />}
-                title="Arduino, ESP32 & microcontrollers"
-                desc="Simulate Arduino and ESP32 projects with sensors, LEDs, and displays, and understand how code and hardware work together."
-              />
-              <PillarCard
-                icon={<Library className="h-6 w-6" />}
-                title="200+ schematics"
-                desc="Browse a curated library of popular and professional schematics and study how real circuits are designed."
-              />
             </div>
           </div>
         </section>
@@ -734,8 +694,11 @@ export default function Home() {
         </section>
 
         {/* --- FAQ --- */}
-        <section className="container mx-auto max-w-4xl px-4 py-24">
-          <h2 className="mb-16 text-center text-4xl font-bold">FAQ</h2>
+        <section className="container mx-auto max-w-4xl px-4 py-16">
+          {" "}
+          <h2 className="mb-16 text-center text-4xl font-bold underline">
+            FAQ
+          </h2>
           <div className="grid gap-4">
             <FAQItem
               q={`What exactly is ${appName}?`}

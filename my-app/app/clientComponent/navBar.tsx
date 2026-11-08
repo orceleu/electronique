@@ -16,6 +16,7 @@ import {
   MenuIcon,
   Signal,
   Video,
+  Activity,
 } from "lucide-react";
 
 import {
@@ -250,7 +251,7 @@ export default function NavBar() {
       href: "/simulators",
       label: "Simulators",
       title: "simulate circuit & board",
-      icon: <AudioWaveform className="text-emerald-600 " />,
+      icon: <Activity className="text-emerald-600 " />,
     },
   ];
 
