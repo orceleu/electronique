@@ -29,17 +29,19 @@ export default function GetFullAccess() {
           </div>
 
           <div>
-            <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
-              GET FULL ACCESS.
+            <p className="text-gray-800 text-xs md:text-sm font-extrabold flex items-center justify-center md:justify-start gap-2">
+              LIFETIME ACCESS.
             </p>
             <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
               Unlock 200+{" "}
               <span className="underline font-bold">Reliable Schematics,</span>{" "}
               <span className="underline font-bold">EBooks,</span>{" "}
+              <span className="underline font-bold">Calculators,</span>{" "}
               <span className="underline font-bold">
                 Structured Videos courses,
-              </span>
-              and <span className="underline font-bold  ">Simulators</span>.
+              </span>{" "}
+              <span className="underline font-bold">AI tutor,</span> and{" "}
+              <span className="underline font-bold  ">Simulators</span>.
             </p>
           </div>
         </div>

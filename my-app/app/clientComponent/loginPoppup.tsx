@@ -53,6 +53,7 @@ import { FcCircuit, FcGoogle } from "react-icons/fc";
 import { FaStripe, FaGoogle } from "react-icons/fa6";
 import { IoSchool } from "react-icons/io5";
 import { IoMdVideocam } from "react-icons/io";
+import { PiOpenAiLogo } from "react-icons/pi";
 
 interface params {
   btn_text: string;
@@ -215,7 +216,6 @@ export default function LoginPoppup({
 
   return (
     <div>
-      {" "}
       <Dialog>
         <DialogTrigger asChild>
           <Button
@@ -223,7 +223,7 @@ export default function LoginPoppup({
             size="sm"
             className={`${text_color} ${bg_color} ${hover_color} font-bold w-full`}
           >
-            {btn_text}{" "}
+            {btn_text}
             {isSeo && (
               <span data-nosnippet>
                 ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
@@ -233,7 +233,6 @@ export default function LoginPoppup({
         </DialogTrigger>
         <DialogContent>
           <DialogTitle>
-            {" "}
             <Image
               src={logo}
               alt="Circuitskills logo "
@@ -395,8 +394,8 @@ export default function LoginPoppup({
                             text="Simulators for Circuit Testing (PRO)"
                           />
                           <Feature
-                            icon={<FcCircuit className="text-emerald-600" />}
-                            text="Basics Circuits"
+                            icon={<PiOpenAiLogo className="text-emerald-600" />}
+                            text="AI intergration"
                           />
                           <Feature
                             icon={<CircuitBoard className="text-yellow-500" />}

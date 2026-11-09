@@ -96,8 +96,8 @@ export default function GetFullAccessSEO() {
                 <MdWorkspacePremium className="h-5 w-5 text-yellow-500" />
               </div>
               <div>
-                <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
-                  GET FULL ACCESS.
+                <p className="text-gray-800 text-xs md:text-sm font-extrabold flex items-center justify-center md:justify-start gap-2">
+                  LIFETIME ACCESS.
                 </p>
                 <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
                   Unlock 200+{" "}
@@ -152,8 +152,8 @@ export default function GetFullAccessSEO() {
                     <MdWorkspacePremium className="h-5 w-5 text-yellow-500" />
                   </div>
                   <div>
-                    <p className="text-gray-800 text-xs md:text-sm font-bold flex items-center justify-center md:justify-start gap-2">
-                      GET FULL ACCESS.
+                    <p className="text-gray-800 text-xs md:text-sm font-extrabold flex items-center justify-center md:justify-start gap-2">
+                      LIFETIME ACCESS.
                     </p>
                     <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
                       Unlock 200+{" "}

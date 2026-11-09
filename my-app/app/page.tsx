@@ -175,12 +175,12 @@ const userComments = [
   {
     names: "James",
     metier: "Electrical engineer",
-    text: "It's absolutely brilliant, can't fault this website one bit. saves me a lot of time, and being able to simulate them right in the browser is pretty cool",
+    text: "It's absolutely brilliant, I can't fault this website one bit. It saves me a lot of time, and being able to simulate circuits right in the browser is genuinely impressive.",
   },
   {
     names: "Corpes",
     metier: "Electronician",
-    text: "A huge library of schematics and can actually simulate online,A must have! Thanks.",
+    text: "A huge library of schematics, plus an AI tutor, that's a big plus. A must-have! Thanks.",
   },
   {
     names: "Carl",
