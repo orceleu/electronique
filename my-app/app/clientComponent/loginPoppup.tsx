@@ -141,7 +141,10 @@ export default function LoginPoppup({
 
           sessionStorage.setItem("firstSignUp", "yes");
         }
-        router.replace("/overview");
+        setTimeout(() => {
+          setIsLoginLoading(false);
+          router.push("/overview");
+        }, 1000);
       }
     } catch (error) {
       console.error(error);
@@ -177,7 +180,7 @@ export default function LoginPoppup({
         sendEmail(email, welcomeEmail);
         sessionStorage.setItem("firstSignUp", "yes");
 
-        router.replace("/overview");
+        router.push("/overview");
       } else {
         console.log("createUserWithEmailAndPassword error");
       }
@@ -203,7 +206,7 @@ export default function LoginPoppup({
       );
       console.log(userCresidential.user);
 
-      router.replace("/overview");
+      router.push("/overview");
     } catch (error) {
       console.log(error);
       setIsLoginLoading(false);
