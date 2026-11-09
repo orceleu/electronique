@@ -297,6 +297,7 @@ import {
 } from "lucide-react";
 import Footer from "./clientComponent/footer";
 import { PiOpenAiLogoBold } from "react-icons/pi";
+import GetFullAccessForSEO from "./clientComponent/getFullAccessForSEO";
 
 // Place tes vidéos dans /public/videos/ (ou remplace par des URLs CDN)
 const HERO_VIDEO =
@@ -746,7 +747,7 @@ With integrated ChatGPT AI assistance, users can get further explanations, ask f
           </div>
         </section>
 
-        <GetFullAccess />
+        <GetFullAccessForSEO />
         <Footer />
       </main>
     </div>

@@ -37,18 +37,20 @@ export const metadata: Metadata = {
 
 export default function Schematics() {
   return (
-    <div className="pcb-page">
-      <br />
-      <br />
-      <br />
-      <div>
-        <GetFullAccessSEO />
+    <>
+      {" "}
+      <div className="pcb-page">
+        <br />
+        <br />
+        <br />
+
         <div className="p-2  md:mt-0 md:p-[150px]">
           <Containt />
         </div>
-      </div>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>{" "}
+      <GetFullAccessSEO />
+    </>
   );
 }

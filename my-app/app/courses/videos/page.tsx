@@ -40,18 +40,14 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="pcb-page">
-      <div
-        className="p-2
-      "
-      >
-        <br />
-        <br />
-        <br />
-        <CircuitCoursePage />
-        <GetFullAccessSEO />
-      </div>
-      <Footer />
-    </main>
+    <>
+      <main className="pcb-page">
+        <div className="p-2">
+          <CircuitCoursePage />
+        </div>
+        <Footer />
+      </main>{" "}
+      <GetFullAccessSEO />
+    </>
   );
 }

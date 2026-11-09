@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   Clock,
   Clock3,
+  Crown,
   Download,
   LockKeyhole,
   PlayCircle,
@@ -614,15 +615,19 @@ export default function CircuitCoursePage() {
       {/* Top row: desktop lesson navigation + video player */}
       <div className="mx-auto flex w-full max-w-[1600px] rounded-lg flex-col lg:flex-row">
         {/* Desktop course navigation */}
-        <aside className="hidden w-72 shrink-0 border-r rounded-lg border-slate-200 bg-white lg:flex lg:min-h-screen lg:flex-col">
-          <div className="border-b rounded-lg border-slate-100 p-5">
+
+        <aside className="hidden w-72 shrink-0 border-r border-slate-200 bg-white rounded-lg md:mt-16 lg:flex lg:flex-col h-[590px] overflow-hidden">
+          {/* Header */}
+          <div className="shrink-0 border-b border-slate-100 p-5">
             <div className="mb-2 flex items-center gap-2 text-slate-900">
               <BookOpen className="h-5 w-5 text-emerald-600" />
               <h2 className="text-lg font-bold">Electronics Course</h2>
             </div>
+
             <p className="text-sm text-slate-500">
               {completedLessons} of {allLessons.length} lessons completed
             </p>
+
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-slate-100">
               <div
                 className="h-full rounded-full bg-emerald-600 transition-all duration-500"
@@ -630,13 +635,16 @@ export default function CircuitCoursePage() {
               />
             </div>
           </div>
-          <ScrollArea className="h-screen">
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5">
+
+          {/* Scrollable lessons */}
+          <ScrollArea className="flex-1 min-h-0">
+            <div className="px-4 py-5">
               {courseData.map((section) => (
                 <div key={section.id} className="mb-7">
                   <h3 className="mb-3 text-xs font-bold uppercase tracking-wide text-slate-500">
                     {section.title}
                   </h3>
+
                   <ul className="space-y-1">
                     {section.lessons.map((lesson) => {
                       const isActive = activeLesson.id === lesson.id;
@@ -660,6 +668,7 @@ export default function CircuitCoursePage() {
                             ) : (
                               <PlayCircle className="h-4 w-4 shrink-0 text-slate-400" />
                             )}
+
                             <span className="min-w-0 flex-1">
                               {lesson.title}
                             </span>
@@ -672,25 +681,65 @@ export default function CircuitCoursePage() {
               ))}
             </div>
           </ScrollArea>
-          <Separator />
+
+          <Separator className="shrink-0" />
         </aside>
 
         {/* Video player */}
         <main className="min-w-0 flex-1">
           <div className="mx-auto w-full max-w-5xl">
-            <section className="bg-black ">
-              <div className="relative mt-16 aspect-video w-full overflow-hidden">
+            <section className="bg-black">
+              <div className="relative mt-16 aspect-video w-full overflow-hidden bg-black">
+                {/* Video */}
                 <video
                   key={activeLesson.videoUrl}
-                  controls
+                  controls={!isPro}
                   playsInline
                   controlsList="nodownload noremoteplayback"
                   onContextMenu={(event) => event.preventDefault()}
                   onPlay={() => recordLessonAsWatched(activeLesson)}
                   onEnded={completeActiveLesson}
-                  className="h-full w-full object-contain"
+                  className={`h-full w-full object-contain transition-all duration-500 ${
+                    !isPro
+                      ? "scale-105 blur-lg opacity-40 pointer-events-none"
+                      : ""
+                  }`}
                   src={activeLesson.videoUrl}
                 />
+
+                {/* PRO Overlay */}
+                {!isPro && (
+                  <div
+                    onClick={() =>
+                      toast({
+                        variant: "default",
+                        title: textUpgrade,
+                      })
+                    }
+                    className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-slate-950/50 backdrop-blur-[2px]"
+                  >
+                    <div className="flex flex-col items-center px-4 text-center">
+                      {/* Crown icon */}
+                      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 shadow-lg shadow-amber-500/10">
+                        <Crown className="h-8 w-8 text-amber-400" />
+                      </div>
+
+                      {/* PRO badge */}
+                      <span className="rounded-full border border-amber-400/30 bg-amber-400/15 px-4 py-1.5 text-xs font-extrabold tracking-[0.2em] text-amber-400">
+                        PRO CONTENT
+                      </span>
+
+                      <h3 className="mt-4 text-xl font-bold text-white sm:text-2xl">
+                        Unlock this lesson
+                      </h3>
+
+                      <p className="mt-2 max-w-xs text-sm text-slate-300">
+                        Get full access to all electronics lessons with
+                        CircuitSkill Pro.
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
             </section>
           </div>

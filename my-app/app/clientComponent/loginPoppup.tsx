@@ -78,8 +78,8 @@ export default function LoginPoppup({
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoginLoading, setIsLoginLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(true);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(true);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // États pour afficher/masquer les formulaires email/password à la demande
   const [showEmailLogin, setShowEmailLogin] = useState(false);
@@ -397,7 +397,9 @@ export default function LoginPoppup({
                             text="Simulators for Circuit Testing (PRO)"
                           />
                           <Feature
-                            icon={<PiOpenAiLogo className="text-emerald-600" />}
+                            icon={
+                              <PiOpenAiLogo className="text-emerald-600 size-5" />
+                            }
                             text="AI intergration"
                           />
                           <Feature
@@ -405,8 +407,10 @@ export default function LoginPoppup({
                             text="200+ Schematics (PRO)"
                           />{" "}
                           <Feature
-                            icon={<IoMdVideocam className="text-emerald-600" />}
-                            text="3+ Hours of On-Demand Video Lessons"
+                            icon={
+                              <IoMdVideocam className="text-yellow-500 size-6" />
+                            }
+                            text="3+ Hours of On-Demand Video Lessons (PRO)"
                           />
                           <Feature
                             icon={<Book className="text-yellow-500" />}

@@ -95,15 +95,23 @@ export default function GetFullAccessSEO() {
               <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-yellow-500/10 text-yellow-500">
                 <MdWorkspacePremium className="h-5 w-5 text-yellow-500" />
               </div>
+
               <div>
                 <p className="text-gray-800 text-xs md:text-sm font-extrabold flex items-center justify-center md:justify-start gap-2">
                   LIFETIME ACCESS.
                 </p>
                 <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
                   Unlock 200+{" "}
-                  <span className="underline ">reliable schematics,</span>{" "}
-                  <span className="underline ">eBooks,</span> and
-                  <span className="underline ">simulators</span>.
+                  <span className="underline font-bold">
+                    Reliable Schematics,
+                  </span>{" "}
+                  <span className="underline font-bold">EBooks,</span>{" "}
+                  <span className="underline font-bold">Calculators,</span>{" "}
+                  <span className="underline font-bold">
+                    Structured Videos courses,
+                  </span>{" "}
+                  <span className="underline font-bold">AI tutor,</span> and{" "}
+                  <span className="underline font-bold  ">Simulators</span>.
                 </p>
               </div>
             </div>
@@ -151,15 +159,23 @@ export default function GetFullAccessSEO() {
                   <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-full bg-yellow-500/10 text-yellow-500">
                     <MdWorkspacePremium className="h-5 w-5 text-yellow-500" />
                   </div>
+
                   <div>
                     <p className="text-gray-800 text-xs md:text-sm font-extrabold flex items-center justify-center md:justify-start gap-2">
                       LIFETIME ACCESS.
                     </p>
                     <p className="text-slate-700 text-[11px] md:text-sm leading-tight">
                       Unlock 200+{" "}
-                      <span className="underline ">reliable schematics,</span>{" "}
-                      <span className="underline ">eBooks,</span> and
-                      <span className="underline ">simulators</span>.
+                      <span className="underline font-bold">
+                        Reliable Schematics,
+                      </span>{" "}
+                      <span className="underline font-bold">EBooks,</span>{" "}
+                      <span className="underline font-bold">Calculators,</span>{" "}
+                      <span className="underline font-bold">
+                        Structured Videos courses,
+                      </span>{" "}
+                      <span className="underline font-bold">AI tutor,</span> and{" "}
+                      <span className="underline font-bold  ">Simulators</span>.
                     </p>
                   </div>
                 </div>
@@ -183,7 +199,7 @@ export default function GetFullAccessSEO() {
                   <Button
                     variant="outline"
                     size="sm"
-                    className="font-bold text-emerald-600"
+                    className="font-bold text-white hover:bg-emerald-500 bg-emerald-600"
                     onClick={() => {
                       if (priceIdInitial) {
                         selectPlan(
