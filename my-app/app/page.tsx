@@ -59,20 +59,18 @@ import PageView from "./clientComponent/pixel/facebookPixel";
 import AdBanner from "./clientComponent/AdsBanner";
 
 export const metadata: Metadata = {
-  title: `CircuitSkill –simulators, schematics, calculators, and resources to master electronics.`,
-  description: `Whether you're just starting out or a confirmed electronics enthusiast, master circuit design with a wealth of resources.`,
+  title: `CircuitSkill: Online circuit simulators & schematics Library.`,
+  description: `Build, simulate, and learn electronics with CircuitSkill. Explore analog circuits, Arduino, ESP32 projects, and a library of 200+ reliable schematics. Download eBooks and access interactive calculators to master electronics.`,
   keywords: [
     "learn electronics",
-    "electronics calculators",
-    "electronics circuit",
-    "master electronics",
     "circuit diagrams",
     "electronics ebooks",
     "electronics tools",
     "schematic explanations",
     "CircuitSkill",
     "master electronics",
-    "circuit calculator",
+    "circuit simulator",
+    "online electronics simulator",
   ],
   alternates: {
     canonical: `${WEBSITE_URL}/`,
