@@ -590,7 +590,7 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-                Plus powerful learning tools
+                Learn faster, smarter.
               </h2>
               <p className="text-lg text-slate-500">
                 Calculators, video courses, AI integration and downloadable
