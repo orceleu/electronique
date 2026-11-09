@@ -22,8 +22,9 @@ import {
   SCHEMATIC_HISTORY_KEY,
   SchematicVisit,
 } from "../clientComponent/schematicHistory";
-import { schematicsFree } from "../constKey/constKey";
+import { priceIdInitial, schematicsFree } from "../constKey/constKey";
 import Image from "next/image";
+import axios from "axios";
 
 const COURSE_STORAGE_KEY = "circuitskill-course-progress-v1";
 // Used to keep progress accurate for localStorage entries saved before totalLessons existed.
@@ -131,7 +132,54 @@ export default function OverviewPage() {
   );
   const [schematicsLoading, setSchematicsLoading] = useState(true);
   const [schematicsError, setSchematicsError] = useState("");
+  async function selectPlan(
+    price_id: string,
+    stripeCustomerEmail: string | null,
+    userId: string | null,
+    credit: number,
+    isUpdate: boolean,
+  ) {
+    console.log(price_id);
 
+    await axios
+      .post("/api/checkout", {
+        price_Id: price_id,
+        user_Id: userId,
+        customer_Email: stripeCustomerEmail,
+        credits: credit,
+        isUpdate: isUpdate,
+      })
+      .then((res) => {
+        console.log(res.data);
+        router.push(`${res.data.session}`);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  }
+
+  useEffect(() => {
+    const flag = sessionStorage.getItem("firstSignUp");
+    if (user) {
+      if (flag === "yes") {
+        // 🧹 Nettoie immédiatement le flag (évite de le relire au refresh)
+        sessionStorage.removeItem("firstSignUp");
+
+        // ⏳ Attends 3 secondes puis redirige
+        const timer = setTimeout(() => {
+          selectPlan(
+            priceIdInitial ? priceIdInitial : "",
+            user.email,
+            user.uid,
+            2000,
+            false,
+          );
+        }, 2000);
+
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [user]);
   useEffect(() => {
     setSchematicHistory(readSchematicHistory());
     const handleStorage = (event: StorageEvent) => {

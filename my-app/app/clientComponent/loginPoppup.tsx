@@ -137,10 +137,8 @@ export default function LoginPoppup({
       if (resUser) {
         if (isNewUser) {
           sendEmail(resUser.email || "", welcomeEmail);
-          if (priceIdInitial) {
-            selectPlan(priceIdInitial, resUser.email, resUser.uid, 2000, false);
-            return;
-          }
+
+          sessionStorage.setItem("firstSignUp", "yes");
         }
         router.replace("/overview");
       }
@@ -176,12 +174,7 @@ export default function LoginPoppup({
         setPassword("");
         setConfirmPassword("");
         sendEmail(email, welcomeEmail);
-
-        if (priceIdInitial) {
-          selectPlan(priceIdInitial, res.user.email, res.user.uid, 2000, false);
-        } else {
-          console.log("undefined");
-        }
+        sessionStorage.setItem("firstSignUp", "yes");
 
         router.replace("/overview");
       } else {
