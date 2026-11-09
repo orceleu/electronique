@@ -164,6 +164,51 @@ const Footer: React.FC = () => {
               style={{ height: "54px", width: "auto" }}
             />
           </a>
+          <a
+            href="https://fazier.com/launches/circuitskill.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
+              width={120}
+              alt="Fazier badge"
+            />
+          </a>
+          <a
+            href="https://launchbuck.com/p/circuitskill"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="https://launchbuck.com/badges/card-light.png"
+              alt="CircuitSkill — Featured on LaunchBuck"
+              width="190"
+              height="58"
+            />
+          </a>
+          <a
+            href="https://dang.ai"
+            target="_blank"
+            rel="dofollow noopener"
+            style={{ display: "inline-block", textDecoration: "none" }}
+          >
+            <img
+              src="https://assets.dang.ai/badges/dang-verified-dark.png"
+              alt="Verified on DANG!"
+              width="260"
+              height="94"
+              style={{
+                display: "block",
+                width: 260,
+                maxWidth: "100%",
+                height: "auto",
+                border: 0,
+                outline: "none",
+                textDecoration: "none",
+              }}
+            />
+          </a>
         </div>
       </div>
       <br />
