@@ -693,14 +693,15 @@ export default function CircuitCoursePage() {
                 {/* Video */}
                 <video
                   key={activeLesson.videoUrl}
-                  controls={!isPro}
+                  controls={isPro || !!activeLesson.isFree}
                   playsInline
+                  preload="metadata"
                   controlsList="nodownload noremoteplayback"
                   onContextMenu={(event) => event.preventDefault()}
                   onPlay={() => recordLessonAsWatched(activeLesson)}
                   onEnded={completeActiveLesson}
                   className={`h-full w-full object-contain transition-all duration-500 ${
-                    !isPro
+                    !isPro && !activeLesson.isFree
                       ? "scale-105 blur-lg opacity-40 pointer-events-none"
                       : ""
                   }`}
@@ -708,37 +709,47 @@ export default function CircuitCoursePage() {
                 />
 
                 {/* PRO Overlay */}
-                {!isPro && (
-                  <div
+                {!isPro && !activeLesson.isFree && (
+                  <button
+                    type="button"
                     onClick={() =>
                       toast({
                         variant: "default",
                         title: textUpgrade,
                       })
                     }
-                    className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center bg-slate-950/50 backdrop-blur-[2px]"
+                    aria-label="Unlock this lesson with CircuitSkill Pro"
+                    className="absolute inset-0 z-10 flex w-full cursor-pointer items-center justify-center bg-slate-950/50 px-3 text-center backdrop-blur-[2px]"
                   >
-                    <div className="flex flex-col items-center px-4 text-center">
-                      {/* Crown icon */}
-                      <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/30 bg-amber-400/10 shadow-lg shadow-amber-500/10">
-                        <Crown className="h-8 w-8 text-amber-400" />
+                    <div className="flex max-w-sm flex-col items-center">
+                      {/* Crown */}
+                      <div className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/10 shadow-lg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-2xl">
+                        <Crown className="h-5 w-5 text-amber-400 sm:h-8 sm:w-8" />
                       </div>
 
-                      {/* PRO badge */}
-                      <span className="rounded-full border border-amber-400/30 bg-amber-400/15 px-4 py-1.5 text-xs font-extrabold tracking-[0.2em] text-amber-400">
+                      {/* PRO Badge */}
+                      <span className="rounded-full border border-amber-400/30 bg-amber-400/15 px-2.5 py-1 text-[9px] font-extrabold tracking-[0.15em] text-amber-400 sm:px-4 sm:py-1.5 sm:text-xs sm:tracking-[0.2em]">
                         PRO CONTENT
                       </span>
 
-                      <h3 className="mt-4 text-xl font-bold text-white sm:text-2xl">
+                      {/* Title */}
+                      <h3 className="mt-2 text-sm font-bold text-white sm:mt-4 sm:text-2xl">
                         Unlock this lesson
                       </h3>
 
-                      <p className="mt-2 max-w-xs text-sm text-slate-300">
+                      {/* Description */}
+                      <p className="mt-1 max-w-[230px] text-[10px] leading-relaxed text-slate-300 sm:mt-2 sm:max-w-xs sm:text-sm">
                         Get full access to all electronics lessons with
                         CircuitSkill Pro.
                       </p>
+
+                      {/* Upgrade indicator */}
+                      <span className="mt-2 inline-flex items-center gap-1 rounded-lg bg-amber-400 px-3 py-1.5 text-[10px] font-bold text-slate-950 transition hover:bg-amber-300 sm:mt-4 sm:px-5 sm:py-2.5 sm:text-sm">
+                        <Crown className="h-3 w-3 sm:h-4 sm:w-4" />
+                        Unlock with Pro
+                      </span>
                     </div>
-                  </div>
+                  </button>
                 )}
               </div>
             </section>
