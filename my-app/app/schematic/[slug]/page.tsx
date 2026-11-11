@@ -1,13 +1,6 @@
 "use client";
 import { Button } from "@/components/ui/button";
-import {
-  ArrowLeftIcon,
-  Download,
-  LoaderIcon,
-  ReplyAllIcon,
-  SendIcon,
-  UserIcon,
-} from "lucide-react";
+import { Download } from "lucide-react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
@@ -17,41 +10,18 @@ import {
   doc,
   getDoc,
   getDocs,
-  query,
   setDoc,
   updateDoc,
-  where,
 } from "firebase/firestore";
 import { auth, db } from "@/app/auth/firebase/config";
-
-import { Message, useChat } from "@ai-sdk/react";
-
-import { Input } from "@/components/ui/input";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import FormattedText from "@/app/clientComponent/formattedText";
 import Footer from "@/app/clientComponent/footer";
-import { FaRobot } from "react-icons/fa6";
-import { IoClose, IoReload } from "react-icons/io5";
 import { useAuth } from "@/app/auth/context/AuthContext";
-import { onAuthStateChanged, User } from "firebase/auth";
-import { useToast } from "@/components/hooks/use-toast";
-import { appName, schematicsFree, textUpgrade } from "@/app/constKey/constKey";
-import ContextualAiAssistant from "@/app/clientComponent/contextualAiAssistant";
+import { onAuthStateChanged } from "firebase/auth";
+import { appName, schematicsFree } from "@/app/constKey/constKey";
+import SchematicChatbot, {
+  ChatMessage,
+} from "@/app/clientComponent/SchematicChatbot";
 import { recordSchematicVisit } from "@/app/clientComponent/schematicHistory";
-import logo from "@/public/logo/circuit_skills_logo.jpg";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-type MessageEntry = {
-  role: string;
-  message: string;
-  conversation_id: string;
-  created_at: string;
-};
-// ChatMessage attendu par useChat
 
 interface Document {
   name: string;
@@ -60,6 +30,7 @@ interface Document {
   imageUrl: string;
   desc: string;
 }
+
 export default function Schematics({
   params,
 }: {
@@ -69,205 +40,63 @@ export default function Schematics({
   const docKey = useRef("");
   const searchParams = useSearchParams();
   const schematicUrl = searchParams.get("data");
-  const { toast } = useToast();
-  const [responsePro, setResponsePro] = useState(true);
-  const [credits, setCredits] = useState(0);
+  const [responsePro] = useState(true);
+  const creditsRef = useRef(0);
   const route = useRouter();
   const userEmail = useRef<string | null>("");
-  const [user, setUser] = useState<User | null>(null);
   const { isPro } = useAuth();
   const [desc, setDesc] = useState("");
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const storedDesc = useRef("");
-  const parseMessages = (input: string): Message[] => {
-    const messages: Message[] = [];
 
-    // Nettoyage des ; orphelins
-    const fixed = input
-      .split("\n")
-      .map((line, index, arr) => {
-        if (line.trim() === ";" && index > 0) {
-          arr[index - 1] += ";";
-          return null;
-        }
-        return line;
-      })
-      .filter(Boolean)
-      .join("\n");
+  // Historique de conversation chargé depuis Firestore
+  const [initialMessages, setInitialMessages] = useState<ChatMessage[]>([]);
 
-    // Séparation par messages terminés par un `;`
-    const rawMessages = fixed
-      .split(/;\s*\n/)
-      .map((msg) => msg.trim())
-      .filter((msg) => msg.length > 0);
+  /* ---------------------------- Firestore ---------------------------- */
 
-    for (const raw of rawMessages) {
-      const parts = raw
-        .split(";")
-        .map((p) => p.trim())
-        .filter(Boolean);
-      const obj: Record<string, string> = {};
-
-      for (const part of parts) {
-        const [key, value] = part.split("&");
-        if (key && value !== undefined) {
-          obj[key] = value;
-        }
-      }
-
-      if (!obj.id || !obj.role || !obj.content) {
-        throw new Error("Message incomplet");
-      }
-
-      messages.push({
-        id: obj.id,
-        role: obj.role as "user" | "assistant",
-        content: obj.content,
-      });
-    }
-
-    return messages;
-  };
-  const formatMessages = (messages: Message[]): string => {
-    return messages
-      .map((msg) => `id&${msg.id};role&${msg.role};content&${msg.content};`)
-      .join("\n\n"); // Deux sauts de ligne entre chaque message
-  };
-
-  const {
-    messages,
-    setMessages,
-    input,
-    handleInputChange,
-    handleSubmit,
-    isLoading,
-    error,
-    reload,
-    stop,
-  } = useChat({
-    api: "/api/aichat",
-    streamProtocol: "text",
-    onResponse(response) {
-      console.log("generating response");
-    },
-    onFinish(message, options) {
-      updateChatAiUsedQuery();
-      createOrUpdateChatDocument(
-        userEmail.current,
-        formatMessages(messages),
-        docKey.current,
-      );
-    },
-  });
-
-  const data = [
-    {
-      type: "Basic circuits (amplifiers, RC filters, etc.)",
-      accuracy: "100%",
-    },
-    {
-      type: "Transistor-based circuits (logic, audio, power supply)",
-      accuracy: "~98%",
-    },
-    {
-      type: "Op-amp circuits (comparators, amplifiers, active filters)",
-      accuracy: "~98%",
-    },
-    {
-      type: "Mixed-signal circuits (simple analog + digital)",
-      accuracy: "~95%",
-    },
-    {
-      type: "RF circuits, high-frequency designs, or complex microcontroller systems",
-      accuracy: "~80% depending on clarity",
-    },
-  ];
-
-  /*
- 1 - convertir les donne en string format: "id:dhdjd;role:user;content:salut;"
-
-
-
-content
-: 
-"hi"
-createdAt
-: 
-Tue Apr 22 2025 15:04:10 GMT-0400 (Eastern Daylight Time) {}
-experimental_attachments
-: 
-undefined
-id
-: 
-"XhWqlpe8w2XICJoZ"
-parts
-: 
-[{…}]
-role
-: 
-"user"
-  */
   async function deleteConv() {
+    if (!userEmail.current) return;
     const schematicsCollection = collection(
       db,
-      `AiChat/${userEmail}/schematics`,
+      `AiChat/${userEmail.current}/schematics`,
     );
-    const newSchematicDocRef = doc(schematicsCollection, docKey.current);
-    await updateDoc(newSchematicDocRef, {
-      data: deleteField(), // 👈 supprime la map entière
-    });
+    const ref = doc(schematicsCollection, docKey.current);
+    await updateDoc(ref, { data: deleteField() });
+    setInitialMessages([]);
   }
+
   const getMessages = async (docName: string) => {
-    if (userEmail.current !== null && userEmail.current !== "") {
-      // Référence à la collection `schematics`
-      const schematicsCollection = collection(
-        db,
-        `AiChat/${userEmail.current}/schematics`,
+    if (!userEmail.current || !docName) return;
+    try {
+      const ref = doc(
+        collection(db, `AiChat/${userEmail.current}/schematics`),
+        docName,
       );
-
-      // Création d'un document avec ID auto
-      const newSchematicDocRef = doc(schematicsCollection, docName);
-
-      // Chemin complet vers le sous-document `doc`
-      //const nestedDocRef = doc(newSchematicDocRef, "doc", crypto.randomUUID());
-
-      const snapshot = await getDoc(newSchematicDocRef);
-
-      const messages = snapshot.get("data");
-
-      console.log(messages);
-      // setUserChat(messages);
-      setMessages(parseMessages(messages));
+      const snapshot = await getDoc(ref);
+      const raw = snapshot.get("data");
+      if (typeof raw === "string") {
+        try {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed))
+            setInitialMessages(parsed as ChatMessage[]);
+        } catch {
+          // ancien format (id&...;role&...) : ignoré
+        }
+      }
+    } catch (e) {
+      console.error("Erreur chargement conversation :", e);
     }
   };
+
   async function createOrUpdateChatDocument(
-    userEmail: string | null,
-    data: any,
+    email: string | null,
+    data: string,
     docName: string,
   ) {
-    console.log(data);
+    if (!email || !docName) return; // utilisateur non connecté : pas de sauvegarde
     try {
-      // Référence à la collection `schematics`
-      const schematicsCollection = collection(
-        db,
-        `AiChat/${userEmail}/schematics`,
-      );
-
-      // Création d'un document avec ID auto
-      const newSchematicDocRef = doc(schematicsCollection, docName);
-
-      // Chemin complet vers le sous-document `doc`
-      //const nestedDocRef = doc(newSchematicDocRef, "doc", crypto.randomUUID());
-
-      // const snapshot = await getDoc(newSchematicDocRef);
-      await setDoc(newSchematicDocRef, { data: data });
-      /*if (snapshot.exists()) {
-        console.log("Document exists. Updating...");
-        await updateChatDocument(newSchematicDocRef, { data: data });
-      } else {
-        console.log("Document does not exist. Creating...");
-        await setDoc(newSchematicDocRef, { data: data });
-      }*/
+      const ref = doc(collection(db, `AiChat/${email}/schematics`), docName);
+      await setDoc(ref, { data });
     } catch (error) {
       console.error(
         "Erreur lors de la création/mise à jour du document :",
@@ -276,24 +105,48 @@ role
     }
   }
 
+  const updateChatAiUsedQuery = async () => {
+    if (!userEmail.current) return;
+    const crd = creditsRef.current - 10;
+    try {
+      await updateDoc(doc(db, "users", userEmail.current), { credits: crd });
+      creditsRef.current = crd;
+    } catch (e) {
+      console.error("Error:", e);
+    }
+  };
+
+  // Appelé par le chatbot à la fin de chaque réponse
+  const handleMessagesChange = (msgs: ChatMessage[]) => {
+    createOrUpdateChatDocument(
+      userEmail.current,
+      JSON.stringify(msgs),
+      docKey.current,
+    );
+    updateChatAiUsedQuery();
+  };
+
+  const getCustomerdata = async (email: string) => {
+    const docSnap = await getDoc(doc(db, "users", email));
+    if (docSnap.exists()) {
+      if (docSnap.data().ispro) {
+        creditsRef.current = docSnap.data().credits ?? 0;
+      } else {
+        console.log(`user is not pro`);
+      }
+    } else {
+      console.log(`user is not Pro?`);
+    }
+  };
+
+  /* ------------------------------ Page ------------------------------ */
+
   const openSchematics = (name: string, imgUrl: string, desc: string) => {
     sessionStorage.setItem("transferredText", `${desc}`);
     sessionStorage.setItem("transferredTextName", `${name}`);
     route.push(`/schematic/${name}?data=${encodeURIComponent(imgUrl)}`);
   };
-  async function updateChatDocument(docRef: ReturnType<typeof doc>, data: any) {
-    try {
-      await setDoc(
-        docRef,
 
-        data,
-        { merge: true },
-      );
-      console.log("Document mis à jour avec succès !");
-    } catch (error) {
-      console.error("Erreur lors de la mise à jour :", error);
-    }
-  }
   const showSlugText = async () => {
     const slug = (await params).slug;
     docKey.current = slug;
@@ -304,95 +157,58 @@ role
       name: storedName || slug,
       imageUrl: schematicUrl || "",
     });
-    if (stored) {
-      setDesc(stored);
-      // sessionStorage.removeItem("transferredText"); // Optionnel si one-time
-    }
-    if (storedName) {
-      setText(storedName);
-
-      //sessionStorage.removeItem("transferredTextName"); // Optionnel si one-time
-    }
-    if (storedDescs) {
-      storedDesc.current = storedDescs;
-      //sessionStorage.removeItem("transferredTextName"); // Optionnel si one-time
-    }
+    if (stored) setDesc(stored);
+    if (storedName) setText(storedName);
+    if (storedDescs) storedDesc.current = storedDescs;
   };
+
   const filteredDataSchematics = schematicsDataPro.filter((data) =>
     data.category?.toLowerCase().includes(storedDesc.current),
   );
+
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
-    // console.log(imageUrl);
     const response = await fetch(imageUrl);
     const blob = await response.blob();
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
-    link.download = `${appName.toLocaleLowerCase()}_${text.toLocaleLowerCase()}.jpg`; // Nom du fichier à télécharger
+    link.download = `${appName.toLocaleLowerCase()}_${text.toLocaleLowerCase()}.jpg`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
   };
 
-  const updateChatAiUsedQuery = async () => {
-    let crd = credits - 10;
-    if (user?.email) {
-      try {
-        await updateDoc(doc(db, "users", user.email), {
-          credits: crd,
-        });
-        console.log("inserted to userPlan!.");
-        setCredits(crd);
-      } catch (e) {
-        console.error("Error:", e);
-      }
-    }
-  };
-  const getCustomerdata = async (email: string) => {
-    const docRef = doc(db, "users", email); // replace with customerID
-    const docSnap = await getDoc(docRef);
-    if (docSnap) {
-      //setLoading(false);
-    }
-    if (docSnap.exists()) {
-      if (docSnap.data().ispro) {
-        setCredits(docSnap.data().credits);
-      } else {
-        console.log(`user is not pro`);
-      }
-    } else {
-      console.log(`user is not Pro?`);
-    }
-  };
+  // Auth : on utilise currentUser (et non l'ancien état `user`) et on attend le slug
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
-
-      if (user !== null && user !== undefined) {
-        if (user.email !== null) {
-          userEmail.current = user.email;
-          getCustomerdata(user.email);
-          getMessages(docKey.current);
-        }
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser?.email) {
+        userEmail.current = currentUser.email;
+        getCustomerdata(currentUser.email);
+        const slug = docKey.current || (await params).slug;
+        docKey.current = slug;
+        getMessages(slug);
+      } else {
+        userEmail.current = "";
       }
     });
     return () => unsubscribe();
-  }, [user]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const listSchematicsPro = async (isPro: boolean) => {
-    console.log("related content runining...");
     if (isPro) {
       const querySnapshot = await getDocs(collection(db, "schema"));
-      const docs = querySnapshot.docs.map((doc) => doc.data() as Document);
+      const docs = querySnapshot.docs.map((d) => d.data() as Document);
       setSchematicsDataPro(docs);
-      console.log(docs);
-    } else {
-      //no need to list pro data
     }
   };
+
   useEffect(() => {
     showSlugText();
     listSchematicsPro(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
   return (
     <div className="bg-gray-100">
       <br />
@@ -500,12 +316,17 @@ role
         </div>
       </div>
       <Footer />
-      <ContextualAiAssistant
-        initialQuestion="Explain this electronic circuit."
-        attachmentUrl={schematicUrl || undefined}
-        attachmentType="image"
-        pageTitle={text || "Electronic schematic"}
-      />
+      {schematicUrl && (
+        <SchematicChatbot
+          schematicUrl={schematicUrl}
+          schematicName={text || undefined}
+          schematicDesc={desc}
+          level={responsePro ? "pro" : "beginner"}
+          lang="en"
+          initialMessages={initialMessages}
+          onMessagesChange={handleMessagesChange}
+        />
+      )}
     </div>
   );
 }
