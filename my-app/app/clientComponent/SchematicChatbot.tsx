@@ -21,7 +21,11 @@ import {
   Send,
   Square,
   X,
+  Paperclip,
+  UploadCloud,
 } from "lucide-react";
+
+import { useUploadThing } from "@/app/lib/uploadthing";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -207,7 +211,67 @@ export default function SchematicChatbot({
 
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [activeSchematicUrl, setActiveSchematicUrl] = useState(schematicUrl);
 
+  const [activeSchematicName, setActiveSchematicName] = useState(
+    schematicName?.trim() || "",
+  );
+
+  const uploadInputRef = useRef<HTMLInputElement>(null);
+  const [uploadedFile, setUploadedFile] = useState(false);
+
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
+  const { startUpload, isUploading } = useUploadThing("schematicUploader", {
+    onClientUploadComplete: (files: any[]) => {
+      const file = files[0];
+
+      if (!file) return;
+
+      const url = file.serverData?.url ?? file.url;
+      const name = file.serverData?.name ?? file.name;
+
+      if (!url) {
+        setUploadError("Unable to retrieve the uploaded image.");
+        return;
+      }
+
+      setActiveSchematicUrl(url);
+      setActiveSchematicName(name);
+      setUploadedFile(true);
+
+      // Nouvelle conversation pour le nouveau schéma.
+      setMessages([]);
+      setInitialSuggestions([]);
+      setError(null);
+      setUploadError(null);
+
+      onMessagesChange?.([]);
+    },
+
+    onUploadError: (error: { message: string }) => {
+      setUploadError(error.message);
+    },
+  });
+  const handleSchematicUpload = (file?: File) => {
+    if (!file) return;
+
+    setUploadError(null);
+
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+    if (!allowedTypes.includes(file.type)) {
+      setUploadError("Only JPG, PNG and WebP images are supported.");
+      return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+      setUploadError("Maximum file size is 4 MB.");
+      return;
+    }
+
+    startUpload([file]);
+  };
   // Historique chargé après coup (Firestore) : on ne l'applique que si la conversation est vide.
   useEffect(() => {
     if (initialMessages?.length) {
@@ -217,8 +281,9 @@ export default function SchematicChatbot({
 
   // Suggestions initiales générées à partir du schéma (cache sessionStorage par URL).
   useEffect(() => {
-    if (!open || !schematicUrl || messages.length > 0) return;
-    const cacheKey = `sugg:${lang}:${level}:${schematicUrl}`;
+    if (!open || !activeSchematicUrl || messages.length > 0) return;
+
+    const cacheKey = `sugg:${lang}:${level}:${activeSchematicUrl}`;
     try {
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) {
@@ -235,8 +300,8 @@ export default function SchematicChatbot({
       headers: { "Content-Type": "application/json" },
       signal: ctrl.signal,
       body: JSON.stringify({
-        imageUrl: schematicUrl,
-        schematicName,
+        imageUrl: activeSchematicUrl,
+        schematicName: activeSchematicName,
         schematicDesc,
         lang,
         level,
@@ -258,7 +323,7 @@ export default function SchematicChatbot({
       .finally(() => setLoadingSuggestions(false));
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, schematicUrl, lang, level]);
+  }, [open, activeSchematicUrl, activeSchematicName, lang, level]);
 
   // Auto-scroll pendant le streaming.
   useEffect(() => {
@@ -271,7 +336,7 @@ export default function SchematicChatbot({
   const send = useCallback(
     async (text: string, baseMessages?: ChatMessage[]) => {
       const content = text.trim();
-      if (!content || isLoading || !schematicUrl) return;
+      if (!content || isLoading || !activeSchematicUrl) return;
 
       setError(null);
       setInput("");
@@ -306,8 +371,8 @@ export default function SchematicChatbot({
               content:
                 role === "assistant" ? splitSuggestions(content).text : content,
             })),
-            imageUrl: schematicUrl,
-            schematicName,
+            imageUrl: activeSchematicUrl,
+            schematicName: activeSchematicName,
             schematicDesc,
             level,
           }),
@@ -364,14 +429,19 @@ export default function SchematicChatbot({
     [
       isLoading,
       messages,
-      schematicUrl,
-      schematicName,
+      activeSchematicUrl,
+      activeSchematicName,
       schematicDesc,
       level,
       onMessagesChange,
     ],
   );
-
+  useEffect(() => {
+    if (!uploadedFile) {
+      setActiveSchematicUrl(schematicUrl);
+      setActiveSchematicName(schematicName?.trim() || "");
+    }
+  }, [schematicUrl, schematicName, uploadedFile]);
   const retry = () => {
     const idx = messages.map((m) => m.role).lastIndexOf("user");
     if (idx === -1) return;
@@ -420,7 +490,7 @@ export default function SchematicChatbot({
         <div className="flex min-w-0 items-center gap-2">
           <Bot className="h-5 w-5 shrink-0 text-blue-600" />
           <p className="truncate text-sm font-semibold text-slate-800">
-            {schematicName || "Electronic schematic"}
+            {activeSchematicName || schematicName || "AI Tutor"}
           </p>
         </div>
         <button
@@ -431,6 +501,64 @@ export default function SchematicChatbot({
           <X className="h-5 w-5" />
         </button>
       </div>
+
+      {/* Toujours monté : le bouton Paperclip peut donc ouvrir le sélecteur */}
+      <input
+        ref={uploadInputRef}
+        type="file"
+        accept="image/png,image/jpeg,image/webp"
+        className="hidden"
+        disabled={isUploading || isLoading}
+        onChange={(e) => {
+          const file = e.currentTarget.files?.[0];
+          if (file) handleSchematicUpload(file);
+          e.currentTarget.value = "";
+        }}
+      />
+
+      {/* Active schematic: visible uniquement pour les uploads */}
+      {uploadedFile && (
+        <div className="border-b border-slate-100 bg-white px-3 py-3">
+          <div className="flex items-center gap-3">
+            <div className="h-12 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+              <img
+                src={activeSchematicUrl}
+                alt={activeSchematicName}
+                className="h-full w-full object-contain"
+              />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold text-slate-800">
+                {activeSchematicName}
+              </p>
+              <p className="text-[10px] text-slate-500">
+                Your uploaded schematic
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => uploadInputRef.current?.click()}
+              disabled={isUploading || isLoading}
+              className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {isUploading ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              ) : (
+                <UploadCloud className="h-3.5 w-3.5" />
+              )}
+              {isUploading ? "Uploading..." : "Change"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {uploadError && (
+        <p className="border-b border-red-100 bg-red-50 px-3 py-2 text-xs text-red-600">
+          {uploadError}
+        </p>
+      )}
 
       {/* Messages */}
       <div
@@ -517,6 +645,21 @@ export default function SchematicChatbot({
         }}
         className="flex items-center gap-2 border-t border-slate-200 p-3"
       >
+        {" "}
+        <button
+          type="button"
+          onClick={() => uploadInputRef.current?.click()}
+          disabled={isUploading || isLoading}
+          className="shrink-0 rounded-full p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-blue-600 disabled:opacity-40"
+          aria-label="Upload schematic"
+          title="Upload your own schematic"
+        >
+          {isUploading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <Paperclip className="h-4 w-4" />
+          )}
+        </button>
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
