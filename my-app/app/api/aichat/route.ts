@@ -1,6 +1,5 @@
 import { NextRequest } from "next/server";
 import { gemini, GEMINI_MODEL } from "@/app/lib/gemini";
-import { isAllowedImageUrl } from "@/app/lib/deepseek";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -39,10 +38,6 @@ Rules:
 }
 
 async function getImagePart(imageUrl: string) {
-  /*if (!isAllowedImageUrl(imageUrl)) {
-    throw new Error("Invalid image URL");
-  }*/
-
   const response = await fetch(imageUrl, {
     signal: AbortSignal.timeout(15000),
   });

@@ -507,7 +507,7 @@ const books = [
 ];
 
 export default function CircuitCoursePage() {
-  const { isPro } = useAuth();
+  const { isPro, user } = useAuth();
   const { toast } = useToast();
 
   const allLessons = useMemo(

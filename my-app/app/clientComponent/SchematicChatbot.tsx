@@ -8,23 +8,38 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useRouter } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import "katex/dist/katex.min.css";
 import {
+  addDoc,
+  collection,
+  getDocs,
+  query,
+  serverTimestamp,
+  where,
+} from "firebase/firestore";
+import {
+  ArrowLeft,
   Bot,
+  ExternalLink,
+  History,
   Loader2,
   MessageCircle,
+  Paperclip,
   RotateCcw,
   Send,
   Square,
-  X,
-  Paperclip,
+  Trash2,
   UploadCloud,
+  X,
 } from "lucide-react";
 
+import { auth, db } from "@/app/auth/firebase/config";
+import { useAuth } from "@/app/auth/context/AuthContext";
 import { useUploadThing } from "@/app/lib/uploadthing";
 
 /* ------------------------------------------------------------------ */
@@ -37,6 +52,16 @@ export type ChatMessage = {
   content: string; // contenu brut (peut finir par <suggestions>[...]</suggestions>)
 };
 
+/** Image uploadée par l'utilisateur (document Firestore `userSchematics`). */
+export type UploadItem = {
+  id: string; // id du document Firestore
+  url: string;
+  key: string | null; // clé UploadThing (pour la suppression du fichier)
+  name: string;
+  size: number | null;
+  createdAt: Date;
+};
+
 type Props = {
   schematicUrl: string;
   schematicName?: string;
@@ -44,14 +69,22 @@ type Props = {
   level?: "beginner" | "pro";
   lang?: string; // "fr" | "en" ... langue des suggestions initiales
   initialMessages?: ChatMessage[]; // historique chargé depuis Firestore
-  /** Appelé quand une réponse est terminée : sauvegarde Firestore, crédits, etc. */
-  onMessagesChange?: (messages: ChatMessage[]) => void;
+  /**
+   * Appelé quand une réponse est terminée : sauvegarde Firestore, crédits, etc.
+   * meta.isUpload = true si la conversation porte sur une image uploadée
+   * (et non sur le schéma de la page).
+   */
+  onMessagesChange?: (
+    messages: ChatMessage[],
+    meta: { isUpload: boolean },
+  ) => void;
 };
 
 /* ------------------------------------------------------------------ */
 /* Helpers                                                             */
 /* ------------------------------------------------------------------ */
 
+const UPLOADS_COLLECTION = "userSchematics";
 const TAG_OPEN = "<suggestions>";
 const TAG_RE = /<suggestions>([\s\S]*?)<\/suggestions>/;
 
@@ -92,6 +125,13 @@ function normalizeMath(s: string) {
   return s
     .replace(/\\\[([\s\S]*?)\\\]/g, (_, m) => `\n$$\n${m.trim()}\n$$\n`)
     .replace(/\\\(([\s\S]*?)\\\)/g, (_, m) => `$${m.trim()}$`);
+}
+
+function formatDate(d: Date) {
+  return d.toLocaleString(undefined, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
 }
 
 const FALLBACK_SUGGESTIONS: Record<string, string[]> = {
@@ -189,6 +229,246 @@ const Markdown = memo(function Markdown({ children }: { children: string }) {
 });
 
 /* ------------------------------------------------------------------ */
+/* Panneau « Historique d'upload »                                     */
+/* ------------------------------------------------------------------ */
+
+type HistoryPanelProps = {
+  items: UploadItem[];
+  loading: boolean;
+  error: string | null;
+  signedIn: boolean;
+  activeId: string | null;
+  busy: boolean; // une réponse IA est en cours : on bloque "Use" et "Delete"
+  onClose: () => void;
+  onRetry: () => void;
+  onUse: (item: UploadItem) => void;
+  onOpen: (item: UploadItem) => void;
+  onDelete: (ids: string[]) => Promise<void>;
+};
+
+function UploadHistoryPanel({
+  items,
+  loading,
+  error,
+  signedIn,
+  activeId,
+  busy,
+  onClose,
+  onRetry,
+  onUse,
+  onOpen,
+  onDelete,
+}: HistoryPanelProps) {
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [deleting, setDeleting] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const locked = busy || deleting;
+
+  // Retire de la sélection les images qui n'existent plus.
+  useEffect(() => {
+    setSelected((prev) => {
+      const ids = new Set(items.map((i) => i.id));
+      const next = new Set(Array.from(prev).filter((id) => ids.has(id)));
+      return next.size === prev.size ? prev : next;
+    });
+  }, [items]);
+
+  const allSelected = items.length > 0 && selected.size === items.length;
+
+  const toggle = (id: string) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+
+  const toggleAll = () =>
+    setSelected(allSelected ? new Set() : new Set(items.map((i) => i.id)));
+
+  const remove = async (ids: string[]) => {
+    if (ids.length === 0) return;
+    const msg =
+      ids.length === 1
+        ? "Delete this image permanently?"
+        : `Delete ${ids.length} images permanently?`;
+    if (!window.confirm(msg)) return;
+    setDeleting(true);
+    setActionError(null);
+    try {
+      await onDelete(ids);
+    } catch {
+      setActionError("Deletion failed. Please try again.");
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  return (
+    <div className="absolute inset-0 z-20 flex flex-col bg-white">
+      <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-3 py-3">
+        <button
+          onClick={onClose}
+          className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+          aria-label="Back to chat"
+        >
+          <ArrowLeft className="h-5 w-5" />
+        </button>
+        <p className="flex-1 text-sm font-semibold text-slate-800">
+          Upload history
+          {items.length > 0 && (
+            <span className="ml-1.5 font-normal text-slate-500">
+              ({items.length})
+            </span>
+          )}
+        </p>
+      </div>
+
+      {items.length > 0 && (
+        <div className="flex items-center justify-between gap-2 border-b border-slate-100 px-3 py-2">
+          <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-600">
+            <input
+              type="checkbox"
+              className="h-4 w-4 accent-blue-600"
+              checked={allSelected}
+              onChange={toggleAll}
+              disabled={locked}
+            />
+            Select all
+          </label>
+          <button
+            onClick={() => remove(Array.from(selected))}
+            disabled={locked || selected.size === 0}
+            className="flex items-center gap-1.5 rounded-md bg-red-600 px-2.5 py-1.5 text-xs font-medium text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            {deleting ? (
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            ) : (
+              <Trash2 className="h-3.5 w-3.5" />
+            )}
+            Delete{selected.size > 0 ? ` (${selected.size})` : ""}
+          </button>
+        </div>
+      )}
+
+      {actionError && (
+        <p className="border-b border-red-100 bg-red-50 px-3 py-2 text-xs text-red-600">
+          {actionError}
+        </p>
+      )}
+
+      <div className="flex-1 overflow-y-auto p-3">
+        {!signedIn ? (
+          <p className="py-10 text-center text-sm text-slate-500">
+            Sign in to see your uploaded schematics.
+          </p>
+        ) : loading ? (
+          <div className="grid grid-cols-2 gap-2" aria-busy="true">
+            {[0, 1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-40 animate-pulse rounded-lg bg-slate-100"
+              />
+            ))}
+          </div>
+        ) : error ? (
+          <div className="py-10 text-center text-sm text-red-600">
+            <p>{error}</p>
+            <button
+              onClick={onRetry}
+              className="mt-2 inline-flex items-center gap-1 rounded px-2 py-1 font-medium hover:bg-red-50"
+            >
+              <RotateCcw className="h-3.5 w-3.5" /> Retry
+            </button>
+          </div>
+        ) : items.length === 0 ? (
+          <p className="py-10 text-center text-sm text-slate-500">
+            No uploads yet. Use the paperclip to add a schematic.
+          </p>
+        ) : (
+          <ul className="grid grid-cols-2 gap-2">
+            {items.map((item) => {
+              const isActive = item.id === activeId;
+              return (
+                <li
+                  key={item.id}
+                  className={`relative overflow-hidden rounded-lg border bg-white ${
+                    isActive
+                      ? "border-blue-500 ring-1 ring-blue-500"
+                      : "border-slate-200"
+                  }`}
+                >
+                  <label className="absolute left-2 top-2 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded bg-white/90 shadow">
+                    <input
+                      type="checkbox"
+                      className="h-4 w-4 accent-blue-600"
+                      checked={selected.has(item.id)}
+                      onChange={() => toggle(item.id)}
+                      disabled={locked}
+                      aria-label={`Select ${item.name}`}
+                    />
+                  </label>
+                  {isActive && (
+                    <span className="absolute right-2 top-2 z-10 rounded bg-blue-600 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                      In context
+                    </span>
+                  )}
+                  <div className="aspect-[4/3] bg-slate-50">
+                    <img
+                      src={item.url}
+                      alt={item.name}
+                      loading="lazy"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div className="space-y-1.5 p-2">
+                    <p
+                      className="truncate text-xs font-semibold text-slate-800"
+                      title={item.name}
+                    >
+                      {item.name}
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      {formatDate(item.createdAt)}
+                    </p>
+                    <div className="flex items-center gap-1">
+                      <button
+                        onClick={() => onUse(item)}
+                        disabled={locked || isActive}
+                        className="flex-1 rounded-md bg-blue-600 px-2 py-1.5 text-[11px] font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        {isActive ? "Active" : "Use as context"}
+                      </button>
+                      <button
+                        onClick={() => onOpen(item)}
+                        className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 hover:text-blue-600"
+                        aria-label={`Open ${item.name} in its own page`}
+                        title="Open in a page"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        onClick={() => remove([item.id])}
+                        disabled={locked}
+                        className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+                        aria-label={`Delete ${item.name}`}
+                        title="Delete"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Composant principal                                                 */
 /* ------------------------------------------------------------------ */
 
@@ -201,6 +481,12 @@ export default function SchematicChatbot({
   initialMessages,
   onMessagesChange,
 }: Props) {
+  const router = useRouter();
+  const { user } = useAuth();
+  const uid: string | undefined = user?.uid;
+  const uidRef = useRef<string | undefined>(uid);
+  uidRef.current = uid;
+
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
@@ -211,79 +497,217 @@ export default function SchematicChatbot({
 
   const abortRef = useRef<AbortController | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const [activeSchematicUrl, setActiveSchematicUrl] = useState(schematicUrl);
-
-  const [activeSchematicName, setActiveSchematicName] = useState(
-    schematicName?.trim() || "",
-  );
-
   const uploadInputRef = useRef<HTMLInputElement>(null);
-  const [uploadedFile, setUploadedFile] = useState(false);
+
+  // Image uploadée actuellement utilisée comme contexte (null = schéma de la page)
+  const [activeUpload, setActiveUpload] = useState<UploadItem | null>(null);
+  const activeUrl = activeUpload?.url ?? schematicUrl;
+  const activeName = activeUpload?.name ?? (schematicName?.trim() || "");
+
+  // Conversation du schéma de la page, mise de côté quand on passe sur un upload
+  const originalConvRef = useRef<ChatMessage[] | null>(null);
 
   const [uploadError, setUploadError] = useState<string | null>(null);
 
-  const { startUpload, isUploading } = useUploadThing("schematicUploader", {
-    onClientUploadComplete: (files: any[]) => {
-      const file = files[0];
+  // Historique des uploads
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState<UploadItem[]>([]);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyError, setHistoryError] = useState<string | null>(null);
 
+  /* ----------------------- Changement de schéma ---------------------- */
+
+  const switchSchematic = (upload: UploadItem | null) => {
+    if (isLoading) return;
+    if ((upload?.id ?? null) === (activeUpload?.id ?? null)) return;
+    if (!activeUpload && upload) originalConvRef.current = messages;
+    setActiveUpload(upload);
+    setMessages(
+      upload ? [] : (originalConvRef.current ?? initialMessages ?? []),
+    );
+    setInitialSuggestions([]);
+    setError(null);
+    setUploadError(null);
+  };
+  const switchRef = useRef<(u: UploadItem | null) => void>(() => {});
+  switchRef.current = switchSchematic;
+
+  /* ------------------------------ Upload ----------------------------- */
+
+  const { startUpload, isUploading } = useUploadThing("schematicUploader", {
+    onClientUploadComplete: async (files: any[]) => {
+      const file = files[0];
       if (!file) return;
 
-      const url = file.serverData?.url ?? file.url;
-      const name = file.serverData?.name ?? file.name;
+      const url: string | undefined =
+        file.ufsUrl ?? file.serverData?.url ?? file.url;
+      const name: string = file.serverData?.name ?? file.name ?? "Schematic";
+      const key: string | null = file.key ?? file.serverData?.key ?? null;
+      const size: number | null = file.size ?? null;
+      const currentUid = uidRef.current;
 
       if (!url) {
         setUploadError("Unable to retrieve the uploaded image.");
         return;
       }
+      if (!currentUid) {
+        setUploadError("Please sign in to upload schematics.");
+        return;
+      }
 
-      setActiveSchematicUrl(url);
-      setActiveSchematicName(name);
-      setUploadedFile(true);
+      try {
+        // Enregistre l'image dans Firestore, associée à l'utilisateur.
+        const ref = await addDoc(collection(db, UPLOADS_COLLECTION), {
+          uid: currentUid,
+          url,
+          key,
+          name,
+          size,
+          type: file.type ?? null,
+          createdAt: serverTimestamp(),
+        });
 
-      // Nouvelle conversation pour le nouveau schéma.
-      setMessages([]);
-      setInitialSuggestions([]);
-      setError(null);
-      setUploadError(null);
-
-      onMessagesChange?.([]);
+        const item: UploadItem = {
+          id: ref.id,
+          url,
+          key,
+          name,
+          size,
+          createdAt: new Date(),
+        };
+        setHistory((prev) => [item, ...prev]);
+        setUploadError(null);
+        switchRef.current(item);
+      } catch (e) {
+        console.error("Firestore save error:", e);
+        setUploadError(
+          "Image uploaded but could not be saved to your history.",
+        );
+      }
     },
 
-    onUploadError: (error: { message: string }) => {
-      setUploadError(error.message);
+    onUploadError: (err: { message: string }) => {
+      setUploadError(err.message);
     },
   });
+
   const handleSchematicUpload = (file?: File) => {
     if (!file) return;
-
     setUploadError(null);
 
-    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+    if (!uidRef.current) {
+      setUploadError("Please sign in to upload schematics.");
+      return;
+    }
 
+    const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
     if (!allowedTypes.includes(file.type)) {
       setUploadError("Only JPG, PNG and WebP images are supported.");
       return;
     }
-
     if (file.size > 4 * 1024 * 1024) {
       setUploadError("Maximum file size is 4 MB.");
       return;
     }
-
     startUpload([file]);
   };
-  // Historique chargé après coup (Firestore) : on ne l'applique que si la conversation est vide.
+
+  /* --------------------- Historique / suppression -------------------- */
+
+  const loadHistory = useCallback(async () => {
+    if (!uid) {
+      setHistory([]);
+      return;
+    }
+    setHistoryLoading(true);
+    setHistoryError(null);
+    try {
+      // Pas d'orderBy : évite un index composite, le tri se fait côté client.
+      const snap = await getDocs(
+        query(collection(db, UPLOADS_COLLECTION), where("uid", "==", uid)),
+      );
+      const items: UploadItem[] = snap.docs
+        .map((d) => {
+          const x = d.data();
+          return {
+            id: d.id,
+            url: x.url as string,
+            key: (x.key as string | null) ?? null,
+            name: (x.name as string) || "Schematic",
+            size: (x.size as number | null) ?? null,
+            createdAt: x.createdAt?.toDate?.() ?? new Date(),
+          };
+        })
+        .filter((i) => !!i.url)
+        .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+      setHistory(items);
+    } catch (e) {
+      console.error("History load error:", e);
+      setHistoryError("Unable to load your uploads.");
+    } finally {
+      setHistoryLoading(false);
+    }
+  }, [uid]);
+
   useEffect(() => {
-    if (initialMessages?.length) {
+    if (showHistory) loadHistory();
+  }, [showHistory, loadHistory]);
+
+  /** Supprime les fichiers (UploadThing) + documents (Firestore) via l'API serveur. */
+  const deleteUploads = async (ids: string[]) => {
+    const token = await auth.currentUser?.getIdToken();
+    if (!token) throw new Error("Not signed in");
+
+    const res = await fetch("/api/uploads/delete", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ ids }),
+    });
+    if (!res.ok)
+      throw new Error((await res.text().catch(() => "")) || "Delete failed");
+
+    const { deleted } = (await res.json()) as { deleted: string[] };
+    setHistory((prev) => prev.filter((i) => !deleted.includes(i.id)));
+    if (activeUpload && deleted.includes(activeUpload.id))
+      switchSchematic(null);
+  };
+
+  const deleteActiveUpload = async () => {
+    if (!activeUpload || isLoading) return;
+    if (!window.confirm("Delete this uploaded schematic permanently?")) return;
+    try {
+      await deleteUploads([activeUpload.id]);
+    } catch {
+      setUploadError("Unable to delete the image. Please try again.");
+    }
+  };
+
+  /** Ouvre l'image dans la page schéma (/schematic/[id]?data=url). */
+  const openInSchematicPage = (item: UploadItem) => {
+    sessionStorage.setItem("transferredText", "Uploaded schematic");
+    sessionStorage.setItem("transferredTextName", item.name);
+    sessionStorage.removeItem("transferredCategory");
+    router.push(`/schematic/${item.id}?data=${encodeURIComponent(item.url)}`);
+  };
+
+  /* ------------------------------ Effets ----------------------------- */
+
+  // Historique chargé après coup (Firestore) : uniquement pour le schéma de la page.
+  useEffect(() => {
+    if (initialMessages?.length && !activeUpload) {
       setMessages((prev) => (prev.length === 0 ? initialMessages : prev));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialMessages]);
 
   // Suggestions initiales générées à partir du schéma (cache sessionStorage par URL).
   useEffect(() => {
-    if (!open || !activeSchematicUrl || messages.length > 0) return;
+    if (!open || !activeUrl || messages.length > 0) return;
 
-    const cacheKey = `sugg:${lang}:${level}:${activeSchematicUrl}`;
+    const cacheKey = `sugg:${lang}:${level}:${activeUrl}`;
     try {
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) {
@@ -295,13 +719,13 @@ export default function SchematicChatbot({
     }
     const ctrl = new AbortController();
     setLoadingSuggestions(true);
-    fetch("/api/aichat/suggestions", {
+    fetch("/api/aichat/suggestions-no-analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       signal: ctrl.signal,
       body: JSON.stringify({
-        imageUrl: activeSchematicUrl,
-        schematicName: activeSchematicName,
+        imageUrl: activeUrl,
+        schematicName: activeName,
         schematicDesc,
         lang,
         level,
@@ -323,7 +747,7 @@ export default function SchematicChatbot({
       .finally(() => setLoadingSuggestions(false));
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open, activeSchematicUrl, activeSchematicName, lang, level]);
+  }, [open, activeUrl, activeName, lang, level]);
 
   // Auto-scroll pendant le streaming.
   useEffect(() => {
@@ -333,10 +757,12 @@ export default function SchematicChatbot({
     });
   }, [messages, open]);
 
+  /* ------------------------------ Envoi ------------------------------ */
+
   const send = useCallback(
     async (text: string, baseMessages?: ChatMessage[]) => {
       const content = text.trim();
-      if (!content || isLoading || !activeSchematicUrl) return;
+      if (!content || isLoading || !activeUrl) return;
 
       setError(null);
       setInput("");
@@ -348,6 +774,7 @@ export default function SchematicChatbot({
       };
       const assistantId = crypto.randomUUID();
       const next = [...history, userMsg];
+      const meta = { isUpload: !!activeUpload };
 
       setMessages([
         ...next,
@@ -371,9 +798,9 @@ export default function SchematicChatbot({
               content:
                 role === "assistant" ? splitSuggestions(content).text : content,
             })),
-            imageUrl: activeSchematicUrl,
-            schematicName: activeSchematicName,
-            schematicDesc,
+            imageUrl: activeUrl,
+            schematicName: activeName,
+            schematicDesc: activeUpload ? undefined : schematicDesc,
             level,
           }),
         });
@@ -402,7 +829,7 @@ export default function SchematicChatbot({
           { id: assistantId, role: "assistant", content: acc },
         ];
         setMessages(finalMessages);
-        onMessagesChange?.(finalMessages);
+        onMessagesChange?.(finalMessages, meta);
       } catch (e: any) {
         if (e?.name === "AbortError") {
           // arrêt volontaire : on garde la réponse partielle si elle existe
@@ -412,7 +839,7 @@ export default function SchematicChatbot({
               { id: assistantId, role: "assistant", content: acc },
             ];
             setMessages(partial);
-            onMessagesChange?.(partial);
+            onMessagesChange?.(partial, meta);
           } else {
             setMessages(next);
           }
@@ -429,19 +856,15 @@ export default function SchematicChatbot({
     [
       isLoading,
       messages,
-      activeSchematicUrl,
-      activeSchematicName,
+      activeUrl,
+      activeName,
+      activeUpload,
       schematicDesc,
       level,
       onMessagesChange,
     ],
   );
-  useEffect(() => {
-    if (!uploadedFile) {
-      setActiveSchematicUrl(schematicUrl);
-      setActiveSchematicName(schematicName?.trim() || "");
-    }
-  }, [schematicUrl, schematicName, uploadedFile]);
+
   const retry = () => {
     const idx = messages.map((m) => m.role).lastIndexOf("user");
     if (idx === -1) return;
@@ -490,20 +913,31 @@ export default function SchematicChatbot({
         <div className="flex min-w-0 items-center gap-2">
           <Bot className="h-5 w-5 shrink-0 text-blue-600" />
           <p className="truncate text-sm font-semibold text-slate-800">
-            {activeSchematicName || schematicName || "AI Tutor"}
+            {activeName || schematicName || "AI Tutor"}
           </p>
         </div>
+        <div className="flex items-center gap-1">
+          {/*
         <button
-          onClick={() => setOpen(false)}
-          className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
-          aria-label="Close"
-        >
-          <X className="h-5 w-5" />
-        </button>
+            onClick={() => setShowHistory(true)}
+            className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+            aria-label="Upload history"
+            title="Upload history"
+          >
+            <History className="h-5 w-5" />
+          </button>
+        */}
+          <button
+            onClick={() => setOpen(false)}
+            className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+            aria-label="Close"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
       </div>
 
-      {/* Toujours monté : le bouton Paperclip peut donc ouvrir le sélecteur */}
-      <input
+      {/*  <input
         ref={uploadInputRef}
         type="file"
         accept="image/png,image/jpeg,image/webp"
@@ -514,26 +948,39 @@ export default function SchematicChatbot({
           if (file) handleSchematicUpload(file);
           e.currentTarget.value = "";
         }}
-      />
+      /> */}
 
-      {/* Active schematic: visible uniquement pour les uploads */}
-      {uploadedFile && (
+      {/* Schéma actif : visible uniquement pour les uploads */}
+      {activeUpload && (
         <div className="border-b border-slate-100 bg-white px-3 py-3">
           <div className="flex items-center gap-3">
             <div className="h-12 w-14 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
               <img
-                src={activeSchematicUrl}
-                alt={activeSchematicName}
+                src={activeUpload.url}
+                alt={activeUpload.name}
                 className="h-full w-full object-contain"
               />
             </div>
 
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-semibold text-slate-800">
-                {activeSchematicName}
+                {activeUpload.name}
               </p>
               <p className="text-[10px] text-slate-500">
                 Your uploaded schematic
+                {schematicUrl && (
+                  <>
+                    {" · "}
+                    <button
+                      type="button"
+                      onClick={() => switchSchematic(null)}
+                      disabled={isLoading}
+                      className="text-blue-600 underline disabled:opacity-40"
+                    >
+                      Back to original
+                    </button>
+                  </>
+                )}
               </p>
             </div>
 
@@ -549,6 +996,17 @@ export default function SchematicChatbot({
                 <UploadCloud className="h-3.5 w-3.5" />
               )}
               {isUploading ? "Uploading..." : "Change"}
+            </button>
+
+            <button
+              type="button"
+              onClick={deleteActiveUpload}
+              disabled={isUploading || isLoading}
+              className="shrink-0 rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+              aria-label="Delete uploaded schematic"
+              title="Delete this upload"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
@@ -567,7 +1025,7 @@ export default function SchematicChatbot({
       >
         {messages.length === 0 && (
           <p className="px-1 text-sm text-slate-500">
-            Pose une question sur ce schéma, ou choisis une suggestion.
+            Ask a question about this diagram, or choose a suggestion.{" "}
           </p>
         )}
 
@@ -606,7 +1064,7 @@ export default function SchematicChatbot({
               onClick={retry}
               className="flex shrink-0 items-center gap-1 rounded px-2 py-1 font-medium hover:bg-red-100"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Réessayer
+              <RotateCcw className="h-3.5 w-3.5" /> Retry
             </button>
           </div>
         )}
@@ -645,8 +1103,8 @@ export default function SchematicChatbot({
         }}
         className="flex items-center gap-2 border-t border-slate-200 p-3"
       >
-        {" "}
-        <button
+        {/*
+<button
           type="button"
           onClick={() => uploadInputRef.current?.click()}
           disabled={isUploading || isLoading}
@@ -660,6 +1118,7 @@ export default function SchematicChatbot({
             <Paperclip className="h-4 w-4" />
           )}
         </button>
+        */}
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -687,6 +1146,27 @@ export default function SchematicChatbot({
           </button>
         )}
       </form>
+
+      {/* 
+        {showHistory && (
+        <UploadHistoryPanel
+          items={history}
+          loading={historyLoading}
+          error={historyError}
+          signedIn={!!uid}
+          activeId={activeUpload?.id ?? null}
+          busy={isLoading || isUploading}
+          onClose={() => setShowHistory(false)}
+          onRetry={loadHistory}
+          onUse={(item) => {
+            switchSchematic(item);
+            setShowHistory(false);
+          }}
+          onOpen={openInSchematicPage}
+          onDelete={deleteUploads}
+        />
+      )}
+      */}
     </div>
   );
 }
