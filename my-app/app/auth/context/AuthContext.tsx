@@ -30,9 +30,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       if (user?.email) {
         setUser(user);
         const userDoc = await getDoc(doc(db, "users", user.email));
-        if (userDoc.exists()) {
-          setIsPro(userDoc.data().ispro);
-        }
+        const isProValue = userDoc.exists() ? userDoc.data().ispro : false;
+        setIsPro(isProValue === true || isProValue === "pro");
       } else {
         setUser(null);
         setIsPro(false);

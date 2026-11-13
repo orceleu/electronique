@@ -3,6 +3,7 @@ import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
 import { Metadata } from "next";
 import Footer from "../clientComponent/footer";
 import OverviewPage from "./containt";
+import AiTutorFloatingButton from "../clientComponent/aiTutorFloatingButton";
 export const metadata: Metadata = {
   title: `${appName} - Your learning space`,
   description:
@@ -19,6 +20,7 @@ export default function Page() {
         <div className="p-2 md:mt-0 md:p-[150px]">
           <OverviewPage />
         </div>
+        <AiTutorFloatingButton />
         <Footer />
       </div>
       <GetFullAccessSEO />

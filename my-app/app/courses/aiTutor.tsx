@@ -161,7 +161,7 @@ export default function AiTutor() {
       //setLoading(false);
     }
     if (docSnap.exists()) {
-      if (docSnap.data().ispro) {
+      if (isPro) {
         setCredits(docSnap.data().credits);
       } else {
         console.log(`user is not pro`);
@@ -244,7 +244,7 @@ export default function AiTutor() {
       }
     });
     return () => unsubscribe();
-  }, [user]);
+  }, [user, isPro]);
 
   return (
     <div className="flex justify-center w-full  p-3 max-h-[800px]  md:p-[50px]">

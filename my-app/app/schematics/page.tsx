@@ -5,6 +5,7 @@ import GetFullAccessSEO from "../clientComponent/getFullAccessForSEO";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
 import { Metadata } from "next";
 import Footer from "../clientComponent/footer";
+import AiTutorFloatingButton from "../clientComponent/aiTutorFloatingButton";
 export const metadata: Metadata = {
   title: `${appName} - Electronic Schematics Collection – Explore, Build, and Learn`,
   description:
@@ -48,6 +49,7 @@ export default function Schematics() {
           <Containt />
         </div>
 
+        <AiTutorFloatingButton />
         <Footer />
       </div>{" "}
       <GetFullAccessSEO />

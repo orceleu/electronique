@@ -41,7 +41,6 @@ export default function Schematics({
   const searchParams = useSearchParams();
   const schematicUrl = searchParams.get("data");
   const [responsePro] = useState(true);
-  const creditsRef = useRef(0);
   const route = useRouter();
   const userEmail = useRef<string | null>("");
   const { isPro } = useAuth();
@@ -105,17 +104,6 @@ export default function Schematics({
     }
   }
 
-  const updateChatAiUsedQuery = async () => {
-    if (!userEmail.current) return;
-    const crd = creditsRef.current - 10;
-    try {
-      await updateDoc(doc(db, "users", userEmail.current), { credits: crd });
-      creditsRef.current = crd;
-    } catch (e) {
-      console.error("Error:", e);
-    }
-  };
-
   // Appelé par le chatbot à la fin de chaque réponse
   const handleMessagesChange = (msgs: ChatMessage[]) => {
     createOrUpdateChatDocument(
@@ -123,20 +111,6 @@ export default function Schematics({
       JSON.stringify(msgs),
       docKey.current,
     );
-    updateChatAiUsedQuery();
-  };
-
-  const getCustomerdata = async (email: string) => {
-    const docSnap = await getDoc(doc(db, "users", email));
-    if (docSnap.exists()) {
-      if (docSnap.data().ispro) {
-        creditsRef.current = docSnap.data().credits ?? 0;
-      } else {
-        console.log(`user is not pro`);
-      }
-    } else {
-      console.log(`user is not Pro?`);
-    }
   };
 
   /* ------------------------------ Page ------------------------------ */
@@ -183,7 +157,6 @@ export default function Schematics({
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
       if (currentUser?.email) {
         userEmail.current = currentUser.email;
-        getCustomerdata(currentUser.email);
         const slug = docKey.current || (await params).slug;
         docKey.current = slug;
         getMessages(slug);

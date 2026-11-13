@@ -200,7 +200,7 @@ export default function AiSidechat() {
       //setLoading(false);
     }
     if (docSnap.exists()) {
-      if (docSnap.data().ispro) {
+      if (isPro) {
         setCredits(docSnap.data().credits);
       } else {
         console.log(`user is Pro?`);
@@ -246,7 +246,7 @@ export default function AiSidechat() {
       }
     });
     return () => unsubscribe();
-  }, [user]);
+  }, [user, isPro]);
   return (
     <>
       <div className="flex flex-col w-full z-10 fixed bottom-[130px] end-7 ">

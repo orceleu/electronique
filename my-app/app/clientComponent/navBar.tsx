@@ -97,7 +97,6 @@ export default function NavBar() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const userId = useRef<string | null>("");
   const userEmail = useRef<string | null>("");
-  const [isUserPro, setUserPro] = useState("pro");
   const [credits, setCredits] = useState(0);
   const [loading, setLoading] = useState(false);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
@@ -183,23 +182,9 @@ export default function NavBar() {
     if (docSnap) {
       setLoading(false);
     }
-    if (docSnap.exists()) {
-      if (docSnap.data().ispro) {
-        listSchematicsPro(docSnap.data().ispro);
-        setUserPro("pro");
-        setCredits(docSnap.data().credits);
-
-        console.log(`user is Pro?:${docSnap.data().ispro}`);
-        console.log(`user is Pro?:${isUserPro}`);
-      } else {
-        setUserPro("free");
-
-        console.log(`user is Pro?:${isUserPro}`);
-      }
-    } else {
-      setUserPro("free");
-
-      console.log(`user is Pro?:${isUserPro}`);
+    if (docSnap.exists() && isPro) {
+      listSchematicsPro(isPro);
+      setCredits(docSnap.data().credits);
     }
   };
   useEffect(() => {
@@ -214,7 +199,7 @@ export default function NavBar() {
       }
     });
     return () => unsubscribe();
-  }, []);
+  }, [isPro]);
 
   const links = [
     {

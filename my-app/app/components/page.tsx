@@ -5,6 +5,7 @@ import BottomBar from "../clientComponent/bottomBar";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
 import { Metadata } from "next";
 import Footer from "../clientComponent/footer";
+import AiTutorFloatingButton from "../clientComponent/aiTutorFloatingButton";
 export const metadata: Metadata = {
   title: `From resistors to modules: explore the core of electronic components`,
   description:
@@ -47,6 +48,7 @@ export default function Components() {
             <Containt />
           </main>
         </div>
+        <AiTutorFloatingButton />
         <Footer />
       </div>
     </div>

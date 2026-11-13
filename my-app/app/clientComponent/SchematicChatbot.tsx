@@ -41,6 +41,13 @@ import {
 import { auth, db } from "@/app/auth/firebase/config";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { useUploadThing } from "@/app/lib/uploadthing";
+import { useToast } from "@/components/hooks/use-toast";
+import {
+  AiCreditError,
+  consumeAiCredits,
+  refundAiCredits,
+  subscribeToAiCredits,
+} from "@/app/clientComponent/aiCredits";
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -70,7 +77,7 @@ type Props = {
   lang?: string; // "fr" | "en" ... langue des suggestions initiales
   initialMessages?: ChatMessage[]; // historique chargé depuis Firestore
   /**
-   * Appelé quand une réponse est terminée : sauvegarde Firestore, crédits, etc.
+   * Appelé quand une réponse est terminée pour sauvegarder la conversation.
    * meta.isUpload = true si la conversation porte sur une image uploadée
    * (et non sur le schéma de la page).
    */
@@ -482,13 +489,15 @@ export default function SchematicChatbot({
   onMessagesChange,
 }: Props) {
   const router = useRouter();
-  const { user } = useAuth();
+  const { user, isPro } = useAuth();
+  const { toast } = useToast();
   const uid: string | undefined = user?.uid;
   const uidRef = useRef<string | undefined>(uid);
   uidRef.current = uid;
 
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [credits, setCredits] = useState(0);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -496,6 +505,7 @@ export default function SchematicChatbot({
   const [loadingSuggestions, setLoadingSuggestions] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
+  const sendLockRef = useRef(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const uploadInputRef = useRef<HTMLInputElement>(null);
 
@@ -503,6 +513,17 @@ export default function SchematicChatbot({
   const [activeUpload, setActiveUpload] = useState<UploadItem | null>(null);
   const activeUrl = activeUpload?.url ?? schematicUrl;
   const activeName = activeUpload?.name ?? (schematicName?.trim() || "");
+
+  useEffect(() => {
+    if (!user?.email) {
+      setCredits(0);
+      return;
+    }
+
+    return subscribeToAiCredits(user.email, setCredits, (error) => {
+      console.error("Could not subscribe to AI credits:", error);
+    });
+  }, [user?.email]);
 
   // Conversation du schéma de la page, mise de côté quand on passe sur un upload
   const originalConvRef = useRef<ChatMessage[] | null>(null);
@@ -762,7 +783,53 @@ export default function SchematicChatbot({
   const send = useCallback(
     async (text: string, baseMessages?: ChatMessage[]) => {
       const content = text.trim();
-      if (!content || isLoading || !activeUrl) return;
+      if (!content || isLoading || sendLockRef.current) return;
+
+      if (!isPro) {
+        toast({
+          title: "Pro plan required",
+          description: "Upgrade to Pro to use the schematic AI chatbot.",
+        });
+        return;
+      }
+
+      if (!user?.email) {
+        toast({
+          title: "Sign in required",
+          description: "Sign in to use the schematic AI chatbot.",
+        });
+        return;
+      }
+
+      if (!activeUrl) return;
+
+      sendLockRef.current = true;
+      let charged = false;
+      try {
+        await consumeAiCredits(user.email);
+        charged = true;
+      } catch (error) {
+        if (error instanceof AiCreditError) {
+          toast({
+            title:
+              error.code === "not-pro"
+                ? "Pro plan required"
+                : "Not enough credits",
+            description:
+              error.code === "not-pro"
+                ? "Upgrade to Pro to use the schematic AI chatbot."
+                : "You need at least 10 credits to send a message.",
+          });
+        } else {
+          console.error("Could not reserve AI credits:", error);
+          toast({
+            title: "Unable to use the schematic AI chatbot",
+            description: "Your credits could not be verified. Please retry.",
+          });
+        }
+        sendLockRef.current = false;
+        return;
+      }
 
       setError(null);
       setInput("");
@@ -848,9 +915,22 @@ export default function SchematicChatbot({
           setError("Impossible d'obtenir une réponse. Réessaie.");
           console.error(e);
         }
+
+        if (!acc && charged) {
+          try {
+            await refundAiCredits(user.email);
+          } catch (refundError) {
+            console.error("Could not refund AI credits:", refundError);
+            toast({
+              title: "Credit refund failed",
+              description: "Please contact support if your balance is incorrect.",
+            });
+          }
+        }
       } finally {
         setIsLoading(false);
         abortRef.current = null;
+        sendLockRef.current = false;
       }
     },
     [
@@ -862,6 +942,9 @@ export default function SchematicChatbot({
       schematicDesc,
       level,
       onMessagesChange,
+      isPro,
+      user,
+      toast,
     ],
   );
 
@@ -917,6 +1000,11 @@ export default function SchematicChatbot({
           </p>
         </div>
         <div className="flex items-center gap-1">
+          {user?.email && (
+            <span className="mr-2 text-xs text-slate-500">
+              {credits} credits
+            </span>
+          )}
           {/*
         <button
             onClick={() => setShowHistory(true)}

@@ -1,11 +1,10 @@
 "use client";
 import { useToast } from "@/components/hooks/use-toast";
-import { onAuthStateChanged, User } from "firebase/auth";
 import { useRouter } from "next/navigation";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useAuth } from "../auth/context/AuthContext";
-import { collection, doc, getDoc, getDocs } from "firebase/firestore";
-import { auth, db } from "../auth/firebase/config";
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../auth/firebase/config";
 import {
   appName,
   h_1,
@@ -37,75 +36,28 @@ interface Document {
 export default function Containt() {
   const router = useRouter();
   const { toast } = useToast();
-  const [user, setUser] = useState<User | null>(null);
-  const userId = useRef<string | null>("");
-  const userEmail = useRef<string | null>("");
-  const [isUserPro, setUserPro] = useState("pro");
-  const [credits, setCredits] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
-  const [loading, setLoading] = useState(false);
   const [schematicsDataPro, setSchematicsDataPro] = useState<Document[]>([]);
   const [categorySelected, setCategorySelected] = useState("");
   const [selectionType, setSelectionType] = useState("");
   const { isPro } = useAuth();
   const schematics = isPro ? schematicsDataPro : schematicsFree;
-  const listSchematicsPro = async (isPro: boolean) => {
-    if (isPro) {
-      const querySnapshot = await getDocs(collection(db, "schema"));
-      const docs: Document[] = querySnapshot.docs.map(
-        (doc) => doc.data() as Document,
-      );
-      setSchematicsDataPro(docs);
-      console.log(docs);
-      console.log(schematicsDataPro);
-    } else {
-      //no need to list pro data
-    }
-  };
-  const getCustomerdata = async (email: string) => {
-    const docRef = doc(db, "users", email); // replace with customerID
-    const docSnap = await getDoc(docRef);
-    if (docSnap) {
-      setLoading(false);
-    }
-    if (docSnap.exists()) {
-      if (docSnap.data().ispro) {
-        listSchematicsPro(docSnap.data().ispro);
-        setUserPro("pro");
-        setCredits(docSnap.data().credits);
-
-        console.log(`user is Pro?:${docSnap.data().ispro}`);
-        console.log(`user is Pro?:${isUserPro}`);
-      } else {
-        setUserPro("free");
-
-        console.log(`user is Pro?:${isUserPro}`);
-      }
-    } else {
-      setUserPro("free");
-
-      console.log(`user is Pro?:${isUserPro}`);
-    }
-  };
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+    if (!isPro) {
+      setSchematicsDataPro([]);
+      return;
+    }
 
-      if (user !== null && user !== undefined) {
-        if (user.email !== null) {
-          getCustomerdata(user.email);
-        }
-
-        userId.current = user.uid;
-        userEmail.current = user.email;
-
-        //  checkFirstSignUp();
-      } /*else {
-        router.replace("/auth"); bug aller retour entre auth et user/auth
-      }*/
-    });
-    return () => unsubscribe();
-  }, [user]);
+    getDocs(collection(db, "schema"))
+      .then((querySnapshot) => {
+        setSchematicsDataPro(
+          querySnapshot.docs.map((document) => document.data() as Document),
+        );
+      })
+      .catch((error) => {
+        console.error("Could not load Pro schematics:", error);
+      });
+  }, [isPro]);
   const openSchematics = (
     name: string,
     imgUrl: string,
@@ -120,7 +72,7 @@ export default function Containt() {
   const downloadImage = async (imageUrl: string) => {
     if (!imageUrl) return;
 
-    if (isUserPro == "pro") {
+    if (isPro) {
       console.log("user pro!!!");
 
       const response = await fetch(imageUrl);

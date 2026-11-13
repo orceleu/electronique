@@ -54,6 +54,13 @@ import {
 import { db } from "@/app/auth/firebase/config";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { useUploadThing } from "@/app/lib/uploadthing";
+import { useToast } from "@/components/hooks/use-toast";
+import {
+  AiCreditError,
+  consumeAiCredits,
+  refundAiCredits,
+  subscribeToAiCredits,
+} from "@/app/clientComponent/aiCredits";
 
 /* -------------------------------------------------------
    TYPES
@@ -287,7 +294,8 @@ const Markdown = memo(function Markdown({ children }: { children: string }) {
 ------------------------------------------------------- */
 
 export default function SchematicAnalyzerPage() {
-  const { user } = useAuth();
+  const { user, isPro } = useAuth();
+  const { toast } = useToast();
   const uid = user?.uid;
 
   const uidRef = useRef<string | undefined>(uid);
@@ -296,6 +304,7 @@ export default function SchematicAnalyzerPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const chatScrollRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const sendLockRef = useRef(false);
 
   // Id de la conversation active (ref = toujours à jour dans les callbacks async)
   const activeConversationIdRef = useRef<string | null>(null);
@@ -311,6 +320,7 @@ export default function SchematicAnalyzerPage() {
   const [historyError, setHistoryError] = useState<string | null>(null);
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [credits, setCredits] = useState(0);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [chatError, setChatError] = useState<string | null>(null);
@@ -339,6 +349,17 @@ export default function SchematicAnalyzerPage() {
   const activeUrl = activeUpload?.url ?? null;
   const activeName = activeUpload?.name ?? "";
   const isEmptyChat = messages.length === 0;
+
+  useEffect(() => {
+    if (!user?.email) {
+      setCredits(0);
+      return;
+    }
+
+    return subscribeToAiCredits(user.email, setCredits, (error) => {
+      console.error("Could not subscribe to AI credits:", error);
+    });
+  }, [user?.email]);
 
   /* ---------------- Small state helpers ---------------- */
 
@@ -990,7 +1011,53 @@ export default function SchematicAnalyzerPage() {
     async (text: string, options?: { existingUser?: ChatMessage }) => {
       const content = text.trim();
 
-      if (!content || !activeUpload || !activeUrl || isLoading) return;
+      if (!content || isLoading || sendLockRef.current) return;
+
+      if (!isPro) {
+        toast({
+          title: "Pro plan required",
+          description: "Upgrade to Pro to use the AI Tutor.",
+        });
+        return;
+      }
+
+      if (!user?.email) {
+        toast({
+          title: "Sign in required",
+          description: "Sign in to use the AI Tutor.",
+        });
+        return;
+      }
+
+      if (!activeUpload || !activeUrl) return;
+
+      sendLockRef.current = true;
+      let charged = false;
+      try {
+        await consumeAiCredits(user.email);
+        charged = true;
+      } catch (error) {
+        if (error instanceof AiCreditError) {
+          toast({
+            title:
+              error.code === "not-pro"
+                ? "Pro plan required"
+                : "Not enough credits",
+            description:
+              error.code === "not-pro"
+                ? "Upgrade to Pro to use the AI Tutor."
+                : "You need at least 10 credits to send a message.",
+          });
+        } else {
+          console.error("Could not reserve AI credits:", error);
+          toast({
+            title: "Unable to use the AI Tutor",
+            description: "Your credits could not be verified. Please retry.",
+          });
+        }
+        sendLockRef.current = false;
+        return;
+      }
 
       setInput("");
       setChatError(null);
@@ -1116,13 +1183,37 @@ export default function SchematicAnalyzerPage() {
           setMessages(nextMessages);
           setChatError("Unable to get an answer. Please try again.");
         }
+
+        if (!accumulated && charged) {
+          try {
+            await refundAiCredits(user.email);
+          } catch (refundError) {
+            console.error("Could not refund AI credits:", refundError);
+            toast({
+              title: "Credit refund failed",
+              description:
+                "Please contact support if your balance is incorrect.",
+            });
+          }
+        }
       } finally {
         setIsLoading(false);
         abortRef.current = null;
+        sendLockRef.current = false;
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [messages, activeUpload, activeUrl, activeName, isLoading, uid],
+    [
+      messages,
+      activeUpload,
+      activeUrl,
+      activeName,
+      isLoading,
+      uid,
+      isPro,
+      user,
+      toast,
+    ],
   );
 
   const retryLastMessage = () => {
@@ -1648,7 +1739,7 @@ export default function SchematicAnalyzerPage() {
                 <div className="min-w-0">
                   <h2 className="text-sm font-bold">AI Electronics Tutor</h2>
                   <p className="mt-0.5 text-[11px] text-slate-500">
-                    Learn step by step
+                    Learn step by step · {credits} credits
                   </p>
                 </div>
               </div>

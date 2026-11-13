@@ -60,7 +60,7 @@ export async function POST(req) {
 const addCustomerSub_Id = async (userId, userCredits) => {
   try {
     await setDoc(doc(db, "users", userId), {
-      ispro: "pro",
+      ispro: true,
       credits: userCredits,
     });
     console.log("inserted to userPlan!.");
@@ -71,6 +71,7 @@ const addCustomerSub_Id = async (userId, userCredits) => {
 const updateDocument = async (userId, userCredits) => {
   try {
     await updateDoc(doc(db, "users", userId), {
+      ispro: true,
       credits: userCredits,
     });
     console.log("inserted to userPlan!.");
@@ -78,4 +79,3 @@ const updateDocument = async (userId, userCredits) => {
     console.error("Error:", e);
   }
 };
-
