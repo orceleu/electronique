@@ -8,6 +8,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import { useRouter } from "next/navigation";
 
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -28,6 +29,7 @@ import {
   writeBatch,
 } from "firebase/firestore";
 import {
+  ArrowLeft,
   Bot,
   Check,
   ChevronRight,
@@ -243,13 +245,13 @@ const Markdown = memo(function Markdown({ children }: { children: string }) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 underline"
+              className="text-emerald-600 underline"
             >
               {children}
             </a>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="my-3 border-l-4 border-blue-300 bg-blue-50 px-3 py-2 text-slate-700">
+            <blockquote className="my-3 border-l-4 border-emerald-300 bg-emerald-50 px-3 py-2 text-slate-700">
               {children}
             </blockquote>
           ),
@@ -262,7 +264,7 @@ const Markdown = memo(function Markdown({ children }: { children: string }) {
             <code
               className={
                 className ??
-                "rounded bg-slate-100 px-1.5 py-0.5 text-xs text-blue-700"
+                "rounded bg-slate-100 px-1.5 py-0.5 text-xs text-emerald-700"
               }
             >
               {children}
@@ -294,6 +296,7 @@ const Markdown = memo(function Markdown({ children }: { children: string }) {
 ------------------------------------------------------- */
 
 export default function SchematicAnalyzerPage() {
+  const router = useRouter();
   const { user, isPro } = useAuth();
   const { toast } = useToast();
   const uid = user?.uid;
@@ -1268,6 +1271,14 @@ export default function SchematicAnalyzerPage() {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1800px] items-center justify-between px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
+            <button
+              type="button"
+              onClick={() => router.back()}
+              aria-label="Go back"
+              className="rounded-lg p-2 text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
+            >
+              <ArrowLeft className="h-5 w-5" />
+            </button>
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-700 text-white">
               <BookOpen className="h-5 w-5" />
             </div>
@@ -1292,7 +1303,7 @@ export default function SchematicAnalyzerPage() {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={isUploading || isLoading}
-              className="flex items-center gap-2 rounded-lg bg-emerald-700 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-50 sm:px-4 sm:text-sm"
+              className="flex items-center gap-2 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50 sm:px-4 sm:text-sm"
             >
               {isUploading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -1479,7 +1490,7 @@ export default function SchematicAnalyzerPage() {
                           <span className="flex items-center gap-2 text-[10px] text-slate-400">
                             {formatSize(item.size)}
                             {chatCount > 0 && (
-                              <span className="flex items-center gap-1 rounded-full bg-blue-50 px-1.5 py-0.5 font-medium text-blue-600">
+                              <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-1.5 py-0.5 font-medium text-emerald-600">
                                 <MessageCircle className="h-2.5 w-2.5" />
                                 {chatCount}
                               </span>
@@ -1696,7 +1707,7 @@ export default function SchematicAnalyzerPage() {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={!uid || isUploading}
-                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-50"
+                    className="mt-6 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 disabled:opacity-50"
                   >
                     <ImagePlus className="h-4 w-4" />
                     Upload your first schematic
@@ -1732,7 +1743,7 @@ export default function SchematicAnalyzerPage() {
           <section className="flex min-h-[650px] min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm xl:sticky xl:top-20 xl:h-[calc(100vh-104px)] xl:min-h-[650px]">
             <div className="flex items-center justify-between border-b border-slate-100 px-4 py-4">
               <div className="flex min-w-0 items-center gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                   <Bot className="h-5 w-5" />
                 </div>
 
@@ -1752,7 +1763,7 @@ export default function SchematicAnalyzerPage() {
                     disabled={
                       isLoading || (isEmptyChat && !activeConversationId)
                     }
-                    className="flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-blue-700 transition hover:bg-blue-100 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700 transition hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-40"
                     title="Start a new conversation on this schematic"
                   >
                     <Plus className="h-3 w-3" />
@@ -1770,9 +1781,9 @@ export default function SchematicAnalyzerPage() {
             {/* ACTIVE SCHEMATIC CONTEXT */}
 
             {activeUpload && (
-              <div className="border-b border-blue-100 bg-blue-50/60 px-4 py-3">
+              <div className="border-b border-emerald-100 bg-emerald-50/60 px-4 py-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-blue-100 bg-white">
+                  <div className="flex h-10 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-emerald-100 bg-white">
                     <img
                       src={activeUpload.url}
                       alt={activeName}
@@ -1781,7 +1792,7 @@ export default function SchematicAnalyzerPage() {
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-600">
+                    <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-600">
                       Analyzing
                     </p>
                     <p className="truncate text-xs font-semibold text-slate-800">
@@ -1802,8 +1813,8 @@ export default function SchematicAnalyzerPage() {
             >
               {!activeUpload ? (
                 <div className="flex h-full min-h-[400px] flex-col items-center justify-center px-5 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50">
-                    <MessageCircle className="h-7 w-7 text-blue-500" />
+                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50">
+                    <MessageCircle className="h-7 w-7 text-emerald-500" />
                   </div>
 
                   <h3 className="mt-5 text-sm font-bold text-slate-800">
@@ -1820,7 +1831,7 @@ export default function SchematicAnalyzerPage() {
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={!uid || isUploading}
-                    className="mt-5 flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-2.5 text-xs font-semibold text-blue-700 hover:bg-blue-100 disabled:opacity-50"
+                    className="mt-5 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-50"
                   >
                     <Paperclip className="h-4 w-4" />
                     Add a schematic
@@ -1837,7 +1848,7 @@ export default function SchematicAnalyzerPage() {
 
                   {messages.length === 0 && !openingConversation && (
                     <div className="flex gap-3">
-                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                         <Bot className="h-4 w-4" />
                       </div>
 
@@ -1857,7 +1868,7 @@ export default function SchematicAnalyzerPage() {
                     if (message.role === "user") {
                       return (
                         <div key={message.id} className="flex justify-end">
-                          <div className="max-w-[88%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-blue-600 px-3.5 py-2.5 text-xs leading-6 text-white">
+                          <div className="max-w-[88%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-emerald-600 px-3.5 py-2.5 text-xs leading-6 text-white">
                             {message.content}
                           </div>
                         </div>
@@ -1871,7 +1882,7 @@ export default function SchematicAnalyzerPage() {
                         key={message.id}
                         className="flex items-start gap-2.5"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                           <Bot className="h-4 w-4" />
                         </div>
 
@@ -1990,7 +2001,7 @@ export default function SchematicAnalyzerPage() {
                                       {item.severity} severity
                                     </span>
 
-                                    <span className="rounded-md bg-blue-50 px-2 py-1 text-[9px] font-semibold text-blue-700">
+                                    <span className="rounded-md bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700">
                                       {item.category}
                                     </span>
 
@@ -2056,7 +2067,7 @@ export default function SchematicAnalyzerPage() {
                                       type="button"
                                       onClick={() => sendMessage(item.question)}
                                       disabled={isLoading}
-                                      className="w-full rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-left text-[11px] font-semibold text-blue-700 transition hover:bg-blue-100 disabled:opacity-50"
+                                      className="w-full rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-left text-[11px] font-semibold text-emerald-700 transition hover:bg-emerald-100 disabled:opacity-50"
                                     >
                                       Investigate this issue →
                                     </button>
@@ -2111,10 +2122,10 @@ export default function SchematicAnalyzerPage() {
                             type="button"
                             onClick={() => sendMessage(question)}
                             disabled={isLoading}
-                            className="group flex items-center justify-between gap-2 rounded-xl border border-blue-100 bg-blue-50/60 px-3 py-2.5 text-left text-[11px] leading-5 text-blue-800 transition hover:border-blue-300 hover:bg-blue-50 disabled:opacity-50"
+                            className="group flex items-center justify-between gap-2 rounded-xl border border-emerald-100 bg-emerald-50/60 px-3 py-2.5 text-left text-[11px] leading-5 text-emerald-800 transition hover:border-emerald-300 hover:bg-emerald-50 disabled:opacity-50"
                           >
                             <span>{question}</span>
-                            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-blue-400 transition group-hover:translate-x-0.5" />
+                            <ChevronRight className="h-3.5 w-3.5 shrink-0 text-emerald-400 transition group-hover:translate-x-0.5" />
                           </button>
                         ))}
                       </div>
@@ -2132,7 +2143,7 @@ export default function SchematicAnalyzerPage() {
                   event.preventDefault();
                   sendMessage(input);
                 }}
-                className="flex items-end gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2 transition focus-within:border-blue-300 focus-within:ring-2 focus-within:ring-blue-50"
+                className="flex items-end gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2 transition focus-within:border-emerald-300 focus-within:ring-2 focus-within:ring-emerald-50"
               >
                 <textarea
                   value={input}
@@ -2169,7 +2180,7 @@ export default function SchematicAnalyzerPage() {
                     disabled={
                       !activeUpload || !input.trim() || openingConversation
                     }
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
                     title="Send message"
                   >
                     <Send className="h-4 w-4" />

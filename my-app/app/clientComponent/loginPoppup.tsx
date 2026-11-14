@@ -393,28 +393,28 @@ export default function LoginPoppup({
                             text="Calculators"
                           />
                           <Feature
-                            icon={<Activity className="text-yellow-500" />}
-                            text="Simulators for Circuit Testing (PRO)"
+                            icon={<Activity className="text-emerald-500" />}
+                            text="Simulators for Circuit Testing"
                           />
                           <Feature
                             icon={
-                              <PiOpenAiLogo className="text-emerald-600 size-5" />
+                              <RiRobot2Line className="text-emerald-600 size-5" />
                             }
-                            text="AI intergration"
+                            text="AI Tutor."
                           />
                           <Feature
-                            icon={<CircuitBoard className="text-yellow-500" />}
-                            text="200+ Schematics (PRO)"
+                            icon={<CircuitBoard className="text-emerald-500" />}
+                            text="200+ Schematics and Projects"
                           />{" "}
                           <Feature
                             icon={
-                              <IoMdVideocam className="text-yellow-500 size-6" />
+                              <IoMdVideocam className="text-emerald-500 size-6" />
                             }
-                            text="3+ Hours of On-Demand Video Lessons (PRO)"
+                            text="3+ Hours of On-Demand Video Lessons "
                           />
                           <Feature
-                            icon={<Book className="text-yellow-500" />}
-                            text="6 Exclusive eBooks (PRO)"
+                            icon={<Book className="text-emerald-500" />}
+                            text="6 Exclusive eBooks"
                           />
                         </div>
                       </div>

@@ -192,7 +192,7 @@ const Markdown = memo(function Markdown({ children }: { children: string }) {
               href={href}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-blue-600 underline"
+              className="text-emerald-600 underline"
             >
               {children}
             </a>
@@ -316,7 +316,7 @@ function UploadHistoryPanel({
       <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-3 py-3">
         <button
           onClick={onClose}
-          className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+          className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
           aria-label="Back to chat"
         >
           <ArrowLeft className="h-5 w-5" />
@@ -336,7 +336,7 @@ function UploadHistoryPanel({
           <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-600">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-blue-600"
+              className="h-4 w-4 accent-emerald-600"
               checked={allSelected}
               onChange={toggleAll}
               disabled={locked}
@@ -401,14 +401,14 @@ function UploadHistoryPanel({
                   key={item.id}
                   className={`relative overflow-hidden rounded-lg border bg-white ${
                     isActive
-                      ? "border-blue-500 ring-1 ring-blue-500"
+                      ? "border-emerald-500 ring-1 ring-emerald-500"
                       : "border-slate-200"
                   }`}
                 >
                   <label className="absolute left-2 top-2 z-10 flex h-6 w-6 cursor-pointer items-center justify-center rounded bg-white/90 shadow">
                     <input
                       type="checkbox"
-                      className="h-4 w-4 accent-blue-600"
+                      className="h-4 w-4 accent-emerald-600"
                       checked={selected.has(item.id)}
                       onChange={() => toggle(item.id)}
                       disabled={locked}
@@ -416,7 +416,7 @@ function UploadHistoryPanel({
                     />
                   </label>
                   {isActive && (
-                    <span className="absolute right-2 top-2 z-10 rounded bg-blue-600 px-1.5 py-0.5 text-[10px] font-medium text-white">
+                    <span className="absolute right-2 top-2 z-10 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-medium text-white">
                       In context
                     </span>
                   )}
@@ -442,13 +442,13 @@ function UploadHistoryPanel({
                       <button
                         onClick={() => onUse(item)}
                         disabled={locked || isActive}
-                        className="flex-1 rounded-md bg-blue-600 px-2 py-1.5 text-[11px] font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex-1 rounded-md bg-emerald-600 px-2 py-1.5 text-[11px] font-medium text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         {isActive ? "Active" : "Use as context"}
                       </button>
                       <button
                         onClick={() => onOpen(item)}
-                        className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 hover:text-blue-600"
+                        className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 hover:text-emerald-600"
                         aria-label={`Open ${item.name} in its own page`}
                         title="Open in a page"
                       >
@@ -976,7 +976,7 @@ export default function SchematicChatbot({
     return (
       <button
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-blue-600 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+        className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
         aria-label="Ask AI about this schematic"
       >
         <MessageCircle className="h-5 w-5" />
@@ -994,7 +994,7 @@ export default function SchematicChatbot({
       {/* En-tête */}
       <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-4 py-3">
         <div className="flex min-w-0 items-center gap-2">
-          <Bot className="h-5 w-5 shrink-0 text-blue-600" />
+          <Bot className="h-5 w-5 shrink-0 text-emerald-600" />
           <p className="truncate text-sm font-semibold text-slate-800">
             {activeName || schematicName || "AI Tutor"}
           </p>
@@ -1008,7 +1008,7 @@ export default function SchematicChatbot({
           {/*
         <button
             onClick={() => setShowHistory(true)}
-            className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
             aria-label="Upload history"
             title="Upload history"
           >
@@ -1017,7 +1017,7 @@ export default function SchematicChatbot({
         */}
           <button
             onClick={() => setOpen(false)}
-            className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+            className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
             aria-label="Close"
           >
             <X className="h-5 w-5" />
@@ -1063,7 +1063,7 @@ export default function SchematicChatbot({
                       type="button"
                       onClick={() => switchSchematic(null)}
                       disabled={isLoading}
-                      className="text-blue-600 underline disabled:opacity-40"
+                      className="text-emerald-600 underline disabled:opacity-40"
                     >
                       Back to original
                     </button>
@@ -1076,7 +1076,7 @@ export default function SchematicChatbot({
               type="button"
               onClick={() => uploadInputRef.current?.click()}
               disabled={isUploading || isLoading}
-              className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-medium text-slate-600 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-2 text-xs font-medium text-slate-600 transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {isUploading ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1122,7 +1122,7 @@ export default function SchematicChatbot({
           if (m.role === "user") {
             return (
               <div key={m.id} className="flex justify-end">
-                <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-blue-600 px-3 py-2 text-sm text-white">
+                <div className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-sm bg-emerald-600 px-3 py-2 text-sm text-white">
                   {m.content}
                 </div>
               </div>
@@ -1174,7 +1174,7 @@ export default function SchematicChatbot({
               <button
                 key={q}
                 onClick={() => send(q)}
-                className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-left text-xs text-blue-800 transition hover:bg-blue-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
+                className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-left text-xs text-emerald-800 transition hover:bg-emerald-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
               >
                 {q}
               </button>
@@ -1196,7 +1196,7 @@ export default function SchematicChatbot({
           type="button"
           onClick={() => uploadInputRef.current?.click()}
           disabled={isUploading || isLoading}
-          className="shrink-0 rounded-full p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-blue-600 disabled:opacity-40"
+          className="shrink-0 rounded-full p-2.5 text-slate-500 transition hover:bg-slate-100 hover:text-emerald-600 disabled:opacity-40"
           aria-label="Upload schematic"
           title="Upload your own schematic"
         >
@@ -1212,7 +1212,7 @@ export default function SchematicChatbot({
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about this schematic..."
           maxLength={1000}
-          className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+          className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
         />
         {isLoading ? (
           <button
@@ -1227,7 +1227,7 @@ export default function SchematicChatbot({
           <button
             type="submit"
             disabled={!input.trim()}
-            className="rounded-full bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-40"
+            className="rounded-full bg-emerald-600 p-2.5 text-white hover:bg-emerald-700 disabled:opacity-40"
             aria-label="Send"
           >
             <Send className="h-4 w-4" />

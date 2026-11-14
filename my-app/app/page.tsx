@@ -12,7 +12,7 @@ import {
   ChevronRight,
   KeyIcon,
 } from "lucide-react";
-import { RiDoubleQuotesL, RiDoubleQuotesR } from "react-icons/ri";
+import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
 import {
   IoLogoFacebook,
   IoLogoPinterest,
@@ -29,7 +29,7 @@ import {
   MonitorPlay,
   ArrowRight,
 } from "lucide-react";
-import screen_demo from "@/public/allscreen/screen-demo.png";
+import screen_demo from "@/public/allscreen/cs-screen-ai-tutor.png";
 // Shadcn UI
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -59,8 +59,8 @@ import PageView from "./clientComponent/pixel/facebookPixel";
 import AdBanner from "./clientComponent/AdsBanner";
 
 export const metadata: Metadata = {
-  title: `CircuitSkill: Online circuit simulators & schematics Library.`,
-  description: `Build, simulate, and learn electronics with CircuitSkill. Explore analog circuits, Arduino, ESP32 projects, and a library of 200+ reliable schematics. Download eBooks and access interactive calculators to master electronics.`,
+  title: `CircuitSkill: Complete AI-Powered Electronics Learning Platform.`,
+  description: ` CircuitSkill is a complete electronics learning platform powered by AI. with schematics library, Simulators, and AI tutor.`,
   keywords: [
     "learn electronics",
     "circuit diagrams",
@@ -71,6 +71,11 @@ export const metadata: Metadata = {
     "master electronics",
     "circuit simulator",
     "online electronics simulator",
+    "circuit diagrams",
+    "electronics ebooks",
+    "AI electronics tutor",
+    "electronics tools",
+    "schematic explanations",
   ],
   alternates: {
     canonical: `${WEBSITE_URL}/`,
@@ -78,7 +83,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     description:
-      "Everything you need to master electronics is here: a library of 200+ schematics, online analog and microcontroller simulation, video courses, tools, and downloadable ebooks, all under one roof.",
+      "Everything you need to master electronics is here:AI tutor, a library of 200+ schematics, online analog and microcontroller simulation, video courses, tools, and downloadable ebooks, all under one roof.",
 
     siteName: `${appName}`,
     type: "website",
@@ -105,8 +110,7 @@ const jsonLd = {
         "https://pin.it/6VJz1R61k",
       ],
       description:
-        "Online platform to learn electronics with a library of 200+ schematics, analog and microcontroller simulation, and downloadable resources. Its goal is to make electronic engineering easier to understand through reliable resources.",
-
+        "AI-powered platform for learn electronics. Its goal is to make electronic engineering easier understand through reliable resources and the power of AI.",
       author: {
         "@type": "Organization",
         name: `${appName}`,
@@ -194,6 +198,11 @@ const userComments = [
 
 const features = [
   {
+    title: "AI Assistant",
+    desc: `When electronics get complex, our AI assistant simplifies schematics, explains underlying concepts, detects errors, and breaks down how each stage works. Upload your own schematics and get instant explanations.`,
+    icon: <RiRobot2Line className="text-emerald-500 w-8 h-8" />,
+  },
+  {
     title: "3h Video Courses",
     desc: "Master electronics from basics to advanced concepts with structured on-demand video content.",
     icon: <Video className="text-emerald-500 w-8 h-8" />,
@@ -222,12 +231,6 @@ const features = [
     title: "Downloadable Resources",
     desc: `Download schematics and eBooks to study offline, keep for your projects, and build a reference library you own for life.`,
     icon: <Download className="text-emerald-500 w-8 h-8" />,
-  },
-
-  {
-    title: "ChatGPT integration",
-    desc: `Have questions or need clarification? Ask ChatGPT to guide you through complex electronic calculators or break down schematics step-by-step.`,
-    icon: <PiOpenAiLogoBold className="text-emerald-500 w-8 h-8" />,
   },
 ];
 
@@ -353,14 +356,15 @@ export default function Home() {
                 </h1>
 
                 <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
-                  Learn, explore, and simulate electronics with reliable circuit
-                  schematics, interactive circuit simulators, calculators,
-                  AI-powered tools, and Structured Videos courses.
+                  Master electronics with clear explanations, real-world
+                  schematics, powerful calculators, practical tools, video
+                  courses, and an AI tutor designed to help you understand how
+                  circuits actually work, from the basics to advanced concepts.
                 </p>
 
                 <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row lg:justify-start">
                   <LoginPoppup
-                    btn_text="Start simulating"
+                    btn_text="Get Started"
                     isSeo={false}
                     variante={true}
                     link={false}
@@ -509,6 +513,7 @@ export default function Home() {
                       "Voltage, current, and waveform visualization",
                       "Resistors, capacitors, diodes, transistors, op-amps",
                       "Instant feedback when you tweak component values",
+                      "130+ components, with the ability to import your own.",
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
@@ -571,6 +576,8 @@ export default function Home() {
                       "Arduino and ESP32 simulation",
                       "Test code and interact with electronic components",
                       "Build projects from simple circuits to advanced applications",
+                      "From Arduino Uno, Mega, Raspberry Pi Pico, and ESP32 to ATtiny85",
+                      "100% Online Compiler & IDE",
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-3">
                         <Check className="mt-1 h-4 w-4 shrink-0 text-cyan-400" />
@@ -716,31 +723,24 @@ export default function Home() {
           <div className="grid gap-4">
             <FAQItem
               q={`What exactly is ${appName}?`}
-              a={`${appName} is an all-in-one online platform for learning electronics, combining powerful circuit simulators with everything you need to understand and experiment with electronics. It features analog and microcontroller simulations (Arduino, ESP32), a library of reliable electronic schematics, interactive calculators, video courses, and downloadable resources such as schematics and eBooks.
+              a={`${appName}  is a dynamic, AI-powered platform for learning electronics. Its goal is to make engineering easier through reliable resources and AI guidance.`}
+            />
+            <FAQItem
+              q="What does the AI tutor actually do?"
+              a="It adapts to your skill level, identifies circuit errors, and suggests solutions. With specialized AI models for schematic analysis and complex technical questions, it delivers personalized guidance that goes beyond traditional textbooks."
+            />
 
-With integrated ChatGPT AI assistance, users can get further explanations, ask follow-up questions, and clarify complex concepts or circuit operations whenever they don't fully understand something. `}
+            <FAQItem
+              q="Do I need a subscription?"
+              a="No. We use a credit system. 2,000 credits are included at purchase, and you can buy more as needed."
             />
             <FAQItem
-              q="Do I need to install anything?"
-              a="No installation needed. The simulator is 100% online and runs directly in your browser, on desktop or mobile."
-            />
-            <FAQItem
-              q="Can I simulate analog circuits and Arduino or ESP32 projects?"
+              q="Can I perform simulations?"
               a="Yes. You can simulate analog circuits and microcontroller projects like Arduino and ESP32, and watch how signals and components behave in real time."
             />
             <FAQItem
-              q="What is in the schematic library?"
-              a="A curated collection of 200+ popular and professional schematics, sorted by category, that you can explore and analyze to deepen your understanding."
-            />
-            <FAQItem
-              q="Can I download the resources?"
-              a="Yes. Schematics and eBooks are available as downloadable resources, so you can study them offline and keep them for your projects."
-            />
-            <FAQItem
-              q="How much does it cost? Is it a subscription?"
-              a={`No subscription. Pay once${
-                BUY_PRICE ? ` (${BUY_PRICE})` : ""
-              } and get lifetime access to 200+ schematics, downloadable resources, and the 100% online simulator, with no installation needed.`}
+              q="Can I design a circuit, (with AI) in the simulator using just one prompt?"
+              a="Not yet. We're currently working on this feature and plan to introduce it in a future update."
             />
           </div>
         </section>

@@ -260,7 +260,7 @@ export default function NavBar() {
   const handleShare = async () => {
     const shareData = {
       title: "CircuitSkill",
-      text: "Explore electronics resources, schematics, courses and simulators on CircuitSkill.",
+      text: "Explore electronics resources,AI tutor, schematics, courses and simulators on CircuitSkill.",
       url: window.location.origin,
     };
 
@@ -276,6 +276,8 @@ export default function NavBar() {
       }
     }
   };
+
+  if (pathname === "/tutor") return null;
 
   return (
     <header
