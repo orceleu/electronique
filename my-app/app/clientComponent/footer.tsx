@@ -140,73 +140,74 @@ const Footer: React.FC = () => {
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-3 mt-5">
+        <div className="mt-5 grid grid-cols-2 items-center gap-x-4 gap-y-3 sm:gap-x-6">
           <a
             href="https://findly.tools/circuitskill?utm_source=circuitskill"
             target="_blank"
             rel="noopener noreferrer"
+            className="flex h-12 items-center justify-start transition-opacity hover:opacity-80"
           >
             <img
               src="https://findly.tools/badges/findly-tools-badge-light.svg"
               alt="Featured on Findly.tools"
-              width="175"
-              height="55"
+              loading="lazy"
+              className="h-12 w-auto max-w-full object-contain object-left"
             />
           </a>
+
           <a
             href="https://turbo0.com/item/circuitskill"
             target="_blank"
             rel="noopener noreferrer"
+            className="flex h-12 items-center justify-start transition-opacity hover:opacity-80"
           >
             <img
               src="https://img.turbo0.com/badge-listed-light.svg"
               alt="Listed on Turbo0"
-              style={{ height: "54px", width: "auto" }}
+              loading="lazy"
+              className="h-12 w-auto max-w-full object-contain object-left"
             />
           </a>
+
           <a
             href="https://fazier.com/launches/circuitskill.com"
             target="_blank"
             rel="noopener noreferrer"
+            className="flex h-12 items-center justify-start transition-opacity hover:opacity-80"
           >
             <img
               src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&theme=light"
-              width={120}
               alt="Fazier badge"
+              loading="lazy"
+              className="h-12 w-auto max-w-full object-contain object-left"
             />
           </a>
+
           <a
             href="https://launchbuck.com/p/circuitskill"
             target="_blank"
             rel="noopener noreferrer"
+            className="flex h-12 items-center justify-start transition-opacity hover:opacity-80"
           >
             <img
               src="https://launchbuck.com/badges/card-light.png"
               alt="CircuitSkill — Featured on LaunchBuck"
-              width="190"
-              height="58"
+              loading="lazy"
+              className="h-12 w-auto max-w-full object-contain object-left"
             />
           </a>
+
           <a
             href="https://dang.ai"
             target="_blank"
             rel="dofollow noopener"
-            style={{ display: "inline-block", textDecoration: "none" }}
+            className="flex h-12 items-center justify-start transition-opacity hover:opacity-80"
           >
             <img
               src="https://assets.dang.ai/badges/dang-verified-dark.png"
               alt="Verified on DANG!"
-              width="260"
-              height="94"
-              style={{
-                display: "block",
-                width: 260,
-                maxWidth: "100%",
-                height: "auto",
-                border: 0,
-                outline: "none",
-                textDecoration: "none",
-              }}
+              loading="lazy"
+              className="h-12 w-auto max-w-full object-contain object-left"
             />
           </a>
         </div>
