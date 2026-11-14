@@ -182,7 +182,7 @@ const userComments = [
   {
     names: "Corpes",
     metier: "Electronician",
-    text: "A huge library of schematics, plus an AI tutor, that's a big plus. A must-have! Thanks.",
+    text: "It's a personalized AI-powered electronic learning platform. A must have! Thanks.",
   },
   {
     names: "Carl",
@@ -357,9 +357,9 @@ export default function Home() {
 
                 <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
                   Master electronics with clear explanations, real-world
-                  schematics, powerful calculators, practical tools, video
-                  courses, and an AI tutor designed to help you understand how
-                  circuits actually work, from the basics to advanced concepts.
+                  schematics, calculators, simulators, video courses, and an AI
+                  tutor designed to help you understand how circuits actually
+                  work, from the basics to advanced concepts.
                 </p>
 
                 <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row lg:justify-start">
