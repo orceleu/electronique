@@ -797,21 +797,6 @@ export default function SelectTab() {
     
   };*/
 
-  const categoryFunc = (value: string) => {
-    if (!categorySelected) {
-      setCategorySelected(value);
-    } else {
-      setCategorySelected("");
-    }
-  };
-  const selectionTypeFunc = (value: string) => {
-    if (!selectionType) {
-      setSelectionType(value);
-    } else {
-      setSelectionType("");
-    }
-  };
-
   useEffect(() => {
     const selectedTabSaved = sessionStorage.getItem("tab");
     if (!selectedTabSaved) {
@@ -847,17 +832,17 @@ export default function SelectTab() {
     link.click();
   };
   return (
-    <div className="flex justify-center">
+    <div className="flex min-w-0 justify-center px-3 md:px-[100px]">
       {tableSelection && (
         <Tabs
           defaultValue={tableSelection}
-          className="w-full mx-3 mt-5 md:mx-[100px]"
+          className="mt-5 w-full min-w-0"
         >
           {/* ==================== TABS NAVIGATION ==================== */}
-          <div className="flex justify-center w-full bg-gray-700 py-3 rounded-xl">
-            <TabsList className="grid w-full max-w-[500px] grid-cols-4 bg-transparent">
+          <div className="flex w-full justify-center rounded-lg bg-gray-700 px-2 py-2">
+            <TabsList className="grid h-auto w-full max-w-[640px] grid-cols-4 gap-1 bg-transparent p-1">
               <TabsTrigger
-                className="font-bold text-xs md:text-sm text-white data-[state=active]:bg-white data-[state=active]:text-gray-800"
+                className="h-10 rounded-md px-1 text-[11px] font-semibold text-white transition-colors hover:bg-gray-600 data-[state=active]:bg-white data-[state=active]:text-gray-800 data-[state=active]:shadow-sm sm:px-2 sm:text-sm"
                 value="Calculator"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Calculator");
@@ -867,7 +852,7 @@ export default function SelectTab() {
               </TabsTrigger>
 
               <TabsTrigger
-                className="font-bold text-xs md:text-sm text-white data-[state=active]:bg-white data-[state=active]:text-gray-800"
+                className="h-10 rounded-md px-1 text-[11px] font-semibold text-white transition-colors hover:bg-gray-600 data-[state=active]:bg-white data-[state=active]:text-gray-800 data-[state=active]:shadow-sm sm:px-2 sm:text-sm"
                 value="Schematics"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Schematics");
@@ -877,7 +862,7 @@ export default function SelectTab() {
               </TabsTrigger>
 
               <TabsTrigger
-                className="font-bold text-xs md:text-sm text-white data-[state=active]:bg-white data-[state=active]:text-gray-800"
+                className="h-10 rounded-md px-1 text-[11px] font-semibold text-white transition-colors hover:bg-gray-600 data-[state=active]:bg-white data-[state=active]:text-gray-800 data-[state=active]:shadow-sm sm:px-2 sm:text-sm"
                 value="Component"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Component");
@@ -887,7 +872,7 @@ export default function SelectTab() {
               </TabsTrigger>
 
               <TabsTrigger
-                className="font-bold text-xs md:text-sm text-white data-[state=active]:bg-white data-[state=active]:text-gray-800"
+                className="h-10 rounded-md px-1 text-[11px] font-semibold text-white transition-colors hover:bg-gray-600 data-[state=active]:bg-white data-[state=active]:text-gray-800 data-[state=active]:shadow-sm sm:px-2 sm:text-sm"
                 value="Courses"
                 onClick={() => {
                   sessionStorage.setItem("tab", "Courses");
@@ -968,118 +953,117 @@ export default function SelectTab() {
               />
             </div>
 
-            <div className="flex justify-center p-4">
-              <div className="grid w-full max-w-[500px] gap-6">
+            <div className="flex min-w-0 justify-center p-4">
+              <div className="grid w-full min-w-0 gap-6">
                 {/* Section Type */}
-                <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-5">
-                  <p className="text-sm md:text-lg text-gray-600 font-semibold min-w-[80px]">
+                <div className="flex w-full min-w-0 flex-col gap-2">
+                  <p className="text-sm md:text-lg text-gray-600 font-semibold">
                     Type:
                   </p>
 
-                  <ToggleGroup
-                    type="single"
-                    className="flex flex-wrap md:flex-nowrap justify-start gap-2 w-full"
-                  >
-                    <ToggleGroupItem
-                      value="a"
-                      onClick={() => selectionTypeFunc("Main")}
-                      className="flex-1 font-bold bg-slate-200 hover:bg-slate-400 text-xs md:text-sm"
+                  <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain pb-2">
+                    <ToggleGroup
+                      type="single"
+                      variant="outline"
+                      value={selectionType}
+                      onValueChange={setSelectionType}
+                      className="flex w-max min-w-full flex-nowrap justify-start gap-2"
                     >
-                      Main circuit
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="Main"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Main circuit
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="b"
-                      onClick={() => selectionTypeFunc("Application")}
-                      className="flex-1 font-bold bg-slate-200 hover:bg-slate-400 text-xs md:text-sm"
-                    >
-                      Application
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="Application"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Application
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="c"
-                      onClick={() => selectionTypeFunc("Focus")}
-                      className="flex-1 font-bold bg-slate-200 hover:bg-slate-400 text-xs md:text-sm"
-                    >
-                      Focus
-                    </ToggleGroupItem>
-                  </ToggleGroup>
+                      <ToggleGroupItem
+                        value="Focus"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Focus
+                      </ToggleGroupItem>
+                    </ToggleGroup>
+                  </div>
                 </div>
 
                 {/* Section Category */}
-                <div className="flex flex-col md:flex-row md:items-start gap-2 md:gap-3">
-                  <p className="text-sm md:text-lg text-gray-600 font-semibold min-w-[80px] md:mt-2">
+                <div className="flex w-full min-w-0 flex-col gap-2">
+                  <p className="text-sm md:text-lg text-gray-600 font-semibold">
                     Category:
                   </p>
 
-                  <ToggleGroup
-                    type="single"
-                    className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 w-full"
-                  >
-                    <ToggleGroupItem
-                      value="a"
-                      onClick={() => categoryFunc("charger")}
-                      className="font-bold bg-slate-200 text-xs md:text-sm hover:bg-slate-400 h-10"
+                  <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain pb-2">
+                    <ToggleGroup
+                      type="single"
+                      variant="outline"
+                      value={categorySelected}
+                      onValueChange={setCategorySelected}
+                      className="flex w-max min-w-full flex-nowrap justify-start gap-2"
                     >
-                      Charger
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="charger"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Charger
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="b"
-                      onClick={() => categoryFunc("amplifier")}
-                      className="font-bold bg-slate-200 text-xs md:text-sm hover:bg-slate-400 h-10"
-                    >
-                      Amplifier
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="amplifier"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Amplifier
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="c"
-                      onClick={() => categoryFunc("detector")}
-                      className="font-bold bg-slate-200 text-xs md:text-sm hover:bg-slate-400 h-10"
-                    >
-                      Detector
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="detector"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Detector
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="d"
-                      onClick={() => categoryFunc("alimentation")}
-                      className="font-bold bg-slate-200 text-xs md:text-sm hover:bg-slate-400 h-10"
-                    >
-                      Alim
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="alimentation"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Alim
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="e"
-                      onClick={() => categoryFunc("oscillator")}
-                      className="font-bold bg-slate-200 text-xs md:text-sm hover:bg-slate-400 h-10"
-                    >
-                      Oscillator
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="oscillator"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Oscillator
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="f"
-                      onClick={() => categoryFunc("led")}
-                      className="font-bold bg-slate-200 text-xs md:text-sm hover:bg-slate-400 h-10"
-                    >
-                      Led
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="led"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Led
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="g"
-                      onClick={() => categoryFunc("converter")}
-                      className="font-bold bg-slate-200 text-xs md:text-sm hover:bg-slate-400 h-10"
-                    >
-                      Converter
-                    </ToggleGroupItem>
+                      <ToggleGroupItem
+                        value="converter"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Converter
+                      </ToggleGroupItem>
 
-                    <ToggleGroupItem
-                      value="h"
-                      onClick={() => categoryFunc("radio")}
-                      className="font-bold bg-slate-200 text-xs md:text-sm hover:bg-slate-400 h-10"
-                    >
-                      Radio
-                    </ToggleGroupItem>
-                  </ToggleGroup>
+                      <ToggleGroupItem
+                        value="radio"
+                        className="h-10 shrink-0 rounded-md border-emerald-300 bg-white px-4 text-xs font-semibold text-emerald-700 shadow-none hover:border-emerald-500 hover:bg-emerald-50 hover:text-emerald-800 data-[state=on]:border-emerald-600 data-[state=on]:bg-emerald-50 data-[state=on]:text-emerald-800 focus-visible:ring-emerald-500 md:text-sm"
+                      >
+                        Radio
+                      </ToggleGroupItem>
+                    </ToggleGroup>
+                  </div>
                 </div>
               </div>
             </div>
