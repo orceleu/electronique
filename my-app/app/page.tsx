@@ -360,7 +360,7 @@ export default function Home() {
                   solve problems, and build real skills with smart explanations
                   and interactive tools.
                 </p>
-                <div className="flex items-center justify-center gap-3 pt-2  lg:justify-start">
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 lg:justify-start">
                   <div className="[&_button]:!h-10 [&_button]:!min-h-10 [&_button]:!w-40 [&_button]:!whitespace-nowrap [&_button]:!rounded-md [&_button]:!px-4 [&_button]:!text-sm [&_button]:!font-bold">
                     <LoginPoppup
                       btn_text="Get Started"
@@ -374,7 +374,7 @@ export default function Home() {
                   </div>
                   <a href="#faq">
                     <Button
-                      variant="outline"
+                      variant="link"
                       className="!h-10 !min-h-10 !w-40 !rounded-md !px-4 !text-sm !font-bold text-emerald-600"
                     >
                       Learn more
