@@ -138,6 +138,7 @@ export default function LoginPoppup({
       if (resUser) {
         if (isNewUser) {
           sendEmail(resUser.email || "", welcomeEmail);
+          router.push("/overview");
           selectPlan(
             priceIdInitial ? priceIdInitial : "",
             resUser.email,
