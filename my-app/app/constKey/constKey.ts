@@ -19,8 +19,7 @@ const threadPageLink = "https://www.threads.net/@circuit_skill";
 const tiktokPageLink = "https://www.tiktok.com/@circuitskill";
 
 const WEBSITE_URL = process.env.NEXT_PUBLIC_SITE_NAME;
-const PREVIEW_IMG_META =
-  "https://circuitskill.com/logo/capture_schematicPro.png";
+const PREVIEW_IMG_META = "https://circuitskill.com/logo/opengraph.png";
 
 const welcomeEmail = `
 <div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333; max-width: 650px; margin: auto;">

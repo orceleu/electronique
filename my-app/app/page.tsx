@@ -59,7 +59,7 @@ import PageView from "./clientComponent/pixel/facebookPixel";
 import AdBanner from "./clientComponent/AdsBanner";
 
 export const metadata: Metadata = {
-  title: `CircuitSkill: Complete AI-Powered Electronics Learning Platform.`,
+  title: `CircuitSkill: AI-Powered Electronics Learning Platform.`,
   description: ` CircuitSkill is a complete electronics learning platform powered by AI. with schematics library, Simulators, and AI tutor.`,
   keywords: [
     "learn electronics",
@@ -347,7 +347,7 @@ export default function Home() {
               {/* LEFT: HERO CONTENT */}
               <div className="space-y-6 text-center lg:text-left">
                 <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                  Analog · Arduino · ESP32 · 200+ schematics
+                  AI-Powered Electronics Learning Platform.
                 </span>
 
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
@@ -361,26 +361,84 @@ export default function Home() {
                   tutor designed to help you understand how circuits actually
                   work, from the basics to advanced concepts.
                 </p>
-
-                <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row lg:justify-start">
-                  <LoginPoppup
-                    btn_text="Get Started"
-                    isSeo={false}
-                    variante={true}
-                    link={false}
-                    text_color="white"
-                    bg_color="bg-emerald-700"
-                    hover_color="bg-emerald-600"
-                  />
+                <div className="flex items-center justify-center gap-3 pt-2  lg:justify-start">
+                  <div className="[&_button]:!h-10 [&_button]:!min-h-10 [&_button]:!w-40 [&_button]:!whitespace-nowrap [&_button]:!rounded-md [&_button]:!px-4 [&_button]:!text-sm [&_button]:!font-bold">
+                    <LoginPoppup
+                      btn_text="Get Started"
+                      isSeo={false}
+                      variante={true}
+                      link={false}
+                      text_color="text-white"
+                      bg_color="bg-emerald-600"
+                      hover_color="bg-emerald-500"
+                    />
+                  </div>
+                  <a href="#faq">
+                    <Button
+                      variant="outline"
+                      className="!h-10 !min-h-10 !w-40 !rounded-md !px-4 !text-sm !font-bold text-emerald-600"
+                    >
+                      Learn more
+                      <ChevronRight className="ml-1 h-4 w-4" />
+                    </Button>
+                  </a>
                 </div>
               </div>
 
               {/* RIGHT: DEMO IMAGE */}
-              <div className="relative mx-auto w-full max-w-2xl lg:max-w-none">
+              <div className="relative mx-auto w-full max-w-2xl pt-14 lg:pt-0 lg:max-w-none">
                 {/* Decorative background */}
                 <div className="absolute -inset-4 rounded-3xl bg-emerald-100/60 blur-2xl" />
 
-                <div className="relative overflow-hidden rounded-md border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
+                {/* Floating logos */}
+                <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center gap-3 lg:block">
+                  {/* Arduino */}
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-left-5 lg:top-10 lg:h-14 lg:w-14">
+                    <Image
+                      src="/header-icon/wave.jpg"
+                      alt="Arduino"
+                      width={40}
+                      height={40}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+
+                  {/* ESP32 */}
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-right-5 lg:top-16 lg:h-14 lg:w-14">
+                    <Image
+                      src="/header-icon/gemini.jpg"
+                      alt="ESP32"
+                      width={40}
+                      height={40}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+
+                  {/* AI */}
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:bottom-[-15px] lg:left-16 lg:h-14 lg:w-14">
+                    <Image
+                      src="/header-icon/op-amp.jpg"
+                      alt="AI Tutor"
+                      width={40}
+                      height={40}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+
+                  {/* Electronics */}
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-left-7 lg:bottom-20 lg:h-14 lg:w-14">
+                    <Image
+                      src="/header-icon/ic-img.jpg"
+                      alt="Electronics"
+                      width={40}
+                      height={40}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                </div>
+
+                {/* Main image */}
+                <div className="relative z-10 overflow-hidden rounded-md border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
                   <Image
                     src={screen_demo}
                     alt="CircuitSkill electronics simulator showing an interactive circuit simulation"
@@ -493,7 +551,7 @@ export default function Home() {
                 <div className="space-y-6">
                   <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
                     <Activity className="h-3.5 w-3.5" />
-                    Analog simulation
+                    Mix-mode simulation
                   </span>
 
                   <h3 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
@@ -715,7 +773,7 @@ export default function Home() {
         </section>
 
         {/* --- FAQ --- */}
-        <section className="container mx-auto max-w-4xl px-4 py-16">
+        <section id="faq" className="container mx-auto max-w-4xl px-4 py-16">
           {" "}
           <h2 className="mb-16 text-center text-4xl font-bold underline">
             FAQ
@@ -736,7 +794,7 @@ export default function Home() {
             />
             <FAQItem
               q="Can I perform simulations?"
-              a="Yes. You can simulate analog circuits and microcontroller projects like Arduino and ESP32, and watch how signals and components behave in real time."
+              a="Yes. SPICE simulation with ngspice runs straight from the schematic: operating point, transient, AC and DC sweeps, with a waveform viewer. You can also simulate microcontroller projects like Arduino and ESP32, and watch how signals and components behave in real time."
             />
             <FAQItem
               q="Can I design a circuit, (with AI) in the simulator using just one prompt?"
