@@ -137,9 +137,16 @@ export default function LoginPoppup({
 
       if (resUser) {
         if (isNewUser) {
-          sessionStorage.setItem("firstSignUp", "yes");
+          // sessionStorage.setItem("firstSignUp", "yes");
           sendEmail(resUser.email || "", welcomeEmail);
-          router.push("/overview");
+          //  router.push("/overview");
+          selectPlan(
+            priceIdInitial ? priceIdInitial : "",
+            resUser.email,
+            resUser.uid,
+            2000,
+            false,
+          );
         } else {
           router.push("/overview");
         }
@@ -177,9 +184,16 @@ export default function LoginPoppup({
         setPassword("");
         setConfirmPassword("");
         sendEmail(email, welcomeEmail);
-        sessionStorage.setItem("firstSignUp", "yes");
+        // sessionStorage.setItem("firstSignUp", "yes");
 
-        router.push("/overview");
+        // router.push("/overview");
+        selectPlan(
+          priceIdInitial ? priceIdInitial : "",
+          res.user.email,
+          res.user.uid,
+          2000,
+          false,
+        );
       } else {
         console.log("createUserWithEmailAndPassword error");
       }
