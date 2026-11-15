@@ -158,28 +158,23 @@ export default function OverviewPage() {
       });
   }
 
-  /*useEffect(() => {
+  useEffect(() => {
     const flag = sessionStorage.getItem("firstSignUp");
     if (user) {
       if (flag === "yes") {
         // 🧹 Nettoie immédiatement le flag (évite de le relire au refresh)
         sessionStorage.removeItem("firstSignUp");
 
-        // ⏳ Attends 3 secondes puis redirige
-        const timer = setTimeout(() => {
-          selectPlan(
-            priceIdInitial ? priceIdInitial : "",
-            user.email,
-            user.uid,
-            2000,
-            false,
-          );
-        }, 2000);
-
-        return () => clearTimeout(timer);
+        selectPlan(
+          priceIdInitial ? priceIdInitial : "",
+          user.email,
+          user.uid,
+          2000,
+          false,
+        );
       }
     }
-  }, [user]);*/
+  }, [user]);
   useEffect(() => {
     setSchematicHistory(readSchematicHistory());
     const handleStorage = (event: StorageEvent) => {
