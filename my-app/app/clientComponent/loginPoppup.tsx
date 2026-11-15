@@ -138,13 +138,18 @@ export default function LoginPoppup({
       if (resUser) {
         if (isNewUser) {
           sendEmail(resUser.email || "", welcomeEmail);
-
-          sessionStorage.setItem("firstSignUp", "yes");
-        }
-        setTimeout(() => {
-          setIsLoginLoading(false);
+          selectPlan(
+            priceIdInitial ? priceIdInitial : "",
+            resUser.email,
+            resUser.uid,
+            2000,
+            false,
+          );
+          // sessionStorage.setItem("firstSignUp", "yes");
+        } else {
           router.push("/overview");
-        }, 1000);
+        }
+        setIsLoginLoading(false);
       }
     } catch (error) {
       console.error(error);

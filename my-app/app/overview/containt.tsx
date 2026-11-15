@@ -158,7 +158,7 @@ export default function OverviewPage() {
       });
   }
 
-  useEffect(() => {
+  /*useEffect(() => {
     const flag = sessionStorage.getItem("firstSignUp");
     if (user) {
       if (flag === "yes") {
@@ -179,7 +179,7 @@ export default function OverviewPage() {
         return () => clearTimeout(timer);
       }
     }
-  }, [user]);
+  }, [user]);*/
   useEffect(() => {
     setSchematicHistory(readSchematicHistory());
     const handleStorage = (event: StorageEvent) => {

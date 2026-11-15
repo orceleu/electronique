@@ -182,7 +182,7 @@ const userComments = [
   {
     names: "Corpes",
     metier: "Electronician",
-    text: "It's a personalized AI-powered electronic learning platform. A must have! Thanks.",
+    text: "It's a personalized AI-powered electronics learning platform. Everything You Need in One Place! A must-have! Thanks.",
   },
   {
     names: "Carl",
@@ -388,7 +388,6 @@ export default function Home() {
               <div className="relative mx-auto w-full max-w-2xl pt-14 lg:pt-0 lg:max-w-none">
                 {/* Decorative background */}
                 <div className="absolute -inset-4 rounded-3xl bg-emerald-100/60 blur-2xl" />
-
                 {/* Floating logos */}
                 <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center gap-3 lg:block">
                   {/* Arduino */}
@@ -425,7 +424,7 @@ export default function Home() {
                   </div>
 
                   {/* Electronics */}
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-left-7 lg:bottom-20 lg:h-14 lg:w-14">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-[-20px] lg:h-14 lg:w-14">
                     <Image
                       src="/header-icon/ic-img.jpg"
                       alt="Electronics"
@@ -435,7 +434,6 @@ export default function Home() {
                     />
                   </div>
                 </div>
-
                 {/* Main image */}
                 <div className="relative z-10 overflow-hidden rounded-md border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
                   <Image
@@ -447,7 +445,10 @@ export default function Home() {
                     className="h-auto w-full object-cover"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
-                </div>
+                </div>{" "}
+                <p className="text-center font-mono italic p-1">
+                  Chat with Your Circuit.
+                </p>
               </div>
             </div>
           </div>
@@ -653,7 +654,8 @@ export default function Home() {
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
-                Learn faster, smarter.
+                One Platform,{" "}
+                <span className="text-emerald-600">Everything You Need.</span>
               </h2>
               <p className="text-lg text-slate-500">
                 Calculators, video courses, AI integration and downloadable
@@ -716,9 +718,15 @@ export default function Home() {
               </h3>
               <p className="text-sm leading-relaxed text-slate-600">
                 The more circuits you analyze, the deeper your understanding.
-                Access a curated collection of popular and professional
+                Explore a curated collection of popular and professional
                 schematics, from simple amplifiers to Arduino and ESP32
-                projects.
+                projects. Each circuit comes with a brief explanation, and you
+                can
+                <span className="font-semibold text-emerald-700">
+                  {" "}
+                  Chat with Any Schematic
+                </span>{" "}
+                to ask questions and explore how it works in greater depth.
               </p>
             </div>
           </div>
