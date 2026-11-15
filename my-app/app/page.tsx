@@ -356,10 +356,9 @@ export default function Home() {
                 </h1>
 
                 <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
-                  Master electronics with clear explanations, real-world
-                  schematics, calculators, simulators, video courses, and an AI
-                  tutor designed to help you understand how circuits actually
-                  work, from the basics to advanced concepts.
+                  Learn electronics with AI by your side. Understand circuits,
+                  solve problems, and build real skills with smart explanations
+                  and interactive tools.
                 </p>
                 <div className="flex items-center justify-center gap-3 pt-2  lg:justify-start">
                   <div className="[&_button]:!h-10 [&_button]:!min-h-10 [&_button]:!w-40 [&_button]:!whitespace-nowrap [&_button]:!rounded-md [&_button]:!px-4 [&_button]:!text-sm [&_button]:!font-bold">
@@ -396,7 +395,7 @@ export default function Home() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-left-5 lg:top-10 lg:h-14 lg:w-14">
                     <Image
                       src="/header-icon/wave.jpg"
-                      alt="Arduino"
+                      alt="wave form"
                       width={40}
                       height={40}
                       className="h-full w-full object-contain"
@@ -407,7 +406,7 @@ export default function Home() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-right-5 lg:top-16 lg:h-14 lg:w-14">
                     <Image
                       src="/header-icon/gemini.jpg"
-                      alt="ESP32"
+                      alt="AI powered"
                       width={40}
                       height={40}
                       className="h-full w-full object-contain"
@@ -418,7 +417,7 @@ export default function Home() {
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:bottom-[-15px] lg:left-16 lg:h-14 lg:w-14">
                     <Image
                       src="/header-icon/op-amp.jpg"
-                      alt="AI Tutor"
+                      alt="op amp symbol"
                       width={40}
                       height={40}
                       className="h-full w-full object-contain"
