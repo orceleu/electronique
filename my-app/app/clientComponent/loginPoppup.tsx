@@ -137,16 +137,9 @@ export default function LoginPoppup({
 
       if (resUser) {
         if (isNewUser) {
+          sessionStorage.setItem("firstSignUp", "yes");
           sendEmail(resUser.email || "", welcomeEmail);
           router.push("/overview");
-          selectPlan(
-            priceIdInitial ? priceIdInitial : "",
-            resUser.email,
-            resUser.uid,
-            2000,
-            false,
-          );
-          // sessionStorage.setItem("firstSignUp", "yes");
         } else {
           router.push("/overview");
         }
