@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Metadata } from "next";
 import {
   ThumbsUp,
@@ -87,70 +88,180 @@ import LoginPoppup from "./clientComponent/loginPoppup";
 import PageView from "./clientComponent/pixel/facebookPixel";
 import AdBanner from "./clientComponent/AdsBanner";
 
+/* -------------------------------------------------------------------------- */
+/*                                    SEO                                     */
+/* -------------------------------------------------------------------------- */
+
+const SEO_TITLE =
+  "CircuitSkill – Learn Electronics Online with AI & Simulators";
+const SEO_DESCRIPTION =
+  "Learn electronics online with an AI tutor, circuit simulators (SPICE, Arduino, ESP32), 200+ verified schematics, 30+ calculators and video courses.";
+
 export const metadata: Metadata = {
-  title: `CircuitSkill: AI-Powered Electronics Learning Platform.`,
-  description: ` CircuitSkill is a complete electronics learning platform powered by AI. with Simulators, AI tutor, schematics library and Courses.`,
+  // "absolute" évite que le template du layout ne rajoute le nom du site une 2e fois
+  title: { absolute: SEO_TITLE },
+  description: SEO_DESCRIPTION,
+  applicationName: `${appName}`,
+  authors: [{ name: "Euler ORCEL" }],
+  creator: "Euler ORCEL",
+  publisher: `${appName}`,
+  category: "education",
   keywords: [
     "learn electronics",
-    "circuit diagrams",
-    "electronics ebooks",
-    "electronics tools",
-    "schematic explanations",
-    "CircuitSkill",
-    "master electronics",
-    "circuit simulator",
-    "online electronics simulator",
-    "circuit diagrams",
-    "electronics ebooks",
+    "electronics learning platform",
     "AI electronics tutor",
-    "electronics tools",
+    "online circuit simulator",
+    "Arduino simulator",
+    "ESP32 simulator",
+    "SPICE simulation online",
+    "circuit diagrams",
+    "electronic schematics library",
     "schematic explanations",
+    "electronics calculators",
+    "electronics ebooks",
+    "electronics video courses",
+    "master electronics",
+    "CircuitSkill",
   ],
   alternates: {
     canonical: `${WEBSITE_URL}/`,
   },
-
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
+    title: SEO_TITLE,
     description:
-      "Everything you need to master electronics is here:AI tutor, a library of 200+ schematics, online analog and microcontroller simulation, video courses, tools, and downloadable ebooks, all under one roof.",
-
+      "Everything you need to master electronics is here: AI tutor, a library of 200+ schematics, online analog and microcontroller simulation, video courses, tools, and downloadable ebooks, all under one roof.",
     siteName: `${appName}`,
     type: "website",
-    url: `${WEBSITE_URL}`,
+    locale: "en_US",
+    url: `${WEBSITE_URL}/`,
     images: [
       {
         url: PREVIEW_IMG_META,
+        alt: "CircuitSkill – AI-powered electronics learning platform with circuit simulator",
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
+    images: [PREVIEW_IMG_META],
+  },
 };
+
+// FAQ : source unique, utilisée pour l'affichage ET pour le JSON-LD FAQPage
+// (Google exige que le balisage corresponde exactement au contenu visible)
+const faqs = [
+  {
+    q: `What exactly is ${appName}?`,
+    a: `${appName} is a dynamic, AI-powered platform for learning electronics. Its goal is to make engineering easier through reliable resources and AI guidance.`,
+  },
+  {
+    q: "What does the AI tutor actually do?",
+    a: "It adapts to your skill level, identifies circuit errors, and suggests solutions. With specialized AI models for schematic analysis and complex technical questions, it delivers personalized guidance that goes beyond traditional textbooks.",
+  },
+  {
+    q: "Do I need a subscription?",
+    a: "No. We use a credit system. 2,000 credits are included at purchase, and you can buy more as needed.",
+  },
+  {
+    q: "Can I perform simulations?",
+    a: "Yes. SPICE simulation with ngspice runs straight from the schematic: operating point, transient, AC and DC sweeps, with a waveform viewer. You can also simulate microcontroller projects like Arduino and ESP32, and watch how signals and components behave in real time.",
+  },
+  {
+    q: "Can I design a circuit, (with AI) in the simulator using just one prompt?",
+    a: "Not yet. We're currently working on this feature and plan to introduce it in a future update.",
+  },
+];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebSite",
+      "@type": "Organization",
+      "@id": `${WEBSITE_URL}/#organization`,
       name: `${appName}`,
-      url: `${WEBSITE_URL}`,
-      logo: `${WEBSITE_URL}/logo/circuit_skills_logo.jpg`,
+      url: `${WEBSITE_URL}/`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${WEBSITE_URL}/logo/circuit_skills_logo.jpg`,
+      },
       sameAs: [
         "https://www.instagram.com/circuit_skill?igsh=MTEwNDdqcWN2emx2aw==",
         "https://www.threads.net/@circuit_skill",
         "https://www.facebook.com/profile.php?id=100084306541864",
         "https://pin.it/6VJz1R61k",
       ],
-      description:
-        "AI-powered platform for learn electronics. Its goal is to make electronic engineering easier understand through reliable resources and the power of AI.",
-      author: {
-        "@type": "Organization",
-        name: `${appName}`,
-      },
       founder: {
         "@type": "Person",
         name: "Euler ORCEL",
       },
     },
-
-    // ✅ Correct site navigation elements
+    {
+      "@type": "WebSite",
+      "@id": `${WEBSITE_URL}/#website`,
+      name: `${appName}`,
+      url: `${WEBSITE_URL}/`,
+      description:
+        "AI-powered platform to learn electronics. Its goal is to make electronic engineering easier to understand through reliable resources and the power of AI.",
+      inLanguage: "en",
+      publisher: { "@id": `${WEBSITE_URL}/#organization` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${WEBSITE_URL}/#webpage`,
+      url: `${WEBSITE_URL}/`,
+      name: SEO_TITLE,
+      description: SEO_DESCRIPTION,
+      inLanguage: "en",
+      isPartOf: { "@id": `${WEBSITE_URL}/#website` },
+      about: { "@id": `${WEBSITE_URL}/#software` },
+      publisher: { "@id": `${WEBSITE_URL}/#organization` },
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${WEBSITE_URL}/#software`,
+      name: `${appName}`,
+      url: `${WEBSITE_URL}/`,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any (web browser)",
+      browserRequirements: "Requires JavaScript",
+      description: SEO_DESCRIPTION,
+      inLanguage: "en",
+      creator: { "@id": `${WEBSITE_URL}/#organization` },
+      featureList: [
+        "AI electronics tutor with schematic upload and explanation",
+        "Online mixed-mode SPICE circuit simulator (ngspice)",
+        "Arduino, ESP32, Raspberry Pi Pico and ATtiny85 microcontroller simulator",
+        "Library of 200+ electronic schematics",
+        "30+ electronics calculators",
+        "Video courses",
+        "Downloadable eBooks",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${WEBSITE_URL}/#faq`,
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.a,
+        },
+      })),
+    },
     {
       "@type": "SiteNavigationElement",
       name: "Home",
@@ -173,35 +284,17 @@ const jsonLd = {
     },
     {
       "@type": "SiteNavigationElement",
+      name: "Video courses",
+      url: `${WEBSITE_URL}/courses/videos`,
+    },
+    {
+      "@type": "SiteNavigationElement",
       name: "About",
       url: `${WEBSITE_URL}/about`,
     },
-
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Calculators",
-          item: `${WEBSITE_URL}/calculators`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Schematics",
-          item: `${WEBSITE_URL}/schematics`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: "Components",
-          item: `${WEBSITE_URL}/components`,
-        },
-      ],
-    },
   ],
 };
+
 const userComments = [
   {
     names: "James",
@@ -253,14 +346,16 @@ const features = [
     ),
     icon: <Video className="text-emerald-500 w-8 h-8" />,
     extra: (
-      <a href="/courses/videos">
-        <Button
-          variant="link"
-          className="p-0 h-auto text-emerald-600 font-bold"
-        >
-          Learn more <ChevronRight className="w-4 h-4 ml-1" />
-        </Button>
-      </a>
+      <Button
+        asChild
+        variant="link"
+        className="p-0 h-auto text-emerald-600 font-bold"
+      >
+        <Link href="/courses/videos">
+          Explore electronics video courses{" "}
+          <ChevronRight className="w-4 h-4 ml-1" />
+        </Link>
+      </Button>
     ),
   },
   {
@@ -277,6 +372,18 @@ const features = [
       </>
     ),
     icon: <Calculator className="text-emerald-500 w-8 h-8" />,
+    extra: (
+      <Button
+        asChild
+        variant="link"
+        className="p-0 h-auto text-emerald-600 font-bold"
+      >
+        <Link href="/calculators">
+          Browse electronics calculators{" "}
+          <ChevronRight className="w-4 h-4 ml-1" />
+        </Link>
+      </Button>
+    ),
   },
   {
     title: "Downloadable Resources",
@@ -291,6 +398,18 @@ const features = [
       </>
     ),
     icon: <Download className="text-emerald-500 w-8 h-8" />,
+    extra: (
+      <Button
+        asChild
+        variant="link"
+        className="p-0 h-auto text-emerald-600 font-bold"
+      >
+        <Link href="/schematics">
+          Browse the schematics library{" "}
+          <ChevronRight className="w-4 h-4 ml-1" />
+        </Link>
+      </Button>
+    ),
   },
 ];
 
@@ -343,21 +462,8 @@ const items = [
 //  GetFullAccess, LoginPoppup, EBooksPub, features, userComments, jsonLd, appName, liens sociaux)
 //
 // Tu peux retirer l'import de `capt` (image) s'il n'est plus utilisé ailleurs.
-import {
-  Cpu,
-  Activity,
-  Library,
-  Check,
-  Download,
-  Zap,
-  Volume2,
-  Waves,
-  Gauge,
-  Wifi,
-  Globe,
-} from "lucide-react";
+import { Cpu, Activity, Library, Check, Download } from "lucide-react";
 import Footer from "./clientComponent/footer";
-import { PiOpenAiLogoBold } from "react-icons/pi";
 import GetFullAccessForSEO from "./clientComponent/getFullAccessForSEO";
 
 // Place tes vidéos dans /public/videos/ (ou remplace par des URLs CDN)
@@ -369,18 +475,21 @@ const ANALOG_VIDEO =
 const ANALOG_POSTER = "";
 
 // Prix (inclure le symbole de la devise dans la valeur, ex: "$29")
-const BUY_PRICE = process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE;
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <script
+        id="jsonld-home"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <header className="mt-16 z-50 w-full border-b bg-white/80 backdrop-blur-md">
+      <div
+        aria-label="Social media"
+        className="mt-16 z-50 w-full border-b bg-white/80 backdrop-blur-md"
+      >
         <PageView />
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
           <Badge
@@ -391,36 +500,64 @@ export default function Home() {
           </Badge>
 
           <div className="flex items-center gap-1 sm:gap-3">
-            <SocialIcon href={pinterestPageLink} icon={<IoLogoPinterest />} />
-            <SocialIcon href={facebookPageLink} icon={<IoLogoFacebook />} />
-            <SocialIcon href={instagramPageLink} icon={<IoLogoInstagram />} />
-            <SocialIcon href={threadPageLink} icon={<FaThreads />} />
-            <SocialIcon href={tiktokPageLink} icon={<FaTiktok />} />
+            <SocialIcon
+              href={pinterestPageLink}
+              label={`${appName} on Pinterest`}
+              icon={<IoLogoPinterest />}
+            />
+            <SocialIcon
+              href={facebookPageLink}
+              label={`${appName} on Facebook`}
+              icon={<IoLogoFacebook />}
+            />
+            <SocialIcon
+              href={instagramPageLink}
+              label={`${appName} on Instagram`}
+              icon={<IoLogoInstagram />}
+            />
+            <SocialIcon
+              href={threadPageLink}
+              label={`${appName} on Threads`}
+              icon={<FaThreads />}
+            />
+            <SocialIcon
+              href={tiktokPageLink}
+              label={`${appName} on TikTok`}
+              icon={<FaTiktok />}
+            />
           </div>
         </div>
-      </header>
+      </div>
       <main>
         {/* --- HERO : TEXTE + VIDÉO AUTOPLAY --- */}
-        <section className="pcb-page px-4 md:px-16 pt-12 pb-16 md:pt-20 md:pb-24">
+        <section
+          aria-labelledby="hero-title"
+          className="pcb-page px-4 md:px-16 pt-12 pb-16 md:pt-20 md:pb-24"
+        >
           <div className="container mx-auto">
             <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
               {/* LEFT: HERO CONTENT */}
               <div className="space-y-6 text-center lg:text-left">
-                <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                <p className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
                   AI-Powered Electronics Learning Platform with Simulator.
-                </span>
+                </p>
 
-                <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
-                  Understand Electronics{" "}
-                  <span className="text-emerald-600">Like never before.</span>
+                <h1
+                  id="hero-title"
+                  className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight"
+                >
+                  Learn Electronics{" "}
+                  <span className="text-emerald-600">
+                    with an AI Tutor &amp; Online Simulator.
+                  </span>
                 </h1>
 
-                <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
+                <h2 className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
                   Master electronics with clear explanations, real-world
                   schematics, calculators, simulators, video courses, and an AI
                   tutor designed to help you understand how circuits actually
                   work, from the basics to advanced concepts.
-                </p>
+                </h2>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 lg:justify-start">
                   <div className="[&_button]:!h-10 [&_button]:!min-h-10 [&_button]:!w-40 [&_button]:!whitespace-nowrap [&_button]:!rounded-md [&_button]:!px-4 [&_button]:!text-sm [&_button]:!font-bold">
                     <LoginPoppup
@@ -433,40 +570,36 @@ export default function Home() {
                       hover_color="bg-emerald-500"
                     />
                   </div>
-                  <a href="#faq">
-                    <Button
-                      variant="link"
-                      className="!h-10 !min-h-10 !w-40 !rounded-md !px-4 !text-sm !font-bold text-emerald-600"
-                    >
+                  <Button
+                    asChild
+                    variant="link"
+                    className="!h-10 !min-h-10 !w-40 !rounded-md !px-4 !text-sm !font-bold text-emerald-600"
+                  >
+                    <a href="#faq">
                       Learn more
                       <ChevronRight className="ml-1 h-4 w-4" />
-                    </Button>
-                  </a>
+                    </a>
+                  </Button>
                 </div>
               </div>
 
               {/* RIGHT: DEMO IMAGE */}
-              <div className="relative mx-auto w-full max-w-2xl pt-14 lg:pt-0 lg:max-w-none">
+              <figure className="relative mx-auto w-full max-w-2xl pt-14 lg:pt-0 lg:max-w-none">
                 {/* Decorative background */}
-                <div className="absolute -inset-4 rounded-3xl bg-emerald-100/60 blur-2xl" />
-                {/* Floating logos */}
-                <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center gap-3 lg:block">
-                  {/* Arduino */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -inset-4 rounded-3xl bg-emerald-100/60 blur-2xl"
+                />
+                {/* Floating logos (décoratifs) */}
+                <div
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 right-0 z-20 flex items-center justify-center gap-3 lg:block"
+                >
+                  {/* Waveform */}
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-left-5 lg:top-10 lg:h-14 lg:w-14">
                     <Image
                       src="/header-icon/wave.jpg"
-                      alt="wave form"
-                      width={40}
-                      height={40}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-
-                  {/* ESP32 */}
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-right-5 lg:top-16 lg:h-14 lg:w-14">
-                    <Image
-                      src="/header-icon/gemini.jpg"
-                      alt="AI powered"
+                      alt=""
                       width={40}
                       height={40}
                       className="h-full w-full object-contain"
@@ -474,21 +607,32 @@ export default function Home() {
                   </div>
 
                   {/* AI */}
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:bottom-[-15px] lg:left-16 lg:h-14 lg:w-14">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:-right-5 lg:top-16 lg:h-14 lg:w-14">
                     <Image
-                      src="/header-icon/op-amp.jpg"
-                      alt="op amp symbol"
+                      src="/header-icon/gemini.jpg"
+                      alt=""
                       width={40}
                       height={40}
                       className="h-full w-full object-contain"
                     />
                   </div>
 
-                  {/* Electronics */}
+                  {/* Op-amp */}
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:bottom-[-15px] lg:left-16 lg:h-14 lg:w-14">
+                    <Image
+                      src="/header-icon/op-amp.jpg"
+                      alt=""
+                      width={40}
+                      height={40}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+
+                  {/* IC */}
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-100 bg-white p-2 shadow-lg lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:top-[-20px] lg:h-14 lg:w-14">
                     <Image
                       src="/header-icon/ic-img.jpg"
-                      alt="Electronics"
+                      alt=""
                       width={40}
                       height={40}
                       className="h-full w-full object-contain"
@@ -499,7 +643,7 @@ export default function Home() {
                 <div className="relative z-10 overflow-hidden rounded-md border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
                   <Image
                     src={screen_demo}
-                    alt="CircuitSkill electronics simulator showing an interactive circuit simulation"
+                    alt="CircuitSkill AI electronics tutor analyzing a circuit schematic next to the online circuit simulator"
                     width={1200}
                     height={800}
                     priority
@@ -507,10 +651,10 @@ export default function Home() {
                     sizes="(max-width: 1024px) 100vw, 50vw"
                   />
                 </div>{" "}
-                <p className="text-center font-mono italic p-1">
+                <figcaption className="text-center font-mono italic p-1">
                   AI Circuit Analyst.
-                </p>
-              </div>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -593,11 +737,18 @@ export default function Home() {
         </section>
 */}
         {/* --- SECTION SOMBRE : SIMULATION ANALOGIQUE & MICROCONTROLLER --- */}
-        <section className="bg-slate-950 py-20 md:py-28 text-white">
+        <section
+          aria-labelledby="simulation-title"
+          className="bg-slate-950 py-20 md:py-28 text-white"
+        >
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-16 max-w-3xl text-center">
-              <h2 className="mt-5 text-3xl font-bold tracking-tight md:text-5xl">
-                Learn by building. Understand by experimenting.
+              <h2
+                id="simulation-title"
+                className="mt-5 text-3xl font-bold tracking-tight md:text-5xl"
+              >
+                Online Circuit Simulator: Learn by building. Understand by
+                experimenting.
               </h2>
 
               <p className="mt-5 text-lg leading-relaxed text-slate-400">
@@ -608,10 +759,10 @@ export default function Home() {
 
             <div className="mx-auto max-w-7xl space-y-20">
               {/* ANALOG SIMULATION: TEXT | VIDEO */}
-              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <div className="space-y-6">
                   <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                    <Activity className="h-3.5 w-3.5" />
+                    <Activity className="h-3.5 w-3.5" aria-hidden="true" />
                     Mix-mode simulation
                   </span>
 
@@ -635,7 +786,10 @@ export default function Home() {
                       "130+ components, with the ability to import your own.",
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-3">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-emerald-400" />
+                        <Check
+                          className="mt-1 h-4 w-4 shrink-0 text-emerald-400"
+                          aria-hidden="true"
+                        />
                         <span>{item}</span>
                       </li>
                     ))}
@@ -651,14 +805,15 @@ export default function Home() {
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="none"
+                    title="Analog circuit simulation demo"
                     aria-label="Analog circuit simulation demo"
                   />
                 </div>
-              </div>
+              </article>
 
               {/* MICROCONTROLLER SIMULATION: VIDEO | TEXT */}
-              <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+              <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
                 <div className="order-2 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl shadow-emerald-500/5 lg:order-1">
                   <video
                     className="aspect-video w-full object-cover"
@@ -668,14 +823,15 @@ export default function Home() {
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="none"
+                    title="Arduino and ESP32 microcontroller simulation demo"
                     aria-label="Arduino and ESP32 microcontroller simulation demo"
                   />
                 </div>
 
                 <div className="order-1 space-y-6 lg:order-2">
                   <span className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-400">
-                    <Cpu className="h-3.5 w-3.5" />
+                    <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
                     Microcontroller simulation
                   </span>
 
@@ -699,22 +855,31 @@ export default function Home() {
                       "100% Online Compiler & IDE",
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-3">
-                        <Check className="mt-1 h-4 w-4 shrink-0 text-cyan-400" />
+                        <Check
+                          className="mt-1 h-4 w-4 shrink-0 text-cyan-400"
+                          aria-hidden="true"
+                        />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-              </div>
+              </article>
             </div>
           </div>
         </section>
 
         {/* --- FEATURES GRID (existant) --- */}
-        <section className="border-y border-slate-200 bg-slate-50 py-20">
+        <section
+          aria-labelledby="features-title"
+          className="border-y border-slate-200 bg-slate-50 py-20"
+        >
           <div className="container mx-auto px-4">
             <div className="mx-auto mb-14 max-w-3xl text-center space-y-4">
-              <h2 className="text-3xl md:text-4xl font-bold text-slate-900">
+              <h2
+                id="features-title"
+                className="text-3xl md:text-4xl font-bold text-slate-900"
+              >
                 One Platform,{" "}
                 <span className="text-emerald-600">Everything You Need.</span>
               </h2>
@@ -724,13 +889,16 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {features.map((feature, i) => (
-                <div
+                <li
                   key={i}
                   className="flex flex-col items-center rounded-xl border border-slate-200 bg-white p-8 text-center"
                 >
-                  <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-slate-100 bg-slate-50 text-slate-700">
+                  <div
+                    aria-hidden="true"
+                    className="mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-slate-100 bg-slate-50 text-slate-700"
+                  >
                     {feature.icon}
                   </div>
                   <div className="space-y-3">
@@ -746,21 +914,30 @@ export default function Home() {
                       </div>
                     )}
                   </div>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
         {/* --- RESSOURCES TÉLÉCHARGEABLES : SCHÉMAS + EBOOKS --- */}
-        <section className="container mx-auto px-4 py-5 md:py-20">
+        <section
+          aria-labelledby="resources-title"
+          className="container mx-auto px-4 py-5 md:py-20"
+        >
           <div className="grid items-center gap-10 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2 md:p-10">
             <div className="space-y-4">
               <div className="text-slate-400">
-                <KeyIcon className="h-6 w-6 text-yellow-500" />
+                <KeyIcon
+                  className="h-6 w-6 text-yellow-500"
+                  aria-hidden="true"
+                />
               </div>
-              <h2 className="text-3xl font-bold text-slate-800">
-                Unlock 6 Exclusive eBooks
+              <h2
+                id="resources-title"
+                className="text-3xl font-bold text-slate-800"
+              >
+                Unlock 6 Exclusive Electronics eBooks
               </h2>
               <p className="leading-relaxed text-slate-600">
                 Download them and keep them forever. Including one packed with
@@ -773,9 +950,12 @@ export default function Home() {
             </div>
 
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-8 text-center">
-              <BookOpen className="mx-auto mb-4 h-12 w-12 text-emerald-600" />
+              <BookOpen
+                className="mx-auto mb-4 h-12 w-12 text-emerald-600"
+                aria-hidden="true"
+              />
               <h3 className="mb-2 text-xl font-bold text-slate-800">
-                Library of 200+ Schematics
+                Library of 200+ Electronic Schematics
               </h3>
               <p className="text-sm leading-relaxed text-slate-600">
                 The more circuits you analyze, the deeper your understanding.
@@ -790,10 +970,16 @@ export default function Home() {
         <TrackProgress />
 
         {/* --- TÉMOIGNAGES --- */}
-        <section className="bg-slate-50 py-20">
+        <section
+          aria-labelledby="testimonials-title"
+          className="bg-slate-50 py-20"
+        >
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-4xl">
-              <h2 className="mb-2 text-center text-2xl font-bold text-slate-900">
+              <h2
+                id="testimonials-title"
+                className="mb-2 text-center text-2xl font-bold text-slate-900"
+              >
                 Join 1200+ enthusiasts
               </h2>
               <p className="mb-10 text-center text-[10px] font-bold uppercase tracking-widest text-slate-500">
@@ -801,18 +987,24 @@ export default function Home() {
               </p>
               <div className="grid gap-4 md:grid-cols-2">
                 {userComments.map((comment, i) => (
-                  <div
+                  <figure
                     key={i}
                     className="rounded-lg border border-slate-200 bg-white p-5"
                   >
-                    <div className="mb-3 text-xl text-emerald-500 opacity-30">
+                    <div
+                      aria-hidden="true"
+                      className="mb-3 text-xl text-emerald-500 opacity-30"
+                    >
                       <RiDoubleQuotesL />
                     </div>
-                    <p className="mb-5 text-sm italic leading-relaxed text-slate-700">
-                      {comment.text}
-                    </p>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-emerald-200 bg-emerald-100 text-xs font-bold text-emerald-700">
+                    <blockquote className="mb-5 text-sm italic leading-relaxed text-slate-700">
+                      <p>{comment.text}</p>
+                    </blockquote>
+                    <figcaption className="flex items-center gap-3">
+                      <div
+                        aria-hidden="true"
+                        className="flex h-8 w-8 items-center justify-center rounded-full border border-emerald-200 bg-emerald-100 text-xs font-bold text-emerald-700"
+                      >
                         {comment.names[0]}
                       </div>
                       <div>
@@ -823,8 +1015,8 @@ export default function Home() {
                           {comment.metier}
                         </p>
                       </div>
-                    </div>
-                  </div>
+                    </figcaption>
+                  </figure>
                 ))}
               </div>
             </div>
@@ -837,54 +1029,53 @@ export default function Home() {
         </section>
 
         {/* --- FAQ --- */}
-        <section id="faq" className="container mx-auto max-w-4xl px-4 py-16">
+        <section
+          id="faq"
+          aria-labelledby="faq-title"
+          className="container mx-auto max-w-4xl px-4 py-16"
+        >
           {" "}
-          <h2 className="mb-16 text-center text-4xl font-bold underline">
-            FAQ
+          <h2
+            id="faq-title"
+            className="mb-16 text-center text-4xl font-bold underline"
+          >
+            Frequently Asked Questions
           </h2>
           <div className="grid gap-4">
-            <FAQItem
-              q={`What exactly is ${appName}?`}
-              a={`${appName}  is a dynamic, AI-powered platform for learning electronics. Its goal is to make engineering easier through reliable resources and AI guidance.`}
-            />
-            <FAQItem
-              q="What does the AI tutor actually do?"
-              a="It adapts to your skill level, identifies circuit errors, and suggests solutions. With specialized AI models for schematic analysis and complex technical questions, it delivers personalized guidance that goes beyond traditional textbooks."
-            />
-
-            <FAQItem
-              q="Do I need a subscription?"
-              a="No. We use a credit system. 2,000 credits are included at purchase, and you can buy more as needed."
-            />
-            <FAQItem
-              q="Can I perform simulations?"
-              a="Yes. SPICE simulation with ngspice runs straight from the schematic: operating point, transient, AC and DC sweeps, with a waveform viewer. You can also simulate microcontroller projects like Arduino and ESP32, and watch how signals and components behave in real time."
-            />
-            <FAQItem
-              q="Can I design a circuit, (with AI) in the simulator using just one prompt?"
-              a="Not yet. We're currently working on this feature and plan to introduce it in a future update."
-            />
+            {faqs.map((f) => (
+              <FAQItem key={f.q} q={f.q} a={f.a} />
+            ))}
           </div>
         </section>
 
         <GetFullAccessForSEO />
-        <Footer />
       </main>
+      <Footer />
     </div>
   );
 }
 
 // --- PETITS COMPOSANTS UTILES ---
 
-function SocialIcon({ href, icon }: { href: string; icon: React.ReactNode }) {
+function SocialIcon({
+  href,
+  icon,
+  label,
+}: {
+  href: string;
+  icon: React.ReactNode;
+  label: string;
+}) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={label}
+      title={label}
       className="rounded-lg p-2 text-xl text-slate-400 transition-all hover:bg-emerald-50 hover:text-emerald-600 md:text-2xl"
     >
-      {icon}
+      <span aria-hidden="true">{icon}</span>
     </a>
   );
 }
@@ -934,7 +1125,12 @@ function CircularProgress({
   return (
     <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
       <div className="relative h-24 w-24 sm:h-32 sm:w-32">
-        <svg className="-rotate-90 h-full w-full" viewBox="0 0 100 100">
+        <svg
+          className="-rotate-90 h-full w-full"
+          viewBox="0 0 100 100"
+          role="img"
+          aria-label={`${label}: ${value}%`}
+        >
           <circle
             cx="50"
             cy="50"
@@ -973,16 +1169,25 @@ function CircularProgress({
 
 export function TrackProgress() {
   return (
-    <section className="bg-white py-12 sm:py-20 md:py-28">
+    <section
+      aria-labelledby="progress-title"
+      className="bg-white py-12 sm:py-20 md:py-28"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto mb-10 sm:mb-14 max-w-2xl text-center">
           <span className="mb-3 inline-flex rounded-md bg-emerald-50 px-3 py-1.5 text-xs sm:text-sm font-semibold text-emerald-700">
             Your learning journey
           </span>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-gray-900">
+          <h2
+            id="progress-title"
+            className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-gray-900"
+          >
             Track your progress.
-            <span className="text-emerald-600"> See how far you've come.</span>
+            <span className="text-emerald-600">
+              {" "}
+              See how far you&apos;ve come.
+            </span>
           </h2>
 
           <p className="mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500">
@@ -996,7 +1201,10 @@ export function TrackProgress() {
           <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-7 lg:col-span-2">
             <div className="mb-5 sm:mb-8 flex items-center gap-3">
               <div className="rounded-lg bg-emerald-100 p-2 sm:p-3">
-                <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600" />
+                <TrendingUp
+                  className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600"
+                  aria-hidden="true"
+                />
               </div>
 
               <div>
@@ -1017,7 +1225,10 @@ export function TrackProgress() {
 
             <div className="mt-5 sm:mt-8 rounded-lg border border-gray-100 bg-white p-3 sm:p-4">
               <div className="flex items-center gap-2 sm:gap-3">
-                <Trophy className="h-5 w-5 sm:h-7 sm:w-7 shrink-0 text-amber-500" />
+                <Trophy
+                  className="h-5 w-5 sm:h-7 sm:w-7 shrink-0 text-amber-500"
+                  aria-hidden="true"
+                />
 
                 <div className="min-w-0">
                   <p className="text-xs sm:text-sm font-semibold text-gray-900">
@@ -1032,21 +1243,27 @@ export function TrackProgress() {
           </div>
 
           {/* Activity statistics */}
-          <div className="grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4 lg:col-span-3 h-full">
+          <ul className="grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4 lg:col-span-3 h-full">
             {stats.map((stat) => {
               const Icon = stat.icon;
 
               return (
-                <div
+                <li
                   key={stat.label}
                   className="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-3 sm:p-6 transition-all hover:border-emerald-300 hover:shadow-md"
                 >
                   <div className="flex items-center justify-between">
                     <div className="rounded-lg bg-emerald-50 p-2 sm:p-3">
-                      <Icon className="h-5 w-5 sm:h-7 sm:w-7 text-emerald-600" />
+                      <Icon
+                        className="h-5 w-5 sm:h-7 sm:w-7 text-emerald-600"
+                        aria-hidden="true"
+                      />
                     </div>
 
-                    <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-gray-300" />
+                    <TrendingUp
+                      className="h-4 w-4 sm:h-5 sm:w-5 text-gray-300"
+                      aria-hidden="true"
+                    />
                   </div>
 
                   <div className="mt-4">
@@ -1062,10 +1279,10 @@ export function TrackProgress() {
                       {stat.description}
                     </p>
                   </div>
-                </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
       </div>
     </section>

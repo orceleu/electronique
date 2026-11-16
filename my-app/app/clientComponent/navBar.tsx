@@ -280,7 +280,7 @@ export default function NavBar() {
   if (pathname === "/tutor") return null;
 
   return (
-    <header
+    <nav
       className={`fixed top-0 left-0 w-full bg-white shadow-sm z-50 transition-transform duration-300
     ${showNav ? "translate-y-0" : "-translate-y-full"}`}
     >
@@ -573,6 +573,6 @@ export default function NavBar() {
           </Sheet>
         </div>
       </nav>
-    </header>
+    </nav>
   );
 }
