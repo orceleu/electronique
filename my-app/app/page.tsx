@@ -228,16 +228,32 @@ const userComments = [
 const features = [
   {
     title: "AI Assistant",
-    desc: `When electronics get complex, our AI assistant simplifies schematics, explains underlying concepts, detects errors, and breaks down how each stage works. Upload your own schematics and get instant explanations.`,
+    desc: (
+      <>
+        When electronics get complex, our AI assistant simplifies schematics,
+        explains underlying concepts, detects errors, and breaks down how each
+        stage works.{" "}
+        <strong className="font-bold text-emerald-600">
+          Upload your own schematics
+        </strong>{" "}
+        and get instant explanations.
+      </>
+    ),
     icon: <RiRobot2Line className="text-emerald-500 w-8 h-8" />,
   },
   {
     title: "3h Video Courses",
-    desc: "Master electronics from basics to advanced concepts with structured on-demand video content.",
+    desc: (
+      <>
+        Master electronics from basics to advanced concepts with{" "}
+        <strong className="font-bold text-emerald-600">
+          structured on-demand video content.
+        </strong>
+      </>
+    ),
     icon: <Video className="text-emerald-500 w-8 h-8" />,
     extra: (
       <a href="/courses/videos">
-        {" "}
         <Button
           variant="link"
           className="p-0 h-auto text-emerald-600 font-bold"
@@ -249,16 +265,31 @@ const features = [
   },
   {
     title: "30+ Calculators",
-    desc: ` Essential tools for your daily needs. Electronics is, above
-                  all, mathematics and where there are numbers, mistakes are
-                  bound to happen. With over
-                  30 complete calculators
-                  you can avoid them effortlessly.`,
+    desc: (
+      <>
+        Essential tools for your daily needs. Electronics is, above all,
+        mathematics and where there are numbers, mistakes are bound to happen.
+        With over{" "}
+        <strong className="font-bold text-emerald-600">
+          30 complete calculators
+        </strong>
+        , you can avoid them effortlessly.
+      </>
+    ),
     icon: <Calculator className="text-emerald-500 w-8 h-8" />,
   },
   {
     title: "Downloadable Resources",
-    desc: `Download schematics and eBooks to study offline, keep for your projects, and build a reference library you own for life.`,
+    desc: (
+      <>
+        Download{" "}
+        <strong className="font-bold text-emerald-600">
+          schematics and eBooks
+        </strong>{" "}
+        to study offline, keep for your projects, and build a reference library
+        you own for life.
+      </>
+    ),
     icon: <Download className="text-emerald-500 w-8 h-8" />,
   },
 ];
@@ -896,28 +927,28 @@ function CircularProgress({
   label: string;
   color?: string;
 }) {
-  const radius = 48;
+  const radius = 42;
   const circumference = 2 * Math.PI * radius;
   const offset = circumference - (value / 100) * circumference;
 
   return (
-    <div className="flex flex-col items-center gap-3">
-      <div className="relative h-32 w-32">
-        <svg className="-rotate-90 h-full w-full" viewBox="0 0 112 112">
+    <div className="flex min-w-0 flex-1 flex-col items-center gap-2">
+      <div className="relative h-24 w-24 sm:h-32 sm:w-32">
+        <svg className="-rotate-90 h-full w-full" viewBox="0 0 100 100">
           <circle
-            cx="56"
-            cy="56"
+            cx="50"
+            cy="50"
             r={radius}
             stroke="#E5E7EB"
-            strokeWidth="8"
+            strokeWidth="7"
             fill="none"
           />
           <circle
-            cx="56"
-            cy="56"
+            cx="50"
+            cy="50"
             r={radius}
             stroke={color}
-            strokeWidth="8"
+            strokeWidth="7"
             strokeLinecap="round"
             fill="none"
             strokeDasharray={circumference}
@@ -925,63 +956,74 @@ function CircularProgress({
             className="transition-all duration-700"
           />
         </svg>
+
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-2xl font-bold text-gray-900">{value}%</span>
+          <span className="text-xl sm:text-2xl font-bold text-gray-900">
+            {value}%
+          </span>
         </div>
       </div>
-      <div className="text-center">
-        <p className="font-semibold text-gray-900">{label}</p>
-      </div>
+
+      <p className="text-center text-xs sm:text-sm font-semibold text-gray-900">
+        {label}
+      </p>
     </div>
   );
 }
 
 export function TrackProgress() {
   return (
-    <section className="bg-white py-20 md:py-28">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="mx-auto mb-14 max-w-2xl text-center">
-          <span className="mb-4 inline-flex rounded-md bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700">
+    <section className="bg-white py-12 sm:py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto mb-10 sm:mb-14 max-w-2xl text-center">
+          <span className="mb-3 inline-flex rounded-md bg-emerald-50 px-3 py-1.5 text-xs sm:text-sm font-semibold text-emerald-700">
             Your learning journey
           </span>
 
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-gray-900">
             Track your progress.
             <span className="text-emerald-600"> See how far you've come.</span>
           </h2>
 
-          <p className="mt-4 text-base leading-7 text-gray-500">
+          <p className="mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500">
             Keep track of your learning activity, analyze circuits, complete
             lessons, and build your electronics skills step by step.
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-5">
+        <div className="grid gap-4 sm:gap-6 lg:grid-cols-5 items-stretch">
           {/* Progress overview */}
-          <div className="rounded-xl border border-gray-200 bg-gray-50 p-7 lg:col-span-2">
-            <div className="mb-8 flex items-center gap-3">
-              <div className="rounded-full bg-emerald-100 p-3">
-                <TrendingUp className="h-6 w-6 text-emerald-600" />
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-7 lg:col-span-2">
+            <div className="mb-5 sm:mb-8 flex items-center gap-3">
+              <div className="rounded-lg bg-emerald-100 p-2 sm:p-3">
+                <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-emerald-600" />
               </div>
+
               <div>
-                <h3 className="font-bold text-gray-900">Learning progress</h3>
-                <p className="text-sm text-gray-500">Your personal overview</p>
+                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                  Learning progress
+                </h3>
+                <p className="text-xs sm:text-sm text-gray-500">
+                  Your personal overview
+                </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-around gap-6">
+            {/* Two progress circles side by side */}
+            <div className="flex items-center justify-between gap-2 sm:gap-6">
               <CircularProgress value={68} label="Video courses" />
               <CircularProgress value={42} label="Learning goals" />
             </div>
 
-            <div className="mt-8 rounded-lg border border-gray-100 bg-white p-4">
-              <div className="flex items-center gap-3">
-                <Trophy className="h-7 w-7 text-amber-500" />
-                <div>
-                  <p className="text-sm font-semibold text-gray-900">
+            <div className="mt-5 sm:mt-8 rounded-lg border border-gray-100 bg-white p-3 sm:p-4">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Trophy className="h-5 w-5 sm:h-7 sm:w-7 shrink-0 text-amber-500" />
+
+                <div className="min-w-0">
+                  <p className="text-xs sm:text-sm font-semibold text-gray-900">
                     Keep moving forward!
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-[11px] sm:text-xs text-gray-500">
                     Every lesson brings you closer to mastery.
                   </p>
                 </div>
@@ -990,33 +1032,36 @@ export function TrackProgress() {
           </div>
 
           {/* Activity statistics */}
-          <div className="grid grid-cols-2 gap-4 lg:col-span-3">
+          <div className="grid grid-cols-2 grid-rows-2 gap-3 sm:gap-4 lg:col-span-3 h-full">
             {stats.map((stat) => {
               const Icon = stat.icon;
 
               return (
                 <div
                   key={stat.label}
-                  className="group rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-emerald-300 hover:shadow-md"
+                  className="flex flex-col justify-between rounded-xl border border-gray-200 bg-white p-3 sm:p-6 transition-all hover:border-emerald-300 hover:shadow-md"
                 >
-                  <div className="mb-6 flex items-center justify-between">
-                    <div className="rounded-full bg-emerald-50 p-3">
-                      <Icon className="h-7 w-7 text-emerald-600" />
+                  <div className="flex items-center justify-between">
+                    <div className="rounded-lg bg-emerald-50 p-2 sm:p-3">
+                      <Icon className="h-5 w-5 sm:h-7 sm:w-7 text-emerald-600" />
                     </div>
-                    <TrendingUp className="h-5 w-5 text-gray-300" />
+
+                    <TrendingUp className="h-4 w-4 sm:h-5 sm:w-5 text-gray-300" />
                   </div>
 
-                  <p className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-                    {stat.value}
-                  </p>
+                  <div className="mt-4">
+                    <p className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-gray-900">
+                      {stat.value}
+                    </p>
 
-                  <h3 className="mt-2 font-semibold text-gray-800">
-                    {stat.label}
-                  </h3>
+                    <h3 className="mt-1 text-xs sm:text-base font-semibold text-gray-800">
+                      {stat.label}
+                    </h3>
 
-                  <p className="mt-1 text-sm text-gray-400">
-                    {stat.description}
-                  </p>
+                    <p className="mt-1 text-[10px] sm:text-sm leading-tight text-gray-400">
+                      {stat.description}
+                    </p>
+                  </div>
                 </div>
               );
             })}
