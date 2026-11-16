@@ -76,6 +76,9 @@ export default function robots(): MetadataRoute.Robots {
         "/extra/master-circuit-design",
       ],
     },
-    sitemap: `https://www.circuitskill.com/sitemap.xml`,
+    sitemap: [
+      "https://circuitskill.com/sitemap.xml",
+      "https://circuitskill.com/image-sitemap.xml",
+    ],
   };
 }

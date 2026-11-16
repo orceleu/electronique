@@ -740,32 +740,41 @@ export default function SchematicChatbot({
     }
     const ctrl = new AbortController();
     setLoadingSuggestions(true);
-    fetch("/api/aichat/suggestions-no-analyze", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: ctrl.signal,
-      body: JSON.stringify({
-        imageUrl: activeUrl,
-        schematicName: activeName,
-        schematicDesc,
-        lang,
-        level,
-      }),
-    })
-      .then((r) => r.json())
-      .then((d) => {
-        const q: string[] = Array.isArray(d?.questions) ? d.questions : [];
-        setInitialSuggestions(q);
-        if (q.length) {
-          try {
-            sessionStorage.setItem(cacheKey, JSON.stringify(q));
-          } catch {
-            /* ignore */
-          }
-        }
+    if (isPro) {
+      fetch("/api/aichat/suggestions-no-analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          imageUrl: activeUrl,
+          schematicName: activeName,
+          schematicDesc,
+          lang,
+          level,
+        }),
       })
-      .catch(() => {})
-      .finally(() => setLoadingSuggestions(false));
+        .then((r) => r.json())
+        .then((d) => {
+          const q: string[] = Array.isArray(d?.questions) ? d.questions : [];
+          setInitialSuggestions(q);
+          if (q.length) {
+            try {
+              sessionStorage.setItem(cacheKey, JSON.stringify(q));
+            } catch {
+              /* ignore */
+            }
+          }
+        })
+        .catch(() => {})
+        .finally(() => setLoadingSuggestions(false));
+    } else {
+      setInitialSuggestions([
+        "Explain how this circuit works",
+        "What is the role of each component?",
+        "How do I calculate the key values?",
+        "What are the practical uses of this circuit?",
+      ]);
+    }
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, activeUrl, activeName, lang, level]);
@@ -923,7 +932,8 @@ export default function SchematicChatbot({
             console.error("Could not refund AI credits:", refundError);
             toast({
               title: "Credit refund failed",
-              description: "Please contact support if your balance is incorrect.",
+              description:
+                "Please contact support if your balance is incorrect.",
             });
           }
         }

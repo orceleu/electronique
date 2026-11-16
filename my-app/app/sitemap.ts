@@ -1,9 +1,12 @@
-// app/sitemap.ts
 import type { MetadataRoute } from "next";
+import { createSlug, getAllSchematics } from "./lib/schematics";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const today = new Date().toISOString();
-  const baseUrl = "https://www.circuitskill.com";
+const BASE_URL = "https://www.circuitskill.com";
+
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const today = new Date();
 
   const staticRoutes = [
     "",
@@ -34,7 +37,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/calc/power-factor",
     "/calc/inductor-conception",
     "/calc/inductor-serie-parr",
-    "/calc/led-resistor",
     "/calc/filter-calculator",
     "/calc/crossover",
     "/component/op-amp",
@@ -69,10 +71,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/extra/master-circuit-design",
   ];
 
-  return staticRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
+  // Static pages
+  const staticUrls: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
+    url: `${BASE_URL}${route}`,
     lastModified: today,
     changeFrequency: route === "" ? "monthly" : "weekly",
     priority: route === "" ? 1 : 0.9,
   }));
+
+  // Dynamic schematic pages from Firestore
+  const schematics = await getAllSchematics();
+
+  const schematicUrls: MetadataRoute.Sitemap = schematics.map(
+    (schematic: any) => ({
+      url: `${BASE_URL}/circuits/${createSlug(schematic.name)}`,
+      lastModified: today,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }),
+  );
+
+  return [...staticUrls, ...schematicUrls];
 }
