@@ -182,7 +182,7 @@ const userComments = [
   {
     names: "Corpes",
     metier: "Electronician",
-    text: "It's a personalized AI-powered electronics learning platform. Everything You Need in One Place! A must-have! Thanks.",
+    text: "It's a personalized AI-powered electronics learning platform with everything you need in one place, A must-have! Thanks.",
   },
   {
     names: "Carl",
@@ -447,7 +447,7 @@ export default function Home() {
                   />
                 </div>{" "}
                 <p className="text-center font-mono italic p-1">
-                  Chat with Your Circuit.
+                  AI Circuit Analyst.
                 </p>
               </div>
             </div>

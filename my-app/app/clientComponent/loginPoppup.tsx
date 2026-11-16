@@ -413,7 +413,7 @@ export default function LoginPoppup({
                             icon={
                               <RiRobot2Line className="text-emerald-600 size-5" />
                             }
-                            text="AI Tutor."
+                            text="AI Electronics Tutor"
                           />
                           <Feature
                             icon={<CircuitBoard className="text-emerald-500" />}
