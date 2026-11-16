@@ -49,7 +49,6 @@ const welcomeEmail = `
 
     <ul style="line-height: 1.9; padding-left: 20px;">
       <li><strong>30+ Electronics Calculators:</strong> Calculate circuit parameters, analyze filters, and solve common electronics problems.</li>
-      <li><strong>3+ Hours of Video Courses:</strong> Learn electronics fundamentals, components, and essential engineering concepts through structured lessons.</li>
       <li><strong>Free Schematic Previews:</strong> Explore a selection of practical electronic circuit diagrams.</li>
     </ul>
 
@@ -62,11 +61,10 @@ const welcomeEmail = `
 
     <ul style="line-height: 1.9; padding-left: 20px;">
       <li><strong>200+ Electronic Schematics:</strong> Explore a growing library of carefully organized circuit diagrams.</li>
-      <li><strong>Analog Circuit Simulator:</strong> Experiment with RC and LC circuits, operational amplifiers (Op-Amps), and other analog electronics.</li>
-      <li><strong>Digital Electronics Simulator:</strong> Explore binary counters, logic gates, half adders, full adders, and digital circuits.</li>
+      <li><strong>Analog & Digital Circuit Simulator:</strong> Experiment with RC and LC circuits, operational amplifiers (Op-Amps), and other analog electronics.</li>
       <li><strong>Microcontroller Simulator:</strong> Experiment with Arduino, ESP32, and other microcontroller-based projects.</li>
       <li><strong>6 Downloadable eBooks:</strong> Deepen your electronics knowledge with practical learning resources.</li>
-      <li><strong>ChatGPT Integration:</strong> Send questions and learning content to ChatGPT for additional explanations and clarification.</li>
+      <li><strong>AI Tutor:</strong>our AI assistant simplifies schematics, explains underlying concepts, detects errors, and breaks down how each stage works. Upload your own schematics and get instant explanations.</li>
     </ul>
 
     <p>
@@ -155,10 +153,8 @@ const emailPremiumConfirmation = `
         electronics knowledge.
       </li>
       <li>
-        <strong>ChatGPT Integration:</strong>
-        Send your questions and learning materials to ChatGPT
-        for additional explanations, technical clarification,
-        and deeper understanding.
+        <strong>AI Integration:</strong>
+       our AI assistant simplifies schematics, explains underlying concepts, detects errors, and breaks down how each stage works. Upload your own schematics and get instant explanations.
       </li>
 
     </ul>
