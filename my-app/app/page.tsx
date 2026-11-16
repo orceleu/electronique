@@ -11,6 +11,8 @@ import {
   Upload,
   ChevronRight,
   KeyIcon,
+  TrendingUp,
+  Trophy,
 } from "lucide-react";
 import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
 import {
@@ -19,6 +21,33 @@ import {
   IoLogoInstagram,
 } from "react-icons/io5";
 import { FaThreads, FaTiktok } from "react-icons/fa6";
+
+const stats = [
+  {
+    label: "Schematics analyzed",
+    value: "24",
+    icon: CircuitBoard,
+    description: "Circuits explored",
+  },
+  {
+    label: "Video lessons",
+    value: "12",
+    icon: Video,
+    description: "Lessons completed",
+  },
+  {
+    label: "Learning hours",
+    value: "8.5h",
+    icon: Activity,
+    description: "Time invested",
+  },
+  {
+    label: "Resources explored",
+    value: "36",
+    icon: BookOpen,
+    description: "Resources studied",
+  },
+];
 
 import {
   AlertTriangle,
@@ -60,7 +89,7 @@ import AdBanner from "./clientComponent/AdsBanner";
 
 export const metadata: Metadata = {
   title: `CircuitSkill: AI-Powered Electronics Learning Platform.`,
-  description: ` CircuitSkill is a complete electronics learning platform powered by AI. with schematics library, Simulators, and AI tutor.`,
+  description: ` CircuitSkill is a complete electronics learning platform powered by AI. with Simulators, AI tutor, schematics library and Courses.`,
   keywords: [
     "learn electronics",
     "circuit diagrams",
@@ -347,7 +376,7 @@ export default function Home() {
               {/* LEFT: HERO CONTENT */}
               <div className="space-y-6 text-center lg:text-left">
                 <span className="inline-block rounded-full border border-emerald-200 bg-emerald-50 px-4 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                  AI-Powered Electronics Learning Platform.
+                  AI-Powered Electronics Learning Platform with Simulator.
                 </span>
 
                 <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight">
@@ -356,9 +385,10 @@ export default function Home() {
                 </h1>
 
                 <p className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
-                  Learn electronics with AI by your side. Understand circuits,
-                  solve problems, and build real skills with smart explanations
-                  and interactive tools.
+                  Master electronics with clear explanations, real-world
+                  schematics, calculators, simulators, video courses, and an AI
+                  tutor designed to help you understand how circuits actually
+                  work, from the basics to advanced concepts.
                 </p>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 lg:justify-start">
                   <div className="[&_button]:!h-10 [&_button]:!min-h-10 [&_button]:!w-40 [&_button]:!whitespace-nowrap [&_button]:!rounded-md [&_button]:!px-4 [&_button]:!text-sm [&_button]:!font-bold">
@@ -692,11 +722,11 @@ export default function Home() {
         </section>
 
         {/* --- RESSOURCES TÉLÉCHARGEABLES : SCHÉMAS + EBOOKS --- */}
-        <section className="container mx-auto px-4 py-20">
+        <section className="container mx-auto px-4 py-5 md:py-20">
           <div className="grid items-center gap-10 rounded-2xl border border-slate-200 bg-white p-6 md:grid-cols-2 md:p-10">
             <div className="space-y-4">
               <div className="text-slate-400">
-                <KeyIcon className="h-6 w-6" />
+                <KeyIcon className="h-6 w-6 text-yellow-500" />
               </div>
               <h2 className="text-3xl font-bold text-slate-800">
                 Unlock 6 Exclusive eBooks
@@ -712,7 +742,7 @@ export default function Home() {
             </div>
 
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-8 text-center">
-              <BookOpen className="mx-auto mb-4 h-12 w-12 text-slate-700" />
+              <BookOpen className="mx-auto mb-4 h-12 w-12 text-emerald-600" />
               <h3 className="mb-2 text-xl font-bold text-slate-800">
                 Library of 200+ Schematics
               </h3>
@@ -720,17 +750,13 @@ export default function Home() {
                 The more circuits you analyze, the deeper your understanding.
                 Explore a curated collection of popular and professional
                 schematics, from simple amplifiers to Arduino and ESP32
-                projects. Each circuit comes with a brief explanation, and you
-                can
-                <span className="font-semibold text-emerald-700">
-                  {" "}
-                  Chat with Any Schematic
-                </span>{" "}
-                to ask questions and explore how it works in greater depth.
+                projects.{" "}
               </p>
             </div>
           </div>
         </section>
+
+        <TrackProgress />
 
         {/* --- TÉMOIGNAGES --- */}
         <section className="bg-slate-50 py-20">
@@ -858,5 +884,145 @@ function FAQItem({ q, a }: { q: string; a: string }) {
       <h3 className="mb-3 text-xl font-bold text-slate-800">{q}</h3>
       <p className="leading-relaxed text-slate-600">{a}</p>
     </div>
+  );
+}
+
+function CircularProgress({
+  value,
+  label,
+  color = "#059669",
+}: {
+  value: number;
+  label: string;
+  color?: string;
+}) {
+  const radius = 48;
+  const circumference = 2 * Math.PI * radius;
+  const offset = circumference - (value / 100) * circumference;
+
+  return (
+    <div className="flex flex-col items-center gap-3">
+      <div className="relative h-32 w-32">
+        <svg className="-rotate-90 h-full w-full" viewBox="0 0 112 112">
+          <circle
+            cx="56"
+            cy="56"
+            r={radius}
+            stroke="#E5E7EB"
+            strokeWidth="8"
+            fill="none"
+          />
+          <circle
+            cx="56"
+            cy="56"
+            r={radius}
+            stroke={color}
+            strokeWidth="8"
+            strokeLinecap="round"
+            fill="none"
+            strokeDasharray={circumference}
+            strokeDashoffset={offset}
+            className="transition-all duration-700"
+          />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="text-2xl font-bold text-gray-900">{value}%</span>
+        </div>
+      </div>
+      <div className="text-center">
+        <p className="font-semibold text-gray-900">{label}</p>
+      </div>
+    </div>
+  );
+}
+
+export function TrackProgress() {
+  return (
+    <section className="bg-white py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="mx-auto mb-14 max-w-2xl text-center">
+          <span className="mb-4 inline-flex rounded-md bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700">
+            Your learning journey
+          </span>
+
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+            Track your progress.
+            <span className="text-emerald-600"> See how far you've come.</span>
+          </h2>
+
+          <p className="mt-4 text-base leading-7 text-gray-500">
+            Keep track of your learning activity, analyze circuits, complete
+            lessons, and build your electronics skills step by step.
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-5">
+          {/* Progress overview */}
+          <div className="rounded-xl border border-gray-200 bg-gray-50 p-7 lg:col-span-2">
+            <div className="mb-8 flex items-center gap-3">
+              <div className="rounded-full bg-emerald-100 p-3">
+                <TrendingUp className="h-6 w-6 text-emerald-600" />
+              </div>
+              <div>
+                <h3 className="font-bold text-gray-900">Learning progress</h3>
+                <p className="text-sm text-gray-500">Your personal overview</p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-around gap-6">
+              <CircularProgress value={68} label="Video courses" />
+              <CircularProgress value={42} label="Learning goals" />
+            </div>
+
+            <div className="mt-8 rounded-lg border border-gray-100 bg-white p-4">
+              <div className="flex items-center gap-3">
+                <Trophy className="h-7 w-7 text-amber-500" />
+                <div>
+                  <p className="text-sm font-semibold text-gray-900">
+                    Keep moving forward!
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    Every lesson brings you closer to mastery.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Activity statistics */}
+          <div className="grid grid-cols-2 gap-4 lg:col-span-3">
+            {stats.map((stat) => {
+              const Icon = stat.icon;
+
+              return (
+                <div
+                  key={stat.label}
+                  className="group rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-emerald-300 hover:shadow-md"
+                >
+                  <div className="mb-6 flex items-center justify-between">
+                    <div className="rounded-full bg-emerald-50 p-3">
+                      <Icon className="h-7 w-7 text-emerald-600" />
+                    </div>
+                    <TrendingUp className="h-5 w-5 text-gray-300" />
+                  </div>
+
+                  <p className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                    {stat.value}
+                  </p>
+
+                  <h3 className="mt-2 font-semibold text-gray-800">
+                    {stat.label}
+                  </h3>
+
+                  <p className="mt-1 text-sm text-gray-400">
+                    {stat.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
