@@ -30,6 +30,7 @@ import {
   EyeOff,
   Gift,
   LoaderIcon,
+  LockIcon,
   MessageCircleCodeIcon,
   WavesIcon,
 } from "lucide-react";
@@ -406,7 +407,7 @@ export default function LoginPoppup({
                             text="Calculators"
                           />
                           <Feature
-                            icon={<Activity className="text-emerald-500" />}
+                            icon={<Activity className="text-emerald-600" />}
                             text="Simulators for Circuit Testing"
                           />
                           <Feature
@@ -416,17 +417,17 @@ export default function LoginPoppup({
                             text="AI Electronics Tutor"
                           />
                           <Feature
-                            icon={<CircuitBoard className="text-emerald-500" />}
+                            icon={<CircuitBoard className="text-emerald-600" />}
                             text="200+ Schematics and Projects"
                           />{" "}
                           <Feature
                             icon={
-                              <IoMdVideocam className="text-emerald-500 size-6" />
+                              <IoMdVideocam className="text-emerald-600 size-6" />
                             }
                             text="3+ Hours of On-Demand Video Lessons "
                           />
                           <Feature
-                            icon={<Book className="text-emerald-500" />}
+                            icon={<Book className="text-emerald-600" />}
                             text="6 Exclusive eBooks"
                           />
                         </div>
@@ -443,11 +444,7 @@ export default function LoginPoppup({
                     )}
                     {/* Payment Options */}
                     <div className="flex justify-center my-1 gap-4 items-center">
-                      <Image
-                        src={securePayment}
-                        alt="secure payment"
-                        className="w-[50px] h-[30px]"
-                      />
+                      <LockIcon className="size-5 text-gray-700" />
                       <FaStripe className="text-indigo-500 text-3xl" />
                       <Image
                         src={mastercard}
@@ -611,7 +608,7 @@ export default function LoginPoppup({
 
 function Feature({ icon, text }: any) {
   return (
-    <div className="flex items-center h-[50px] gap-2 text-[10px] text-gray-700 md:text-sm font-semibold p-2 rounded border">
+    <div className="flex items-center h-[50px] gap-2 text-[10px] text-gray-700 md:text-sm font-semibold p-2 rounded-xl border">
       {icon} <span>{text}</span>
     </div>
   );
