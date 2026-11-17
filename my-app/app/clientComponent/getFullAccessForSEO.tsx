@@ -102,7 +102,7 @@ export default function GetFullAccessSEO() {
         paddingBottom: isTop ? undefined : "env(safe-area-inset-bottom)",
       }}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-2 sm:px-4 md:gap-6 md:py-3">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-2 sm:px-4 md:gap-6 ">
         {/* ── Gauche : icône + textes ── */}
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <div className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow-500/10 sm:flex md:h-12 md:w-12">
@@ -116,14 +116,14 @@ export default function GetFullAccessSEO() {
             <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-600 sm:text-xs md:text-sm">
               Unlock 200+{" "}
               <span className="font-semibold text-slate-900">schematics</span>,{" "}
-              <span className="font-semibold text-slate-900">eBooks</span>,{" "}
-              <span className="font-semibold text-slate-900">calculators</span>,{" "}
+              <span className="font-semibold text-slate-900">AI tutor</span>,{" "}
+              <span className="font-semibold text-slate-900">simulators</span>,{" "}
               <span className="font-semibold text-slate-900">
                 video courses
               </span>
-              , <span className="font-semibold text-slate-900">AI tutor</span>{" "}
+              , <span className="font-semibold text-slate-900">eBooks</span>{" "}
               &amp;{" "}
-              <span className="font-semibold text-slate-900">simulators</span>.
+              <span className="font-semibold text-slate-900">calculators</span>.
             </p>
           </div>
         </div>
@@ -137,10 +137,10 @@ export default function GetFullAccessSEO() {
         {/* ── Droite : prix barré / bouton / limited offer ── */}
         <div className="flex shrink-0 flex-col items-center gap-0.5 md:gap-1">
           <span className="text-[10px] font-bold leading-none text-slate-500 line-through sm:text-xs md:text-sm">
-            $39
+            Get full access $39
           </span>
           {cta}
-          <span className="text-[9px] font-bold leading-none tracking-tight text-emerald-600 sm:text-[10px] md:text-xs">
+          <span className="text-[9px] italic font-bold leading-none tracking-tight text-emerald-600 sm:text-[10px] md:text-xs">
             Limited time offer
           </span>
         </div>

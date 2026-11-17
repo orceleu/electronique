@@ -465,6 +465,7 @@ const items = [
 import { Cpu, Activity, Library, Check, Download } from "lucide-react";
 import Footer from "./clientComponent/footer";
 import GetFullAccessForSEO from "./clientComponent/getFullAccessForSEO";
+import SchematicChatbotWrapper from "./clientComponent/SchematicChatbotWrapper";
 
 // Place tes vidéos dans /public/videos/ (ou remplace par des URLs CDN)
 const HERO_VIDEO =
@@ -546,18 +547,30 @@ export default function Home() {
                   id="hero-title"
                   className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight tracking-tight"
                 >
-                  Learn Electronics{" "}
-                  <span className="text-emerald-600">
-                    with an AI Tutor &amp; Online Simulator.
-                  </span>
+                  Understand Electronics{" "}
+                  <span className="text-emerald-600">Like Never Before.</span>
                 </h1>
 
                 <h2 className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
-                  Master electronics with clear explanations, real-world
-                  schematics, calculators, simulators, video courses, and an AI
-                  tutor designed to help you understand how circuits actually
-                  work, from the basics to advanced concepts.
+                  Learn electronics faster and understand circuits with
+                  confidence. Access{" "}
+                  <span className="underline font-bold">
+                    practical schematics
+                  </span>
+                  ,{" "}
+                  <span className="underline font-bold">
+                    interactive simulators
+                  </span>
+                  ,{" "}
+                  <span className="underline font-bold">
+                    engineering calculators
+                  </span>
+                  , <span className="underline font-bold">video courses</span>,{" "}
+                  <span className="underline font-bold">ebooks</span>, and an{" "}
+                  <span className="underline font-bold">AI tutor</span> that
+                  helps simplify even the most complex concepts.
                 </h2>
+
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 lg:justify-start">
                   <div className="[&_button]:!h-10 [&_button]:!min-h-10 [&_button]:!w-40 [&_button]:!whitespace-nowrap [&_button]:!rounded-md [&_button]:!px-4 [&_button]:!text-sm [&_button]:!font-bold">
                     <LoginPoppup
@@ -881,7 +894,10 @@ export default function Home() {
                 className="text-3xl md:text-4xl font-bold text-slate-900"
               >
                 One Platform,{" "}
-                <span className="text-emerald-600">Everything You Need.</span>
+                <span className="text-emerald-600">Everything You Need.</span>{" "}
+                <span className="underline italic font-bold">
+                  No More Wasted Time.
+                </span>
               </h2>
               <p className="text-lg text-slate-500">
                 Calculators, video courses, AI integration and downloadable
@@ -1047,6 +1063,13 @@ export default function Home() {
             ))}
           </div>
         </section>
+        <div className="mb-24">
+          <SchematicChatbotWrapper
+            imageUrl={"https://example.com"}
+            name={""}
+            description={""}
+          />
+        </div>
 
         <GetFullAccessForSEO />
       </main>
