@@ -17,7 +17,7 @@ import {
 } from "@/app/constKey/constKey";
 import { Metadata } from "next";
 export const metadata: Metadata = {
-  title: `LC resonance calculator`,
+  title: `LC resonance: Engineering Calculator & Tools`,
   description:
     "This LC resonance calculator helps you instantly find one value when you know the other two — whether it’s the resonant frequency, the inductance, or the capacitance.",
   keywords: ["LC resonant circuit", "LC resonance"],

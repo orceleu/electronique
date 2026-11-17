@@ -2,12 +2,11 @@ import React from "react";
 import Containt from "./containt";
 import { Metadata } from "next";
 import { appName, PREVIEW_IMG_META, WEBSITE_URL } from "../constKey/constKey";
-import BottomBar from "../clientComponent/bottomBar";
 import GetFullAccessSEO from "../clientComponent/getFullAccessForSEO";
 import Footer from "../clientComponent/footer";
 import AiTutorFloatingButton from "../clientComponent/aiTutorFloatingButton";
 export const metadata: Metadata = {
-  title: `${appName} - All Electronics Calculators. From Ohm's Law to Complex Circuits.`,
+  title: `All Electronics Calculators. From Ohm's Law to Complex Circuits.`,
   description:
     "Your one-stop toolbox for every circuit calculation you’ll ever need! Whether you’re building, repairing, or studying.",
   keywords: [

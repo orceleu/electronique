@@ -83,23 +83,19 @@ import {
   tiktokPageLink,
   WEBSITE_URL,
 } from "./constKey/constKey";
-import capt from "@/public/logo/capture_schematicPro.png";
 import LoginPoppup from "./clientComponent/loginPoppup";
 import PageView from "./clientComponent/pixel/facebookPixel";
-import AdBanner from "./clientComponent/AdsBanner";
 
 /* -------------------------------------------------------------------------- */
 /*                                    SEO                                     */
 /* -------------------------------------------------------------------------- */
 
-const SEO_TITLE =
-  "CircuitSkill – Learn Electronics Online with AI & Simulators";
+const SEO_TITLE = "learn electronics online | interactive | AI powered";
 const SEO_DESCRIPTION =
   "Learn electronics online with an AI tutor, circuit simulators (SPICE, Arduino, ESP32), 200+ verified schematics, 30+ calculators and video courses.";
 
 export const metadata: Metadata = {
-  // "absolute" évite que le template du layout ne rajoute le nom du site une 2e fois
-  title: { absolute: SEO_TITLE },
+  title: SEO_TITLE,
   description: SEO_DESCRIPTION,
   applicationName: `${appName}`,
   authors: [{ name: "Euler ORCEL" }],
@@ -554,21 +550,13 @@ export default function Home() {
                 <h2 className="mx-auto max-w-2xl text-base sm:text-lg md:text-xl leading-relaxed text-slate-600 lg:mx-0">
                   Learn electronics faster and understand circuits with
                   confidence. Access{" "}
-                  <span className="underline font-bold">
-                    practical schematics
-                  </span>
-                  ,{" "}
-                  <span className="underline font-bold">
-                    interactive simulators
-                  </span>
-                  ,{" "}
-                  <span className="underline font-bold">
-                    engineering calculators
-                  </span>
-                  , <span className="underline font-bold">video courses</span>,{" "}
-                  <span className="underline font-bold">ebooks</span>, and an{" "}
-                  <span className="underline font-bold">AI tutor</span> that
-                  helps simplify even the most complex concepts.
+                  <span className="font-bold">practical schematics</span>,{" "}
+                  <span className="font-bold">interactive simulators</span>,{" "}
+                  <span className="font-bold">engineering calculators</span>,{" "}
+                  <span className="font-bold">video courses</span>,{" "}
+                  <span className="font-bold">ebooks</span>, and an{" "}
+                  <span className="font-bold">AI tutor</span> that helps
+                  simplify even the most complex concepts.
                 </h2>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 lg:justify-start">

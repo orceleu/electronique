@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 import FilterSelector from "./Calculation";
 export const metadata: Metadata = {
-  title: `${appName} - crossover calculator: Engineering Tools`,
+  title: `crossover calculator | Engineering Tools`,
   description:
     "Speaker Crossover Calculator. Design speaker crossovers, calculate crossover frequency, capacitor and inductor values, and improve sound quality.",
   keywords: ["crossOver calculator", "filter"],

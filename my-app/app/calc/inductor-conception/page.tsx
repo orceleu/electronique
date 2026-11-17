@@ -15,7 +15,7 @@ import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
-  title: "Circuitskills - Inductor Design Tool: Engineering Calculator & Tools",
+  title: "Inductor Design Tool: Engineering Calculator & Tools",
   description: "Design an inductor based on core and winding specs.",
   keywords: ["Inductor", "inductance", "lw", "inductor calculation"],
   alternates: {

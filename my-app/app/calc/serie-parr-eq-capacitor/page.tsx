@@ -17,7 +17,7 @@ import {
 } from "@/app/constKey/constKey";
 import { Metadata } from "next";
 export const metadata: Metadata = {
-  title: `${appName} - Series & Parallel Capacitor Calculator : Engineering Tools`,
+  title: `Series & Parallel Capacitor Calculator : Engineering Tools`,
   description:
     "Calculate equivalent capacitance for series or parallel capacitors. Use our fast and simple capacitor calculator to combine up to 9 capacitors for your electronics projects.",
   keywords: [

@@ -7,7 +7,7 @@ import { Metadata } from "next";
 import Footer from "../clientComponent/footer";
 import AiTutorFloatingButton from "../clientComponent/aiTutorFloatingButton";
 export const metadata: Metadata = {
-  title: `${appName} - Electronic Schematics Collection – Explore, Build, and Learn`,
+  title: `Electronic Schematics Collection – Explore, Build, and Learn`,
   description:
     "your all-in-one library to explore, understand, and design practical electronic circuits. Each schematic is organized by category, so you can easily find what you need — whether it's a charger, an amplifier, a detector, a power supply, a LED circuit, a converter, or even radio frequency (RF) designs.",
   keywords: [

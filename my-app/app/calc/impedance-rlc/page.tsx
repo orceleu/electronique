@@ -5,7 +5,7 @@ import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
-  title: "Circuitskills - Impedance RL/C:",
+  title: "Impedance RLC: Engineering Calculator & Tools",
   description: "Calculate impedance in L or C circuits.",
   keywords: [
     "circuit calculator",
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     description: "Analyze impedance in full RLC circuits.",
-    siteName: "Circuitskills",
+    siteName: "Circuitskill",
     type: "website",
     url: `${WEBSITE_URL}/calc/impedance-rlc`,
     images: [

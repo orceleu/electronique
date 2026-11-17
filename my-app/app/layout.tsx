@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${appName} - Learn electronics smarter, deeper & faster.`,
+  title: `Learn electronics smarter, deeper & faster.`,
 };
 
 export default function RootLayout({

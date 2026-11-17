@@ -17,7 +17,7 @@ import {
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
 export const metadata: Metadata = {
-  title: `${appName} - Ideal Transformer Calculator : Engineering Tools`,
+  title: `Ideal Transformer Calculator : Engineering Tools`,
   description:
     "Calculate primary or secondary voltage, turn ratio, and winding relationships with our Ideal Transformer Calculator. Fast, accurate, and essential for electronics and power design.",
   keywords: [

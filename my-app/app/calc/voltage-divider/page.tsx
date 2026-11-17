@@ -3,14 +3,6 @@ import {
   PREVIEW_IMG_META,
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import { Metadata } from "next";
 import React from "react";
@@ -18,7 +10,7 @@ import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 import VoltageDivider from "./containt";
 
 export const metadata: Metadata = {
-  title: `${appName} - Voltage Divider Calculator : Engineering Tools`,
+  title: `Voltage Divider Calculator : Engineering Tools`,
   description:
     "Use our Voltage Divider Calculator to compute Vout, Vin, R1, or R2 instantly. Fast and precise tool for electronics design, sensor interfacing, and voltage scaling.",
   keywords: [

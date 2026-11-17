@@ -961,7 +961,7 @@ export default function SchematicAnalyzerPage() {
     })
       .then(async (response) => {
         const data = await response.json().catch(() => null);
-
+        console.log(data);
         if (!response.ok) {
           throw new Error(
             data?.error ||

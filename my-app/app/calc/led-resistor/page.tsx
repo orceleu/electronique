@@ -1,14 +1,6 @@
 import React from "react";
 import LedResistorCalculator from "./Calculation";
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
-import {
   appName,
   PREVIEW_IMG_META,
   WEBSITE_URL,

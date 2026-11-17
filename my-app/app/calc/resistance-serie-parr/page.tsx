@@ -8,7 +8,7 @@ import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 export const metadata: Metadata = {
-  title: `${appName} - Resistor equivalent calculator :Engineering Tools`,
+  title: `Resistor equivalent calculator`,
   description:
     "Need to calculate an equivalent resistance? Use our series/parallel resistor calculator combine up to 9 resistors. Fast, simple, and perfect for your electronics projects.",
   keywords: [

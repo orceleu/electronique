@@ -9,7 +9,7 @@ import {
   WEBSITE_URL,
 } from "@/app/constKey/constKey";
 export const metadata: Metadata = {
-  title: `${appName} - Voltage drop Calculator`,
+  title: `Voltage drop Calculator`,
   description:
     "This voltage drop calculator is a simple tool that helps you determine what voltage is lost when electric current moves through a wire.",
   keywords: ["voltage drop", "drop voltage calculator resistance"],

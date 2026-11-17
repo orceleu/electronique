@@ -1,12 +1,4 @@
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Separator } from "@/components/ui/separator";
 import React from "react";
 import RcTimeConstantCalculator from "./containt";
@@ -17,7 +9,7 @@ import {
 } from "@/app/constKey/constKey";
 import { Metadata } from "next";
 export const metadata: Metadata = {
-  title: `${appName} - RC Time Constant Calculator : Engineering Tools`,
+  title: `RC Time Constant Calculator : Engineering Tools`,
   description:
     "Calculate RC time constant and capacitor stored energy instantly. Use our RC Time Constant Calculator for precise electronics timing and energy calculations.",
   keywords: [

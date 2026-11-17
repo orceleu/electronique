@@ -6,7 +6,7 @@ import { Separator } from "@/components/ui/separator";
 import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 
 export const metadata: Metadata = {
-  title: "Series/Parallel Inductor Calculator | Total Inductance Tool",
+  title: "Series - Parallel Inductor Calculator | Total Inductance Tool",
   description:
     "Calculate total inductance for inductors connected in series or parallel. Free engineering calculator with instant results and formulas.",
   keywords: ["Inductor", "inductance", "lw", "inductor calculation"],
