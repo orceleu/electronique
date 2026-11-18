@@ -3,7 +3,8 @@ import { doc, setDoc, updateDoc } from "firebase/firestore";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import nodemailer from "nodemailer";
+import { resend } from "@/app/lib/resend";
+import { emailPremiumConfirmation } from "@/app/constKey/constKey";
 
 // Clé secrète Stripe (à garder privée)
 const stripe = new Stripe(process.env.PRIVATE_STRIPE_SECRET_KEY);
@@ -40,7 +41,11 @@ export async function POST(req) {
       console.log(userId);
       console.log(userCredits);
       // Then define and call a function to handle the event checkout.session.completed
-
+      sendEmail(
+        userEmail,
+        emailPremiumConfirmation,
+        "circuitskill premium access confirmation.",
+      );
       if (isUpdate == "true") {
         console.log("updated credit!");
         await updateDocument(userEmail, userCredits);
@@ -77,5 +82,18 @@ const updateDocument = async (userId, userCredits) => {
     console.log("inserted to userPlan!.");
   } catch (e) {
     console.error("Error:", e);
+  }
+};
+const sendEmail = async (to, html, subject) => {
+  const { data, error } = await resend.emails.send({
+    from: "CircuitSkill <noreply@hello.circuitskill.com>",
+    to: [to],
+    replyTo: "hello@circuitskill.com",
+    subject: subject,
+    html: html,
+  });
+
+  if (error) {
+    console.error("Resend error:", error);
   }
 };

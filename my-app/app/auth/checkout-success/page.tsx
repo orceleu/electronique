@@ -24,11 +24,15 @@ export default function ThankYouPage() {
     }, 1000);
     return () => clearTimeout(timer);
   }, [secondsLeft, router]);
-  useEffect(() => {
+  /* useEffect(() => {
     if (user?.email) {
-      sendEmail(user.email, emailPremiumConfirmation);
+      sendEmail(
+        user.email,
+        emailPremiumConfirmation,
+        "circuitskill premium access confirmation.",
+      );
     }
-  }, [user]);
+  }, [user]);*/
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-white px-4 text-center">

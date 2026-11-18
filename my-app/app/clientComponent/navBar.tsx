@@ -366,6 +366,17 @@ export default function NavBar() {
               <CrownIcon className="my-auto text-yellow-500 h-5 w-5 " />
             </>
           )}
+          {/* <Button
+            onClick={() => {
+              sendEmail(
+                "orceleuler06@gmail.com",
+                welcomeEmail,
+                "Welcome to CircuitSkill!",
+              );
+            }}
+          >
+            send
+          </Button>*/}
 
           {user ? (
             <DropdownMenu>

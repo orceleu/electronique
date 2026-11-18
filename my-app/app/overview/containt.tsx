@@ -22,9 +22,14 @@ import {
   SCHEMATIC_HISTORY_KEY,
   SchematicVisit,
 } from "../clientComponent/schematicHistory";
-import { priceIdInitial, schematicsFree } from "../constKey/constKey";
+import {
+  priceIdInitial,
+  schematicsFree,
+  welcomeEmail,
+} from "../constKey/constKey";
 import Image from "next/image";
 import axios from "axios";
+import { sendEmail } from "../auth/function/sendEmail";
 
 const COURSE_STORAGE_KEY = "circuitskill-course-progress-v1";
 // Used to keep progress accurate for localStorage entries saved before totalLessons existed.
@@ -140,7 +145,11 @@ export default function OverviewPage() {
     isUpdate: boolean,
   ) {
     console.log(price_id);
-
+    sendEmail(
+      stripeCustomerEmail || "",
+      welcomeEmail,
+      "Welcome to CircuitSkill!",
+    );
     await axios
       .post("/api/checkout", {
         price_Id: price_id,
@@ -158,7 +167,7 @@ export default function OverviewPage() {
       });
   }
 
-  /*  useEffect(() => {
+  useEffect(() => {
     const flag = sessionStorage.getItem("firstSignUp");
     if (user) {
       if (flag === "yes") {
@@ -174,7 +183,7 @@ export default function OverviewPage() {
         );
       }
     }
-  }, [user]);*/
+  }, [user]);
   useEffect(() => {
     setSchematicHistory(readSchematicHistory());
     const handleStorage = (event: StorageEvent) => {

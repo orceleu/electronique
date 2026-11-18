@@ -25,7 +25,7 @@ const welcomeEmail = `
 <div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333; max-width: 650px; margin: auto;">
 
   <div class="header" style="text-align: center; background-color: #059669; color: white; padding: 30px 15px; border-radius: 8px;">
-    <h1 style="margin: 0;">Welcome to CircuitSkill!</h1>
+    <h1 style="margin: 0;">Master Electronics With CircuitSkill!</h1>
     <p style="margin: 10px 0 0; color: #ecfdf5;">Learn, simulate, and explore electronics.</p>
   </div>
 
@@ -100,13 +100,13 @@ const emailPremiumConfirmation = `
 <div class="email-container" style="font-family: Arial, sans-serif; background-color: #f7f9fc; padding: 20px; color: #333; max-width: 650px; margin: auto;">
 
   <div class="header" style="text-align: center; background-color: #059669; color: white; padding: 30px 15px; border-radius: 8px;">
-    <h1 style="margin: 0;">Your Premium Access Is Active!</h1>
+    <h1 style="margin: 0;">Your Premium Access Is Active 🎉!</h1>
     <p style="margin: 10px 0 0; color: #ecfdf5;">Welcome to the complete CircuitSkill experience.</p>
   </div>
 
   <div class="body-content" style="background-color: white; margin-top: 20px; padding: 25px; border-radius: 8px;">
 
-    <h2>Congratulations, Engineer  🎉!</h2>
+    <h2>Congratulations, Engineer!</h2>
 
     <p>
       Your payment was successful, and your
