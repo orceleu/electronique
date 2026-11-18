@@ -41,15 +41,16 @@ export async function POST(req) {
       console.log(userId);
       console.log(userCredits);
       // Then define and call a function to handle the event checkout.session.completed
-      sendEmail(
-        userEmail,
-        emailPremiumConfirmation,
-        "circuitskill premium access confirmation.",
-      );
+
       if (isUpdate == "true") {
         console.log("updated credit!");
         await updateDocument(userEmail, userCredits);
       } else {
+        sendEmail(
+          userEmail,
+          emailPremiumConfirmation,
+          "circuitskill premium access confirmation.",
+        );
         await addCustomerSub_Id(userEmail, userCredits);
         console.log("create credit!");
       }

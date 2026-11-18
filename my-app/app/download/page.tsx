@@ -13,7 +13,11 @@ export default function DownloadPage() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-    sendEmail("orceleu@gmail.com", "you have a download by email");
+    sendEmail(
+      "orceleu@gmail.com",
+      "you have a download by email",
+      "donwload event",
+    );
   }, []);
 
   return (
