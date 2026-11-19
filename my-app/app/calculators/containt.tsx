@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   h_1,
   h_2,
@@ -18,11 +18,11 @@ import { Separator } from "@/components/ui/separator";
 import { ArrowRight, DownloadIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/hooks/use-toast";
+import { trackMetaEvent } from "../lib/meta-tracking";
 
 export default function Containt() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
-  const { toast } = useToast();
 
   const filteredDataCalculation = calculationList.filter((data) =>
     data.name.toLowerCase().includes(searchQuery.toLowerCase()),
@@ -137,6 +137,9 @@ export default function Containt() {
         break;
     }
   };
+  useEffect(() => {
+    trackMetaEvent("ViewContent");
+  }, []);
   const handleDownload = (pdfName: string) => {
     const link = document.createElement("a");
     link.href = `/pdf/${pdfName}`; // Le fichier doit être dans /public

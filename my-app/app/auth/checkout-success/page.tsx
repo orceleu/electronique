@@ -9,6 +9,7 @@ import { sendEmail } from "../function/sendEmail";
 import { emailPremiumConfirmation } from "@/app/constKey/constKey";
 import { useAuth } from "../context/AuthContext";
 import Purchase from "@/app/clientComponent/pixel/pixelPurchase";
+import { trackMetaEvent } from "@/app/lib/meta-tracking";
 export default function ThankYouPage() {
   const router = useRouter();
   const { user } = useAuth();
@@ -24,15 +25,16 @@ export default function ThankYouPage() {
     }, 1000);
     return () => clearTimeout(timer);
   }, [secondsLeft, router]);
-  /* useEffect(() => {
-    if (user?.email) {
+  useEffect(() => {
+    /*if (user?.email) {
       sendEmail(
         user.email,
         emailPremiumConfirmation,
         "circuitskill premium access confirmation.",
       );
-    }
-  }, [user]);*/
+    }*/
+    trackMetaEvent("Purchase", { value: 9.0, currency: "USD" });
+  }, [user]);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-white px-4 text-center">

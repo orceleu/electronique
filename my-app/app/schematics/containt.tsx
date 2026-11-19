@@ -25,6 +25,7 @@ import capture_pro_screen from "@/public/logo/capture_schematicPro.png";
 
 import { Download, StarIcon } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
+import { trackMetaEvent } from "../lib/meta-tracking";
 interface Document {
   name: string;
   section: string;
@@ -64,6 +65,7 @@ export default function Containt() {
     desc: string,
     category: string,
   ) => {
+    trackMetaEvent("ViewContent");
     sessionStorage.setItem("transferredText", `${desc}`);
     sessionStorage.setItem("transferredTextName", `${name}`);
     sessionStorage.setItem("transferredCategory", `${category}`);

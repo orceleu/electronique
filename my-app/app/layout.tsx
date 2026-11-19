@@ -4,12 +4,8 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "./auth/context/AuthContext";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { appName } from "./constKey/constKey";
-import AiSidechat from "./clientComponent/aiSidechat";
-import Footer from "./clientComponent/footer";
 import NavBar from "./clientComponent/navBar";
-import Script from "next/script";
-import AdSense from "./clientComponent/Adsense";
+import MetaPixel from "./clientComponent/MetaPixel";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -39,6 +35,7 @@ export default function RootLayout({
           {children}
 
           <Toaster />
+          <MetaPixel />
         </body>
       </AuthProvider>
       <GoogleAnalytics gaId="G-PGV109QGSL" />

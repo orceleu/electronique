@@ -63,6 +63,7 @@ import {
   refundAiCredits,
   subscribeToAiCredits,
 } from "@/app/clientComponent/aiCredits";
+import { trackMetaEvent } from "../lib/meta-tracking";
 
 /* -------------------------------------------------------
    TYPES
@@ -830,6 +831,10 @@ export default function SchematicAnalyzerPage() {
     setInput("");
     setZoom(100);
   };
+
+  useEffect(() => {
+    trackMetaEvent("ViewContent");
+  }, []);
 
   /** Démarre une nouvelle conversation sur le schéma actif. */
   const startNewChat = () => {

@@ -30,6 +30,7 @@ import simple_project_at_home from "@/public/bookCover/simple_projet_at_home.png
 import low_power_transmitter from "@/public/bookCover/low_power_transmitter.png";
 import arduino_project from "@/public/bookCover/arduino_project.png";
 import { Separator } from "@/components/ui/separator";
+import { trackMetaEvent } from "@/app/lib/meta-tracking";
 
 type Lesson = {
   id: string;
@@ -574,7 +575,9 @@ export default function CircuitCoursePage() {
     recentlyWatchedLessonIds,
     progressLoaded,
   ]);
-
+  useEffect(() => {
+    trackMetaEvent("ViewContent");
+  }, []);
   const completedLessons = completedLessonIds.length;
   const progress = allLessons.length
     ? Math.round((completedLessons / allLessons.length) * 100)
@@ -608,6 +611,7 @@ export default function CircuitCoursePage() {
     link.href = `/pdf/${pdfName}`; // Le fichier doit être dans /public
     link.download = `${pdfName}`; // Nom du fichier à télécharger
     link.click();
+    trackMetaEvent("EbookDownloaded");
   };
 
   return (

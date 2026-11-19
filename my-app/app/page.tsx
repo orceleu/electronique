@@ -14,6 +14,7 @@ import {
   KeyIcon,
   TrendingUp,
   Trophy,
+  Timer,
 } from "lucide-react";
 import { RiDoubleQuotesL, RiDoubleQuotesR, RiRobot2Line } from "react-icons/ri";
 import {
@@ -39,7 +40,7 @@ const stats = [
   {
     label: "Learning hours",
     value: "8.5h",
-    icon: Activity,
+    icon: Timer,
     description: "Time invested",
   },
   {
@@ -84,7 +85,6 @@ import {
   WEBSITE_URL,
 } from "./constKey/constKey";
 import LoginPoppup from "./clientComponent/loginPoppup";
-import PageView from "./clientComponent/pixel/facebookPixel";
 
 /* -------------------------------------------------------------------------- */
 /*                                    SEO                                     */
@@ -173,7 +173,7 @@ const faqs = [
   },
   {
     q: "Can I perform simulations?",
-    a: "Yes. SPICE simulation with ngspice runs straight from the schematic: operating point, transient, AC and DC sweeps, with a waveform viewer. You can also simulate microcontroller projects like Arduino and ESP32, and watch how signals and components behave in real time.",
+    a: "Yes. SPICE simulation with ngspice runs straight from the schematic: operating point, transient, AC and DC sweeps, with a waveform viewer. Currently in BETA version: You can also simulate microcontroller projects like Arduino and ESP32, and watch how signals and components behave in real time.",
   },
   {
     q: "Can I design a circuit, (with AI) in the simulator using just one prompt?",
@@ -300,7 +300,7 @@ const userComments = [
   {
     names: "Corpes",
     metier: "Electronician",
-    text: "It's a personalized AI-powered electronics learning platform with everything you need in one place, A must-have! Thanks.",
+    text: "It's a personalized AI-powered electronics learning platform with everything you need in one place, it's simple, modern, and complete. A must-have! Thanks.",
   },
   {
     names: "Carl",
@@ -487,14 +487,10 @@ export default function Home() {
         aria-label="Social media"
         className="mt-16 z-50 w-full border-b bg-white/80 backdrop-blur-md"
       >
-        <PageView />
         <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <Badge
-            variant="outline"
-            className="flex items-center gap-2 py-1.5 px-3 border-gray-200 bg-gray-50 "
-          >
+          <div className="flex items-center gap-2 py-1.5 px-3 italic text-gray-700 ">
             Follow us <ChevronRight className="w-4 h-4 ml-1" />
-          </Badge>
+          </div>
 
           <div className="flex items-center gap-1 sm:gap-3">
             <SocialIcon
@@ -781,9 +777,9 @@ export default function Home() {
 
                   <ul className="space-y-3 text-slate-300">
                     {[
-                      "Voltage, current, and waveform visualization",
-                      "Resistors, capacitors, diodes, transistors, op-amps",
-                      "Instant feedback when you tweak component values",
+                      "Voltage, current, and waveform visualization.",
+                      "Resistors, capacitors, diodes, transistors, op-amps, Logic gates.",
+                      "Instant feedback when you tweak component values.",
                       "130+ components, with the ability to import your own.",
                     ].map((item) => (
                       <li key={item} className="flex items-start gap-3">
@@ -835,6 +831,9 @@ export default function Home() {
                     <Cpu className="h-3.5 w-3.5" aria-hidden="true" />
                     Microcontroller simulation
                   </span>
+                  <Badge variant={"secondary"} className="mx-2">
+                    Beta
+                  </Badge>
 
                   <h3 className="text-3xl font-bold leading-tight tracking-tight md:text-4xl">
                     Bring your ideas to life with Arduino and ESP32.
@@ -906,7 +905,7 @@ export default function Home() {
                     {feature.icon}
                   </div>
                   <div className="space-y-3">
-                    <h3 className="text-xl font-bold tracking-tight text-slate-900">
+                    <h3 className="text-xl font-bold tracking-tight text-slate-800">
                       {feature.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-slate-600">
@@ -972,6 +971,13 @@ export default function Home() {
         </section>
 
         <TrackProgress />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-5 md:my-10">
+          <Separator className="my-auto" />{" "}
+          <h2 className="text-center italic text-gray-900 font-bold text-3xl">
+            ⚙️ Backed by Engineers Team.🔌💡
+          </h2>
+          <Separator className="my-auto" />
+        </div>
 
         {/* --- TÉMOIGNAGES --- */}
         <section
@@ -1165,13 +1171,13 @@ function CircularProgress({
         </svg>
 
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-xl sm:text-2xl font-bold text-gray-900">
+          <span className="text-xl sm:text-2xl font-bold text-gray-700">
             {value}%
           </span>
         </div>
       </div>
 
-      <p className="text-center text-xs sm:text-sm font-semibold text-gray-900">
+      <p className="text-center text-xs sm:text-sm font-semibold text-gray-700">
         {label}
       </p>
     </div>
@@ -1219,7 +1225,7 @@ export function TrackProgress() {
               </div>
 
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                <h3 className="text-sm sm:text-base font-bold text-gray-700">
                   Learning progress
                 </h3>
                 <p className="text-xs sm:text-sm text-gray-500">
@@ -1242,7 +1248,7 @@ export function TrackProgress() {
                 />
 
                 <div className="min-w-0">
-                  <p className="text-xs sm:text-sm font-semibold text-gray-900">
+                  <p className="text-xs sm:text-sm font-semibold text-gray-700">
                     Keep moving forward!
                   </p>
                   <p className="text-[11px] sm:text-xs text-gray-500">
@@ -1278,11 +1284,11 @@ export function TrackProgress() {
                   </div>
 
                   <div className="mt-4">
-                    <p className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-gray-900">
+                    <p className="text-2xl  sm:text-3xl lg:text-4xl font-bold tracking-tight text-gray-700">
                       {stat.value}
                     </p>
 
-                    <h3 className="mt-1 text-xs sm:text-base font-semibold text-gray-800">
+                    <h3 className="mt-1 text-xs sm:text-base font-semibold text-gray-700">
                       {stat.label}
                     </h3>
 

@@ -116,15 +116,16 @@ export default function EBooksPub() {
         <DialogTrigger asChild className="w-full">
           <Button
             variant="ghost"
-            className="w-full underline font-bold text-emerald-600"
+            className="w-full underline font-bold mt-3 bg-slate-50 text-emerald-600"
           >
             See all eBooks.
           </Button>
         </DialogTrigger>
         <DialogContent>
-          <DialogTitle className="text-center">Download 6 PDF.</DialogTitle>
+          <DialogTitle className="text-center text-gray-700 underline">
+            6 Exclusive Electronics eBooks Available.
+          </DialogTitle>
           <div>
-            <h2 className="text-2xl font-bold text-center">Choose PDF.</h2>
             <ScrollArea className="h-[400px]">
               <div className="grid grid-cols-2 gap-3 my-5 ">
                 {books.map((data, i) => (
@@ -132,7 +133,7 @@ export default function EBooksPub() {
                     {" "}
                     <div className="flex justify-center" key={i + 1}>
                       <div key={i + 2}>
-                        <p className="text-center" key={i + 3}>
+                        <p className="text-center italic" key={i + 3}>
                           {data.name}
                         </p>
                         <Image

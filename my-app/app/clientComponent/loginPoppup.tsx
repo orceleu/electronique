@@ -29,6 +29,7 @@ import {
   Eye,
   EyeOff,
   Gift,
+  GiftIcon,
   LoaderIcon,
   LockIcon,
   MessageCircleCodeIcon,
@@ -55,6 +56,7 @@ import { FaStripe, FaGoogle } from "react-icons/fa6";
 import { IoSchool } from "react-icons/io5";
 import { IoMdVideocam } from "react-icons/io";
 import { PiOpenAiLogo } from "react-icons/pi";
+import { trackMetaEvent } from "../lib/meta-tracking";
 
 interface params {
   btn_text: string;
@@ -138,6 +140,7 @@ export default function LoginPoppup({
 
       if (resUser) {
         if (isNewUser) {
+          trackMetaEvent("CompleteRegistration");
           sessionStorage.setItem("firstSignUp", "yes");
 
           router.push("/overview");
@@ -184,6 +187,7 @@ export default function LoginPoppup({
         setEmail("");
         setPassword("");
         setConfirmPassword("");
+        trackMetaEvent("CompleteRegistration");
         //  sendEmail(email, welcomeEmail, "Welcome to CircuitSkill!");
         sessionStorage.setItem("firstSignUp", "yes");
 
@@ -395,9 +399,9 @@ export default function LoginPoppup({
                         <div className="grid grid-cols-2 gap-1">
                           <Feature
                             icon={
-                              <CalculatorIcon className="text-emerald-600" />
+                              <MdUpdate className="text-emerald-600 size-6 " />
                             }
-                            text="Calculators"
+                            text="Future update & regular schematics"
                           />
                           <Feature
                             icon={<Activity className="text-emerald-600" />}

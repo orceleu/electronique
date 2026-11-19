@@ -20,6 +20,7 @@ import {
   Download,
   DownloadIcon,
   File,
+  PlusIcon,
   Share2Icon,
   StarIcon,
 } from "lucide-react";
@@ -108,6 +109,7 @@ import boost from "@/public/calc_boost_converter.png";
 import flyback from "@/public/calc_flyback_conv.png";
 import dipole from "@/public/calc_dipole.png";
 import ElectronicsCoursePage from "../courses/videos/LandingPageVido";
+import { trackMetaEvent } from "../lib/meta-tracking";
 export const calculationList = [
   {
     id: 1,
@@ -834,10 +836,7 @@ export default function SelectTab() {
   return (
     <div className="flex min-w-0 justify-center px-3 md:px-[100px]">
       {tableSelection && (
-        <Tabs
-          defaultValue={tableSelection}
-          className="mt-5 w-full min-w-0"
-        >
+        <Tabs defaultValue={tableSelection} className="mt-5 w-full min-w-0">
           {/* ==================== TABS NAVIGATION ==================== */}
           <div className="flex w-full justify-center rounded-lg bg-gray-700 px-2 py-2">
             <TabsList className="grid h-auto w-full max-w-[640px] grid-cols-4 gap-1 bg-transparent p-1">
@@ -845,6 +844,7 @@ export default function SelectTab() {
                 className="h-10 rounded-md px-1 text-[11px] font-semibold text-white transition-colors hover:bg-gray-600 data-[state=active]:bg-white data-[state=active]:text-gray-800 data-[state=active]:shadow-sm sm:px-2 sm:text-sm"
                 value="Calculator"
                 onClick={() => {
+                  trackMetaEvent("ViewContent");
                   sessionStorage.setItem("tab", "Calculator");
                 }}
               >
@@ -855,6 +855,7 @@ export default function SelectTab() {
                 className="h-10 rounded-md px-1 text-[11px] font-semibold text-white transition-colors hover:bg-gray-600 data-[state=active]:bg-white data-[state=active]:text-gray-800 data-[state=active]:shadow-sm sm:px-2 sm:text-sm"
                 value="Schematics"
                 onClick={() => {
+                  trackMetaEvent("ViewContent");
                   sessionStorage.setItem("tab", "Schematics");
                 }}
               >
@@ -865,6 +866,7 @@ export default function SelectTab() {
                 className="h-10 rounded-md px-1 text-[11px] font-semibold text-white transition-colors hover:bg-gray-600 data-[state=active]:bg-white data-[state=active]:text-gray-800 data-[state=active]:shadow-sm sm:px-2 sm:text-sm"
                 value="Component"
                 onClick={() => {
+                  trackMetaEvent("ViewContent");
                   sessionStorage.setItem("tab", "Component");
                 }}
               >
@@ -875,6 +877,7 @@ export default function SelectTab() {
                 className="h-10 rounded-md px-1 text-[11px] font-semibold text-white transition-colors hover:bg-gray-600 data-[state=active]:bg-white data-[state=active]:text-gray-800 data-[state=active]:shadow-sm sm:px-2 sm:text-sm"
                 value="Courses"
                 onClick={() => {
+                  trackMetaEvent("ViewContent");
                   sessionStorage.setItem("tab", "Courses");
                 }}
               >
@@ -897,7 +900,7 @@ export default function SelectTab() {
 
             <Button
               variant="ghost"
-              className="w-full underline mb-4"
+              className="w-full underline mb-4 bg-slate-50"
               onClick={() => {
                 handleDownload(`allformula.pdf`);
               }}
@@ -1075,9 +1078,10 @@ export default function SelectTab() {
                 <button
                   key={`${data.name}-${index}`}
                   type="button"
-                  onClick={() =>
-                    openSchematics(data.name, data.imageUrl, data.desc)
-                  }
+                  onClick={() => {
+                    openSchematics(data.name, data.imageUrl, data.desc);
+                    trackMetaEvent("ViewContent");
+                  }}
                   className="cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition hover:border-emerald-300 hover:shadow-md"
                 >
                   <p className="m-2 font-bold text-gray-400">{data.section}</p>
@@ -1102,7 +1106,8 @@ export default function SelectTab() {
             <br />
             <div className="flex justify-center">
               <Button
-                variant={"outline"}
+                variant={"ghost"}
+                className="font-semibold text-emerald-600 bg-slate-50"
                 onClick={() => {
                   toast({
                     variant: "default",
@@ -1110,6 +1115,7 @@ export default function SelectTab() {
                   });
                 }}
               >
+                <PlusIcon />
                 See more.
               </Button>
             </div>
@@ -1133,7 +1139,10 @@ export default function SelectTab() {
 
             <Dialog>
               <DialogTrigger asChild className="w-full">
-                <Button variant="ghost" className="w-full underline">
+                <Button
+                  variant="ghost"
+                  className="w-full underline bg-slate-50"
+                >
                   <DownloadIcon />
                   Download eBooks.{" "}
                   {!isPro && (

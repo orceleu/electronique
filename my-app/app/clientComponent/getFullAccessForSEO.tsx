@@ -8,6 +8,7 @@ import axios from "axios";
 import { priceIdInitial } from "../constKey/constKey";
 import LoginPoppup from "./loginPoppup";
 import { MdWorkspacePremium } from "react-icons/md";
+import { trackMetaEvent } from "../lib/meta-tracking";
 
 // Pages où la bannière est affichée en HAUT. Partout ailleurs : en BAS.
 // (Valeurs "bbb" conservées = comportement actuel : bannière en bas partout.
@@ -83,6 +84,7 @@ export default function GetFullAccessSEO() {
       className="h-7 whitespace-nowrap rounded-md bg-emerald-600 px-2.5 text-[11px] font-bold text-white hover:bg-emerald-500 sm:h-8 sm:text-xs md:h-10 md:px-5 md:text-sm"
       onClick={() => {
         if (priceIdInitial) {
+          trackMetaEvent("InitiateCheckout");
           selectPlan(priceIdInitial, user.email, user.uid, 2000, false);
         } else {
           console.log("undefined");
@@ -110,7 +112,7 @@ export default function GetFullAccessSEO() {
           </div>
 
           <div className="min-w-0">
-            <p className="text-[11px] font-extrabold uppercase tracking-wide text-gray-900 sm:text-xs md:text-sm">
+            <p className="text-[11px] underline font-extrabold uppercase tracking-wide text-gray-900 sm:text-xs md:text-sm">
               Lifetime access
             </p>
             <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-600 sm:text-xs md:text-sm">
@@ -136,7 +138,10 @@ export default function GetFullAccessSEO() {
 
         {/* ── Droite : prix barré / bouton / limited offer ── */}
         <div className="flex shrink-0 flex-col items-center gap-0.5 md:gap-1">
-          <span className="text-[10px] font-bold leading-none text-slate-500 line-through sm:text-xs md:text-sm">
+          <span
+            data-nosnippet
+            className="text-[10px] font-bold leading-none text-slate-500 line-through sm:text-xs md:text-sm"
+          >
             Get full access $39
           </span>
           {cta}
