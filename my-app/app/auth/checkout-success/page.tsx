@@ -5,10 +5,7 @@ import { useRouter } from "next/navigation";
 import { CheckCircleIcon } from "lucide-react";
 import logo from "@/public/logo/circuit_skills_logo.jpg";
 import Image from "next/image";
-import { sendEmail } from "../function/sendEmail";
-import { emailPremiumConfirmation } from "@/app/constKey/constKey";
 import { useAuth } from "../context/AuthContext";
-import Purchase from "@/app/clientComponent/pixel/pixelPurchase";
 import { trackMetaEvent } from "@/app/lib/meta-tracking";
 export default function ThankYouPage() {
   const router = useRouter();
@@ -33,13 +30,11 @@ export default function ThankYouPage() {
         "circuitskill premium access confirmation.",
       );
     }*/
-    trackMetaEvent("Purchase", { value: 9.0, currency: "USD" });
+    trackMetaEvent("Purchase", { value: 14.99, currency: "USD" });
   }, [user]);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-white px-4 text-center">
-      {/* Logo */}
-      <Purchase />
       <div className="mb-8">
         <Image src={logo} alt="Logo" className="size-12 rounded-full" />
       </div>
