@@ -155,7 +155,12 @@ export const metadata: Metadata = {
     images: [PREVIEW_IMG_META],
   },
 };
-
+const teamAvatars = [
+  "/team/developer-1.png",
+  "/team/developer-2.png",
+  "/team/developer-3.png",
+  "/team/developer-4.png",
+];
 // FAQ : source unique, utilisée pour l'affichage ET pour le JSON-LD FAQPage
 // (Google exige que le balisage corresponde exactement au contenu visible)
 const faqs = [
@@ -971,11 +976,31 @@ export default function Home() {
         </section>
 
         <TrackProgress />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-5 md:my-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-5 md:my-10 ">
           <Separator className="my-auto" />{" "}
-          <h2 className="text-center italic text-gray-900 font-bold text-3xl">
-            ⚙️ Backed by Engineers Team.🔌💡
-          </h2>
+          <div className="flex items-center gap-3 mx-auto">
+            {/* Stacked avatars */}
+            <div className="flex -space-x-3">
+              {teamAvatars.map((avatar, index) => (
+                <img
+                  key={index}
+                  src={avatar}
+                  alt={`CircuitSkill team member ${index + 1}`}
+                  className="h-10 w-10 rounded-full border-2 border-white object-cover shadow-sm"
+                />
+              ))}
+            </div>
+
+            {/* Team text */}
+            <div className="flex flex-col">
+              <span className="text-sm font-semibold text-slate-900">
+                Built by developers.
+              </span>
+              <span className="text-xs text-slate-500">
+                Supported by Electrical & Electronics Engineers.
+              </span>
+            </div>
+          </div>
           <Separator className="my-auto" />
         </div>
 
