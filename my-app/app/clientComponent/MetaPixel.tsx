@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef } from "react";
+import Image from "next/image";
 
 declare global {
   interface Window {
@@ -82,7 +83,15 @@ export default function MetaPixel() {
           `,
         }}
       />
-
+      <noscript>
+        <Image
+          height={1}
+          width={1}
+          alt="facebook-pixel"
+          style={{ display: "none" }}
+          src={`https://www.facebook.com/tr?id=${PIXEL_ID}&ev=PageView&noscript=1`}
+        />
+      </noscript>
       <Suspense fallback={null}>
         <MetaPageTracker />
       </Suspense>
