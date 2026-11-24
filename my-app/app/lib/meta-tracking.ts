@@ -34,6 +34,12 @@ type MetaEventData = {
   num_items?: number;
 };
 
+type MetaUserData = {
+  email?: string | null;
+  phone?: string | null;
+  externalId?: string | null;
+};
+
 const STANDARD_EVENTS = new Set([
   "ViewContent",
   "Search",
@@ -48,6 +54,7 @@ const STANDARD_EVENTS = new Set([
 export function trackMetaEvent(
   eventName: MetaEventName,
   data: MetaEventData = {},
+  userData?: MetaUserData,
 ) {
   if (typeof window === "undefined") return;
 
@@ -56,9 +63,13 @@ export function trackMetaEvent(
   // Browser Pixel
   if (window.fbq) {
     if (STANDARD_EVENTS.has(eventName)) {
-      window.fbq("track", eventName, data, { eventID: eventId });
+      window.fbq("track", eventName, data, {
+        eventID: eventId,
+      });
     } else {
-      window.fbq("trackCustom", eventName, data, { eventID: eventId });
+      window.fbq("trackCustom", eventName, data, {
+        eventID: eventId,
+      });
     }
   }
 
@@ -68,12 +79,14 @@ export function trackMetaEvent(
     headers: {
       "Content-Type": "application/json",
     },
+    credentials: "same-origin",
     keepalive: true,
     body: JSON.stringify({
       eventName,
       eventId,
-      eventSourceUrl: window.location.href,
+      eventSourceUrl: window.location.origin + window.location.pathname,
       customData: data,
+      userData,
     }),
   }).catch((error) => {
     console.error("Meta tracking error:", error);

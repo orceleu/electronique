@@ -140,7 +140,15 @@ export default function LoginPoppup({
 
       if (resUser) {
         if (isNewUser) {
-          trackMetaEvent("CompleteRegistration");
+          trackMetaEvent(
+            "CompleteRegistration",
+            { status: "completed" },
+            {
+              email: resUser.email,
+              phone: resUser.phoneNumber,
+              externalId: resUser.uid,
+            },
+          );
           sessionStorage.setItem("firstSignUp", "yes");
 
           router.push("/overview");
@@ -187,7 +195,15 @@ export default function LoginPoppup({
         setEmail("");
         setPassword("");
         setConfirmPassword("");
-        trackMetaEvent("CompleteRegistration");
+        trackMetaEvent(
+          "CompleteRegistration",
+          { status: "completed" },
+          {
+            email: res.user.email,
+            phone: res.user.phoneNumber,
+            externalId: res.user.uid,
+          },
+        );
         //  sendEmail(email, welcomeEmail, "Welcome to CircuitSkill!");
         sessionStorage.setItem("firstSignUp", "yes");
 

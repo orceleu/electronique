@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createHash } from "node:crypto";
+import { isIP } from "node:net";
 
 export const runtime = "nodejs";
 
@@ -12,7 +14,6 @@ const STANDARD_EVENTS = new Set([
   "Search",
   "CompleteRegistration",
   "InitiateCheckout",
-  "Purchase",
   "Contact",
   "AddToWishlist",
   "AddToCart",
@@ -27,14 +28,101 @@ const CUSTOM_EVENTS = new Set([
   "VideoPlayed",
 ]);
 
-function getClientIp(request: NextRequest) {
-  const forwarded = request.headers.get("x-forwarded-for");
+type SuppliedUserData = {
+  email?: string | null;
+  phone?: string | null;
+  externalId?: string | null;
+};
 
-  if (forwarded) {
-    return forwarded.split(",")[0].trim();
+function sha256(value: string): string {
+  return createHash("sha256").update(value, "utf8").digest("hex");
+}
+
+function normalizeEmail(email?: string | null) {
+  if (typeof email !== "string" || !email.trim()) {
+    return undefined;
   }
 
-  return request.headers.get("x-real-ip") || undefined;
+  return email.trim().toLowerCase();
+}
+
+function normalizePhone(phone?: string | null) {
+  if (typeof phone !== "string" || !phone.trim()) {
+    return undefined;
+  }
+
+  // Le numéro doit être fourni avec son indicatif international.
+  // Exemple : +509XXXXXXXX
+  const normalized = phone.replace(/\D/g, "");
+
+  return normalized.length >= 8 ? normalized : undefined;
+}
+
+function normalizeExternalId(externalId?: string | null) {
+  if (typeof externalId !== "string" || !externalId.trim()) {
+    return undefined;
+  }
+
+  return externalId.trim().slice(0, 255);
+}
+
+function getClientIp(request: NextRequest): string | undefined {
+  // En-têtes généralement fournis par les reverse proxies.
+  const candidates = [
+    request.headers.get("x-vercel-forwarded-for"),
+    request.headers.get("x-forwarded-for"),
+    request.headers.get("x-real-ip"),
+    request.headers.get("cf-connecting-ip"),
+  ];
+
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+
+    const addresses = candidate.split(",");
+
+    for (const address of addresses) {
+      const ip = address.trim();
+
+      // Accepte les IPv4 et IPv6 valides.
+      if (isIP(ip) !== 0) {
+        return ip;
+      }
+    }
+  }
+
+  return undefined;
+}
+
+function isValidSourceUrl(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+
+  try {
+    const source = new URL(value);
+
+    const isProductionDomain =
+      source.hostname === "circuitskill.com" ||
+      source.hostname === "www.circuitskill.com";
+
+    const isLocalhost =
+      source.hostname === "localhost" ||
+      source.hostname === "127.0.0.1" ||
+      source.hostname === "[::1]";
+
+    if (!isProductionDomain && !isLocalhost) {
+      return false;
+    }
+
+    if (
+      source.protocol !== "https:" &&
+      !(isLocalhost && source.protocol === "http:")
+    ) {
+      return false;
+    }
+
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function POST(request: NextRequest) {
@@ -48,10 +136,20 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json();
 
-    const { eventName, eventId, eventSourceUrl, customData } = body;
+    const {
+      eventName,
+      eventId,
+      eventSourceUrl,
+      customData,
+      userData: suppliedUserData,
+    } = body;
 
-    const isStandard = STANDARD_EVENTS.has(eventName);
-    const isCustom = CUSTOM_EVENTS.has(eventName);
+    // Vérification de l'événement
+    const isStandard =
+      typeof eventName === "string" && STANDARD_EVENTS.has(eventName);
+
+    const isCustom =
+      typeof eventName === "string" && CUSTOM_EVENTS.has(eventName);
 
     if (!isStandard && !isCustom) {
       return NextResponse.json(
@@ -60,6 +158,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Vérification de l'identifiant de déduplication
     if (
       typeof eventId !== "string" ||
       !/^[a-zA-Z0-9_-]{1,100}$/.test(eventId)
@@ -67,59 +166,72 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid event ID" }, { status: 400 });
     }
 
-    if (typeof eventSourceUrl !== "string") {
+    // Vérification du domaine source
+    if (!isValidSourceUrl(eventSourceUrl)) {
       return NextResponse.json(
-        { error: "Invalid event source URL", received: eventSourceUrl },
+        { error: "Unauthorized or invalid event source URL" },
         { status: 400 },
       );
     }
 
-    let source: URL;
+    // Données utilisateur destinées à Meta
+    const userData: Record<string, string | string[]> = {};
 
-    try {
-      source = new URL(eventSourceUrl);
-    } catch {
-      return NextResponse.json(
-        { error: "Malformed event source URL" },
-        { status: 400 },
-      );
-    }
-
-    const isProductionDomain =
-      source.hostname === "circuitskill.com" ||
-      source.hostname === "www.circuitskill.com";
-
-    const isLocalhost =
-      source.hostname === "localhost" || source.hostname === "127.0.0.1";
-
-    if (!isProductionDomain && !isLocalhost) {
-      return NextResponse.json(
-        { error: "Unauthorized event domain" },
-        { status: 400 },
-      );
-    }
-
-    if (
-      source.protocol !== "https:" &&
-      !(isLocalhost && source.protocol === "http:")
-    ) {
-      return NextResponse.json(
-        { error: "Invalid URL protocol" },
-        { status: 400 },
-      );
-    }
-    const userData: Record<string, string> = {};
-
+    // Cookies Meta
     const fbp = request.cookies.get("_fbp")?.value;
     const fbc = request.cookies.get("_fbc")?.value;
-    const ip = getClientIp(request);
-    const userAgent = request.headers.get("user-agent");
 
     if (fbp) userData.fbp = fbp;
     if (fbc) userData.fbc = fbc;
-    if (ip) userData.client_ip_address = ip;
-    if (userAgent) userData.client_user_agent = userAgent;
 
+    // Adresse IP réelle fournie par l'infrastructure
+    const clientIp = getClientIp(request);
+
+    if (clientIp) {
+      userData.client_ip_address = clientIp;
+    }
+
+    // User-Agent
+    const userAgent = request.headers.get("user-agent");
+
+    if (userAgent) {
+      userData.client_user_agent = userAgent;
+    }
+
+    // Informations utilisateur
+    const supplied: SuppliedUserData =
+      suppliedUserData &&
+      typeof suppliedUserData === "object" &&
+      !Array.isArray(suppliedUserData)
+        ? suppliedUserData
+        : {};
+
+    const email = normalizeEmail(supplied.email);
+    const phone = normalizePhone(supplied.phone);
+    const externalId = normalizeExternalId(supplied.externalId);
+
+    // Email : SHA-256
+    if (email) {
+      userData.em = [sha256(email)];
+    }
+
+    // Téléphone : SHA-256
+    if (phone) {
+      userData.ph = [sha256(phone)];
+    }
+
+    // External ID
+    if (externalId) {
+      userData.external_id = [externalId];
+    }
+
+    // Données personnalisées
+    const safeCustomData =
+      customData && typeof customData === "object" && !Array.isArray(customData)
+        ? customData
+        : undefined;
+
+    // Payload Meta CAPI
     const payload = {
       data: [
         {
@@ -129,16 +241,17 @@ export async function POST(request: NextRequest) {
           event_source_url: eventSourceUrl,
           action_source: "website",
           user_data: userData,
-          ...(customData && typeof customData === "object"
-            ? { custom_data: customData }
-            : {}),
+          ...(safeCustomData ? { custom_data: safeCustomData } : {}),
         },
       ],
       ...(process.env.META_TEST_EVENT_CODE
-        ? { test_event_code: process.env.META_TEST_EVENT_CODE }
+        ? {
+            test_event_code: process.env.META_TEST_EVENT_CODE,
+          }
         : {}),
     };
 
+    // Envoi à Meta
     const response = await fetch(
       `https://graph.facebook.com/${API_VERSION}/${PIXEL_ID}/events?access_token=${ACCESS_TOKEN}`,
       {
@@ -154,7 +267,11 @@ export async function POST(request: NextRequest) {
     const result = await response.json();
 
     if (!response.ok) {
-      console.error("Meta CAPI error:", result);
+      console.error("Meta CAPI error:", {
+        status: response.status,
+        message: result?.error?.message,
+        code: result?.error?.code,
+      });
 
       return NextResponse.json(
         { error: "Meta API request failed" },

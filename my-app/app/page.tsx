@@ -92,7 +92,7 @@ import LoginPoppup from "./clientComponent/loginPoppup";
 
 const SEO_TITLE = "learn electronics online | interactive | AI powered";
 const SEO_DESCRIPTION =
-  "Learn electronics online with an AI tutor, circuit simulators (SPICE, Arduino, ESP32), 200+ verified schematics, 30+ calculators and video courses.";
+  " CircuitSkill is a complete electronics learning platform powered by AI with circuit simulators (SPICE, Arduino, ESP32), 200+ verified schematics, 30+ calculators and video courses.";
 
 export const metadata: Metadata = {
   title: SEO_TITLE,
