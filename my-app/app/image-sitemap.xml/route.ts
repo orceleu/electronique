@@ -1,6 +1,6 @@
 import { createSlug, getAllSchematics } from "../lib/schematics";
 
-const BASE_URL = "https://circuitskill.com";
+const BASE_URL = "https://www.circuitskill.com";
 
 export const revalidate = 3600;
 
@@ -23,7 +23,7 @@ export async function GET() {
 
   const urls = schematics
     .map((schematic: any) => {
-      const pageUrl = `${BASE_URL}/schematics/${createSlug(schematic.name)}`;
+      const pageUrl = `${BASE_URL}/circuits/${createSlug(schematic.name)}`;
 
       return `
       <url>

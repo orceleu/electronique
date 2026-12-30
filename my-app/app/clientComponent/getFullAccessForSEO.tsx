@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import React, { useRef, useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -6,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { useAuth } from "../auth/context/AuthContext";
 import axios from "axios";
 import { priceIdInitial } from "../constKey/constKey";
+import { splitPath } from "../i18n/languages";
 import LoginPoppup from "./loginPoppup";
 import { MdWorkspacePremium } from "react-icons/md";
 import { trackMetaEvent } from "../lib/meta-tracking";
@@ -21,7 +24,8 @@ const TOP_PAGES = [
 ];
 
 export default function GetFullAccessSEO() {
-  const pathname = usePathname();
+  const { t } = useI18n();
+  const { path: pathname } = splitPath(usePathname());
   const router = useRouter();
   const { user, isPro } = useAuth();
   const [showNav, setShowNav] = useState(true);
@@ -69,7 +73,7 @@ export default function GetFullAccessSEO() {
   const cta = !user ? (
     <div className="[&_button]:h-7 [&_button]:whitespace-nowrap [&_button]:rounded-md [&_button]:px-2.5 [&_button]:text-[11px] [&_button]:font-bold sm:[&_button]:h-8 sm:[&_button]:text-xs md:[&_button]:h-10 md:[&_button]:px-5 md:[&_button]:text-sm">
       <LoginPoppup
-        btn_text="Get full access"
+        btn_text={t("Get full access")}
         isSeo={true}
         variante={true}
         link={false}
@@ -91,7 +95,10 @@ export default function GetFullAccessSEO() {
         }
       }}
     >
-      Get full access ({process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE}$)
+      {t("Get full access ({price}$)", {
+        price:
+          process.env.NEXT_PUBLIC_BUTTON_BUY_PRICE ?? "",
+      })}
     </Button>
   );
 
@@ -113,19 +120,34 @@ export default function GetFullAccessSEO() {
 
           <div className="min-w-0">
             <p className="text-[11px] underline font-extrabold uppercase tracking-wide text-gray-900 sm:text-xs md:text-sm">
-              Lifetime access
+              {t("Lifetime access")}
             </p>
             <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-slate-600 sm:text-xs md:text-sm">
-              Unlock 200+{" "}
-              <span className="font-semibold text-slate-900">schematics</span>,{" "}
-              <span className="font-semibold text-slate-900">AI tutor</span>,{" "}
-              <span className="font-semibold text-slate-900">simulators</span>,{" "}
-              <span className="font-semibold text-slate-900">
-                video courses
-              </span>
-              , <span className="font-semibold text-slate-900">eBooks</span>{" "}
-              &amp;{" "}
-              <span className="font-semibold text-slate-900">calculators</span>.
+              {rich(
+                t(
+                  "Unlock 200+ <0>schematics</0>, <1>AI tutor</1>, <2>simulators</2>, <3>video courses</3>, <4>eBooks</4> & <5>calculators</5>.",
+                ),
+                [
+                  (c) => (
+                    <span className="font-semibold text-slate-900">{c}</span>
+                  ),
+                  (c) => (
+                    <span className="font-semibold text-slate-900">{c}</span>
+                  ),
+                  (c) => (
+                    <span className="font-semibold text-slate-900">{c}</span>
+                  ),
+                  (c) => (
+                    <span className="font-semibold text-slate-900">{c}</span>
+                  ),
+                  (c) => (
+                    <span className="font-semibold text-slate-900">{c}</span>
+                  ),
+                  (c) => (
+                    <span className="font-semibold text-slate-900">{c}</span>
+                  ),
+                ],
+              )}
             </p>
           </div>
         </div>
@@ -142,11 +164,11 @@ export default function GetFullAccessSEO() {
             data-nosnippet
             className="text-[10px] font-bold leading-none text-slate-500 line-through sm:text-xs md:text-sm"
           >
-            Get full access $39
+            {t("Get full access $39")}
           </span>
           {cta}
           <span className="text-[9px] italic font-bold leading-none tracking-tight text-emerald-600 sm:text-[10px] md:text-xs">
-            Limited time offer
+            {t("Limited time offer")}
           </span>
         </div>
       </div>

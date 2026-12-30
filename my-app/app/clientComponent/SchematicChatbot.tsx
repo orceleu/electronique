@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
 import React, {
   memo,
   useCallback,
@@ -161,6 +162,7 @@ const FALLBACK_SUGGESTIONS: Record<string, string[]> = {
 /* ------------------------------------------------------------------ */
 
 const Markdown = memo(function Markdown({ children }: { children: string }) {
+  const { t } = useI18n();
   return (
     <div className="text-sm leading-relaxed text-slate-800 [&_.katex-display]:overflow-x-auto [&_.katex-display]:overflow-y-hidden [&_.katex-display]:py-1">
       <ReactMarkdown
@@ -266,6 +268,7 @@ function UploadHistoryPanel({
   onOpen,
   onDelete,
 }: HistoryPanelProps) {
+  const { t } = useI18n();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [deleting, setDeleting] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -317,12 +320,12 @@ function UploadHistoryPanel({
         <button
           onClick={onClose}
           className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
-          aria-label="Back to chat"
+          aria-label={t("Back to chat")}
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
         <p className="flex-1 text-sm font-semibold text-slate-800">
-          Upload history
+          {t("Upload history")}
           {items.length > 0 && (
             <span className="ml-1.5 font-normal text-slate-500">
               ({items.length})
@@ -341,7 +344,7 @@ function UploadHistoryPanel({
               onChange={toggleAll}
               disabled={locked}
             />
-            Select all
+            {t("Select all")}
           </label>
           <button
             onClick={() => remove(Array.from(selected))}
@@ -353,7 +356,8 @@ function UploadHistoryPanel({
             ) : (
               <Trash2 className="h-3.5 w-3.5" />
             )}
-            Delete{selected.size > 0 ? ` (${selected.size})` : ""}
+            {t("Delete")}
+            {selected.size > 0 ? ` (${selected.size})` : ""}
           </button>
         </div>
       )}
@@ -367,7 +371,7 @@ function UploadHistoryPanel({
       <div className="flex-1 overflow-y-auto p-3">
         {!signedIn ? (
           <p className="py-10 text-center text-sm text-slate-500">
-            Sign in to see your uploaded schematics.
+            {t("Sign in to see your uploaded schematics.")}
           </p>
         ) : loading ? (
           <div className="grid grid-cols-2 gap-2" aria-busy="true">
@@ -385,12 +389,12 @@ function UploadHistoryPanel({
               onClick={onRetry}
               className="mt-2 inline-flex items-center gap-1 rounded px-2 py-1 font-medium hover:bg-red-50"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Retry
+              <RotateCcw className="h-3.5 w-3.5" /> {t("Retry")}
             </button>
           </div>
         ) : items.length === 0 ? (
           <p className="py-10 text-center text-sm text-slate-500">
-            No uploads yet. Use the paperclip to add a schematic.
+            {t("No uploads yet. Use the paperclip to add a schematic.")}
           </p>
         ) : (
           <ul className="grid grid-cols-2 gap-2">
@@ -417,7 +421,7 @@ function UploadHistoryPanel({
                   </label>
                   {isActive && (
                     <span className="absolute right-2 top-2 z-10 rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] font-medium text-white">
-                      In context
+                      {t("In context")}
                     </span>
                   )}
                   <div className="aspect-[4/3] bg-slate-50">
@@ -450,7 +454,7 @@ function UploadHistoryPanel({
                         onClick={() => onOpen(item)}
                         className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50 hover:text-emerald-600"
                         aria-label={`Open ${item.name} in its own page`}
-                        title="Open in a page"
+                        title={t("Open in a page")}
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
                       </button>
@@ -459,7 +463,7 @@ function UploadHistoryPanel({
                         disabled={locked}
                         className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
                         aria-label={`Delete ${item.name}`}
-                        title="Delete"
+                        title={t("Delete")}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
@@ -488,6 +492,7 @@ export default function SchematicChatbot({
   initialMessages,
   onMessagesChange,
 }: Props) {
+  const { t } = useI18n();
   const router = useRouter();
   const { user, isPro } = useAuth();
   const { toast } = useToast();
@@ -796,16 +801,16 @@ export default function SchematicChatbot({
 
       if (!isPro) {
         toast({
-          title: "Pro plan required",
-          description: "Upgrade to Pro to use the schematic AI chatbot.",
+          title: t("Pro plan required"),
+          description: t("Upgrade to Pro to use the schematic AI chatbot."),
         });
         return;
       }
 
       if (!user?.email) {
         toast({
-          title: "Sign in required",
-          description: "Sign in to use the schematic AI chatbot.",
+          title: t("Sign in required"),
+          description: t("Sign in to use the schematic AI chatbot."),
         });
         return;
       }
@@ -832,8 +837,8 @@ export default function SchematicChatbot({
         } else {
           console.error("Could not reserve AI credits:", error);
           toast({
-            title: "Unable to use the schematic AI chatbot",
-            description: "Your credits could not be verified. Please retry.",
+            title: t("Unable to use the schematic AI chatbot"),
+            description: t("Your credits could not be verified. Please retry."),
           });
         }
         sendLockRef.current = false;
@@ -931,9 +936,10 @@ export default function SchematicChatbot({
           } catch (refundError) {
             console.error("Could not refund AI credits:", refundError);
             toast({
-              title: "Credit refund failed",
-              description:
+              title: t("Credit refund failed"),
+              description: t(
                 "Please contact support if your balance is incorrect.",
+              ),
             });
           }
         }
@@ -987,10 +993,10 @@ export default function SchematicChatbot({
       <button
         onClick={() => setOpen(true)}
         className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-        aria-label="Ask AI about this schematic"
+        aria-label={t("Ask AI about this schematic")}
       >
         <MessageCircle className="h-5 w-5" />
-        Ask AI
+        {t("Ask AI")}
       </button>
     );
   }
@@ -998,7 +1004,7 @@ export default function SchematicChatbot({
   return (
     <div
       role="dialog"
-      aria-label="Schematic assistant"
+      aria-label={t("Schematic assistant")}
       className="fixed bottom-4 right-4 z-50 flex h-[min(80vh,640px)] w-[min(94vw,420px)] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
     >
       {/* En-tête */}
@@ -1012,7 +1018,7 @@ export default function SchematicChatbot({
         <div className="flex items-center gap-1">
           {user?.email && (
             <span className="mr-2 text-xs text-slate-500">
-              {credits} credits
+              {t("{credits} credits", { credits })}
             </span>
           )}
           {/*
@@ -1028,7 +1034,7 @@ export default function SchematicChatbot({
           <button
             onClick={() => setOpen(false)}
             className="rounded p-1 text-slate-500 hover:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600"
-            aria-label="Close"
+            aria-label={t("Close")}
           >
             <X className="h-5 w-5" />
           </button>
@@ -1065,7 +1071,7 @@ export default function SchematicChatbot({
                 {activeUpload.name}
               </p>
               <p className="text-[10px] text-slate-500">
-                Your uploaded schematic
+                {t("Your uploaded schematic")}
                 {schematicUrl && (
                   <>
                     {" · "}
@@ -1075,7 +1081,7 @@ export default function SchematicChatbot({
                       disabled={isLoading}
                       className="text-emerald-600 underline disabled:opacity-40"
                     >
-                      Back to original
+                      {t("Back to original")}
                     </button>
                   </>
                 )}
@@ -1101,8 +1107,8 @@ export default function SchematicChatbot({
               onClick={deleteActiveUpload}
               disabled={isUploading || isLoading}
               className="shrink-0 rounded-lg border border-slate-200 p-2 text-slate-500 transition hover:border-red-300 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
-              aria-label="Delete uploaded schematic"
-              title="Delete this upload"
+              aria-label={t("Delete uploaded schematic")}
+              title={t("Delete this upload")}
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -1123,7 +1129,9 @@ export default function SchematicChatbot({
       >
         {messages.length === 0 && (
           <p className="px-1 text-sm text-slate-500">
-            Ask a question about this diagram, or choose a suggestion.{" "}
+            {t(
+              "Ask a question about this diagram, or choose a suggestion.",
+            )}{" "}
           </p>
         )}
 
@@ -1162,7 +1170,7 @@ export default function SchematicChatbot({
               onClick={retry}
               className="flex shrink-0 items-center gap-1 rounded px-2 py-1 font-medium hover:bg-red-100"
             >
-              <RotateCcw className="h-3.5 w-3.5" /> Retry
+              <RotateCcw className="h-3.5 w-3.5" /> {t("Retry")}
             </button>
           </div>
         )}
@@ -1220,7 +1228,7 @@ export default function SchematicChatbot({
         <input
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="Ask about this schematic..."
+          placeholder={t("Ask about this schematic...")}
           maxLength={1000}
           className="min-w-0 flex-1 rounded-full border border-slate-300 px-4 py-2 text-sm outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
         />
@@ -1229,7 +1237,7 @@ export default function SchematicChatbot({
             type="button"
             onClick={() => abortRef.current?.abort()}
             className="rounded-full bg-slate-800 p-2.5 text-white hover:bg-slate-700"
-            aria-label="Stop"
+            aria-label={t("Stop")}
           >
             <Square className="h-4 w-4" />
           </button>
@@ -1238,7 +1246,7 @@ export default function SchematicChatbot({
             type="submit"
             disabled={!input.trim()}
             className="rounded-full bg-emerald-600 p-2.5 text-white hover:bg-emerald-700 disabled:opacity-40"
-            aria-label="Send"
+            aria-label={t("Send")}
           >
             <Send className="h-4 w-4" />
           </button>

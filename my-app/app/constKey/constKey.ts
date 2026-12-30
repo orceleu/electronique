@@ -1,6 +1,7 @@
+import { msg } from "@/app/i18n/translate";
 const appName = "CircuitSkill";
-const textUpgrade = "Unlock this feature with a one-time purchase";
-const textUpgradeSimple = "Full access required.";
+const textUpgrade = msg("Unlock this feature with a one-time purchase");
+const textUpgradeSimple = msg("Full access required.");
 const priceIdInitial = process.env.NEXT_PUBLIC_PRICE_ID_INITIAL;
 const priceId1 = process.env.NEXT_PUBLIC_PRICE_ID_1;
 const priceId2 = process.env.NEXT_PUBLIC_PRICE_ID_2;

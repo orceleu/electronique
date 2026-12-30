@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { closeConsentBanner, getConsentState, saveChoice } from "../lib/consent";
+import { useI18n } from "../i18n/client";
+import { isRtl } from "../i18n/languages";
 import { consentTexts } from "../lib/consent-texts";
 
 // Same size, colour and weight for "accept" and "refuse": neither is pushed.
@@ -11,7 +13,11 @@ const MAIN_BUTTON =
   "flex-1 whitespace-nowrap rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
 
 export default function ConsentBanner() {
-  const [{ lang, t }] = useState(() => consentTexts(navigator.languages));
+  const { lang: pageLang } = useI18n();
+  // A translated page keeps its language; English pages follow the browser.
+  const [{ lang, t }] = useState(() =>
+    consentTexts(pageLang === "en" ? navigator.languages : [pageLang]),
+  );
   const [initial] = useState(getConsentState);
   // Unticked until the visitor has said yes.
   const [analytics, setAnalytics] = useState(initial.analytics);
@@ -22,6 +28,7 @@ export default function ConsentBanner() {
     <section
       role="region"
       lang={lang}
+      dir={isRtl(lang) ? "rtl" : "ltr"}
       aria-labelledby="consent-title"
       className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-h-[85vh] max-w-xl overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-2xl"
     >

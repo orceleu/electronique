@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import React, { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
@@ -47,6 +48,8 @@ import { auth, db } from "../auth/firebase/config";
 import axios from "axios";
 import { collection, doc, getDoc, getDocs } from "firebase/firestore";
 import LoginPoppup from "./loginPoppup";
+import LanguagePicker from "./LanguagePicker";
+import { splitPath } from "../i18n/languages";
 import { sendEmail } from "../auth/function/sendEmail";
 import { IoSchool } from "react-icons/io5";
 import { Separator } from "@/components/ui/separator";
@@ -88,9 +91,10 @@ const options = [
 ];
 
 export default function NavBar() {
+  const { t, href } = useI18n();
   const { isPro, user } = useAuth();
   const router = useRouter();
-  const pathname = usePathname();
+  const { path: pathname } = splitPath(usePathname());
   const price = useRef<number>(0);
   const credit = useRef<number>(0);
   const price_id_stripe_selected = useRef("");
@@ -204,38 +208,38 @@ export default function NavBar() {
   const links = [
     {
       href: "/",
-      label: "Home",
-      title: "Go to homepage",
+      label: t("Home"),
+      title: t("Go to homepage"),
       icon: <HomeIcon />,
     },
     {
       href: "/calculators",
-      label: "Calculators",
-      title: "See calculators section",
+      label: t("Calculators"),
+      title: t("See calculators section"),
       icon: <Calculator className="text-emerald-600" />,
     },
     {
       href: "/schematics",
-      label: "Schematics",
-      title: "Go to schematics section",
+      label: t("Schematics"),
+      title: t("Go to schematics section"),
       icon: <CircuitBoardIcon className="text-emerald-600" />,
     },
     {
       href: "/components",
-      label: "Components",
-      title: "Go to component section",
+      label: t("Components"),
+      title: t("Go to component section"),
       icon: <Component className="text-emerald-600" />,
     },
     {
       href: "/courses/videos",
-      label: "Courses",
-      title: "Learn by videos",
+      label: t("Courses"),
+      title: t("Learn by videos"),
       icon: <Video className="text-emerald-600 " />,
     },
     {
       href: "/simulators",
-      label: "Simulators",
-      title: "simulate circuit & board",
+      label: t("Simulators"),
+      title: t("simulate circuit & board"),
       icon: <Activity className="text-emerald-600 " />,
     },
   ];
@@ -243,8 +247,8 @@ export default function NavBar() {
   const authenticatedLinks = [
     {
       href: "/overview",
-      label: "Overview",
-      title: "Go to your dashboard overview",
+      label: t("Overview"),
+      title: t("Go to your dashboard overview"),
       icon: <HomeIcon className="text-emerald-600" />,
     },
     ...links.slice(1),
@@ -259,8 +263,10 @@ export default function NavBar() {
 
   const handleShare = async () => {
     const shareData = {
-      title: "CircuitSkill",
-      text: "Explore electronics resources,AI tutor, schematics, courses and simulators on CircuitSkill.",
+      title: t("CircuitSkill"),
+      text: t(
+        "Explore electronics resources,AI tutor, schematics, courses and simulators on CircuitSkill.",
+      ),
       url: window.location.origin,
     };
 
@@ -286,23 +292,23 @@ export default function NavBar() {
     >
       <nav
         className="flex justify-between items-center p-3 max-w-7xl mx-auto"
-        aria-label="Main navigation"
+        aria-label={t("Main navigation")}
       >
         {/* Logo Section */}
         <Link
-          href={user ? "/overview" : "/"}
+          href={user ? "/overview" : href("/")}
           className="flex items-center gap-3"
-          title="Circuitskill"
+          title={t("Circuitskill")}
         >
           <Image
             src={logo}
-            alt="Circuitskills logo "
-            title="circuitskills logo"
+            alt={t("Circuitskills logo")}
+            title={t("circuitskills logo")}
             className="size-[30px] md:size-[40px] rounded-full"
             priority
           />
           <span className="text-lg font-bold tracking-tight text-gray-900">
-            CircuitSkill
+            {t("CircuitSkill")}
           </span>
         </Link>
 
@@ -310,14 +316,14 @@ export default function NavBar() {
         <ul className="hidden lg:flex items-center gap-3">
           {user ? (
             <>
-              {authenticatedLinks.map(({ href, label, title, icon }) => {
+              {authenticatedLinks.map(({ href: path, label, title, icon }) => {
                 const isActive =
-                  pathname === href ||
-                  (href !== "/" && pathname.startsWith(`${href}/`));
+                  pathname === path ||
+                  (path !== "/" && pathname.startsWith(`${path}/`));
                 return (
-                  <li key={href}>
+                  <li key={path}>
                     <Link
-                      href={href}
+                      href={href(path)}
                       title={title}
                       className={`flex items-center gap-2 p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
                         isActive
@@ -334,14 +340,14 @@ export default function NavBar() {
           ) : (
             <>
               {" "}
-              {links.map(({ href, label, title, icon }) => {
+              {links.map(({ href: path, label, title, icon }) => {
                 const isActive =
-                  pathname === href ||
-                  (href !== "/" && pathname.startsWith(`${href}/`));
+                  pathname === path ||
+                  (path !== "/" && pathname.startsWith(`${path}/`));
                 return (
-                  <li key={href}>
+                  <li key={path}>
                     <Link
-                      href={href}
+                      href={href(path)}
                       title={title}
                       className={`flex items-center gap-2 p-2 rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-400 ${
                         isActive
@@ -359,7 +365,8 @@ export default function NavBar() {
         </ul>
 
         {/* Desktop Buttons */}
-        <div className="hidden lg:flex justify-center gap-3">
+        <div className="hidden lg:flex items-center justify-center gap-3">
+          <LanguagePicker />
           {isPro && (
             <>
               {" "}
@@ -387,7 +394,7 @@ export default function NavBar() {
                 >
                   <MdAccountCircle className="h-5 w-5" />
                   <span className="max-w-[170px] truncate text-sm">
-                    Account
+                    {t("Account")}
                   </span>
                   <ChevronDown className="h-4 w-4" />
                 </Button>
@@ -395,7 +402,7 @@ export default function NavBar() {
               <DropdownMenuContent align="end" className="w-64">
                 <DropdownMenuLabel className="font-normal">
                   <span className="block text-xs text-gray-500">
-                    Signed in as
+                    {t("Signed in as")}
                   </span>
                   <span className="block truncate text-sm font-medium text-gray-900">
                     {user.email}
@@ -407,21 +414,21 @@ export default function NavBar() {
                   className="cursor-pointer"
                 >
                   <Share2 className="mr-2 h-4 w-4" />
-                  Share
+                  {t("Share")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onSelect={logOut}
                   className="cursor-pointer text-red-600 focus:text-red-600"
                 >
                   <LogOutIcon className="mr-2 h-4 w-4" />
-                  Logout
+                  {t("Logout")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
             <div className="flex items-center gap-4">
               <LoginPoppup
-                btn_text={`Login`}
+                btn_text={t("Login")}
                 isSeo={false}
                 variante={false}
                 link={false}
@@ -430,7 +437,7 @@ export default function NavBar() {
                 hover_color="bg-emerald-500"
               />
               <LoginPoppup
-                btn_text={`Sign up`}
+                btn_text={t("Sign up")}
                 isSeo={false}
                 variante={false}
                 link={false}
@@ -443,6 +450,7 @@ export default function NavBar() {
         </div>
         {/* Mobile Menu */}
         <div className="lg:hidden flex items-center">
+          <LanguagePicker />
           {isPro && (
             <>
               {" "}
@@ -451,26 +459,26 @@ export default function NavBar() {
           )}
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" aria-label="Open navigation menu">
+              <Button variant="ghost" aria-label={t("Open navigation menu")}>
                 <MenuIcon />
               </Button>
             </SheetTrigger>
             <DialogTitle></DialogTitle>
             <SheetContent side="right" className="p-6 bg-white">
-              <nav aria-label="Mobile navigation">
+              <nav aria-label={t("Mobile navigation")}>
                 <ul className="grid gap-3 mt-10">
                   {user ? (
                     <>
                       {" "}
                       {authenticatedLinks.map(
-                        ({ href, label, icon, title }) => {
+                        ({ href: path, label, title, icon }) => {
                           const isActive =
-                            pathname === href ||
-                            (href !== "/" && pathname.startsWith(`${href}/`));
+                            pathname === path ||
+                            (path !== "/" && pathname.startsWith(`${path}/`));
                           return (
-                            <li key={href}>
+                            <li key={path}>
                               <Link
-                                href={href}
+                                href={href(path)}
                                 title={title}
                                 className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
                                   isActive
@@ -488,14 +496,14 @@ export default function NavBar() {
                   ) : (
                     <>
                       {" "}
-                      {links.map(({ href, label, icon, title }) => {
+                      {links.map(({ href: path, label, title, icon }) => {
                         const isActive =
-                          pathname === href ||
-                          (href !== "/" && pathname.startsWith(`${href}/`));
+                          pathname === path ||
+                          (path !== "/" && pathname.startsWith(`${path}/`));
                         return (
-                          <li key={href}>
+                          <li key={path}>
                             <Link
-                              href={href}
+                              href={href(path)}
                               title={title}
                               className={`flex items-center gap-2 p-2 rounded-lg transition-colors ${
                                 isActive
@@ -530,7 +538,7 @@ export default function NavBar() {
                       <DropdownMenuContent align="end" className="w-64">
                         <DropdownMenuLabel className="font-normal">
                           <span className="block text-xs text-gray-500">
-                            Signed in as
+                            {t("Signed in as")}
                           </span>
                           <span className="block truncate text-sm font-medium text-gray-900">
                             {user.email}
@@ -542,14 +550,14 @@ export default function NavBar() {
                           className="cursor-pointer"
                         >
                           <Share2 className="mr-2 h-4 w-4" />
-                          Share
+                          {t("Share")}
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onSelect={logOut}
                           className="cursor-pointer text-red-600 focus:text-red-600"
                         >
                           <LogOutIcon className="mr-2 h-4 w-4" />
-                          Logout
+                          {t("Logout")}
                         </DropdownMenuItem>
                       </DropdownMenuContent>
                     </DropdownMenu>
@@ -559,7 +567,7 @@ export default function NavBar() {
                     <Separator className="my-5" />
                     <div className="flex w-full items-center gap-4">
                       <LoginPoppup
-                        btn_text={`Login`}
+                        btn_text={t("Login")}
                         isSeo={false}
                         variante={false}
                         link={false}
@@ -568,7 +576,7 @@ export default function NavBar() {
                         hover_color="bg-emerald-500"
                       />
                       <LoginPoppup
-                        btn_text={`Sign up`}
+                        btn_text={t("Sign up")}
                         isSeo={false}
                         variante={false}
                         link={false}

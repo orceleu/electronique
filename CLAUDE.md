@@ -14,12 +14,12 @@ CircuitSkill main site, https://www.circuitskill.com: Next.js 16, Firebase sign-
 
 ## Status on 2026-12-30 (read from the code and the live pages)
 
-- English only. 129 addresses in the sitemap. `app/robots.ts`, `app/sitemap.ts`, an image sitemap and an IndexNow route exist.
-- No hreflang, no `x-default`. The only JSON-LD is on the home page.
-- Of 61 page files, about 38 have their own title and 37 a canonical. The others show the default title (`/tutor`, `/offre` for example): give them one, or `noindex` if they are private.
-- `sitemap.ts` uses today's date for every page: replace it with real change dates. `robots.ts` points to the sitemap without `www`, while the site's address is `www`: align them.
+- **12 languages** (en fr es pt de it ar hi id ru tr ja) on 3 pages: `/`, `/calculators`, `/components`, plus the header, footer, sign-in window and pop-ups. The other pages are still in English. Translated by Claude, not checked by native speakers.
+- Language picker with a search bar in the header, and plain language links in the footer.
+- Done on 2026-12-30: hreflang, `x-default`, canonicals; titles for the 14 calculators and `/tutor` that had none; `noindex` on auth, download, overview, uploadschematics, offre; sitemap with language alternates and without dead addresses; robots and image sitemap on `www`; calculator and component cards are real links.
+- Still to do: real change dates in the sitemap; JSON-LD beyond the home page; `/contact` and `/schematic/[slug]` have no title.
 - **Consent for Europe: pushed (bb3f0fd), tested locally, not online yet** (deployment blocked, see above). GA4 (`G-PGV109QGSL`), the Meta pixel and the server events (`/api/meta/capi`) wait for it.
-- To report to Orcel, not changed: `Purchase` is missing from the event lists of `meta-tracking.ts` and of the `/api/meta/capi` route, so purchases are refused by our server (400) and reach Meta only as a custom browser event; `loginPoppup.tsx` prints the visitor's password in the browser console; `npm run lint` does not work (ESLint configuration).
+- To report to Orcel, not changed: `Purchase` is missing from the event lists of `meta-tracking.ts` and of the `/api/meta/capi` route, so purchases are refused by our server (400) and reach Meta only as a custom browser event; `npm run lint` does not work (ESLint configuration).
 - AdSense: `ads.txt` is online and components exist, but no page uses them.
 
 ## To settle first
@@ -35,6 +35,15 @@ URL code, which is also the `hreflang` and `<html lang>` value:
 - Three codes differ from the apps: `no` → `nb`, `zh` → `zh-Hans`, `zh_TW` → `zh-Hant`. Play Store codes (`iw-IL`, `zh-CN`…) are not used here.
 - Right-to-left: `ar`, `ur`, `fa`, `he`.
 - Left out by the user's decision: Haitian Creole, Uzbek, Turkmen.
+
+### How it works in the code
+
+- English pages are in `app/(en)/`, translated ones in `app/(intl)/[lang]/`. Both show the same component from `app/views/`. There is no `app/layout.tsx`: the common frame is `app/RootShell.tsx`; unknown addresses use `app/global-not-found.tsx`.
+- The English text is the key: `t("Text")` (`useI18n()` in the browser, `getI18n(lang)` on the server), `msg("Text")` for a constant translated later, `rich()` for `<0>bold</0>` parts. Dictionaries: `app/i18n/locales/<code>.json`. Changing an English text means changing its key in every file.
+- Internal links: `href("/calculators")` gives the address in the current language if that page is translated.
+- `node scripts/i18n-check.mjs` finds missing or unused texts, lost variables and titles that are too long; `--list` prints the English texts. Run it before every commit.
+- **Add a language**: create its JSON file, add its code to `READY` in `app/i18n/languages.ts`, its locale to `ogLocale` in `app/i18n/server.ts`, its row in `app/lib/consent-texts.ts` if missing, then run the check.
+- **Translate a page**: move its content to `app/views/` with `pageMetadata()`, add the page under `(intl)/[lang]/`, add its path to `TRANSLATED_PATHS`. `scripts/i18n-wrap.mjs` wraps most texts in `t()`; read the result.
 
 ## SEO: one version per language, not per country
 
@@ -80,7 +89,7 @@ The apps target 178 countries on Google Play. A website has no country list: it 
 **Built on 2026-12-30:**
 - `app/lib/consent-rules.ts`: countries, cookie `cs_consent` (6 months), rule shared by browser and server. Change `VERSION` to ask everyone again, for example when a tracker is added.
 - `app/lib/consent.ts`: state and Google Consent Mode. `app/clientComponent/ConsentManager.tsx` is the **only** place that may load a tracker: never put one back in `layout.tsx`.
-- `app/clientComponent/ConsentBanner.tsx`, texts in `app/lib/consent-texts.ts` (24 European languages, by browser language, not checked by native speakers). "Cookie choices" is in the footer.
+- `app/clientComponent/ConsentBanner.tsx`, texts in `app/lib/consent-texts.ts` (30 languages: the page language on translated pages, else the browser language; not checked by native speakers). "Cookie choices" is in the footer.
 - `/api/consent-region` gives the visitor's region; `/api/meta/capi` answers 204 and sends nothing without consent.
 - Local build: `npm run build` needs dummy values for `PRIVATE_STRIPE_SECRET_KEY`, `RESEND_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY` and `WEBHOOK_SECRET`. To test a country, send the header `x-vercel-ip-country`, and block Google and Meta addresses so that no test visit is counted.
 

@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -26,6 +27,7 @@ export default function ReportAndSuggestion({
   userEmail,
   context,
 }: props) {
+  const { t } = useI18n();
   const [msj, setmsj] = useState("");
   const [filledEmail, setFilledEmail] = useState(userEmail);
   const { isPro } = useAuth();
@@ -45,7 +47,7 @@ export default function ReportAndSuggestion({
       // Création d'un document avec ID auto
       const newSchematicDocRef = doc(
         schematicsCollection,
-        ` ${new Date().toISOString()}`
+        ` ${new Date().toISOString()}`,
       );
       await setDoc(newSchematicDocRef, feedbackEntry);
       setmsj("");
@@ -61,7 +63,7 @@ export default function ReportAndSuggestion({
         docRef,
 
         data,
-        { merge: true }
+        { merge: true },
       );
       console.log("Document mis à jour avec succès !");
     } catch (error) {
@@ -78,20 +80,20 @@ export default function ReportAndSuggestion({
             className="text-emerald-600 font-bold hover:bg-gray-100/50 underline text-sm"
           >
             {" "}
-            Bug or suggestion?
+            {t("Bug or suggestion?")}
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogTitle className="text-center">
-            Help us improve {appName}!
+            {t("Help us improve {appName}!", { appName })}
           </DialogTitle>
           <div className="grid gap-5">
             {!isPro && (
               <>
-                <p className="font-bold ">Your Email.</p>
+                <p className="font-bold ">{t("Your Email.")}</p>
                 <Input
                   type="email"
-                  placeholder="Email"
+                  placeholder={t("Email")}
                   value={filledEmail}
                   onChange={(e) => {
                     setFilledEmail(e.target.value);
@@ -100,7 +102,7 @@ export default function ReportAndSuggestion({
               </>
             )}
             <div>
-              <p className="font-bold">Message.</p>
+              <p className="font-bold">{t("Message.")}</p>
               <Input
                 value={msj}
                 onChange={(e) => {
@@ -120,7 +122,7 @@ export default function ReportAndSuggestion({
                 }
               }}
             >
-              send <SendIcon />
+              {t("send")} <SendIcon />
             </Button>
           </div>
         </DialogContent>

@@ -68,17 +68,14 @@ export default function robots(): MetadataRoute.Robots {
         "/component/diode",
         "/component/transistor",
         "/component/arduino",
-        "/componentOpen/",
-        "/proCalc/",
-        "/formulaScreen/",
         "/extra/learn-electronics",
         "/extra/master-electronics",
         "/extra/master-circuit-design",
       ],
     },
     sitemap: [
-      "https://circuitskill.com/sitemap.xml",
-      "https://circuitskill.com/image-sitemap.xml",
+      "https://www.circuitskill.com/sitemap.xml",
+      "https://www.circuitskill.com/image-sitemap.xml",
     ],
   };
 }

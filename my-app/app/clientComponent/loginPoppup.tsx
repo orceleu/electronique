@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -77,6 +79,7 @@ export default function LoginPoppup({
   hover_color,
   link,
 }: params) {
+  const { t } = useI18n();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -180,12 +183,10 @@ export default function LoginPoppup({
     if (password !== confirmPassword) {
       toast({
         variant: "destructive",
-        title: "Passwords do not match.",
+        title: t("Passwords do not match."),
       });
       return;
     }
-
-    console.log({ email, password });
 
     setIsLoginLoading(true);
     try {
@@ -265,8 +266,8 @@ export default function LoginPoppup({
           <DialogTitle>
             <Image
               src={logo}
-              alt="Circuitskills logo "
-              title="circuitskills logo"
+              alt={t("Circuitskills logo")}
+              title={t("circuitskills logo")}
               className="size-[30px] md:size-[40px] mx-auto rounded-full"
               priority
             />{" "}
@@ -275,14 +276,16 @@ export default function LoginPoppup({
             <div className="w-full bg-white ">
               <Tabs defaultValue="createAccount" className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="login">Login</TabsTrigger>
-                  <TabsTrigger value="createAccount">Register</TabsTrigger>
+                  <TabsTrigger value="login">{t("Login")}</TabsTrigger>
+                  <TabsTrigger value="createAccount">
+                    {t("Register")}
+                  </TabsTrigger>
                 </TabsList>
 
                 {/* --- LOGIN TAB --- */}
                 <TabsContent value="login">
                   <h2 className="text-2xl font-bold text-center text-gray-700 mb-4">
-                    Welcome back!
+                    {t("Welcome back!")}
                   </h2>
 
                   {/* Google Login Option */}
@@ -294,14 +297,14 @@ export default function LoginPoppup({
                       className="w-full flex items-center justify-center gap-2 border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold py-2"
                     >
                       <FcGoogle className="text-red-500" />
-                      Sign in with Google
+                      {t("Sign in with Google")}
                     </Button>
                   </div>
 
                   <div className="flex items-center my-4">
                     <div className="flex-grow border-t border-gray-300"></div>
                     <span className="px-2 text-xs text-gray-500 uppercase">
-                      Or
+                      {t("Or")}
                     </span>
                     <div className="flex-grow border-t border-gray-300"></div>
                   </div>
@@ -313,17 +316,17 @@ export default function LoginPoppup({
                       onClick={() => setShowEmailLogin(true)}
                       className="w-full text-gray-700 font-semibold"
                     >
-                      Log in with email and password
+                      {t("Log in with email and password")}
                     </Button>
                   ) : (
                     <form onSubmit={HandleSubmit}>
                       <div className="p-1">
                         <label className="block text-sm font-medium mb-1">
-                          Email:
+                          {t("Email:")}
                         </label>
                         <Input
                           type="email"
-                          placeholder="Enter your email"
+                          placeholder={t("Enter your email")}
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           className="w-full"
@@ -332,12 +335,12 @@ export default function LoginPoppup({
                       </div>
                       <div className="p-1">
                         <label className="block text-sm font-medium mb-1">
-                          Password:
+                          {t("Password:")}
                         </label>
                         <div className="relative w-full">
                           <Input
                             type={showPassword ? "text" : "password"}
-                            placeholder="Enter your password"
+                            placeholder={t("Enter your password")}
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             className="w-full"
@@ -358,13 +361,16 @@ export default function LoginPoppup({
                         </div>
 
                         <p className="text-gray-600 text-sm my-3 font-semibold">
-                          Forgot your password?{" "}
-                          <a
-                            href={instagramPageLink}
-                            className="text-emerald-600 underline"
-                          >
-                            contact us.
-                          </a>
+                          {rich(t("Forgot your password? <0>contact us.</0>"), [
+                            (c) => (
+                              <a
+                                href={instagramPageLink}
+                                className="text-emerald-600 underline"
+                              >
+                                {c}
+                              </a>
+                            ),
+                          ])}
                         </p>
                       </div>
 
@@ -377,28 +383,36 @@ export default function LoginPoppup({
                             <LoaderIcon className="animate-spin" />
                           </>
                         ) : (
-                          <p>Login</p>
+                          <p>{t("Login")}</p>
                         )}
                       </Button>
                     </form>
                   )}
 
                   <p className="text-sm text-gray-800 mt-10">
-                    This site is protected by reCAPTCHA and the Google{" "}
-                    <a
-                      href="https://policies.google.com/privacy"
-                      className="hover:underline text-emerald-600"
-                    >
-                      Privacy Policy
-                    </a>{" "}
-                    and{" "}
-                    <a
-                      href="https://policies.google.com/terms"
-                      className="hover:underline text-emerald-600"
-                    >
-                      Terms of Service
-                    </a>{" "}
-                    apply.
+                    {rich(
+                      t(
+                        "This site is protected by reCAPTCHA and the Google <0>Privacy Policy</0> and <1>Terms of Service</1> apply.",
+                      ),
+                      [
+                        (c) => (
+                          <a
+                            href="https://policies.google.com/privacy"
+                            className="hover:underline text-emerald-600"
+                          >
+                            {c}
+                          </a>
+                        ),
+                        (c) => (
+                          <a
+                            href="https://policies.google.com/terms"
+                            className="hover:underline text-emerald-600"
+                          >
+                            {c}
+                          </a>
+                        ),
+                      ],
+                    )}
                   </p>
                 </TabsContent>
 
@@ -406,7 +420,7 @@ export default function LoginPoppup({
                 <TabsContent value="createAccount">
                   <ScrollArea className="h-[450px]">
                     <h2 className="text-xl my-2 font-bold text-center text-gray-800">
-                      Sign up in seconds and get instant access to:
+                      {t("Sign up in seconds and get instant access to:")}
                     </h2>
 
                     {/* Features */}
@@ -417,31 +431,31 @@ export default function LoginPoppup({
                             icon={
                               <MdUpdate className="text-emerald-600 size-6 " />
                             }
-                            text="Future update & regular schematics"
+                            text={t("Future update & regular schematics")}
                           />
                           <Feature
                             icon={<Activity className="text-emerald-600" />}
-                            text="Simulators for Circuit Testing"
+                            text={t("Simulators for Circuit Testing")}
                           />
                           <Feature
                             icon={
                               <RiRobot2Line className="text-emerald-600 size-5" />
                             }
-                            text="AI Electronics Tutor"
+                            text={t("AI Electronics Tutor")}
                           />
                           <Feature
                             icon={<CircuitBoard className="text-emerald-600" />}
-                            text="200+ Schematics and Projects"
+                            text={t("200+ Schematics and Projects")}
                           />{" "}
                           <Feature
                             icon={
                               <IoMdVideocam className="text-emerald-600 size-6" />
                             }
-                            text="3+ Hours of On-Demand Video Lessons "
+                            text={t("3+ Hours of On-Demand Video Lessons")}
                           />
                           <Feature
                             icon={<Book className="text-emerald-600" />}
-                            text="6 Exclusive eBooks"
+                            text={t("6 Exclusive eBooks")}
                           />
                         </div>
                       </div>
@@ -452,7 +466,7 @@ export default function LoginPoppup({
                         href="/"
                         className="text-emerald-700 underline text-[10px] md:text-[16px] text-center font-bold block mt-2"
                       >
-                        Learn more & explore features
+                        {t("Learn more & explore features")}
                       </a>
                     )}
                     {/* Payment Options */}
@@ -461,7 +475,7 @@ export default function LoginPoppup({
                       <FaStripe className="text-indigo-500 text-3xl" />
                       <Image
                         src={mastercard}
-                        alt="mastercard"
+                        alt={t("mastercard")}
                         className="w-[30px] h-[20px]"
                       />
                       <RiVisaFill className="text-blue-700 text-3xl" />
@@ -476,14 +490,14 @@ export default function LoginPoppup({
                         className="w-full flex items-center justify-center gap-2 border-gray-300 hover:bg-gray-50 text-gray-700 font-semibold py-2"
                       >
                         <FcGoogle className="text-red-500" />
-                        Sign up with Google
+                        {t("Sign up with Google")}
                       </Button>
                     </div>
 
                     <div className="flex items-center my-4">
                       <div className="flex-grow border-t border-gray-300"></div>
                       <span className="px-2 text-xs text-gray-500 uppercase">
-                        Or
+                        {t("Or")}
                       </span>
                       <div className="flex-grow border-t border-gray-300"></div>
                     </div>
@@ -495,18 +509,18 @@ export default function LoginPoppup({
                         onClick={() => setShowEmailRegister(true)}
                         className="w-full text-gray-700 font-semibold"
                       >
-                        Sign up with email and password
+                        {t("Sign up with email and password")}
                       </Button>
                     ) : (
                       <form onSubmit={handleSignUp}>
                         {" "}
                         <div className="p-1">
                           <label className="block text-sm font-medium mb-1">
-                            Email:
+                            {t("Email:")}
                           </label>
                           <Input
                             type="email"
-                            placeholder="Enter your email"
+                            placeholder={t("Enter your email")}
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             className="w-full"
@@ -515,12 +529,12 @@ export default function LoginPoppup({
                         </div>
                         <div className="p-1">
                           <label className="block text-sm font-medium mb-1">
-                            Password:
+                            {t("Password:")}
                           </label>
                           <div className="relative w-full">
                             <Input
                               type={showPassword ? "text" : "password"}
-                              placeholder="Enter your password"
+                              placeholder={t("Enter your password")}
                               value={password}
                               onChange={(e) => setPassword(e.target.value)}
                               className="w-full"
@@ -543,12 +557,12 @@ export default function LoginPoppup({
                         {/* Confirmation du mot de passe */}
                         <div className="p-1">
                           <label className="block text-sm font-medium mb-1">
-                            Confirm Password:
+                            {t("Confirm Password:")}
                           </label>
                           <div className="relative w-full">
                             <Input
                               type={showConfirmPassword ? "text" : "password"}
-                              placeholder="Confirm your password"
+                              placeholder={t("Confirm your password")}
                               value={confirmPassword}
                               onChange={(e) =>
                                 setConfirmPassword(e.target.value)
@@ -573,7 +587,7 @@ export default function LoginPoppup({
                           </div>
 
                           <p className="text-[8px] text-gray-600 my-1 font-semibold">
-                            You can reset your password at anytime.
+                            {t("You can reset your password at anytime.")}
                           </p>
                         </div>
                         <Button
@@ -585,28 +599,36 @@ export default function LoginPoppup({
                               <LoaderIcon className="animate-spin" />
                             </>
                           ) : (
-                            <p>Sign up</p>
+                            <p>{t("Sign up")}</p>
                           )}
                         </Button>
                       </form>
                     )}
 
                     <p className="text-[10px] text-gray-800 mt-10">
-                      This site is protected by reCAPTCHA and the Google{" "}
-                      <a
-                        href="https://policies.google.com/privacy"
-                        className="hover:underline text-emerald-600"
-                      >
-                        Privacy Policy
-                      </a>{" "}
-                      and{" "}
-                      <a
-                        href="https://policies.google.com/terms"
-                        className="hover:underline text-emerald-600"
-                      >
-                        Terms of Service
-                      </a>{" "}
-                      apply.
+                      {rich(
+                        t(
+                          "This site is protected by reCAPTCHA and the Google <0>Privacy Policy</0> and <1>Terms of Service</1> apply.",
+                        ),
+                        [
+                          (c) => (
+                            <a
+                              href="https://policies.google.com/privacy"
+                              className="hover:underline text-emerald-600"
+                            >
+                              {c}
+                            </a>
+                          ),
+                          (c) => (
+                            <a
+                              href="https://policies.google.com/terms"
+                              className="hover:underline text-emerald-600"
+                            >
+                              {c}
+                            </a>
+                          ),
+                        ],
+                      )}
                     </p>
                   </ScrollArea>
                 </TabsContent>
@@ -620,6 +642,7 @@ export default function LoginPoppup({
 }
 
 function Feature({ icon, text }: any) {
+  const { t } = useI18n();
   return (
     <div className="flex items-center h-[50px] gap-2 text-[10px] text-gray-700 md:text-sm font-semibold p-2 rounded-xl border">
       {icon} <span>{text}</span>

@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { useToast } from "@/components/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import {
@@ -21,6 +22,7 @@ import arduino_project from "@/public/bookCover/arduino_project.png";
 import { textUpgrade } from "../constKey/constKey";
 
 export default function EBooksPub() {
+  const { t } = useI18n();
   const { toast } = useToast();
   const { isPro } = useAuth();
   const booksPreview = [
@@ -118,12 +120,12 @@ export default function EBooksPub() {
             variant="ghost"
             className="w-full underline font-bold mt-3 bg-slate-50 text-emerald-600"
           >
-            See all eBooks.
+            {t("See all eBooks.")}
           </Button>
         </DialogTrigger>
         <DialogContent>
           <DialogTitle className="text-center text-gray-700 underline">
-            6 Exclusive Electronics eBooks Available.
+            {t("6 Exclusive Electronics eBooks Available.")}
           </DialogTitle>
           <div>
             <ScrollArea className="h-[400px]">
@@ -154,7 +156,7 @@ export default function EBooksPub() {
                         } else {
                           toast({
                             variant: "default",
-                            title: `${textUpgrade}`,
+                            title: t(textUpgrade),
                           });
                         }
                       }}
