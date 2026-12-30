@@ -25,7 +25,7 @@ export default function About() {
   const ressources = [
     {
       screen: screenAllpage1,
-      alt: "screen circuitskills pro ",
+      alt: "screen circuitskills pro- ",
     },
     {
       screen: allcalculator,
