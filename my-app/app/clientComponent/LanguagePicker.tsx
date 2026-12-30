@@ -95,12 +95,14 @@ export default function LanguagePicker() {
                       : "text-gray-800 hover:bg-slate-100"
                   }`}
                 >
-                  <span
-                    aria-hidden
-                    className="w-6 text-center text-lg leading-none"
-                  >
-                    {l.flag}
-                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/flags/${l.flag}.svg`}
+                    alt=""
+                    width={24}
+                    height={16}
+                    className="h-4 w-6 shrink-0 rounded-sm ring-1 ring-black/10"
+                  />
                   <bdi className="flex-1">{l.label}</bdi>
                   {l.code === lang && <Check className="h-4 w-4" aria-hidden />}
                 </a>
