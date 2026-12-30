@@ -891,5 +891,6 @@
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "分圧回路の計算ツール：Vout・Vin・R1・R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "分圧回路の出力電圧、入力電圧、抵抗値を計算します。無料のオンライン計算ツールです。",
  "Capacitor (C1)": "コンデンサ（C1）",
- "Back to top": "トップへ戻る"
+ "Back to top": "トップへ戻る",
+ "Go to bottom": "一番下へ"
 }

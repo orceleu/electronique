@@ -7,8 +7,9 @@ import { useI18n } from "../i18n/client";
 
 /**
  * "Back to top" while the visitor scrolls up, "Go to bottom" while they scroll
- * down. It must not cover the text being read: one small button in the margin,
- * opposite the AI assistant, that goes away as soon as the scrolling stops.
+ * down. It must not cover the text being read: on phones it is a
+ * narrow tab inside the 24px page margin, on large screens a round button in the
+ * margin. It is opposite the AI assistant and goes away as soon as the scrolling stops.
  */
 export default function ScrollButton() {
   const { t } = useI18n();
@@ -57,7 +58,7 @@ export default function ScrollButton() {
             : "smooth",
         })
       }
-      className="fixed bottom-24 start-3 z-40 flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-emerald-700 shadow-md hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+      className="fixed bottom-24 start-0 z-40 flex h-12 w-6 items-center justify-center rounded-e-full border border-s-0 lg:start-3 lg:h-10 lg:w-10 lg:rounded-full lg:border-s border-slate-200 bg-white/90 text-emerald-700 shadow-md hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
     >
       <Icon className="h-5 w-5" aria-hidden />
     </button>
