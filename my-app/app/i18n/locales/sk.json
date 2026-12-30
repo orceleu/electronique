@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Vypočítajte primárne alebo sekundárne napätie a prevod ideálneho transformátora.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Kalkulačka deliča napätia: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Vypočítajte výstupné napätie, vstupné napätie alebo rezistory deliča napätia. Bezplatná online kalkulačka.",
- "Capacitor (C1)": "Kondenzátor (C1)"
+ "Capacitor (C1)": "Kondenzátor (C1)",
+ "Back to top": "Späť nahor",
+ "Go to bottom": "Prejsť nadol"
 }

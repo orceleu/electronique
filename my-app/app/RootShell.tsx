@@ -3,6 +3,7 @@ import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "./auth/context/AuthContext";
 import NavBar from "./clientComponent/navBar";
+import ScrollButton from "./clientComponent/ScrollButton";
 import ConsentManager from "./clientComponent/ConsentManager";
 import { I18nProvider } from "./i18n/client";
 import { isRtl } from "./i18n/languages";
@@ -35,6 +36,7 @@ export default async function RootShell({
           <I18nProvider lang={lang} dict={await getClientDict(lang)}>
             <NavBar />
             {children}
+            <ScrollButton />
 
             <Toaster />
             <ConsentManager />

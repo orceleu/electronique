@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Aprēķiniet ideāla transformatora primāro vai sekundāro spriegumu un vijumu attiecību.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Sprieguma dalītāja kalkulators: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Aprēķiniet sprieguma dalītāja izejas spriegumu, ieejas spriegumu vai rezistoru vērtības. Bezmaksas tiešsaistes kalkulators.",
- "Capacitor (C1)": "Kondensators (C1)"
+ "Capacitor (C1)": "Kondensators (C1)",
+ "Back to top": "Atpakaļ uz augšu",
+ "Go to bottom": "Uz lapas apakšu"
 }

@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Kokotoa volteji ya msingi au ya pili na uwiano wa mizunguko wa transfoma bora (ideal).",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Kikokotoo cha Kigawanyaji cha Volteji: Vout, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Kokotoa volteji ya kutoka, volteji ya kuingia au resista za kigawanyaji cha volteji. Kikokotoo cha mtandaoni bila malipo.",
- "Capacitor (C1)": "Kapasita (C1)"
+ "Capacitor (C1)": "Kapasita (C1)",
+ "Back to top": "Rudi juu",
+ "Go to bottom": "Nenda chini"
 }

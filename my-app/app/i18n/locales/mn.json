@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Идеал трансформаторын анхдагч эсвэл хоёрдогч хүчдэл, ороодсын харьцааг тооцоолоорой.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Хүчдэл хуваагчийн тооцоолуур: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Хүчдэл хуваагчийн гаралтын, оролтын хүчдэл эсвэл резисторын утгыг тооцоолоорой. Үнэгүй онлайн тооцоолуур.",
- "Capacitor (C1)": "Конденсатор (C1)"
+ "Capacitor (C1)": "Конденсатор (C1)",
+ "Back to top": "Дээш буцах",
+ "Go to bottom": "Доош очих"
 }

@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Tính điện áp sơ cấp hoặc thứ cấp và tỷ số vòng dây của máy biến áp lý tưởng.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Tính mạch chia áp: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Tính điện áp ra, điện áp vào hoặc các điện trở của mạch chia áp. Công cụ tính online miễn phí.",
- "Capacitor (C1)": "Tụ điện (C1)"
+ "Capacitor (C1)": "Tụ điện (C1)",
+ "Back to top": "Lên đầu trang",
+ "Go to bottom": "Xuống cuối trang"
 }

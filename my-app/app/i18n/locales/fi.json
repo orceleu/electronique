@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Laske ideaalimuuntajan ensiö- tai toisiojännite ja muuntosuhde.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Jännitteenjakajan laskuri: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Laske jännitteenjakajan lähtöjännite, tulojännite tai vastusten arvot. Ilmainen verkkolaskuri.",
- "Capacitor (C1)": "Kondensaattori (C1)"
+ "Capacitor (C1)": "Kondensaattori (C1)",
+ "Back to top": "Takaisin ylös",
+ "Go to bottom": "Siirry alas"
 }

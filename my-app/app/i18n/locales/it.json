@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Calcola la tensione al primario o al secondario e il rapporto spire di un trasformatore ideale.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Partitore di tensione: calcolo Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Calcola la tensione di uscita, la tensione di ingresso o le resistenze di un partitore di tensione. Calcolatore online gratuito.",
- "Capacitor (C1)": "Condensatore (C1)"
+ "Capacitor (C1)": "Condensatore (C1)",
+ "Back to top": "Torna su",
+ "Go to bottom": "Vai in fondo"
 }

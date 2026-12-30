@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Hitung tegangan primer atau sekunder dan rasio lilitan transformator ideal.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Kalkulator Pembagi Tegangan: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Hitung tegangan keluaran, tegangan masukan, atau nilai resistor pembagi tegangan. Kalkulator online gratis.",
- "Capacitor (C1)": "Kapasitor (C1)"
+ "Capacitor (C1)": "Kapasitor (C1)",
+ "Back to top": "Kembali ke atas",
+ "Go to bottom": "Ke bagian bawah"
 }

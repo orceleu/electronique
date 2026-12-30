@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "የአይዲያል ትራንስፎርመርን ፕራይመሪ ወይም ሰከንደሪ ቮልቴጅና የዙር ሬሾ ያስሉ።",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "የቮልቴጅ ዲቫይደር ካልኩሌተር፦ Vout፣ Vin፣ R1፣ R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "የቮልቴጅ ዲቫይደርን የአውትፑት ቮልቴጅ፣ የኢንፑት ቮልቴጅ ወይም የሬዚስተር ዋጋዎች ያስሉ። ነፃ የኦንላይን ካልኩሌተር።",
- "Capacitor (C1)": "ካፓሲተር (C1)"
+ "Capacitor (C1)": "ካፓሲተር (C1)",
+ "Back to top": "ወደ ላይ ተመለስ",
+ "Go to bottom": "ወደ ታች ሂድ"
 }

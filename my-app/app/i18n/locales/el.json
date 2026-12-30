@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Υπολογίστε την τάση πρωτεύοντος ή δευτερεύοντος και τον λόγο σπειρών ενός ιδανικού μετασχηματιστή.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Υπολογισμός διαιρέτη τάσης: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Υπολογίστε την τάση εξόδου, την τάση εισόδου ή τις αντιστάσεις ενός διαιρέτη τάσης. Δωρεάν online εργαλείο.",
- "Capacitor (C1)": "Πυκνωτής (C1)"
+ "Capacitor (C1)": "Πυκνωτής (C1)",
+ "Back to top": "Επιστροφή στην κορυφή",
+ "Go to bottom": "Μετάβαση στο τέλος"
 }

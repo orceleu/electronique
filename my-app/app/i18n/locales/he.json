@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "חישוב המתח הראשוני או המשני ויחס הליפופים של שנאי אידיאלי.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "מחשבון מחלק מתח: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "חישוב מתח המוצא, מתח הכניסה או ערכי הנגדים של מחלק מתח. מחשבון חינמי אונליין.",
- "Capacitor (C1)": "קבל (C1)"
+ "Capacitor (C1)": "קבל (C1)",
+ "Back to top": "חזרה למעלה",
+ "Go to bottom": "מעבר למטה"
 }

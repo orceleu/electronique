@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Apskaičiuokite idealaus transformatoriaus pirminę arba antrinę įtampą ir vijų santykį.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Įtampos daliklio skaičiuoklė: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Apskaičiuokite įtampos daliklio išėjimo įtampą, įėjimo įtampą arba rezistorių vertes. Nemokama internetinė skaičiuoklė.",
- "Capacitor (C1)": "Kondensatorius (C1)"
+ "Capacitor (C1)": "Kondensatorius (C1)",
+ "Back to top": "Grįžti į viršų",
+ "Go to bottom": "Eiti į apačią"
 }

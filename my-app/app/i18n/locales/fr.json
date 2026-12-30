@@ -890,5 +890,7 @@
  "For a band-pass filter to work correctly, the low-pass cutoff frequency must be higher than the high-pass cutoff frequency. Otherwise, no frequencies will be allowed to pass.": "Pour qu’un filtre passe-bande fonctionne, la fréquence de coupure du passe-bas doit être supérieure à celle du passe-haut. Sinon, aucune fréquence ne passe.",
  "The <0>RC time constant</0> represents how long a capacitor takes to charge to about 63% of its final value. It is calculated as: <1>τ = R × C</1>. A larger value means slower charge and discharge behavior, making RC circuits essential in <2>filters, delays, and smoothing applications</2>.": "<0>La constante de temps RC</0> est le temps que met un condensateur pour se charger à environ 63 % de sa valeur finale. Elle se calcule ainsi : <1>τ = R × C</1>. Plus elle est grande, plus la charge et la décharge sont lentes, ce qui rend les circuits RC essentiels pour <2>les filtres, les retards et le lissage</2>.",
  "The RC time constant represents how long a capacitor takes to charge to about 63% of its final value, or to lose about 63% of its charge.": "La constante de temps RC est le temps que met un condensateur pour se charger à environ 63 % de sa valeur finale, ou pour perdre environ 63 % de sa charge.",
- "Capacitor (C1)": "Condensateur (C1)"
+ "Capacitor (C1)": "Condensateur (C1)",
+ "Back to top": "Retour en haut",
+ "Go to bottom": "Aller en bas"
 }

@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "გამოთვალეთ იდეალური ტრანსფორმატორის პირველადი ან მეორადი ძაბვა და ხვიების ფარდობა.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "ძაბვის გამყოფის კალკულატორი: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "გამოთვალეთ ძაბვის გამყოფის გამომავალი და შემავალი ძაბვა ან რეზისტორების მნიშვნელობები. უფასო ონლაინ კალკულატორი.",
- "Capacitor (C1)": "კონდენსატორი (C1)"
+ "Capacitor (C1)": "კონდენსატორი (C1)",
+ "Back to top": "ზემოთ დაბრუნება",
+ "Go to bottom": "ქვემოთ გადასვლა"
 }

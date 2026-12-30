@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "आदर्श ट्रांसफ़ॉर्मर का प्राइमरी या सेकेंडरी वोल्टेज और घुमाव अनुपात निकालें।",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "वोल्टेज डिवाइडर कैलकुलेटर: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "वोल्टेज डिवाइडर का आउटपुट वोल्टेज, इनपुट वोल्टेज या रेज़िस्टर के मान निकालें। मुफ़्त ऑनलाइन कैलकुलेटर।",
- "Capacitor (C1)": "कैपेसिटर (C1)"
+ "Capacitor (C1)": "कैपेसिटर (C1)",
+ "Back to top": "ऊपर जाएँ",
+ "Go to bottom": "नीचे जाएँ"
 }

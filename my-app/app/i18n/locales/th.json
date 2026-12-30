@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "คำนวณแรงดันปฐมภูมิหรือทุติยภูมิ และอัตราส่วนจำนวนรอบของหม้อแปลงอุดมคติ",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "คำนวณวงจรแบ่งแรงดัน: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "คำนวณแรงดันขาออก แรงดันขาเข้า หรือค่าตัวต้านทานของวงจรแบ่งแรงดัน เครื่องคำนวณออนไลน์ฟรี",
- "Capacitor (C1)": "ตัวเก็บประจุ (C1)"
+ "Capacitor (C1)": "ตัวเก็บประจุ (C1)",
+ "Back to top": "กลับขึ้นด้านบน",
+ "Go to bottom": "ไปด้านล่าง"
 }

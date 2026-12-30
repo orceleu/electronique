@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "計算理想變壓器的一次側或二次側電壓和匝數比。",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "分壓器計算器：Vout、Vin、R1、R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "計算分壓器的輸出電壓、輸入電壓或電阻值。免費線上計算器。",
- "Capacitor (C1)": "電容 (C1)"
+ "Capacitor (C1)": "電容 (C1)",
+ "Back to top": "回到頂端",
+ "Go to bottom": "前往底端"
 }

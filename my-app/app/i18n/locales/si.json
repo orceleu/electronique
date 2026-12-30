@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "පරිපූර්ණ පරිණාමකයක ප්‍රාථමික හෝ ද්විතීයික වෝල්ටීයතාව සහ පොට අනුපාතය ගණනය කරන්න.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "විභව බෙදුම් (Voltage Divider) ගණකය: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "විභව බෙදුමක ප්‍රතිදාන වෝල්ටීයතාව, ප්‍රදාන වෝල්ටීයතාව හෝ ප්‍රතිරෝධක අගයන් ගණනය කරන්න. නොමිලේ ඔන්ලයින් ගණකය.",
- "Capacitor (C1)": "ධාරිත්‍රකය (C1)"
+ "Capacitor (C1)": "ධාරිත්‍රකය (C1)",
+ "Back to top": "ඉහළට යන්න",
+ "Go to bottom": "පහළට යන්න"
 }

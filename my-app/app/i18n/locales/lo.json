@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "ຄຳນວນແຮງດັນປະຖົມພູມ ຫຼື ທຸຕິຍະພູມ ແລະ ອັດຕາສ່ວນຮອບຂອງໝໍ້ແປງອຸດົມຄະຕິ.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "ຄຳນວນວົງຈອນແບ່ງແຮງດັນ: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "ຄຳນວນແຮງດັນຂາອອກ, ແຮງດັນຂາເຂົ້າ ຫຼື ຄ່າຕົວຕ້ານທານຂອງວົງຈອນແບ່ງແຮງດັນ. ເຄື່ອງຄຳນວນອອນລາຍຟຣີ.",
- "Capacitor (C1)": "ຕົວເກັບປະຈຸ (C1)"
+ "Capacitor (C1)": "ຕົວເກັບປະຈຸ (C1)",
+ "Back to top": "ກັບຂຶ້ນເທິງ",
+ "Go to bottom": "ໄປລຸ່ມສຸດ"
 }

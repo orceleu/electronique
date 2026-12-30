@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Arvuta ideaalse transformaatori primaar- või sekundaarpinge ja ülekandetegur.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Pingejaguri kalkulaator: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Arvuta pingejaguri väljundpinge, sisendpinge või takistite väärtused. Tasuta veebikalkulaator.",
- "Capacitor (C1)": "Kondensaator (C1)"
+ "Capacitor (C1)": "Kondensaator (C1)",
+ "Back to top": "Tagasi üles",
+ "Go to bottom": "Mine alla"
 }

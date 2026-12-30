@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Számítsd ki egy ideális transzformátor primer vagy szekunder feszültségét és menetszám-áttételét.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Feszültségosztó kalkulátor: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Számítsd ki egy feszültségosztó kimeneti és bemeneti feszültségét vagy ellenállásait. Ingyenes online kalkulátor.",
- "Capacitor (C1)": "Kondenzátor (C1)"
+ "Capacitor (C1)": "Kondenzátor (C1)",
+ "Back to top": "Vissza a tetejére",
+ "Go to bottom": "Ugrás az aljára"
 }

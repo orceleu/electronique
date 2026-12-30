@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "احسب الجهد الابتدائي أو الثانوي ونسبة اللفات لمحول مثالي.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "حاسبة مقسم الجهد: Vout وVin وR1 وR2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "احسب جهد الخرج أو جهد الدخل أو قيم المقاومات في مقسم الجهد. حاسبة مجانية أونلاين.",
- "Capacitor (C1)": "المكثف (C1)"
+ "Capacitor (C1)": "المكثف (C1)",
+ "Back to top": "العودة إلى الأعلى",
+ "Go to bottom": "الانتقال إلى الأسفل"
 }

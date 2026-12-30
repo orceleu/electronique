@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "이상적인 변압기의 1차 또는 2차 전압과 권수비를 계산하세요.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "전압 분배 계산기: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "전압 분배기의 출력 전압, 입력 전압, 저항값을 계산하세요. 무료 온라인 계산기.",
- "Capacitor (C1)": "커패시터 (C1)"
+ "Capacitor (C1)": "커패시터 (C1)",
+ "Back to top": "맨 위로",
+ "Go to bottom": "맨 아래로"
 }

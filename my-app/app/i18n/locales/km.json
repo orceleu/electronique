@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "គណនាតង់ស្យុងបឋម ឬទុតិយ និងផលធៀបជុំនៃត្រង់ស្វូម៉ាទ័រឧត្តមគតិ។",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "គណនាសៀគ្វីចែកតង់ស្យុង៖ Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "គណនាតង់ស្យុងចេញ តង់ស្យុងចូល ឬតម្លៃរ៉េស៊ីស្ទ័រនៃសៀគ្វីចែកតង់ស្យុង។ ឧបករណ៍គណនាអនឡាញឥតគិតថ្លៃ។",
- "Capacitor (C1)": "កុងដង់សាទ័រ (C1)"
+ "Capacitor (C1)": "កុងដង់សាទ័រ (C1)",
+ "Back to top": "ត្រឡប់ទៅលើ",
+ "Go to bottom": "ទៅខាងក្រោម"
 }

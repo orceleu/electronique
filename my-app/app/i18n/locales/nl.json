@@ -890,5 +890,7 @@
  "Calculate the primary or secondary voltage and the turns ratio of an ideal transformer.": "Bereken de primaire of secundaire spanning en de wikkelverhouding van een ideale transformator.",
  "Voltage Divider Calculator: Vout, Vin, R1, R2": "Spanningsdeler berekenen: Vout, Vin, R1, R2",
  "Calculate the output voltage, input voltage or resistor values of a voltage divider. Free online calculator.": "Bereken de uitgangsspanning, ingangsspanning of weerstanden van een spanningsdeler. Gratis online calculator.",
- "Capacitor (C1)": "Condensator (C1)"
+ "Capacitor (C1)": "Condensator (C1)",
+ "Back to top": "Terug naar boven",
+ "Go to bottom": "Naar beneden"
 }
