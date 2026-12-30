@@ -9,7 +9,8 @@ CircuitSkill main site, https://www.circuitskill.com: Next.js 16, Firebase sign-
 - **This repo**: `orceleu/electronique` = the main site. It belongs to the user's partner, Orcel Euler; the user can push but is not an administrator. The Vercel project and the domain are not in the user's Vercel account.
 - **The store**: `skywalker2k17/cs` (named `circuitskill-store` until 2026-12-30), folder `cs` on the PC, https://circuitskill-store.vercel.app. Another Claude session looks after it: do not touch it from here.
 - Before any commit or deployment, check `git remote -v` and the site really online.
-- **A push to `main` should put the site online** (Vercel deployed the last commits). Ask the user before pushing, and `git pull` first: Orcel works here too.
+- **A push by the user does not put the site online**: on 2026-12-30 Vercel answered "Deployment was blocked" (project `orceleus-projects/circuitskills`) for commit bb3f0fd, the first ones not made by Orcel. Likely reason, not confirmed: on a free Vercel account, a private repo only deploys its owner's commits. Orcel must push a commit of their own (an empty one is enough) or change this in Vercel. Never commit under Orcel's name. After each push, check `gh api repos/orceleu/electronique/commits/main/status` and the live site.
+- `git pull` before working: Orcel works here too.
 
 ## Status on 2026-12-30 (read from the code and the live pages)
 
@@ -17,7 +18,7 @@ CircuitSkill main site, https://www.circuitskill.com: Next.js 16, Firebase sign-
 - No hreflang, no `x-default`. The only JSON-LD is on the home page.
 - Of 61 page files, about 38 have their own title and 37 a canonical. The others show the default title (`/tutor`, `/offre` for example): give them one, or `noindex` if they are private.
 - `sitemap.ts` uses today's date for every page: replace it with real change dates. `robots.ts` points to the sitemap without `www`, while the site's address is `www`: align them.
-- **Consent for Europe: done** (see below). GA4 (`G-PGV109QGSL`), the Meta pixel and the server events (`/api/meta/capi`) wait for it.
+- **Consent for Europe: pushed (bb3f0fd), tested locally, not online yet** (deployment blocked, see above). GA4 (`G-PGV109QGSL`), the Meta pixel and the server events (`/api/meta/capi`) wait for it.
 - To report to Orcel, not changed: `Purchase` is missing from the event lists of `meta-tracking.ts` and of the `/api/meta/capi` route, so purchases are refused by our server (400) and reach Meta only as a custom browser event; `loginPoppup.tsx` prints the visitor's password in the browser console; `npm run lint` does not work (ESLint configuration).
 - AdSense: `ads.txt` is online and components exist, but no page uses them.
 
