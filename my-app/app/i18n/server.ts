@@ -1,12 +1,32 @@
 import type { Metadata } from "next";
-import { DEFAULT_LANG, LANGUAGES, localizedPath } from "./languages";
+import { DEFAULT_LANG, languagesOf, localizedPath } from "./languages";
 import { translate, type Dict, type Vars } from "./translate";
+import clientKeys from "./client-keys.json";
 
 export const SITE = "https://www.circuitskill.com";
 
 export async function getDict(lang: string): Promise<Dict> {
   if (lang === DEFAULT_LANG) return {};
   return (await import(`./locales/${lang}.json`)).default;
+}
+
+/**
+ * The texts a page needs in the browser: the common ones, plus those of one
+ * calculator. The whole dictionary would make every page much heavier.
+ */
+export async function getClientDict(
+  lang: string,
+  calculator?: string,
+): Promise<Dict> {
+  const dict = await getDict(lang);
+  const calc: Record<string, string[]> = clientKeys.calc;
+  const keys = [
+    ...clientKeys.base,
+    ...((calculator && calc[calculator]) || []),
+  ];
+  return Object.fromEntries(
+    keys.filter((k) => dict[k]).map((k) => [k, dict[k]]),
+  );
 }
 
 /** `t` and `href` for server components. */
@@ -25,7 +45,7 @@ export function alternates(path: string, lang: string): Metadata["alternates"] {
   return {
     canonical: url(lang),
     languages: {
-      ...Object.fromEntries(LANGUAGES.map((l) => [l.code, url(l.code)])),
+      ...Object.fromEntries(languagesOf(path).map((l) => [l.code, url(l.code)])),
       "x-default": url(DEFAULT_LANG),
     },
   };
@@ -98,6 +118,7 @@ export async function pageMetadata(
   path: string,
   title: string,
   description: string,
+  image = "/logo/opengraph.png",
 ): Promise<Metadata> {
   const { t } = await getI18n(lang);
   const text = { title: t(title), description: t(description) };
@@ -110,7 +131,7 @@ export async function pageMetadata(
       type: "website",
       locale: ogLocale(lang),
       url: SITE + localizedPath(path, lang),
-      images: [{ url: `${SITE}/logo/opengraph.png` }],
+      images: [{ url: SITE + image }],
     },
     twitter: { card: "summary_large_image", ...text },
   };

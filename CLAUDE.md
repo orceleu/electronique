@@ -18,7 +18,8 @@ CircuitSkill main site, https://www.circuitskill.com: Next.js 16, Firebase sign-
 - Language picker with a search bar in the header, and plain language links in the footer.
 - Done on 2026-12-30: hreflang, `x-default`, canonicals; titles for the 14 calculators and `/tutor` that had none; `noindex` on auth, download, overview, uploadschematics, offre; sitemap with language alternates and without dead addresses; robots and image sitemap on `www`; calculator and component cards are real links.
 - Calculators (2026-12-30): title and description of each one in `app/lib/calc-pages.ts`; `app/views/CalcFrame.tsx` prints the JSON-LD (`WebApplication`, `BreadcrumbList`); one `<h1>` per page.
-- Still to do: real change dates in the sitemap; JSON-LD on components and courses; `/contact` and `/schematic/[slug]` have no title.
+- **Component pages** (23 of the 24, without op-amp): one Markdown file per page and language in `app/content/components/<code>/<slug>.md` (header: title, description, image), shown by `app/views/ComponentPage.tsx`. 12 languages: `COMPONENT_LANGS` in `languages.ts`. The 44 others are to come. The English had serious technical errors (wrong pinouts of TL494, TDA2822 and LM3886, checked on the web), corrected on 2026-12-30 in every language.
+- Still to do: the op-amp page in other languages; real change dates in the sitemap; JSON-LD on courses; `/contact` and `/schematic/[slug]` have no title.
 - **Consent for Europe: pushed (bb3f0fd), tested locally, not online yet** (deployment blocked, see above). GA4 (`G-PGV109QGSL`), the Meta pixel and the server events (`/api/meta/capi`) wait for it.
 - `Purchase` was missing from the event lists of `meta-tracking.ts` and of the `/api/meta/capi` route, so our server refused purchases (400): added on 2026-12-30 with the user's agreement, not checked with a real purchase. `npm run lint` does not work (ESLint configuration).
 - AdSense: `ads.txt` is online and components exist, but no page uses them.
@@ -45,7 +46,9 @@ URL code, which is also the `hreflang` and `<html lang>` value:
 - `node scripts/i18n-check.mjs` finds missing or unused texts, lost variables and titles that are too long; `--list` prints the English texts. Run it before every commit.
 - **Add a language**: create its JSON file, add its code to `READY` in `app/i18n/languages.ts`, its locale to `ogLocale` in `app/i18n/server.ts`, its row in `app/lib/consent-texts.ts` if missing, then run the check.
 - **Calculators**: `app/(intl)/[lang]/calc/[slug]/page.tsx` shows the English page of `app/(en)/calc/<slug>/` in the language. A new calculator needs its route in `app/lib/item-routes.ts`, its texts in `calc-pages.ts`, a `layout.tsx` like the others, and a line in that `[slug]` page.
-- **Translate a page**: move its content to `app/views/` with `pageMetadata()`, add the page under `(intl)/[lang]/`, add its path to `TRANSLATED_PATHS`. `scripts/i18n-wrap.mjs` wraps most texts in `t()`; read the result.
+- **Component pages**: follow `app/content/components/RULES.md`, run `node scripts/components-check.mjs`, then add the code to `COMPONENT_LANGS`. When the English changes, change every language.
+- **Page weight**: the browser only receives the texts listed in `app/i18n/client-keys.json` (common ones + those of the calculator shown). After adding or changing a text, run `node scripts/i18n-check.mjs --write`.
+- **Translate a page**: move its content to `app/views/` with `pageMetadata()`, add the page under `(intl)/[lang]/`, add its path to `TRANSLATED_PATHS` (`languagesOf(path)` gives the languages of a page). `scripts/i18n-wrap.mjs` wraps most texts in `t()`; read the result.
 
 ## SEO: one version per language, not per country
 

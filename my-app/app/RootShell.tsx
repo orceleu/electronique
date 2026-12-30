@@ -6,7 +6,7 @@ import NavBar from "./clientComponent/navBar";
 import ConsentManager from "./clientComponent/ConsentManager";
 import { I18nProvider } from "./i18n/client";
 import { isRtl } from "./i18n/languages";
-import { getDict } from "./i18n/server";
+import { getClientDict } from "./i18n/server";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,7 +32,7 @@ export default async function RootShell({
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <I18nProvider lang={lang} dict={await getDict(lang)}>
+          <I18nProvider lang={lang} dict={await getClientDict(lang)}>
             <NavBar />
             {children}
 

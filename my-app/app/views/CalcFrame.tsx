@@ -1,3 +1,6 @@
+import { I18nProvider } from "@/app/i18n/client";
+import { DEFAULT_LANG } from "@/app/i18n/languages";
+import { getClientDict } from "@/app/i18n/server";
 import { calcJsonLd } from "@/app/lib/calc-pages";
 
 /** Around every calculator page, in every language. */
@@ -21,7 +24,13 @@ export default async function CalcFrame({
           ),
         }}
       />
-      {children}
+      {lang === DEFAULT_LANG ? (
+        children
+      ) : (
+        <I18nProvider lang={lang} dict={await getClientDict(lang, slug)}>
+          {children}
+        </I18nProvider>
+      )}
     </>
   );
 }

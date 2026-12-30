@@ -1,4 +1,4 @@
-import { CALCULATOR_ROUTES } from "../lib/item-routes";
+import { CALCULATOR_ROUTES, COMPONENT_ROUTES } from "../lib/item-routes";
 
 /**
  * The 56 languages of the project (same list as StockEasy and ExpiTracker).
@@ -372,8 +372,24 @@ export const READY = [
   "sr",
 ];
 
-/** Pages that exist in every ready language. The others are in English only. */
-export const TRANSLATED_PATHS: string[] = [
+/** Languages with a complete folder in app/content/components. */
+export const COMPONENT_LANGS = [
+  "en",
+  "fr",
+  "es",
+  "pt",
+  "de",
+  "it",
+  "ar",
+  "hi",
+  "id",
+  "ru",
+  "tr",
+  "ja",
+];
+
+/** Pages that exist in every ready language. */
+const TRANSLATED_PATHS: string[] = [
   "/",
   "/calculators",
   "/components",
@@ -381,6 +397,19 @@ export const TRANSLATED_PATHS: string[] = [
 ];
 
 export const LANGUAGES = ALL_LANGUAGES.filter((l) => READY.includes(l.code));
+
+// The op-amp page is written in its own file, in English only.
+const COMPONENT_PATHS: string[] = Object.values(COMPONENT_ROUTES).filter(
+  (path) => path !== "/component/op-amp",
+);
+
+/** Languages in which an English address exists; empty if in English only. */
+export function languagesOf(path: string): Language[] {
+  if (TRANSLATED_PATHS.includes(path)) return LANGUAGES;
+  if (COMPONENT_PATHS.includes(path))
+    return LANGUAGES.filter((l) => COMPONENT_LANGS.includes(l.code));
+  return [];
+}
 export const isRtl = (lang: string) =>
   ALL_LANGUAGES.some((l) => l.code === lang && l.rtl);
 
@@ -395,7 +424,10 @@ export function splitPath(pathname: string) {
 /** Address of an English path in a language; stays in English if not translated. */
 export function localizedPath(path: string, lang: string) {
   const [, page, tail] = /^([^?#]*)(.*)$/.exec(path)!;
-  if (lang === DEFAULT_LANG || !TRANSLATED_PATHS.includes(page || "/"))
+  if (
+    lang === DEFAULT_LANG ||
+    !languagesOf(page || "/").some((l) => l.code === lang)
+  )
     return path;
   return `/${lang}${page === "/" ? "" : page}${tail}`;
 }

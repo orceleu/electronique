@@ -6,7 +6,7 @@ import { Check, ChevronDown, Globe, Search } from "lucide-react";
 import { useI18n } from "../i18n/client";
 import {
   LANGUAGES,
-  TRANSLATED_PATHS,
+  languagesOf,
   localizedPath,
   searchLanguages,
   splitPath,
@@ -40,7 +40,7 @@ export default function LanguagePicker() {
   }, [open]);
 
   // Same page in the other language, or its home page if it is not translated.
-  const target = TRANSLATED_PATHS.includes(path) ? path : "/";
+  const available = languagesOf(path);
   const current = LANGUAGES.find((l) => l.code === lang)!;
   const results = searchLanguages(query);
 
@@ -81,9 +81,9 @@ export default function LanguagePicker() {
                 {/* Another language is another page frame: a full load is needed. */}
                 <a
                   href={
-                    l.code === lang && target === path
+                    l.code === lang && available.includes(l)
                       ? undefined
-                      : localizedPath(target, l.code)
+                      : localizedPath(available.includes(l) ? path : "/", l.code)
                   }
                   onClick={() => setOpen(false)}
                   hrefLang={l.code}

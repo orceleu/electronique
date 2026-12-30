@@ -1,6 +1,7 @@
 // Checks every file of app/i18n/locales against the texts used in the code.
 // Usage: node scripts/i18n-check.mjs          → fails if something is wrong
 //        node scripts/i18n-check.mjs --list   → prints the English texts
+//        node scripts/i18n-check.mjs --write  → first updates app/i18n/client-keys.json
 import fs from "node:fs";
 import path from "node:path";
 import ts from "typescript";
@@ -22,12 +23,21 @@ const NAMES = new Set([
 // Formulas too: no word in them.
 const FORMULA = /^[A-Za-z]{1,5} ?= ?[^a-z]*(?:F(?:low|high|c)|in|out|[^a-z])*$/;
 const keys = new Set();
+// Texts each page needs in the browser: `base` everywhere, plus those of its calculator.
+const client = { base: new Set(), calc: {} };
 for (const f of files("app").filter((f) => /\.tsx?$/.test(f))) {
-  const src = ts.createSourceFile(f, fs.readFileSync(f, "utf8"), 99, true, f.endsWith("x") ? 4 : 3);
+  const code = fs.readFileSync(f, "utf8");
+  const slug = /[\\/]\(en\)[\\/]calc[\\/]([^\\/]+)[\\/]/.exec(f)?.[1];
+  const serverOnly = code.includes("getI18n(");
+  const src = ts.createSourceFile(f, code, 99, true, f.endsWith("x") ? 4 : 3);
   (function visit(n) {
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && /^(t|msg)$/.test(n.expression.text)) {
       const a = n.arguments[0];
-      if (a && ts.isStringLiteralLike(a) && !NAMES.has(a.text) && !FORMULA.test(a.text)) keys.add(a.text);
+      if (a && ts.isStringLiteralLike(a) && !NAMES.has(a.text) && !FORMULA.test(a.text)) {
+        keys.add(a.text);
+        if (slug) (client.calc[slug] ??= new Set()).add(a.text);
+        else if (!serverOnly) client.base.add(a.text);
+      }
     }
     ts.forEachChild(n, visit);
   })(src);
@@ -42,6 +52,16 @@ const languages = fs.readFileSync("app/i18n/languages.ts", "utf8");
 const ready = [.../READY = \[([^\]]*)\]/.exec(languages)[1].matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 let errors = 0;
 const error = (...m) => (errors++, console.error(...m));
+
+const clientFile = "app/i18n/client-keys.json";
+const clientJson = JSON.stringify(
+  { base: [...client.base].sort(), calc: Object.fromEntries(Object.entries(client.calc).sort().map(([k, v]) => [k, [...v].sort()])) },
+  null,
+  1,
+) + "\n";
+if (process.argv.includes("--write")) fs.writeFileSync(clientFile, clientJson);
+else if (!fs.existsSync(clientFile) || fs.readFileSync(clientFile, "utf8").replace(/\r/g, "") !== clientJson)
+  error("client-keys.json is out of date: run with --write");
 
 for (const lang of ready.filter((l) => l !== "en")) {
   const file = `app/i18n/locales/${lang}.json`;
