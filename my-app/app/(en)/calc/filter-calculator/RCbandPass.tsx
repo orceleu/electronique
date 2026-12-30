@@ -1,3 +1,4 @@
+import { useI18n } from "@/app/i18n/client";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState, useEffect } from "react";
@@ -23,6 +24,7 @@ const frequencyUnitOptions = [
 ];
 
 const RCBandPass = () => {
+  const { t } = useI18n();
   // États pour les composants
   const [r1, setR1] = useState<string>("");
   const [r2, setR2] = useState<string>("");
@@ -251,20 +253,20 @@ const RCBandPass = () => {
 
   return (
     <div>
-      <h2 className="text-lg font-semibold mb-4">RC Band-Pass Filter</h2>
+      <h2 className="text-lg font-semibold mb-4">{t("RC Band-Pass Filter")}</h2>
       <p className="text-sm text-gray-600 mb-4">
-        Configuration: Low-pass (R1C1) + High-pass (R2C2)
+        {t("Configuration: Low-pass (R1C1) + High-pass (R2C2)")}
       </p>
 
       <div className="grid grid-cols-2 gap-4 mb-6">
         {/* Passe-haut section */}
         <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
           <h3 className="font-semibold mb-2 text-blue-500">
-            Low-pass Section (R1C1)
+            {t("Low-Pass Section (R1 C1)")}
           </h3>
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Resistor R1
+              {t("Resistor R1")}
             </label>
             <div className="flex gap-1">
               <Input
@@ -290,7 +292,7 @@ const RCBandPass = () => {
           </div>
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Capacitor C1
+              {t("Capacitor C1")}
             </label>
             <div className="flex gap-1">
               <Input
@@ -319,11 +321,11 @@ const RCBandPass = () => {
         {/* Passe-bas section */}
         <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
           <h3 className="font-semibold mb-2 text-emerald-500">
-            High-pass section (R2C2)
+            {t("High-Pass Section (R2 C2)")}
           </h3>
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Resistor R2
+              {t("Resistor R2")}
             </label>
             <div className="flex gap-1">
               <Input
@@ -349,7 +351,7 @@ const RCBandPass = () => {
           </div>
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Capacitor C2
+              {t("Capacitor C2")}
             </label>
             <div className="flex gap-1">
               <Input
@@ -378,14 +380,14 @@ const RCBandPass = () => {
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Center frequency
+          {t("Center frequency")}
         </label>
         <div className="flex gap-1">
           <Input
             type="number"
             value={frequency}
             onChange={(e) => setFrequency(e.target.value)}
-            placeholder="Frequency"
+            placeholder={t("Frequency")}
           />
           <select
             value={frequencyUnit}
@@ -407,9 +409,9 @@ const RCBandPass = () => {
       {!isFrOk && (
         <div className="mb-4 p-3 bg-red-50 rounded-md border border-red-200">
           <p className="text-red-600">
-            For a band-pass filter to work correctly, the low cutoff frequency
-            must be greater than the high cutoff frequency. Otherwise, no
-            frequencies will be allowed to pass.
+            {t(
+              "For a band-pass filter to work correctly, the low-pass cutoff frequency must be higher than the high-pass cutoff frequency. Otherwise, no frequencies will be allowed to pass.",
+            )}
           </p>
         </div>
       )}
@@ -421,9 +423,9 @@ const RCBandPass = () => {
               {getResult()}
               <>
                 {" "}
-                <p>Formula: Fc = Flow-Fhigh</p>
-                <p>Fhigh = 1 /(2πR1 × C1)</p>
-                <p>Flow = 1 /(2πR2 × C2)</p>
+                <p>{t("Formula: Fc = Flow-Fhigh")}</p>
+                <p>{t("Fhigh = 1 /(2πR1 × C1)")}</p>
+                <p>{t("Flow = 1 /(2πR2 × C2)")}</p>
               </>
             </pre>
           </div>
@@ -432,7 +434,7 @@ const RCBandPass = () => {
 
       <Image
         src={RCImg}
-        alt="RC Band-Pass Filter Diagram"
+        alt={t("RC Band-Pass Filter Diagram")}
         className="rounded-sm mx-auto"
       />
     </div>

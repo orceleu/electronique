@@ -19,6 +19,7 @@ const STANDARD_EVENTS = new Set([
   "AddToWishlist",
   "AddToCart",
   "AddPaymentInfo",
+  "Purchase",
 ]);
 
 const CUSTOM_EVENTS = new Set([

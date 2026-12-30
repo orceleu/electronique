@@ -1,10 +1,12 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
 import timebatt from "@/public/calculator_batterytime.png";
 const BatteryTimeCalculator: React.FC = () => {
+  const { t } = useI18n();
   const [batteryCapacity, setBatteryCapacity] = useState("");
   const [currentConsumption, setCurrentConsumption] = useState("");
   const [dischargePercentage, setDischargePercentage] = useState("");
@@ -15,7 +17,7 @@ const BatteryTimeCalculator: React.FC = () => {
     const dp = parseFloat(dischargePercentage) || 0;
 
     if (bc === 0 || cc === 0 || dp === 0) {
-      setResult("Please fill in all fields."); // More user-friendly message
+      setResult(t("Please fill in all the fields.")); // More user-friendly message
       return;
     }
 
@@ -29,7 +31,7 @@ const BatteryTimeCalculator: React.FC = () => {
       setResult(`${hours} h ${remainingMinutes} min`);
     } catch (e) {
       console.error("Calculation error:", e); // Log the error for debugging
-      setResult("Calculation error. Please check your inputs."); // User-friendly message
+      setResult(t("Calculation error. Please check your inputs.")); // User-friendly message
     }
   };
 
@@ -43,14 +45,16 @@ const BatteryTimeCalculator: React.FC = () => {
   return (
     <>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
-        <h2 className="text-2xl font-bold mb-4">Battery Time Calculator</h2>
+        <h1 className="text-2xl font-bold mb-4">
+          {t("Battery Time Calculator")}
+        </h1>
 
         <div className="mb-4">
           <label
             htmlFor="batteryCapacity"
             className="block text-gray-700 font-bold mb-2"
           >
-            Battery Capacity (Ah):
+            {t("Battery Capacity (Ah):")}
           </label>
           <Input
             type="number"
@@ -66,7 +70,7 @@ const BatteryTimeCalculator: React.FC = () => {
             htmlFor="currentConsumption"
             className="block text-gray-700 font-bold mb-2"
           >
-            Current Consumption (A):
+            {t("Current Consumption (A):")}
           </label>
           <Input
             type="number"
@@ -82,7 +86,7 @@ const BatteryTimeCalculator: React.FC = () => {
             htmlFor="dischargePercentage"
             className="block text-gray-700 font-bold mb-2"
           >
-            Discharge Percentage (%):
+            {t("Discharge Percentage (%):")}
           </label>
           <Input
             type="number"
@@ -98,13 +102,13 @@ const BatteryTimeCalculator: React.FC = () => {
             onClick={computeTime}
             className="bg-gray-600  text-white font-bold py-2 px-4 rounded mr-2"
           >
-            Compute
+            {t("Compute")}
           </Button>
           <Button
             onClick={clear}
             className="bg-red-500  text-white font-bold py-2 px-4 rounded"
           >
-            Clear
+            {t("Clear")}
           </Button>
         </div>
 

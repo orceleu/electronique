@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
@@ -24,6 +26,7 @@ const unitMultipliers = {
 };
 
 export default function Condensator() {
+  const { t } = useI18n();
   const [mode, setMode] = useState<"serie" | "parallele">("serie");
   const [values, setValues] = useState<
     { value: number; unit: keyof typeof unitMultipliers }[]
@@ -79,55 +82,73 @@ export default function Condensator() {
     <>
       <div className={grid_container}>
         <div className={text_container}>
-          <h1 className={h_1}>Series and Parallel Capacitor Calculator</h1>
+          <h1 className={h_1}>
+            {t("Series and Parallel Capacitor Calculator")}
+          </h1>
           <p className={paragraph}>
-            Easily calculate the <strong>equivalent capacitance</strong> for
-            both <strong>series</strong> and <strong>parallel</strong> capacitor
-            networks with our intuitive capacitor{" "}
-            <strong>equivalent calculator</strong>. Simply enter your capacitor
-            values and instantly <strong>find the total capacitance</strong>{" "}
-            whether you&apos;re working with <strong>series</strong> or{" "}
-            <strong>parallel capacitor configurations</strong>. This tool helps
-            engineers, technicians, and students quickly determine combined
-            capacitance with precision — perfect for filter design, energy
-            storage, decoupling, and educational use.
+            {rich(
+              t(
+                "Easily calculate the <0>equivalent capacitance</0> for both <1>series</1> and <2>parallel</2> capacitor networks with our intuitive capacitor <3>equivalent calculator</3>. Simply enter your capacitor values and instantly <4>find the total capacitance</4> whether you're working with <5>series</5> or <6>parallel capacitor configurations</6>. This tool helps engineers, technicians, and students quickly determine combined capacitance with precision — perfect for filter design, energy storage, decoupling, and educational use.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
 
-          <h2 className={h_2}>Series Capacitors</h2>
+          <h2 className={h_2}>{t("Series Capacitors")}</h2>
           <p className={paragraph_bar}>
-            When capacitors are connected <strong>in series</strong>, the total
-            capacitance is found using the reciprocal sum:
+            {" "}
+            {rich(
+              t(
+                "When capacitors are connected <0>in series</0>, the total capacitance is found using the reciprocal sum:",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}{" "}
             <strong>
-              {" "}
-              1 / C<sub>total</sub> = 1 / C₁ + 1 / C₂ + 1 / C₃ + … + 1 / Cₙ
+              1 / C<sub>{t("total")}</sub> = 1 / C₁ + 1 / C₂ + 1 / C₃ + … + 1 /
+              Cₙ
             </strong>
-            Series connection <strong>reduces overall capacitance</strong> and
-            is commonly used to achieve higher voltage ratings or to create
-            specific values not available as a single capacitor. Voltage divides
-            across series capacitors inversely to their capacitances, which is
-            useful in coupling networks and timing circuits.
+            .{" "}
+            {rich(
+              t(
+                "A series connection <0>reduces the overall capacitance</0>. It is commonly used to reach higher voltage ratings or values not available as a single capacitor. The voltage divides across the capacitors inversely to their capacitances, which is useful in coupling networks and timing circuits.",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}
           </p>
 
-          <h2 className={h_2}>Parallel Capacitors</h2>
+          <h2 className={h_2}>{t("Parallel Capacitors")}</h2>
           <p className={paragraph_bar}>
-            In a <strong>parallel capacitor circuit</strong>, the total
-            capacitance is the sum of each capacitor:
+            {" "}
+            {rich(
+              t(
+                "In a <0>parallel capacitor circuit</0>, the total capacitance is the sum of each capacitor:",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}{" "}
             <strong>
-              {" "}
-              C<sub>total</sub> = C₁ + C₂ + C₃ + … + Cₙ
-            </strong>{" "}
-            A parallel arrangement{" "}
-            <strong>increases the overall capacitance</strong>, improving charge
-            storage and lowering impedance at higher frequencies. This
-            configuration is ideal for power-supply decoupling, smoothing, and
-            applications where higher capacitance or better ripple filtering is
-            required.
+              C<sub>{t("total")}</sub> = C₁ + C₂ + C₃ + … + Cₙ
+            </strong>
+            .{" "}
+            {rich(
+              t(
+                "A parallel arrangement <0>increases the overall capacitance</0>, improving charge storage and lowering impedance at higher frequencies. It is ideal for power-supply decoupling, smoothing and better ripple filtering.",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}
           </p>
         </div>
 
         <div>
           <div className={calc_wrapper}>
-            <h3 className={calc_h_3_title}>Capacitor eq calculation.</h3>
+            <h3 className={calc_h_3_title}>{t("Equivalent Capacitance Calculator")}</h3>
             <div className="flex gap-4 mb-4">
               <button
                 onClick={() => setMode("serie")}
@@ -135,7 +156,7 @@ export default function Condensator() {
                   mode === "serie" ? "bg-emerald-600 text-white" : "bg-gray-200"
                 }`}
               >
-                Serie
+                {t("Series")}
               </button>
               <button
                 onClick={() => setMode("parallele")}
@@ -145,7 +166,7 @@ export default function Condensator() {
                     : "bg-gray-200"
                 }`}
               >
-                Parallel
+                {t("Parallel")}
               </button>
             </div>{" "}
             <div className="grid grid-cols-3 gap-2 mb-4">
@@ -180,7 +201,7 @@ export default function Condensator() {
               onClick={reset}
               className="bg-red-500 text-white px-4 py-2 w-full"
             >
-              Reset
+              {t("Reset")}
             </Button>{" "}
             <div className="my-4 p-4 bg-white border rounded-md text-center">
               <div className="flex justify-center">
@@ -207,7 +228,7 @@ export default function Condensator() {
             </div>
             <Image
               src={serieparrcapImg}
-              alt="serie parallel capacitor"
+              alt={t("Capacitors in series and parallel")}
               className="rounded-md my-3"
             />
           </div>

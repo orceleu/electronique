@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
 import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +14,7 @@ const lcUnits = ["pH", "nH", "uH", "mH", "H"];
 const cUnits = ["pF", "nF", "uF", "mF", "F"];
 
 export default function LcImpedance() {
+  const { t } = useI18n();
   const [isInductor, setIsInductor] = useState(true);
   const [frequency, setFrequency] = useState("");
   const [componentValue, setComponentValue] = useState("");
@@ -33,7 +35,7 @@ export default function LcImpedance() {
       setImpedance(
         isInductor
           ? `${(lc * omega).toFixed(6)} Ohm(s)`
-          : `${(1 / (lc * omega)).toFixed(6)} Ohm(s)`
+          : `${(1 / (lc * omega)).toFixed(6)} Ohm(s)`,
       );
     } catch (e) {
       console.error("Invalid input", e);
@@ -45,9 +47,9 @@ export default function LcImpedance() {
   return (
     <>
       <div className="max-w-md mx-auto p-6 bg-gray-100 shadow-md mt-[100px] rounded-md">
-        <h2 className="text-lg font-bold mb-4 text-center ">
-          LC Impedance Calculator.
-        </h2>
+        <h1 className="text-lg font-bold mb-4 text-center ">
+          {t("LC Impedance Calculator")}
+        </h1>
 
         <div className="flex gap-4 mb-4">
           <button
@@ -58,7 +60,7 @@ export default function LcImpedance() {
               setIsInductor(true);
             }}
           >
-            Inductor (L)
+            {t("Inductor (L)")}
           </button>
           <button
             className={`px-4 py-2 rounded ${
@@ -68,12 +70,12 @@ export default function LcImpedance() {
               setIsInductor(false);
             }}
           >
-            Capacitor (C)
+            {t("Capacitor (C)")}
           </button>
         </div>
 
         <div className="mb-4">
-          <label className="block text-sm font-medium">Frequency</label>
+          <label className="block text-sm font-medium">{t("Frequency")}</label>
           <div className="flex gap-2">
             <Input
               type="number"
@@ -85,7 +87,7 @@ export default function LcImpedance() {
               className="border p-2 rounded"
               onChange={(e) =>
                 setSelectedFreqUnit(
-                  convertFreqMultiplier[parseInt(e.target.value)]
+                  convertFreqMultiplier[parseInt(e.target.value)],
                 )
               }
             >
@@ -128,7 +130,7 @@ export default function LcImpedance() {
           className="w-full bg-gray-600 text-white p-2 "
           onClick={computeImpedance}
         >
-          Compute
+          {t("Compute")}
         </Button>
         <Button
           className="w-full bg-red-500 my-3"
@@ -138,7 +140,7 @@ export default function LcImpedance() {
             setImpedance("-");
           }}
         >
-          Clear
+          {t("Clear")}
         </Button>
 
         {impedance && (

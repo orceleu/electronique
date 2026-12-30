@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
@@ -6,6 +7,7 @@ import { useState } from "react";
 import rmscalc from "@/public/calculator_tension_rms.png";
 import Image from "next/image";
 export default function RmsCalculator() {
+  const { t } = useI18n();
   const [voltage, setVoltage] = useState("");
   const [unit, setUnit] = useState("V");
   const [mode, setMode] = useState("Ueff"); // "Ueff" or "Umax"
@@ -25,7 +27,7 @@ export default function RmsCalculator() {
   const compute = () => {
     const numericVoltage = parseFloat(voltage);
     if (isNaN(numericVoltage) || numericVoltage <= 0) {
-      setResult("Erreur");
+      setResult(t("Error"));
       return;
     }
 
@@ -45,7 +47,9 @@ export default function RmsCalculator() {
   return (
     <>
       <div className="p-6 max-w-md mx-auto mt-[100px] bg-gray-100 rounded-lg shadow-md space-y-4">
-        <h2 className="text-xl font-semibold text-center">RMS calculator.</h2>
+        <h1 className="text-xl font-semibold text-center">
+          {t("RMS Calculator")}
+        </h1>
         <Input
           type="number"
           placeholder="V"
@@ -79,7 +83,7 @@ export default function RmsCalculator() {
                 setMode("Ueff");
               }}
             />
-            <span>Ueff</span>
+            <span>{t("Ueff")}</span>
           </label>
           <label className="flex items-center space-x-2">
             <input
@@ -91,14 +95,14 @@ export default function RmsCalculator() {
                 setMode("Umax");
               }}
             />
-            <span>Umax</span>
+            <span>{t("Umax")}</span>
           </label>
         </div>
         <Button onClick={compute} className="w-full p-2 bg-gray-600 ">
-          Compute
+          {t("Compute")}
         </Button>
         <Button onClick={clearAll} className="w-full p-2 bg-red-500">
-          reset
+          {t("Reset")}
         </Button>
 
         {result && (

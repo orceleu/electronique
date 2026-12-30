@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { useState, useEffect } from "react";
 import Head from "next/head";
 import Image from "next/image";
@@ -22,6 +23,7 @@ const frequencyUnitFactors = {
 };
 
 const FirstOrderButterworth = () => {
+  const { t } = useI18n();
   const [wooferImpedance, setWooferImpedance] = useState<number | "">("");
   const [wooferUnit, setWooferUnit] = useState<Unit>("base");
   const [tweeterImpedance, setTweeterImpedance] = useState<number | "">("");
@@ -50,7 +52,7 @@ const FirstOrderButterworth = () => {
       Number(crossoverFrequency) * frequencyUnitFactors[frequencyUnit];
 
     if (Z_w <= 0 || Z_t <= 0 || f_c <= 0) {
-      setError("Values must be positive.");
+      setError(t("Values must be positive."));
       setC1(null);
       setL1(null);
       return;
@@ -94,11 +96,11 @@ const FirstOrderButterworth = () => {
   return (
     <div className=" bg-gray-100  p-4">
       <Head>
-        <title>Crossover Filter Calculator</title>
+        <title>{t("Crossover Filter Calculator")}</title>
       </Head>
       <div className="w-full max-w-xl bg-white p-8 rounded-md ">
         <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
-          Crossover Filter Calculator
+          {t("Crossover Filter Calculator")}
         </h2>
 
         {/* Woofer Impedance */}
@@ -107,7 +109,7 @@ const FirstOrderButterworth = () => {
             htmlFor="wooferImpedance"
             className="block text-gray-700 font-semibold mb-2"
           >
-            Woofer Impedance (Z_w)
+            {t("Woofer Impedance (Z_w)")}
           </label>
           <div className="flex space-x-2">
             <Input
@@ -124,10 +126,10 @@ const FirstOrderButterworth = () => {
               onChange={(e) => setWooferUnit(e.target.value as Unit)}
               className="p-2 border "
             >
-              <option value="milli">milliOhm</option>
-              <option value="base">Ohm</option>
-              <option value="kilo">kOhm</option>
-              <option value="mega">MOhm</option>
+              <option value="milli">{t("milliOhm")}</option>
+              <option value="base">{t("Ohm")}</option>
+              <option value="kilo">{t("kOhm")}</option>
+              <option value="mega">{t("MOhm")}</option>
             </select>
           </div>
         </div>
@@ -138,7 +140,7 @@ const FirstOrderButterworth = () => {
             htmlFor="tweeterImpedance"
             className="block text-gray-700 font-semibold mb-2"
           >
-            Tweeter Impedance (Z_t)
+            {t("Tweeter Impedance (Z_t)")}
           </label>
           <div className="flex space-x-2">
             <Input
@@ -157,10 +159,10 @@ const FirstOrderButterworth = () => {
               onChange={(e) => setTweeterUnit(e.target.value as Unit)}
               className="p-2 border "
             >
-              <option value="milli">milliOhm</option>
-              <option value="base">Ohm</option>
-              <option value="kilo">kOhm</option>
-              <option value="mega">MOhm</option>
+              <option value="milli">{t("milliOhm")}</option>
+              <option value="base">{t("Ohm")}</option>
+              <option value="kilo">{t("kOhm")}</option>
+              <option value="mega">{t("MOhm")}</option>
             </select>
           </div>
         </div>
@@ -171,7 +173,7 @@ const FirstOrderButterworth = () => {
             htmlFor="crossoverFrequency"
             className="block text-gray-700 font-semibold mb-2"
           >
-            Crossover Frequency (f_c)
+            {t("Crossover Frequency (f_c)")}
           </label>
           <div className="flex space-x-2">
             <input
@@ -190,7 +192,7 @@ const FirstOrderButterworth = () => {
               onChange={(e) => setFrequencyUnit(e.target.value as Unit)}
               className="p-2 border "
             >
-              <option value="milli">milliHz</option>
+              <option value="milli">{t("milliHz")}</option>
               <option value="base">Hz</option>
               <option value="kilo">kHz</option>
               <option value="mega">MHz</option>
@@ -212,24 +214,24 @@ const FirstOrderButterworth = () => {
           {C1 !== null && L1 !== null && (
             <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
               <h2 className="text-xl font-bold text-gray-800 mb-4">
-                Results (1st order Butterworth)
+                {t("Results (1st order Butterworth)")}
               </h2>
               <div className="space-y-3">
                 <p className="text-lg text-gray-700">
                   <span className="font-semibold text-emerald-600">
-                    C1 (Tweeter):
+                    {t("C1 (Tweeter):")}
                   </span>{" "}
                   <span className="font-bold">{formatResult(C1, "F")}</span>
                 </p>
                 <p className="text-lg text-gray-700">
                   <span className="font-semibold text-emerald-600">
-                    L1 (Woofer):
+                    {t("L1 (Woofer):")}
                   </span>{" "}
                   <span className="font-bold">{formatResult(L1, "H")}</span>
                 </p>
               </div>
               <p className="text-sm text-gray-500 mt-4 italic">
-                Note: Values are rounded for better readability.
+                {t("Note: Values are rounded for better readability.")}
               </p>
             </div>
           )}

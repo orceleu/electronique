@@ -51,6 +51,7 @@ const STANDARD_EVENTS = new Set([
   "AddToWishlist",
   "AddToCart",
   "AddPaymentInfo",
+  "Purchase",
 ]);
 
 export function trackMetaEvent(

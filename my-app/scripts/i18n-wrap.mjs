@@ -7,7 +7,9 @@ const server = process.argv.includes("--server");
 const INLINE = new Set(["span", "strong", "b", "a", "Link", "u", "em", "i", "br", "code"]);
 const ATTRS = new Set(["title", "alt", "placeholder", "aria-label", "label", "btn_text"]);
 const PROPS = new Set(["title", "label", "text", "desc", "description", "problem", "problemTitle", "solution", "solutionTitle", "q", "a", "metier", "name"]);
-const letters = (s) => /\p{L}{2}/u.test(s);
+// Units, symbols and formulas stay as they are.
+const UNIT = /^\W*(?:[kKMGmuµnpdc]?(?:Hz|F|H|A|V|W|Ah|m|in|ft|s|B|Ω|ohm|VA|VAR|VAr|Wh|Farad)|mil|mils|oz|mm²|cm²|m²|V?rms|[VIRPLCQ](?:in|out|cc|max|min)|cos|Hz|awg|AWG)\W*$/u;
+const letters = (s) => /\p{L}{2}/u.test(s) && !UNIT.test(s.trim());
 const jsxTrim = (raw) => {
   const lines = raw.split(/\r?\n/);
   return lines

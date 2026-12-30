@@ -1,3 +1,5 @@
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AlertTriangleIcon, CheckCheck } from "lucide-react";
@@ -5,6 +7,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { isResistanceValueValid } from "./CkeckResistor";
 
 function SixBandsNumber() {
+  const { t } = useI18n();
   const [band1, setBand1] = useState<string>("#4C1A0B");
   const [value1, setvalue1] = useState("Brown");
   const [band2, setBand2] = useState<string>("#0B0303");
@@ -31,11 +34,11 @@ function SixBandsNumber() {
       correspondantValue(stringValue[0], 1);
       correspondantValue(
         `${stringValue[1] == undefined ? "a" : stringValue[1]}`,
-        2
+        2,
       );
       correspondantValue(
         `${stringValue[2] == undefined ? "a" : stringValue[2]}`,
-        3
+        3,
       );
       correspondantValue(stringValue.slice(3, 9), 4);
       if (convertToOhms(Number(value), convertValue).toString().length == 1) {
@@ -71,7 +74,7 @@ function SixBandsNumber() {
         setMultiplierV("Silver");
       }
     } else {
-      alert("Impossibe Resistor color code! ");
+      alert(t("Impossible resistor color code!"));
     }
   };
   const changeTol = (value: any) => {
@@ -358,7 +361,7 @@ function SixBandsNumber() {
                   break;
               }
               console.log(
-                `resistor not found: the closest value is ${value[0]}${value[1]}${setNumberOfZero.current} ohms`
+                `resistor not found: the closest value is ${value[0]}${value[1]}${setNumberOfZero.current} ohms`,
               );
             }
 
@@ -388,9 +391,11 @@ function SixBandsNumber() {
       <div className="flex justify-center">
         <div className="flex items-center gap-2">
           <p>
-            serie:<span className="font-semibold">{serie}</span>
+            {rich(t("Series: <0>{serie}</0>", { serie }), [
+              (c) => <span className="font-semibold">{c}</span>,
+            ])}
           </p>
-          <p>isValid:</p>{" "}
+          <p>{t("Valid:")}</p>{" "}
           <p>
             {isValid ? (
               <CheckCheck className="text-emerald-500" />
@@ -445,7 +450,7 @@ function SixBandsNumber() {
           onChange={(e) => {
             setValue(e.target.value);
           }}
-          placeholder="Enter resistance value..."
+          placeholder={t("Enter resistance value...")}
         />
 
         <select
@@ -485,21 +490,21 @@ function SixBandsNumber() {
           }}
           className="border p-2 "
         >
-          <option value="Gold">100ppm/k</option>
-          <option value="Silver">100ppm/k</option>
-          <option value="Brown">100ppm/k</option>
-          <option value="Red">100ppm/k</option>
-          <option value="Yellow">100ppm/k</option>
-          <option value="Green">100ppm/k</option>
-          <option value="Gray">100ppm/k</option>
+          <option value="Gold">{t("100ppm/k")}</option>
+          <option value="Silver">{t("100ppm/k")}</option>
+          <option value="Brown">{t("100ppm/k")}</option>
+          <option value="Red">{t("100ppm/k")}</option>
+          <option value="Yellow">{t("100ppm/k")}</option>
+          <option value="Green">{t("100ppm/k")}</option>
+          <option value="Gray">{t("100ppm/k")}</option>
         </select>
       </div>
 
       <Button className="my-5 w-full bg-gray-600" onClick={processValue}>
-        Find
+        {t("Find")}
       </Button>
       <Button className="w-full bg-red-600" onClick={() => setValue("")}>
-        Clear
+        {t("Clear")}
       </Button>
     </div>
   );

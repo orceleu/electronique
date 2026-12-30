@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import zobel from "@/public/proCalc/zobel.png";
@@ -52,6 +54,7 @@ const calculateLPad = (
 
 // Main component, renamed to App for self-containment
 const App = () => {
+  const { t } = useI18n();
   // State for the selected calculation type
   const [calculationType, setCalculationType] = useState<"zobel" | "l_pad">(
     "zobel",
@@ -93,7 +96,7 @@ const App = () => {
       }
 
       if (isNaN(rs) || isNaN(ls) || rs <= 0 || ls <= 0) {
-        setError("Please enter valid positive numerical values.");
+        setError(t("Please enter valid values"));
         return;
       }
       const calculationResult = calculateZobel(rs, ls);
@@ -113,7 +116,7 @@ const App = () => {
         impedance <= 0 ||
         attenuation < 0
       ) {
-        setError("Please enter valid numerical values.");
+        setError(t("Please enter valid values"));
         return;
       }
       const calculationResult = calculateLPad(impedance, attenuation);
@@ -133,7 +136,7 @@ const App = () => {
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4 font-sans">
       <div className="bg-white p-2 md:p-8 rounded-md w-full md:max-w-md">
         <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-6">
-          Network Calculator
+          {t("Network Calculator")}
         </h2>
         {/* Radio buttons for selection */}
         <div className="flex justify-center gap-4 mb-8">
@@ -146,7 +149,7 @@ const App = () => {
               onChange={() => setCalculationType("zobel")}
               className="form-radio text-emerald-600 h-4 w-4"
             />
-            <span className="text-gray-700 font-medium">Zobel</span>
+            <span className="text-gray-700 font-medium">{t("Zobel")}</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
             <input
@@ -157,7 +160,7 @@ const App = () => {
               onChange={() => setCalculationType("l_pad")}
               className="form-radio text-emerald-600 h-4 w-4"
             />
-            <span className="text-gray-700 font-medium">L-Pad</span>
+            <span className="text-gray-700 font-medium">{t("L-Pad")}</span>
           </label>
         </div>
 
@@ -165,8 +168,9 @@ const App = () => {
         {calculationType === "zobel" && (
           <>
             <p className="text-center text-gray-600 mb-8">
-              Calculate the resistance and capacitance for your speaker&apos;s
-              Zobel circuit.
+              {t(
+                "Calculate the resistance and capacitance for your speaker's Zobel circuit.",
+              )}
             </p>
             <div className="space-y-6">
               <div>
@@ -174,7 +178,7 @@ const App = () => {
                   htmlFor="resistance"
                   className="block text-sm font-medium text-gray-700 mb-1"
                 >
-                  Speaker Resistance (Rs)
+                  {t("Speaker Resistance (Rs)")}
                 </label>
                 <div className="flex items-center rounded-lg gap-2 overflow-hidden">
                   <Input
@@ -184,7 +188,7 @@ const App = () => {
                     onChange={(e) => setResistanceValue(e.target.value)}
                     required
                     className="block w-full px-4 py-2 "
-                    placeholder="Ex: 8"
+                    placeholder={t("Ex: 8")}
                   />
                   <select
                     value={resistanceUnit}
@@ -193,8 +197,8 @@ const App = () => {
                     }
                     className="p-2 border border-gray-300 rounded-r-lg bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent sm:text-sm"
                   >
-                    <option value="ohms">Ohms (Ω)</option>
-                    <option value="kohms">kOhms (kΩ)</option>
+                    <option value="ohms">{t("Ohms (Ω)")}</option>
+                    <option value="kohms">{t("kOhms (kΩ)")}</option>
                   </select>
                 </div>
               </div>
@@ -203,7 +207,7 @@ const App = () => {
                   htmlFor="inductance"
                   className="block text-sm font-medium text-gray-700 mb-1"
                 >
-                  Speaker Inductance (Ls)
+                  {t("Speaker Inductance (Ls)")}
                 </label>
                 <div className="flex items-center rounded-lg gap-2 overflow-hidden">
                   <Input
@@ -213,7 +217,7 @@ const App = () => {
                     onChange={(e) => setInductanceValue(e.target.value)}
                     required
                     className="block w-full"
-                    placeholder="Ex: 0.5"
+                    placeholder={t("Ex: 0.5")}
                   />
                   <select
                     value={inductanceUnit}
@@ -236,21 +240,30 @@ const App = () => {
                 {zobelResult && (
                   <div className="my-4 p-4 bg-white border rounded-md text-center">
                     <h2 className="text-xl font-semibold text-emerald-600">
-                      Results
+                      {t("Results")}
                     </h2>
                     <p className="mt-4 text-gray-700">
-                      <span className="font-bold text-emerald-600">
-                        Zobel Resistance (Rz)
-                      </span>{" "}
-                      ={" "}
-                      <span className="font-bold text-emerald-600">
-                        {zobelResult.Rz.toFixed(2)}
-                      </span>{" "}
-                      Ohms
+                      {rich(
+                        t("<0>Zobel Resistance (Rz)</0> = <1>{2}</1> Ohms", {
+                          2: zobelResult.Rz.toFixed(2),
+                        }),
+                        [
+                          (c) => (
+                            <span className="font-bold text-emerald-600">
+                              {c}
+                            </span>
+                          ),
+                          (c) => (
+                            <span className="font-bold text-emerald-600">
+                              {c}
+                            </span>
+                          ),
+                        ],
+                      )}
                     </p>
                     <p className="mt-2 text-gray-700">
                       <span className="font-bold text-emerald-600">
-                        Zobel Capacitance (Cz)
+                        {t("Zobel Capacitance (Cz)")}
                       </span>{" "}
                       ={" "}
                       <span className="font-bold text-emerald-600">
@@ -258,7 +271,9 @@ const App = () => {
                       </span>{" "}
                       µF
                       <span className="text-xs text-gray-500 ml-2">
-                        (or {zobelResult.Cz.toExponential(2)} F)
+                        {t("(or {2} F)", {
+                          2: zobelResult.Cz.toExponential(2),
+                        })}
                       </span>
                     </p>
                   </div>
@@ -269,7 +284,7 @@ const App = () => {
             )}
             <Image
               src={zobel}
-              alt="zobel network"
+              alt={t("Zobel network")}
               className="rounded-sm mx-auto my-3"
             />
           </>
@@ -279,8 +294,9 @@ const App = () => {
         {calculationType === "l_pad" && (
           <>
             <p className="text-center text-gray-600 mb-8">
-              Calculate the resistances for a passive L-Pad to attenuate your
-              speaker.
+              {t(
+                "Calculate the resistances for a passive L-Pad to attenuate your speaker.",
+              )}
             </p>
             <div className="space-y-6">
               <div>
@@ -288,7 +304,7 @@ const App = () => {
                   htmlFor="lpadImpedance"
                   className="block text-sm font-medium text-gray-700 mb-1"
                 >
-                  Speaker Impedance (Ω)
+                  {t("Speaker Impedance (Ω)")}
                 </label>
                 <Input
                   type="number"
@@ -297,7 +313,7 @@ const App = () => {
                   onChange={(e) => setLpadImpedance(e.target.value)}
                   required
                   className="block w-full px-4 py-2"
-                  placeholder="Ex: 8"
+                  placeholder={t("Ex: 8")}
                 />
               </div>
               <div>
@@ -305,7 +321,7 @@ const App = () => {
                   htmlFor="lpadAttenuation"
                   className="block text-sm font-medium text-gray-700 mb-1"
                 >
-                  Desired Attenuation (dB)
+                  {t("Desired Attenuation (dB)")}
                 </label>
                 <Input
                   type="number"
@@ -314,7 +330,7 @@ const App = () => {
                   onChange={(e) => setLpadAttenuation(e.target.value)}
                   required
                   className="block w-full px-4 py-2 "
-                  placeholder="Ex: 3"
+                  placeholder={t("Ex: 3")}
                 />
               </div>
             </div>
@@ -326,27 +342,45 @@ const App = () => {
                 {lpadResult && (
                   <div className="my-4 p-4 bg-white border rounded-md text-center">
                     <h2 className="text-xl font-semibold text-emerald-600">
-                      Results
+                      {t("Results")}
                     </h2>
                     <p className="mt-4 text-gray-700">
-                      <span className="font-bold text-emerald-600">
-                        Resistance 1 (Rs1)
-                      </span>{" "}
-                      ={" "}
-                      <span className="font-bold text-emerald-600">
-                        {lpadResult.Rs1.toFixed(2)}
-                      </span>{" "}
-                      Ohms
+                      {rich(
+                        t("<0>Resistance 1 (Rs1)</0> = <1>{2}</1> Ohms", {
+                          2: lpadResult.Rs1.toFixed(2),
+                        }),
+                        [
+                          (c) => (
+                            <span className="font-bold text-emerald-600">
+                              {c}
+                            </span>
+                          ),
+                          (c) => (
+                            <span className="font-bold text-emerald-600">
+                              {c}
+                            </span>
+                          ),
+                        ],
+                      )}
                     </p>
                     <p className="mt-2 text-gray-700">
-                      <span className="font-bold text-emerald-600">
-                        Resistance 2 (Rs2)
-                      </span>{" "}
-                      ={" "}
-                      <span className="font-bold text-emerald-600">
-                        {lpadResult.Rs2.toFixed(2)}
-                      </span>{" "}
-                      Ohms
+                      {rich(
+                        t("<0>Resistance 2 (Rs2)</0> = <1>{2}</1> Ohms", {
+                          2: lpadResult.Rs2.toFixed(2),
+                        }),
+                        [
+                          (c) => (
+                            <span className="font-bold text-emerald-600">
+                              {c}
+                            </span>
+                          ),
+                          (c) => (
+                            <span className="font-bold text-emerald-600">
+                              {c}
+                            </span>
+                          ),
+                        ],
+                      )}
                     </p>
                   </div>
                 )}
@@ -356,7 +390,7 @@ const App = () => {
             )}
             <Image
               src={lpad}
-              alt="l-pad network"
+              alt={t("L-Pad network")}
               className="rounded-sm mx-auto my-3"
             />
           </>

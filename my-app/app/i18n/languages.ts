@@ -1,3 +1,5 @@
+import { CALCULATOR_ROUTES } from "../lib/item-routes";
+
 /**
  * The 56 languages of the project (same list as StockEasy and ExpiTracker).
  * `code` is the folder in the address, the hreflang and the <html lang> value.
@@ -324,10 +326,59 @@ export const READY = [
   "ru",
   "tr",
   "ja",
+  "bg",
+  "bn",
+  "cs",
+  "da",
+  "el",
+  "fa",
+  "fi",
+  "fil",
+  "he",
+  "hr",
+  "hy",
+  "ko",
+  "lv",
+  "ms",
+  "ne",
+  "nl",
+  "pl",
+  "ro",
+  "sq",
+  "sv",
+  "sw",
+  "th",
+  "uk",
+  "ur",
+  "vi",
+  "zh-Hans",
+  "zh-Hant",
+  "am",
+  "az",
+  "et",
+  "hu",
+  "is",
+  "ka",
+  "km",
+  "lo",
+  "lt",
+  "mk",
+  "mn",
+  "my",
+  "nb",
+  "si",
+  "sk",
+  "sl",
+  "sr",
 ];
 
 /** Pages that exist in every ready language. The others are in English only. */
-export const TRANSLATED_PATHS = ["/", "/calculators", "/components"];
+export const TRANSLATED_PATHS: string[] = [
+  "/",
+  "/calculators",
+  "/components",
+  ...Object.values(CALCULATOR_ROUTES),
+];
 
 export const LANGUAGES = ALL_LANGUAGES.filter((l) => READY.includes(l.code));
 export const isRtl = (lang: string) =>

@@ -1,3 +1,4 @@
+import { useI18n } from "@/app/i18n/client";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
@@ -22,6 +23,7 @@ const frequencyUnitOptions = [
 ];
 
 const LCBandPass = () => {
+  const { t } = useI18n();
   // États pour les composants High-Pass
   const [hpL, setHpL] = useState<string>("");
   const [hpC, setHpC] = useState<string>("");
@@ -198,48 +200,48 @@ const LCBandPass = () => {
   const getHpResult = () => {
     if (!hpFc && hpL && hpC) {
       const result = calculateHpFrequency();
-      return result ? `Fc Low-Pass: ${result}` : "invalid";
+      return result ? `${t("Fc (Low-Pass):")} ${result}` : t("Invalid input");
     } else if (!hpL && hpFc && hpC) {
       const result = calculateHpInductance();
-      return result ? `L Low-Pass: ${result}` : "invalid";
+      return result ? `L: ${result}` : t("Invalid input");
     } else if (!hpC && hpFc && hpL) {
       const result = calculateHpCapacitance();
-      return result ? `C Low-Pass: ${result}` : "invalid";
+      return result ? `C: ${result}` : t("Invalid input");
     }
-    return "Leave one field blank to calculate";
+    return t("(Leave one field empty to compute its value)");
   };
 
   const getLpResult = () => {
     if (!lpFc && lpL && lpC) {
       const result = calculateLpFrequency();
-      return result ? `Fc High-Pass: ${result}` : "invalid";
+      return result ? `${t("Fc (High-Pass):")} ${result}` : t("Invalid input");
     } else if (!lpL && lpFc && lpC) {
       const result = calculateLpInductance();
-      return result ? `L High-Pass: ${result}` : "invalid";
+      return result ? `L: ${result}` : t("Invalid input");
     } else if (!lpC && lpFc && lpL) {
       const result = calculateLpCapacitance();
-      return result ? `C High-Pass: ${result}` : "invalid";
+      return result ? `C: ${result}` : t("Invalid input");
     }
-    return "Leave one field blank to calculate";
+    return t("(Leave one field empty to compute its value)");
   };
 
   return (
     <div className="space-y-8">
       <h2 className="text-xl font-bold text-center">
-        LC band-pass filter ( Low-Pass + High-Pass )
+        {t("LC Band-Pass Filter (Low-Pass + High-Pass)")}
       </h2>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Section High-Pass */}
         <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
           <h3 className="text-lg font-semibold mb-4 text-blue-600">
-            Low-Pass Section(L1 C1)
+            {t("Low-Pass Section (L1 C1)")}
           </h3>
 
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Inductor (L1)
+                {t("Inductor (L1)")}
               </label>
               <div className="flex gap-2">
                 <Input
@@ -266,7 +268,7 @@ const LCBandPass = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Capacitor (C2)
+                {t("Capacitor (C1)")}
               </label>
               <div className="flex gap-2">
                 <Input
@@ -293,14 +295,14 @@ const LCBandPass = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                CutOff frequency (Fc1)
+                {t("Cutoff frequency (Fc1)")}
               </label>
               <div className="flex gap-2">
                 <Input
                   type="number"
                   value={hpFc}
                   onChange={(e) => setHpFc(e.target.value)}
-                  placeholder="Fc"
+                  placeholder={t("Fc")}
                 />
                 <select
                   value={frequencyUnit}
@@ -325,13 +327,13 @@ const LCBandPass = () => {
         {/* Section Low-Pass */}
         <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
           <h3 className="text-lg font-semibold mb-4 text-green-600">
-            High-Pass Section(L2 C2)
+            {t("High-Pass Section (L2 C2)")}
           </h3>
 
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Inductor (L2)
+                {t("Inductor (L2)")}
               </label>
               <div className="flex gap-2">
                 <Input
@@ -358,7 +360,7 @@ const LCBandPass = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                Capacitor (C2)
+                {t("Capacitor (C2)")}
               </label>
               <div className="flex gap-2">
                 <Input
@@ -385,14 +387,14 @@ const LCBandPass = () => {
 
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
-                CutOff frequency (Fc2)
+                {t("Cutoff frequency (Fc2)")}
               </label>
               <div className="flex gap-2">
                 <Input
                   type="number"
                   value={lpFc}
                   onChange={(e) => setLpFc(e.target.value)}
-                  placeholder="Fc"
+                  placeholder={t("Fc")}
                 />
                 <select
                   value={frequencyUnit}
@@ -418,24 +420,24 @@ const LCBandPass = () => {
       {/* Résultat global */}
       <div className="mt-6 p-4 bg-white-50 rounded-lg border ">
         <h3 className="text-lg font-semibold mb-2 text-purple-700">
-          Bandpass Filter Characteristics
+          {t("Bandpass Filter Characteristics")}
         </h3>
         <div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <p className="text-sm text-gray-600">Fc (Low-Pass):</p>
+              <p className="text-sm text-gray-600">{t("Fc (Low-Pass):")}</p>
               <p className="font-bold">
                 {hpFc ? `${hpFc} ${frequencyUnit}` : "-"}
               </p>
             </div>
             <div>
-              <p className="text-sm text-gray-600">Fc (High-Pass):</p>
+              <p className="text-sm text-gray-600">{t("Fc (High-Pass):")}</p>
               <p className="font-bold">
                 {lpFc ? `${lpFc} ${frequencyUnit}` : "-"}
               </p>
             </div>
             <div className="md:col-span-2">
-              <p className="text-sm text-gray-600">Bandwidth:</p>
+              <p className="text-sm text-gray-600">{t("Bandwidth:")}</p>
               <p className="font-bold">{calculateBandwidth() || "-"}</p>
             </div>
           </div>
@@ -443,24 +445,26 @@ const LCBandPass = () => {
 
         {hpFc && lpFc && parseFloat(hpFc) <= parseFloat(lpFc) && (
           <p className="mt-2 text-sm text-red-600">
-            Caution: The High-Pass frequency must be lower than the Low-Pass
-            frequency.
+            {t(
+              "Caution: The High-Pass frequency must be lower than the Low-Pass frequency.",
+            )}
           </p>
         )}
       </div>
 
       <div className="mt-4 p-3 bg-yellow-50 rounded-md border border-yellow-200">
-        <h4 className="text-sm font-medium text-yellow-800 mb-1">Note:</h4>
+        <h4 className="text-sm font-medium text-yellow-800 mb-1">
+          {t("Note:")}
+        </h4>
         <p className="text-xs text-yellow-700">
-          This bandpass filter consists of a low-pass cascade followed by a
-          high-pass cascade. The cutoff frequency of the high-pass must be lower
-          than that of the low-pass. Leave a blank field in each section to
-          calculate its value.
+          {t(
+            "This bandpass filter consists of a low-pass cascade followed by a high-pass cascade. The cutoff frequency of the high-pass must be lower than that of the low-pass. Leave a blank field in each section to calculate its value.",
+          )}
         </p>
       </div>
       <Image
         src={LCimg}
-        alt="LC Band-Pass Filter Diagram"
+        alt={t("LC Band-Pass Filter Diagram")}
         className="rounded-sm mx-auto"
       />
     </div>

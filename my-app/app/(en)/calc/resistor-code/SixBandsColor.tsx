@@ -1,7 +1,9 @@
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import React, { useEffect, useRef, useState } from "react";
 
 const SixBandsColor: React.FC = () => {
+  const { t } = useI18n();
   const [band1, setBand1] = useState<string>("#4C1A0B");
   const [value1, setvalue1] = useState("1");
   const [band2, setBand2] = useState<string>("#0B0303");
@@ -29,7 +31,7 @@ const SixBandsColor: React.FC = () => {
         (setValueTolDetail.current * numbFromRes) / 100 + numbFromRes
       } Ω \ntol min: ${
         numbFromRes - (setValueTolDetail.current * numbFromRes) / 100
-      } Ω `
+      } Ω `,
     );
   }, [
     band1,
@@ -43,7 +45,7 @@ const SixBandsColor: React.FC = () => {
   return (
     <div className="p-1 bg-gray-100 rounded-md">
       <h2 className="text-xl font-bold mb-4 text-center my-4">
-        Six Bands Resistor Calculator
+        {t("Six Bands Resistor Calculator")}
       </h2>
       <div className="flex justify-center">
         <div className="grid grid-cols-6 gap-5 my-5 w-[300px] border border-gray-500 rounded-md">
@@ -90,7 +92,7 @@ const SixBandsColor: React.FC = () => {
 
       <div className="grid grid-cols-6 gap-1">
         <div>
-          <pre className="text-center my-2 font-bold">1st</pre>
+          <pre className="text-center my-2 font-bold">{t("1st")}</pre>
 
           <div className="grid gap-1 h-min">
             <Button
@@ -187,7 +189,7 @@ const SixBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold">2nd</pre>
+          <pre className="text-center my-2 font-bold">{t("2nd")}</pre>
 
           <div className="grid gap-1 h-min">
             <Button
@@ -294,7 +296,7 @@ const SixBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold">3rd</pre>
+          <pre className="text-center my-2 font-bold">{t("3rd")}</pre>
 
           <div className="grid gap-1 h-min">
             <Button
@@ -401,7 +403,7 @@ const SixBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold  ">Multip</pre>
+          <pre className="text-center my-2 font-bold  ">{t("Multip")}</pre>
 
           <div className="grid gap-1 h-min">
             <Button
@@ -582,7 +584,7 @@ const SixBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold ">Tol%</pre>
+          <pre className="text-center my-2 font-bold ">{t("Tol%")}</pre>
 
           <div className="grid gap-1 h-min">
             <Button
@@ -652,7 +654,7 @@ const SixBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold  ">Temp</pre>
+          <pre className="text-center my-2 font-bold  ">{t("Temp")}</pre>
 
           <div className="grid gap-1 h-min">
             <Button

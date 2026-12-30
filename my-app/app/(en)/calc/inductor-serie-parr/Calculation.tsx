@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -7,6 +8,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 const units = ["nH", "uH", "mH", "H"];
 const InductanceCalculator = () => {
+  const { t } = useI18n();
   const [values, setValues] = useState(Array(9).fill(""));
   const [unitsSelected, setUnitsSelected] = useState(Array(9).fill("uH"));
   const [isSerie, setIsSerie] = useState(true);
@@ -66,7 +68,7 @@ const InductanceCalculator = () => {
 
   const compute = () => {
     const resistances = values.map((v, i) =>
-      convertToOhms(parseFloat(v) || 0, unitsSelected[i])
+      convertToOhms(parseFloat(v) || 0, unitsSelected[i]),
     );
     setResult(isSerie ? computeSerie(resistances) : computeParr(resistances));
   };
@@ -84,9 +86,9 @@ const InductanceCalculator = () => {
     <>
       {" "}
       <div className="p-4 max-w-md mx-auto bg-gray-100 rounded-xl mt-[100px] shadow-md space-y-4">
-        <h2 className="text-xl font-semibold text-center">
-          Inductor Calculator.
-        </h2>
+        <h1 className="text-xl font-semibold text-center">
+          {t("Inductor Calculator")}
+        </h1>
 
         <div className="flex space-x-4">
           <button
@@ -95,7 +97,7 @@ const InductanceCalculator = () => {
             }`}
             onClick={() => setIsSerie(true)}
           >
-            Serie
+            {t("Series")}
           </button>
           <button
             className={`px-4 py-2 border rounded ${
@@ -103,7 +105,7 @@ const InductanceCalculator = () => {
             }`}
             onClick={() => setIsSerie(false)}
           >
-            Parallel
+            {t("Parallel")}
           </button>
         </div>
         <div className="grid grid-cols-3 gap-2">
@@ -134,7 +136,7 @@ const InductanceCalculator = () => {
           onClick={clear}
           className="w-full bg-red-500 text-white py-2 rounded"
         >
-          Reset
+          {t("Reset")}
         </Button>
         {result !== null && (
           <div className="my-4 p-4 bg-white border rounded-md text-center">

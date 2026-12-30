@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useRouter } from "next/navigation";
@@ -6,6 +7,7 @@ import { useState } from "react";
 import deldats from "@/public/star_delta.png";
 import Image from "next/image";
 const DeltaToStar = () => {
+  const { t } = useI18n();
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");
   const [r3, setR3] = useState("");
@@ -17,7 +19,7 @@ const DeltaToStar = () => {
     const valR3 = parseFloat(r3);
 
     if (isNaN(valR1) || isNaN(valR2) || isNaN(valR3)) {
-      alert("Please enter valid numbers for all resistances.");
+      alert(t("Please enter valid values"));
       return;
     }
 
@@ -28,8 +30,8 @@ const DeltaToStar = () => {
 
     setResult(
       `R1: ${resR1.toFixed(2)} ohm(s)\nR2: ${resR2.toFixed(
-        2
-      )} ohm(s)\nR3: ${resR3.toFixed(2)} ohm(s)`
+        2,
+      )} ohm(s)\nR3: ${resR3.toFixed(2)} ohm(s)`,
     );
   };
 
@@ -43,27 +45,27 @@ const DeltaToStar = () => {
   return (
     <>
       <div className="max-w-md mx-auto p-6 bg-gray-100 shadow-lg rounded-xl mt-[100px]">
-        <h2 className="text-xl font-bold text-center mb-4">
-          Delta to Star Conversion.
-        </h2>
+        <h1 className="text-xl font-bold text-center mb-4">
+          {t("Delta to Star Conversion")}
+        </h1>
         <div className="space-y-4">
           <Input
             type="number"
-            placeholder="Enter R1"
+            placeholder={t("Enter R1")}
             value={r1}
             onChange={(e) => setR1(e.target.value)}
             className="w-full p-2 border rounded-md"
           />
           <Input
             type="number"
-            placeholder="Enter R2"
+            placeholder={t("Enter R2")}
             value={r2}
             onChange={(e) => setR2(e.target.value)}
             className="w-full p-2 border rounded-md"
           />
           <Input
             type="number"
-            placeholder="Enter R3"
+            placeholder={t("Enter R3")}
             value={r3}
             onChange={(e) => setR3(e.target.value)}
             className="w-full p-2 border rounded-md"
@@ -72,13 +74,13 @@ const DeltaToStar = () => {
             onClick={computeR}
             className="w-full bg-gray-500 text-white p-2 "
           >
-            Compute
+            {t("Compute")}
           </Button>
           <Button
             onClick={clearFields}
             className="w-full bg-red-500 text-white p-2 rounded-md hover:bg-gray-500"
           >
-            reset
+            {t("Reset")}
           </Button>
           <div className="my-4 p-4 bg-white border rounded-md text-center">
             <div className="flex justify-center">

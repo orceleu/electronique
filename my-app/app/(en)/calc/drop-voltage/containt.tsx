@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -54,6 +55,7 @@ for (let n = 0; n <= 40; n++) {
 }
 
 export default function VoltageDropCalculator() {
+  const { t } = useI18n();
   const [material, setMaterial] = useState("Silver");
   const [lengthUnit, setLengthUnit] = useState("m");
   const [sectionUnit, setSectionUnit] = useState("mm"); // mm ou mm2
@@ -134,50 +136,49 @@ export default function VoltageDropCalculator() {
   return (
     <div className={grid_container}>
       <div className={text_container}>
-        <h1 className={h_1}>Voltage Drop Calculator.</h1>
+        <h1 className={h_1}>{t("Voltage Drop Calculator")}</h1>
         <p className={paragraph}>
-          This voltage drop calculator is a simple tool that helps you determine
-          what voltage is lost when electric current moves through a wire.
+          {t(
+            "This voltage drop calculator is a simple tool that helps you determine what voltage is lost when electric current moves through a wire.",
+          )}
         </p>
 
         <p className={paragraph_bar}>
-          Whether you&apos;re designing a low-voltage system, sizing a cable for
-          a power installation, or checking if your wiring is efficient, this
-          tool gives you quick and accurate results.
+          {t(
+            "Whether you're designing a low-voltage system, sizing a cable for a power installation, or checking if your wiring is efficient, this tool gives you quick and accurate results.",
+          )}
         </p>
 
         <h2 className={h_2}>
-          Our cable voltage drop calculator works by taking four essential
-          parameters:
+          {t(
+            "Our cable voltage drop calculator works by taking four essential parameters:",
+          )}
         </h2>
 
         <p className={paragraph}>
-          The material of the conductor (copper or aluminum), The wire length,
-          The wire diameter or cross-section, And the current (intensity)
-          flowing through the cable. With these inputs, the tool instantly
-          calculates the voltage drop, helping you choose the right cable for
-          safe and efficient performance.
+          {t(
+            "The material of the conductor (copper or aluminum), The wire length, The wire diameter or cross-section, And the current (intensity) flowing through the cable. With these inputs, the tool instantly calculates the voltage drop, helping you choose the right cable for safe and efficient performance.",
+          )}
         </p>
         <p className={paragraph}>
-          For electronics projects, it can even be used as a voltage drop
-          resistor calculator, giving you a clear idea of how much tension is
-          lost due to resistance.
+          {t(
+            "For electronics projects, it can even be used as a voltage drop resistor calculator, giving you a clear idea of how much tension is lost due to resistance.",
+          )}
         </p>
 
         <p className={paragraph}>
-          Accurate voltage drop estimation is crucial to avoid overheating,
-          energy waste, and malfunctioning equipment. This calculator simplifies
-          the process and ensures your electrical installations remain reliable
-          and compliant.
+          {t(
+            "Accurate voltage drop estimation is crucial to avoid overheating, energy waste, and malfunctioning equipment. This calculator simplifies the process and ensures your electrical installations remain reliable and compliant.",
+          )}
         </p>
       </div>
       <div>
         <div className={calc_wrapper}>
-          <h3 className={calc_h_3_title}>Drop voltage calculator.</h3>
+          <h3 className={calc_h_3_title}>{t("Voltage Drop Calculator")}</h3>
 
           {/* Material */}
           <label className="block">
-            Conductor material:
+            {t("Conductor material:")}
             <select
               className="w-full p-2 border rounded"
               value={material}
@@ -185,7 +186,7 @@ export default function VoltageDropCalculator() {
             >
               {Object.keys(resistivityValues).map((mat) => (
                 <option key={mat} value={mat}>
-                  {mat}
+                  {t(mat)}
                 </option>
               ))}
             </select>
@@ -193,7 +194,7 @@ export default function VoltageDropCalculator() {
 
           {/* Length */}
           <label className="block mt-2">
-            Length ({lengthUnit}):
+            {t("Length")} ({lengthUnit}):
             <Input
               type="number"
               className="w-full p-2 border rounded"
@@ -215,7 +216,7 @@ export default function VoltageDropCalculator() {
 
           {/* Diameter / Section */}
           <label className="block mt-2">
-            Diameter / Section:
+            {t("Diameter / Section:")}
             <div className="flex gap-2 mt-1">
               <Input
                 type="number"
@@ -229,8 +230,8 @@ export default function VoltageDropCalculator() {
                 value={sectionUnit}
                 onChange={(e) => setSectionUnit(e.target.value)}
               >
-                <option value="mm">mm (diameter)</option>
-                <option value="mm2">mm² (section)</option>
+                <option value="mm">{t("mm (diameter)")}</option>
+                <option value="mm2">{t("mm² (section)")}</option>
               </select>
 
               <select
@@ -255,7 +256,7 @@ export default function VoltageDropCalculator() {
 
           {/* Load */}
           <label className="block mt-2">
-            Load:
+            {t("Load:")}
             <div className="flex gap-2 mt-1">
               <Input
                 type="number"
@@ -278,7 +279,7 @@ export default function VoltageDropCalculator() {
                   className="w-full p-2 border rounded"
                   value={inputVoltage}
                   onChange={(e) => setInputVoltage(e.target.value)}
-                  placeholder="DC Voltage (V)"
+                  placeholder={t("DC Voltage (V)")}
                 />
               )}
             </div>
@@ -286,14 +287,14 @@ export default function VoltageDropCalculator() {
 
           {/* AC / DC */}
           <label className="block mt-2">
-            Current type:
+            {t("Current type:")}
             <select
               className="w-full p-2 border rounded"
               value={mode}
               onChange={(e) => setMode(e.target.value as "AC" | "DC")}
             >
-              <option value="DC">DC</option>
-              <option value="AC">AC</option>
+              <option value="DC">{t("DC")}</option>
+              <option value="AC">{t("AC")}</option>
             </select>
           </label>
 
@@ -304,14 +305,14 @@ export default function VoltageDropCalculator() {
               checked={isRoundTrip}
               onChange={(e) => setIsRoundTrip(e.target.checked)}
             />
-            Round trip (go & return)
+            {t("Round trip (go & return)")}
           </label>
 
           <Button
             onClick={computeVoltageDrop}
             className="w-full mt-4 p-2 bg-gray-600 text-white rounded"
           >
-            Compute
+            {t("Compute")}
           </Button>
 
           <Button
@@ -330,26 +331,31 @@ export default function VoltageDropCalculator() {
             }}
             className="w-full mt-4 p-2 bg-red-500 text-white rounded"
           >
-            Reset
+            {t("Reset")}
           </Button>
 
           {/* Results */}
           <div className="my-4 p-4 bg-white border rounded-md text-center">
             <div className="font-bold">
-              Voltage drop: {voltageDrop ? voltageDrop.toFixed(3) : "-"} V
+              {t("Voltage drop: {3} V", {
+                3: voltageDrop ? voltageDrop.toFixed(3) : "-",
+              })}
             </div>
 
             <div className="font-bold mt-2">
-              Resistance: {resistanceTotal ? resistanceTotal.toFixed(4) : "-"} Ω
+              {t("Resistance: {4} Ω", {
+                4: resistanceTotal ? resistanceTotal.toFixed(4) : "-",
+              })}
             </div>
 
             <div className="font-bold mt-2">
-              Power lost:{" "}
-              {powerLost
-                ? powerLost < 1000
-                  ? powerLost.toFixed(2) + " W"
-                  : (powerLost / 1000).toFixed(3) + " kW"
-                : "-"}
+              {t("Power lost: {kW}", {
+                kW: powerLost
+                  ? powerLost < 1000
+                    ? powerLost.toFixed(2) + " W"
+                    : (powerLost / 1000).toFixed(3) + " kW"
+                  : "-",
+              })}
             </div>
           </div>
 

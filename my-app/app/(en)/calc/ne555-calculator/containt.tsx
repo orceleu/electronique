@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
 import {
   calc_h_3_title,
   calc_wrapper,
@@ -62,6 +63,7 @@ const fromBaseUnit = (
 };
 
 export default function Ne555Calculator() {
+  const { t } = useI18n();
   const [r1Raw, setR1Raw] = useState<string>("");
   const [r2Raw, setR2Raw] = useState<string>("");
   const [cRaw, setCRaw] = useState<string>("");
@@ -197,63 +199,54 @@ export default function Ne555Calculator() {
   return (
     <div className={grid_container}>
       <div className={text_container}>
-        <h1 className={h_1}>555 Timer Calculator.</h1>
+        <h1 className={h_1}>{t("NE555 Timer Calculator")}</h1>
 
         <p className={paragraph}>
-          Use CircuitSkill&apos;s 555 Timer Calculator to determine the output
-          frequency or pulse duration of your 555 timer circuit, based on your
-          chosen resistor and capacitor values. This tool accurately computes
-          the characteristics of the square wave output for both Monostable
-          (One-Shot) and Astable (Free-Running) configurations. In Monostable
-          mode, also known as One-Shot mode, the 555 timer generates a single
-          output pulse in response to a trigger signal. The duration of this
-          pulse depends directly on the selected resistance and capacitance
-          values. In Astable mode, also known as Free-Running mode, the 555
-          timer produces a continuous square wave output. Both the frequency and
-          the high/low time periods of the waveform are calculated from the
-          resistor and capacitor values, allowing you to design oscillators,
-          clock signals, or PWM generators with precision.
+          {t(
+            "Use CircuitSkill's 555 Timer Calculator to determine the output frequency or pulse duration of your 555 timer circuit, based on your chosen resistor and capacitor values. This tool accurately computes the characteristics of the square wave output for both Monostable (One-Shot) and Astable (Free-Running) configurations. In Monostable mode, also known as One-Shot mode, the 555 timer generates a single output pulse in response to a trigger signal. The duration of this pulse depends directly on the selected resistance and capacitance values. In Astable mode, also known as Free-Running mode, the 555 timer produces a continuous square wave output. Both the frequency and the high/low time periods of the waveform are calculated from the resistor and capacitor values, allowing you to design oscillators, clock signals, or PWM generators with precision.",
+          )}
         </p>
 
         <p className={paragraph_bar}>
-          The NE555 timer can operate up to ~500 kHz, but practically, stable
-          and predictable frequencies are usually in the 100–200 kHz range.{" "}
+          {t(
+            "The NE555 timer can operate up to ~500 kHz, but practically, stable and predictable frequencies are usually in the 100–200 kHz range.",
+          )}{" "}
         </p>
-        <h2 className={h_2}>Astable Mode (free-running oscillator)</h2>
+        <h2 className={h_2}>{t("Astable Mode (free-running oscillator)")}</h2>
 
-        <h3 className={h_3}>Direct formulas:</h3>
+        <h3 className={h_3}>{t("Direct formulas:")}</h3>
 
-        <Image src={ne555f} alt="ne555 timer frequency formula" />
-        <h4>(since ln ⁡ ( 2 ) ≈ 0.693 ln(2)≈0.693)</h4>
-        <h4 className="my-3">Or</h4>
-        <Image src={astableformula} alt="ne555 timer frequency formula" />
-        <h3 className={h_3}>Period:</h3>
-        <Image src={periodformula} alt="period" />
-        <h3 className={h_3}>Duty Cycle:</h3>
-        <Image src={dutyformula} alt="duty cycle" />
+        <Image src={ne555f} alt={t("NE555 timer frequency formula")} />
+        <h4>{t("(since ln(2) ≈ 0.693)")}</h4>
+        <h4 className="my-3">{t("Or")}</h4>
+        <Image src={astableformula} alt={t("NE555 timer frequency formula")} />
+        <h3 className={h_3}>{t("Period:")}</h3>
+        <Image src={periodformula} alt={t("Period")} />
+        <h3 className={h_3}>{t("Duty Cycle:")}</h3>
+        <Image src={dutyformula} alt={t("Duty cycle")} />
 
-        <h3 className={h_3}>Inverse formulas (for missing values):</h3>
-        <Image src={capacitorformula} alt="duty cycle" />
-        <Image src={r1formula} alt="duty cycle" />
-        <Image src={r2formula} alt="duty cycle" />
-        <h2 className={h_2}>Monostable Mode (one-shot)</h2>
-        <h3 className={h_3}>Direct formula:</h3>
-        <Image src={monoformula} alt="duty cycle" />
-        <h3 className={h_3}>Inverse formulas:</h3>
-        <Image src={monofc} alt="duty cycle" />
-        <Image src={monofr} alt="duty cycle" />
+        <h3 className={h_3}>{t("Inverse formulas (for missing values):")}</h3>
+        <Image src={capacitorformula} alt={t("Duty cycle")} />
+        <Image src={r1formula} alt={t("Duty cycle")} />
+        <Image src={r2formula} alt={t("Duty cycle")} />
+        <h2 className={h_2}>{t("Monostable Mode (one-shot)")}</h2>
+        <h3 className={h_3}>{t("Direct formula:")}</h3>
+        <Image src={monoformula} alt={t("Duty cycle")} />
+        <h3 className={h_3}>{t("Inverse formulas:")}</h3>
+        <Image src={monofc} alt={t("Duty cycle")} />
+        <Image src={monofr} alt={t("Duty cycle")} />
       </div>
       <div>
         <div className={calc_wrapper}>
-          <h3 className={calc_h_3_title}>NE555 Timer Calculator</h3>
+          <h3 className={calc_h_3_title}>{t("NE555 Timer Calculator")}</h3>
 
           <p className="my-2 text-center text-sm text-gray-700">
-            (Leave one field empty to compute its value automatically)
+            {t("(Leave one field empty to compute its value)")}
           </p>
 
           <div className="mb-4">
             <label className="block text-sm font-medium text-gray-700 mb-1">
-              Operating Mode:
+              {t("Operating Mode:")}
             </label>
             <select
               value={mode}
@@ -263,8 +256,8 @@ export default function Ne555Calculator() {
               }}
               className="w-full p-2 border border-gray-300 rounded-md"
             >
-              <option value="astable">Astable (Oscillator)</option>
-              <option value="monostable">Monostable (Timer)</option>
+              <option value="astable">{t("Astable (Oscillator)")}</option>
+              <option value="monostable">{t("Monostable (Timer)")}</option>
             </select>
           </div>
 
@@ -318,7 +311,7 @@ export default function Ne555Calculator() {
               <div className="flex items-center gap-2">
                 <input
                   type="number"
-                  placeholder="Resistor R2"
+                  placeholder={t("Resistor R2")}
                   value={r2Raw}
                   onChange={(e) => setR2Raw(e.target.value)}
                   className="w-full p-2 border border-gray-300 rounded-md"
@@ -340,7 +333,7 @@ export default function Ne555Calculator() {
             <div className="flex items-center gap-2">
               <input
                 type="number"
-                placeholder="Capacitor C"
+                placeholder={t("Capacitor C")}
                 value={cRaw}
                 onChange={(e) => setCRaw(e.target.value)}
                 className="w-full p-2 border border-gray-300 rounded-md"
@@ -361,13 +354,15 @@ export default function Ne555Calculator() {
           </div>
 
           <hr className="my-5 border-gray-300" />
-          <h3 className="text-lg font-semibold mb-3 text-gray-700">Results</h3>
+          <h3 className="text-lg font-semibold mb-3 text-gray-700">
+            {t("Results")}
+          </h3>
 
           {/* Result missing */}
           {resultValue !== null && resultType && (
             <div className="flex items-center justify-between bg-white p-3 rounded-md shadow-sm mb-3">
               <span className="font-medium text-gray-600">
-                Missing value ({resultType}):
+                {t("Missing value ({resultType}):", { resultType })}
               </span>
               <div className="flex items-center gap-2">
                 <span className="font-bold text-emerald-600">
@@ -417,7 +412,9 @@ export default function Ne555Calculator() {
 
           {period && (
             <div className="flex justify-between p-2 bg-white rounded-md shadow-sm">
-              <span className="text-gray-600 font-medium">Period (T):</span>
+              <span className="text-gray-600 font-medium">
+                {t("Period (T):")}
+              </span>
               <span className="text-emerald-600 font-bold">
                 {formatTimeResult(period)}
               </span>
@@ -426,7 +423,9 @@ export default function Ne555Calculator() {
 
           {dutyCycle && (
             <div className="flex justify-between p-2 bg-white rounded-md shadow-sm mt-2">
-              <span className="text-gray-600 font-medium">Duty Cycle:</span>
+              <span className="text-gray-600 font-medium">
+                {t("Duty Cycle:")}
+              </span>
               <span className="text-emerald-600 font-bold">
                 {dutyCycle.toFixed(2)} %
               </span>
@@ -437,22 +436,26 @@ export default function Ne555Calculator() {
             onClick={handleClear}
             className="mt-6 bg-red-500 hover:bg-red-600 text-white p-2 rounded w-full font-semibold"
           >
-            Reset All Fields
+            {t("Reset All Fields")}
           </button>
 
           {mode === "monostable" ? (
             <div className="relative mt-4">
-              <Image src={monostableformula} alt="monostable formula" />
+              <Image src={monostableformula} alt={t("Monostable formula")} />
               <Image
                 src={monostable}
-                alt="monostable schematic"
+                alt={t("Monostable schematic")}
                 className="w-full"
               />
             </div>
           ) : (
             <div className="relative mt-4">
-              <Image src={astableformula} alt="astable formula" />
-              <Image src={astable} alt="astable schematic" className="w-full" />
+              <Image src={astableformula} alt={t("Astable formula")} />
+              <Image
+                src={astable}
+                alt={t("Astable schematic")}
+                className="w-full"
+              />
             </div>
           )}
         </div>{" "}

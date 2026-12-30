@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import stardel from "@/public/star_delta.png";
 const StarToDeltaCalculator = () => {
+  const { t } = useI18n();
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");
   const [r3, setR3] = useState("");
@@ -20,7 +22,7 @@ const StarToDeltaCalculator = () => {
       const R3 = parseFloat(r3);
 
       if (isNaN(R1) || isNaN(R2) || isNaN(R3)) {
-        setResult("Please enter valid resistances.");
+        setResult(t("Please enter valid values"));
         return;
       }
 
@@ -31,11 +33,11 @@ const StarToDeltaCalculator = () => {
 
       setResult(
         `R1: ${deltaR1.toFixed(2)} Ω\nR2: ${deltaR2.toFixed(
-          2
-        )} Ω\nR3: ${deltaR3.toFixed(2)} Ω`
+          2,
+        )} Ω\nR3: ${deltaR3.toFixed(2)} Ω`,
       );
     } catch (e) {
-      setResult("Error computing resistance values.");
+      setResult(t("Calculation error. Please check your inputs."));
     }
   };
 
@@ -45,11 +47,11 @@ const StarToDeltaCalculator = () => {
       <br />
       <br />
       <div className="p-4 w-full max-w-md mx-auto bg-gray-100 rounded-lg shadow-md">
-        <h2 className="text-lg font-bold mb-4 text-center ">
-          Star to Delta Calculator.
-        </h2>
+        <h1 className="text-lg font-bold mb-4 text-center ">
+          {t("Star to Delta Conversion")}
+        </h1>
 
-        <label className="block mb-2">Resistance R1 (Ω):</label>
+        <label className="block mb-2">{t("Resistance R1 (Ω):")}</label>
         <Input
           type="number"
           className="w-full p-2 border rounded mb-2"
@@ -57,7 +59,7 @@ const StarToDeltaCalculator = () => {
           onChange={(e) => setR1(e.target.value)}
         />
 
-        <label className="block mb-2">Resistance R2 (Ω):</label>
+        <label className="block mb-2">{t("Resistance R2 (Ω):")}</label>
         <Input
           type="number"
           className="w-full p-2 border rounded mb-2"
@@ -65,7 +67,7 @@ const StarToDeltaCalculator = () => {
           onChange={(e) => setR2(e.target.value)}
         />
 
-        <label className="block mb-2">Resistance R3 (Ω):</label>
+        <label className="block mb-2">{t("Resistance R3 (Ω):")}</label>
         <Input
           type="number"
           className="w-full p-2 border rounded mb-4"
@@ -77,7 +79,7 @@ const StarToDeltaCalculator = () => {
           className="w-full bg-gray-600 text-white p-2 rounded mb-2"
           onClick={computeR}
         >
-          Compute
+          {t("Compute")}
         </Button>
         <Button
           className="w-full bg-red-500 text-white p-2 rounded"
@@ -88,7 +90,7 @@ const StarToDeltaCalculator = () => {
             setResult(null);
           }}
         >
-          Clear
+          {t("Clear")}
         </Button>
         <div className="my-4 p-4 bg-white border rounded-md text-center">
           <div className="flex justify-center">

@@ -14,14 +14,20 @@ const NAMES = new Set([
   "Featured on Findly.tools", "Listed on Turbo0", "Fazier badge", "CircuitSkill — Featured on LaunchBuck",
   "Verified on DANG!", "Circuitskills logo", "circuitskills logo", "CircuitSkill", "Circuitskill", "mastercard",
   "NE555", "TL494", "TDA2822", "LM386", "TDA3886", "Arduino",
+  "dam", "hm", "Volts", "Amps", "Watts", "Tol", "Tol%", "Temp", "Henry (H)", "milliHenry (mH)", "microHenry (µH)", "nanoHenry (nH)", "(or {2} F)", "Formula: Fc = Flow-Fhigh", "(since ln(2) ≈ 0.693)",
+  "fsw", "Iripple", "Zobel", "L-Pad", "mA", "LED", "Ueff", "Umax", "Vp", "Vs", "Np", "Ns", "PF", "Fc", "DC", "AC", "Ohm", "milliOhm", "kOhm", "MOhm", "milliHz",
+  "+-0.25pF", "+-0.5pF", "Q (VAR)", "S (VA)", "Vin (V)", "Vout (V)", "100ppm/k", "pico", "nano", "micro", "milli", "Kilo", "Mega", "Giga",
+  "Ohms (Ω)", "kOhms (kΩ)", "C1 (Tweeter):", "L1 (Woofer):", "L1 (Tweeter):", "C2 (Woofer):", "L2 (Woofer):", "Ex: 8", "Ex: 0.5", "Ex: 3",
 ]);
+// Formulas too: no word in them.
+const FORMULA = /^[A-Za-z]{1,5} ?= ?[^a-z]*(?:F(?:low|high|c)|in|out|[^a-z])*$/;
 const keys = new Set();
 for (const f of files("app").filter((f) => /\.tsx?$/.test(f))) {
   const src = ts.createSourceFile(f, fs.readFileSync(f, "utf8"), 99, true, f.endsWith("x") ? 4 : 3);
   (function visit(n) {
     if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && /^(t|msg)$/.test(n.expression.text)) {
       const a = n.arguments[0];
-      if (a && ts.isStringLiteralLike(a) && !NAMES.has(a.text)) keys.add(a.text);
+      if (a && ts.isStringLiteralLike(a) && !NAMES.has(a.text) && !FORMULA.test(a.text)) keys.add(a.text);
     }
     ts.forEachChild(n, visit);
   })(src);
@@ -48,11 +54,15 @@ for (const lang of ready.filter((l) => l !== "en")) {
   for (const k of Object.keys(dict)) if (!keys.has(k)) error(lang, "no longer used:", k.slice(0, 90));
 }
 // Titles and descriptions sent to Google.
-for (const f of files("app/views")) {
+const pairs = [...fs.readFileSync("app/lib/calc-pages.ts", "utf8").matchAll(/title: msg\(\s*("[^"]*"),?\s*\),\s*description: msg\(\s*("[^"]*")/g)].map((m) => ["calc", JSON.parse(m[1]), JSON.parse(m[2])]);
+if (pairs.length !== 33) error("calc-pages.ts:", pairs.length, "titles read");
+for (const f of files("app/views").filter((f) => f.endsWith("View.tsx"))) {
   const s = fs.readFileSync(f, "utf8");
   const pair = [...s.matchAll(/(?:pageMetadata\(\s*lang,\s*"[^"]*",\s*msg\(\s*("(?:[^"\\]|\\.)*"),?\s*\),\s*msg\(\s*("(?:[^"\\]|\\.)*"))|(?:SEO_TITLE = msg\(\s*("[^"]*")[\s\S]*?SEO_DESCRIPTION = msg\(\s*("[^"]*"))/g)][0];
   if (!pair) { error(f, "title and description not found"); continue; }
-  const [title, description] = [pair[1] ?? pair[3], pair[2] ?? pair[4]].map((x) => JSON.parse(x));
+  pairs.push([f, ...[pair[1] ?? pair[3], pair[2] ?? pair[4]].map((x) => JSON.parse(x))]);
+}
+for (const [f, title, description] of pairs) {
   for (const lang of ready) {
     const d = lang === "en" ? {} : JSON.parse(fs.readFileSync(`app/i18n/locales/${lang}.json`, "utf8"));
     const [a, b] = [d[title] ?? title, d[description] ?? description];

@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
@@ -9,6 +10,7 @@ import inductorC from "@/public/conception_inductance_air.png";
 import Image from "next/image";
 import { appName } from "@/app/constKey/constKey";
 const InductorConception: React.FC = () => {
+  const { t } = useI18n();
   const [length, setLength] = useState("");
   const [turns, setTurns] = useState("");
   const [diameter, setDiameter] = useState("");
@@ -29,8 +31,8 @@ const InductorConception: React.FC = () => {
       { value: 0.01, label: "cm" },
       { value: 0.1, label: "dm" },
       { value: 1, label: "m" },
-      { value: 10, label: "dam" },
-      { value: 100, label: "hm" },
+      { value: 10, label: t("dam") },
+      { value: 100, label: t("hm") },
       { value: 1000, label: "km" },
     ],
     diameter: [
@@ -46,6 +48,11 @@ const InductorConception: React.FC = () => {
     const n = parseFloat(turns) || 0;
     const d = parseFloat(diameter) * diameterUnit || 0;
 
+    if (!l) {
+      setResult("-"); // no length yet: dividing by zero gives NaN
+      return;
+    }
+
     try {
       const area = 0.785 * (d * d);
       const resultValue =
@@ -54,7 +61,7 @@ const InductorConception: React.FC = () => {
     } catch (e) {
       // Handle potential errors (e.g., invalid input)
       console.error("Error calculating inductance:", e);
-      setResult("Error"); // Or a more user-friendly message
+      setResult(t("Error")); // Or a more user-friendly message
     }
   };
 
@@ -80,16 +87,16 @@ const InductorConception: React.FC = () => {
   return (
     <>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
-        <h2 className="text-2xl font-bold mb-4 text-center">
-          Inductor Conception.
-        </h2>
+        <h1 className="text-2xl font-bold mb-4 text-center">
+          {t("Inductor Design")}
+        </h1>
 
         <div className="mb-4">
           <label
             htmlFor="length"
             className="block text-gray-700 font-bold mb-2"
           >
-            Lenght:
+            {t("Length:")}
           </label>
           <div className="flex w-full">
             <Input
@@ -115,7 +122,7 @@ const InductorConception: React.FC = () => {
 
         <div className="mb-4 w-full">
           <label htmlFor="turns" className="block text-gray-700 font-bold mb-2">
-            Turns:
+            {t("Turns:")}
           </label>
           <Input
             type="number"
@@ -131,7 +138,7 @@ const InductorConception: React.FC = () => {
             htmlFor="diameter"
             className="block text-gray-700 font-bold mb-2"
           >
-            Diameter:
+            {t("Diameter:")}
           </label>
           <div className="flex w-full">
             <Input
@@ -157,7 +164,7 @@ const InductorConception: React.FC = () => {
 
         <div className="mb-4 w-full">
           <label className="block text-gray-700 font-bold mb-2">
-            Permeability:
+            {t("Permeability:")}
           </label>
           <div className="flex">
             {" "}
@@ -177,13 +184,13 @@ const InductorConception: React.FC = () => {
             onClick={computeInductor}
             className="bg-gray-600  text-white font-bold py-2 px-4 rounded "
           >
-            Compute
+            {t("Compute")}
           </Button>
           <Button
             onClick={clear}
             className="bg-red-500  text-white font-bold py-2 px-4 rounded"
           >
-            Reset
+            {t("Reset")}
           </Button>
         </div>
         <div className="my-4 p-4 bg-white border rounded-md text-center">

@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import {
   calc_h_3_title,
   calc_wrapper,
@@ -17,6 +19,7 @@ import Image from "next/image";
 const units = ["Ω", "kΩ", "MΩ"];
 
 const ResistanceCalculator = () => {
+  const { t } = useI18n();
   const [values, setValues] = useState(Array(9).fill(""));
   const [unitsSelected, setUnitsSelected] = useState(Array(9).fill("Ω"));
   const [isSerie, setIsSerie] = useState(true);
@@ -85,49 +88,70 @@ const ResistanceCalculator = () => {
     <>
       <div className={grid_container}>
         <div className={text_container}>
-          <h1 className={h_1}>Series and Parallel Resistor Calculator</h1>
+          <h1 className={h_1}>
+            {t("Series and Parallel Resistor Calculator")}
+          </h1>
           <p className={paragraph}>
-            Easily calculate the <strong>resistor equivalent</strong> for both{" "}
-            <strong>series </strong>and <strong>parallel</strong> circuits with
-            our intuitive resistor <strong>equivalent calculator</strong> .
-            Simply enter your resistor values, and instantly{" "}
-            <strong>find the resistor equivalent</strong> circuit whether
-            you&apos;re working on <strong> series</strong> or{" "}
-            <strong>resistor equivalent in parallel configurations</strong>.
-            This tool helps engineers, technicians, and students quickly
-            determine the total resistance with precision; perfect for circuit
-            design, troubleshooting, and educational use.
+            {rich(
+              t(
+                "Easily calculate the <0>resistor equivalent</0> for both <1>series</1> and <2>parallel</2> circuits with our intuitive resistor <3>equivalent calculator</3>. Simply enter your resistor values, and instantly <4>find the resistor equivalent</4> circuit whether you're working on <5>series</5> or <6>resistor equivalent in parallel configurations</6>. This tool helps engineers, technicians, and students quickly determine the total resistance with precision; perfect for circuit design, troubleshooting, and educational use.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
 
-          <h2 className={h_2}>Series Resistors</h2>
+          <h2 className={h_2}>{t("Series Resistors")}</h2>
           <p className={paragraph_bar}>
-            When resistors are connected <strong>in series</strong> , their
-            total resistance equals the sum of all resistor values:
+            {" "}
+            {rich(
+              t(
+                "When resistors are connected <0>in series</0>, their total resistance equals the sum of all resistor values:",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}{" "}
             <strong>
-              R<sub>total</sub> = R₁ + R₂ + R₃ + … + Rₙ
+              R<sub>{t("total")}</sub> = R₁ + R₂ + R₃ + … + Rₙ
             </strong>
-            A resistor series circuit increases total resistance and reduces
-            current flow. This configuration is commonly used{" "}
-            <strong> voltage dividers</strong> in and{" "}
-            <strong>current-limiting </strong>applications.
+            .{" "}
+            {rich(
+              t(
+                "A series circuit increases the total resistance and reduces the current. It is commonly used in <0>voltage dividers</0> and <0>current-limiting</0> applications.",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}
           </p>
-          <h2 className={h_2}>Parallel Resistors</h2>
+          <h2 className={h_2}>{t("Parallel Resistors")}</h2>
           <p className={paragraph_bar}>
-            In a <strong>resistor parallel circuit</strong>, the total or
-            resistor equivalent in parallel is always less than the smallest
-            resistor. It&apos;s calculated using the reciprocal formula:{" "}
+            {" "}
+            {rich(
+              t(
+                "In a <0>parallel resistor circuit</0>, the equivalent resistance is always less than the smallest resistor. It is calculated with the reciprocal formula:",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}{" "}
             <strong>
-              {" "}
-              1 / R<sub>total</sub> = 1 / R₁ + 1 / R₂ + 1 / R₃ + … + 1 / Rₙ{" "}
+              1 / R<sub>{t("total")}</sub> = 1 / R₁ + 1 / R₂ + 1 / R₃ + … + 1 /
+              Rₙ
             </strong>
-            A resistor equivalent circuit in parallel allows more current to
-            flow, making it ideal for load sharing and power distribution
-            designs.
+            .{" "}
+            {t(
+              "A parallel circuit lets more current flow, which makes it ideal for load sharing and power distribution.",
+            )}
           </p>
         </div>
         <div>
           <div className={calc_wrapper}>
-            <h3 className={calc_h_3_title}>Resistor equivalent calculator.</h3>
+            <h3 className={calc_h_3_title}>
+              {t("Equivalent Resistance Calculator")}
+            </h3>
 
             <div className="flex space-x-4 my-5">
               <button
@@ -136,7 +160,7 @@ const ResistanceCalculator = () => {
                 }`}
                 onClick={() => setIsSerie(true)}
               >
-                Serie
+                {t("Series")}
               </button>
               <button
                 className={`px-4 py-2 border rounded ${
@@ -144,7 +168,7 @@ const ResistanceCalculator = () => {
                 }`}
                 onClick={() => setIsSerie(false)}
               >
-                Parallel
+                {t("Parallel")}
               </button>
             </div>
             <div className="grid grid-cols-3 gap-2">
@@ -175,7 +199,7 @@ const ResistanceCalculator = () => {
               onClick={clear}
               className="w-full bg-red-500 text-white py-2 my-8 rounded"
             >
-              Reset
+              {t("Reset")}
             </Button>
             {result !== null && (
               <div className="my-4 p-4 bg-white border rounded-md text-center">
@@ -204,7 +228,7 @@ const ResistanceCalculator = () => {
 
             <Image
               src={resistanceserieimg}
-              alt="resistor serie parallel"
+              alt={t("Resistors in series and parallel")}
               className="rounded-md my-3"
             />
           </div>{" "}

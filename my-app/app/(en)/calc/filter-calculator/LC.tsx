@@ -1,3 +1,4 @@
+import { useI18n } from "@/app/i18n/client";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
@@ -23,6 +24,7 @@ const frequencyUnitOptions = [
 ];
 
 const LC = () => {
+  const { t } = useI18n();
   const [inductance, setInductance] = useState<string>("");
   const [capacitance, setCapacitance] = useState<string>("");
   const [frequency, setFrequency] = useState<string>("");
@@ -129,17 +131,17 @@ const LC = () => {
       const result = calculateInductance();
       return result
         ? `required inductance: ${result}`
-        : "Please enter valid values";
+        : t("Please enter valid values");
     } else if (!capacitance && inductance && frequency) {
       const result = calculateCapacitance();
       return result
         ? `required capacitance: ${result}`
-        : "Please enter valid values";
+        : t("Please enter valid values");
     } else if (!frequency && inductance && capacitance) {
       const result = calculateFrequency();
       return result
         ? `Cutoff frequency: ${result}`
-        : "Please enter valid values";
+        : t("Please enter valid values");
     }
     return "-";
   };
@@ -148,7 +150,7 @@ const LC = () => {
     <div>
       <div className="mb-4">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Inductor (L)
+          {t("Inductor (L)")}
         </label>
         <div className="flex gap-3">
           <Input
@@ -156,7 +158,7 @@ const LC = () => {
             value={inductance}
             onChange={(e) => setInductance(e.target.value)}
             className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Leave blank to calculate"
+            placeholder={t("Leave blank to calculate")}
           />
           <select
             value={inductanceUnit}
@@ -176,7 +178,7 @@ const LC = () => {
 
       <div className="mb-4">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Capacitor (C)
+          {t("Capacitor (C)")}
         </label>
         <div className="flex gap-3">
           <Input
@@ -184,7 +186,7 @@ const LC = () => {
             value={capacitance}
             onChange={(e) => setCapacitance(e.target.value)}
             className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Leave blank to calculate"
+            placeholder={t("Leave blank to calculate")}
           />
           <select
             value={capacitanceUnit}
@@ -204,7 +206,7 @@ const LC = () => {
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Resonance - CutOff Frequency (fc)
+          {t("Resonance / cutoff frequency (fc)")}
         </label>
         <div className="flex gap-3">
           <Input
@@ -212,7 +214,7 @@ const LC = () => {
             value={frequency}
             onChange={(e) => setFrequency(e.target.value)}
             className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Leave blank to calculate"
+            placeholder={t("Leave blank to calculate")}
           />
           <select
             value={frequencyUnit}
@@ -234,9 +236,9 @@ const LC = () => {
             <pre className="text-center  font-bold">
               {getResult()}
               <div className="mt-3">
-                <p> Fc = 1/(2π√(LC))</p>
-                <p>C = 1 /((2πF)² × L)</p>
-                <p>L = 1 /((2πF)² × C)</p>
+                <p> {t("Fc = 1/(2π√(LC))")}</p>
+                <p>{t("C = 1 /((2πF)² × L)")}</p>
+                <p>{t("L = 1 /((2πF)² × C)")}</p>
               </div>
             </pre>
           </div>{" "}
@@ -244,7 +246,7 @@ const LC = () => {
       </div>
       <Image
         src={RCImg}
-        alt="filter calculator, rc fiter, passband filter and lc filter"
+        alt={t("LC filter schematic")}
         className="rounded-sm mx-auto"
       />
     </div>

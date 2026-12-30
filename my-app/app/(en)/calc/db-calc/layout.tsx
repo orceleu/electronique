@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import CalcFrame from "@/app/views/CalcFrame";
+import { calcMetadata } from "@/app/lib/calc-pages";
 
-export const metadata: Metadata = {
-  title: "Decibel (dB) Calculator: Power & Voltage Ratio",
-  description:
-    "Convert between decibels and power or voltage ratios with a free online dB calculator.",
-  alternates: { canonical: "https://www.circuitskill.com/calc/db-calc" },
-};
+export const generateMetadata = () => calcMetadata("en", "db-calc");
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <CalcFrame lang="en" slug="db-calc">
+      {children}
+    </CalcFrame>
+  );
 }

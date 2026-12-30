@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { msg, rich } from "@/app/i18n/translate";
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
@@ -13,13 +15,14 @@ const frequencyUnitOptions = [
 ];
 
 const inductanceUnitOptions = [
-  { value: "H", label: "Henry (H)" },
-  { value: "mH", label: "milliHenry (mH)" },
-  { value: "µH", label: "microHenry (µH)" },
-  { value: "nH", label: "nanoHenry (nH)" },
+  { value: "H", label: msg("Henry (H)") },
+  { value: "mH", label: msg("milliHenry (mH)") },
+  { value: "µH", label: msg("microHenry (µH)") },
+  { value: "nH", label: msg("nanoHenry (nH)") },
 ];
 
 const FlybackCalculator = () => {
+  const { t } = useI18n();
   // Paramètres d'entrée
   const [vin, setVin] = useState<string>("24");
   const [vout, setVout] = useState<string>("12");
@@ -120,15 +123,15 @@ const FlybackCalculator = () => {
       <br />
       <br />
       <div className="p-4 bg-gray-100 rounded-md shadow-md max-w-2xl mx-auto">
-        <h2 className="text-xl font-bold mb-4 text-center">
-          Flyback converter calculator
-        </h2>
+        <h1 className="text-xl font-bold mb-4 text-center">
+          {t("Flyback Converter Calculator")}
+        </h1>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Colonne de gauche */}
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium mb-1">
-                Input voltage (Vin)
+                {t("Input voltage (Vin)")}
               </label>
               <div className="flex">
                 <Input
@@ -139,13 +142,13 @@ const FlybackCalculator = () => {
                 <span className="ml-2 flex items-center">V</span>
               </div>{" "}
               <p className="text-[9px] my-1">
-                DC input voltage source powering the flyback converter.
+                {t("DC input voltage source powering the flyback converter.")}
               </p>
             </div>
 
             <div>
               <label className="block text-sm font-medium mb-1">
-                Output voltage (Vout)
+                {t("Output voltage (Vout)")}
               </label>
               <div className="flex">
                 <Input
@@ -156,13 +159,13 @@ const FlybackCalculator = () => {
                 <span className="ml-2 flex items-center">V</span>
               </div>
               <p className="text-[9px] my-1">
-                Output voltage measured at the end of the circuit.
+                {t("The output voltage measured at the end of the circuit.")}
               </p>
             </div>
 
             <div>
               <label className="block text-sm font-medium mb-1">
-                Voltage on the rectifier (Vrect)
+                {t("Rectifier voltage (Vrect)")}
               </label>
               <div className="flex">
                 <Input
@@ -174,8 +177,9 @@ const FlybackCalculator = () => {
                 <span className="ml-2 flex items-center">V</span>
               </div>
               <p className="text-[9px] my-1">
-                Voltage rectified by D1 , contributing to charging the output
-                capacitor and powering the load.
+                {t(
+                  "Voltage rectified by D1 , contributing to charging the output capacitor and powering the load.",
+                )}
               </p>
             </div>
           </div>
@@ -184,7 +188,7 @@ const FlybackCalculator = () => {
           <div className="space-y-4">
             <div>
               <label className="block text-sm font-medium mb-1">
-                Windings ratio (N)
+                {t("Turns ratio (N)")}
               </label>
               <Input
                 type="number"
@@ -194,13 +198,14 @@ const FlybackCalculator = () => {
               />
             </div>
             <p className="text-[9px]">
-              Ratio between the number of turns in the primary winding Np and
-              the number of turns in the secondary winding Ns.{" "}
+              {t(
+                "Ratio between the number of turns in the primary winding Np and the number of turns in the secondary winding Ns.",
+              )}{" "}
             </p>
 
             <div>
               <label className="block text-sm font-medium mb-1">
-                Output current (Iout)
+                {t("Output current (Iout)")}
               </label>
               <div className="flex">
                 <Input
@@ -212,13 +217,13 @@ const FlybackCalculator = () => {
                 <span className="ml-2 flex items-center">A</span>
               </div>
               <p className="text-[9px] my-1">
-                The current delivered to the load.
+                {t("The current delivered to the load.")}
               </p>
             </div>
 
             <div>
               <label className="block text-sm font-medium mb-1">
-                Switching frequency (fs)
+                {t("Switching frequency (fs)")}
               </label>
               <div className="flex">
                 <Input
@@ -233,14 +238,15 @@ const FlybackCalculator = () => {
                 >
                   {frequencyUnitOptions.map((unit) => (
                     <option key={unit.value} value={unit.value}>
-                      {unit.label}
+                      {t(unit.label)}
                     </option>
                   ))}
                 </select>
               </div>
               <p className="text-[9px] my-1">
-                The the rate at which the switching device Q1 alternates between
-                the on and off.
+                {t(
+                  "The rate at which the switching device Q1 alternates between on and off.",
+                )}
               </p>
             </div>
           </div>
@@ -248,7 +254,7 @@ const FlybackCalculator = () => {
         {/* Sélecteur d'unités pour l'inductance */}
         <div className="mt-4">
           <label className="block text-sm font-medium mb-1">
-            inductance unit.
+            {t("Inductance unit")}
           </label>
           <select
             value={inductanceUnit}
@@ -257,7 +263,7 @@ const FlybackCalculator = () => {
           >
             {inductanceUnitOptions.map((unit) => (
               <option key={unit.value} value={unit.value}>
-                {unit.label}
+                {t(unit.label)}
               </option>
             ))}
           </select>
@@ -266,69 +272,94 @@ const FlybackCalculator = () => {
         <div className="mt-6 space-y-3">
           <div className="p-3 bg-blue-50 rounded-md">
             <p className="font-medium">
-              Duty cycle (D):{" "}
-              <span className="font-bold">{(dutyCycle * 100).toFixed(2)}%</span>
+              {rich(
+                t("Duty cycle (D): <0>{2}%</0>", {
+                  2: (dutyCycle * 100).toFixed(2),
+                }),
+                [(c) => <span className="font-bold">{c}</span>],
+              )}
             </p>
             <p className="text-[9px] my-1">
-              The fraction of time the power switch stays on during one complete
-              switching period.
+              {t(
+                "The fraction of time the power switch stays on during one complete switching period.",
+              )}
             </p>
           </div>
 
           <div className="p-3 bg-blue-50 rounded-md">
             <p className="font-medium">
-              Switching frequency (fs)
-              <span className="font-bold">
-                {formatFrequency(
-                  parseFloat(fs) * getFrequencyMultiplier(fsUnit),
-                )}
-              </span>
+              {rich(
+                t("Switching frequency (fs)<0>{fsUnit}</0>", {
+                  fsUnit: formatFrequency(
+                    parseFloat(fs) * getFrequencyMultiplier(fsUnit),
+                  ),
+                }),
+                [(c) => <span className="font-bold">{c}</span>],
+              )}
             </p>
           </div>
 
           <div className="p-3 bg-green-50 rounded-md">
             <p className="font-medium">
-              Peak current on the secondary side (Is,Peak):{" "}
-              <span className="font-bold">{isPeak.toFixed(4)} A</span>
+              {rich(
+                t(
+                  "Peak current on the secondary side (Is,Peak): <0>{4} A</0>",
+                  { 4: isPeak.toFixed(4) },
+                ),
+                [(c) => <span className="font-bold">{c}</span>],
+              )}
             </p>
             <p className="text-[9px] my-1">
-              The maximum current flowing through the secondary winding of the
-              transformer and into D1 during the energy transfer phase.
+              {t(
+                "The maximum current flowing through the secondary winding of the transformer and into D1 during the energy transfer phase.",
+              )}
             </p>
           </div>
 
           <div className="p-3 bg-green-50 rounded-md">
             <p className="font-medium">
-              Inductance on the secondary side (Ls):{" "}
-              <span className="font-bold">{formatInductance(ls)}</span>
+              {rich(
+                t("Inductance on the secondary side (Ls): <0>{ls}</0>", {
+                  ls: formatInductance(ls),
+                }),
+                [(c) => <span className="font-bold">{c}</span>],
+              )}
             </p>
             <p className="text-[9px] my-1">
-              The inductance of the transformer&apos;s secondary winding.
+              {t("The inductance of the transformer's secondary winding.")}
             </p>
           </div>
 
           <div className="p-3 bg-purple-50 rounded-md">
             <p className="font-medium">
-              Peak current on the primary side (Ip,Peak):{" "}
-              <span className="font-bold">{ipPeak.toFixed(4)} A</span>
+              {rich(
+                t("Peak current on the primary side (Ip,Peak): <0>{4} A</0>", {
+                  4: ipPeak.toFixed(4),
+                }),
+                [(c) => <span className="font-bold">{c}</span>],
+              )}
             </p>
 
             <p className="text-[9px] my-1">
               {" "}
-              The maximum current flowing through the primary winding of the
-              transformer and Q1 during the switch-on phase of each switching
-              cycle.
+              {t(
+                "The maximum current flowing through the primary winding of the transformer and Q1 during the switch-on phase of each switching cycle.",
+              )}
             </p>
           </div>
 
           <div className="p-3 bg-purple-50 rounded-md">
             <p className="font-medium">
-              Inductance on the primary side (Lp):{" "}
-              <span className="font-bold">{formatInductance(lp)}</span>
+              {rich(
+                t("Inductance on the primary side (Lp): <0>{lp}</0>", {
+                  lp: formatInductance(lp),
+                }),
+                [(c) => <span className="font-bold">{c}</span>],
+              )}
             </p>
             <p className="text-[9px] my-1">
               {" "}
-              The inductance of the transformer&apos;s primary winding.{" "}
+              {t("The inductance of the transformer's primary winding.")}{" "}
             </p>
           </div>
         </div>

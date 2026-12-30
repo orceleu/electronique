@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import CalcFrame from "@/app/views/CalcFrame";
+import { calcMetadata } from "@/app/lib/calc-pages";
 
-export const metadata: Metadata = {
-  title: "Frequency to Wavelength Calculator",
-  description:
-    "Convert frequency to wavelength and wavelength to frequency. Free online calculator.",
-  alternates: { canonical: "https://www.circuitskill.com/calc/frequency-calc" },
-};
+export const generateMetadata = () => calcMetadata("en", "frequency-calc");
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <CalcFrame lang="en" slug="frequency-calc">
+      {children}
+    </CalcFrame>
+  );
 }

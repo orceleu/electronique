@@ -2,34 +2,6 @@ import GetFullAccessSEO from "@/app/clientComponent/getFullAccessForSEO";
 import { Separator } from "@/components/ui/separator";
 import React from "react";
 import VoltageDropCalculator from "./containt";
-import { Metadata } from "next";
-import {
-  appName,
-  PREVIEW_IMG_META,
-  WEBSITE_URL,
-} from "@/app/constKey/constKey";
-export const metadata: Metadata = {
-  title: `Voltage drop Calculator`,
-  description:
-    "This voltage drop calculator is a simple tool that helps you determine what voltage is lost when electric current moves through a wire.",
-  keywords: ["voltage drop", "drop voltage calculator resistance"],
-  alternates: {
-    canonical: `${WEBSITE_URL}/calc/drop-voltage`,
-  },
-
-  openGraph: {
-    description:
-      "This voltage drop calculator is a simple tool that helps you determine what voltage is lost when electric current moves through a wire.",
-    siteName: `${appName}`,
-    type: "website",
-    url: `${WEBSITE_URL}`,
-    images: [
-      {
-        url: PREVIEW_IMG_META,
-      },
-    ],
-  },
-};
 
 export default function Page() {
   return (

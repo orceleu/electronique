@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import {
   calc_h_3_title,
   calc_wrapper,
@@ -16,6 +18,7 @@ import { useState } from "react";
 import ledimg from "@/public/led_resistance.png";
 import ledResistorFormula from "@/public/formulaScreen/ledResistor.png";
 export default function LedResistorCalculator() {
+  const { t } = useI18n();
   const [tensionAppliquer, setTensionAppliquer] = useState(12);
   const [nbrdeLed, setNbrdeLed] = useState(1);
   const [intensiteMa, setIntensiteMa] = useState(10);
@@ -29,7 +32,7 @@ export default function LedResistorCalculator() {
       intensiteMa !== null
     ) {
       if (tensionAppliquer <= 0) {
-        setResult("Invalid input!");
+        setResult(t("Invalid input"));
         return;
       }
 
@@ -53,7 +56,7 @@ export default function LedResistorCalculator() {
 
   const resultaFinaleLedParallele = () => {
     const voltFinal = tensionAppliquer - VTypeDeLed;
-    if (voltFinal < 0) return "Too low voltage!";
+    if (voltFinal < 0) return t("Too low voltage!");
     const intensiteFinal = nbrdeLed * (intensiteMa * 0.001);
     const calculFinalLedPar = voltFinal / intensiteFinal;
     const nbredeWatts =
@@ -68,41 +71,45 @@ export default function LedResistorCalculator() {
       <div className={grid_container}>
         <div className={text_container}>
           <h1 className={h_1}>
-            LED Resistor Calculator: Series and Parallel LEDs.
+            {t("LED Resistor Calculator: Series and Parallel LEDs.")}
           </h1>
           <p className={paragraph}>
-            Design your LED circuits safely and precisely with our{" "}
-            <strong>LED resistor calculator</strong>. Whether you&apos;re
-            connecting your LEDs in <strong>series</strong> or in{" "}
-            <strong>parallel</strong>, this tool instantly finds the perfect
-            resistor value to achieve the ideal brightness and protect your
-            LEDs.
+            {rich(
+              t(
+                "Design your LED circuits safely and precisely with our <0>LED resistor calculator</0>. Whether you're connecting your LEDs in <1>series</1> or in <2>parallel</2>, this tool instantly finds the perfect resistor value to achieve the ideal brightness and protect your LEDs.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
-          <h2 className={h_2}>Just enter your parameters:</h2>
+          <h2 className={h_2}>{t("Just enter your parameters:")}</h2>
           <p className={paragraph_bar}>
-            <strong>Supply voltage (V)</strong> ,<strong>Number of LEDs</strong>
-            , <strong>LED current (mA)</strong>,{" "}
+            <strong>{t("Supply voltage (V)")}</strong> ,
+            <strong>{t("Number of LEDs")}</strong>,{" "}
+            <strong>{t("LED current (mA)")}</strong>,{" "}
             <strong>
-              LED type or color (red, green, blue, white, etc.)
+              {t("LED type or color (red, green, blue, white, etc.)")}
             </strong>{" "}
           </p>
           <p className={paragraph_bar}>
-            The calculator automatically applies Ohm&apos;s Law and adjusts
-            based on the forward voltage typical for each LED color. You&apos;ll
-            instantly get the resistor value, power dissipation, and total
-            circuit voltage making LED design easier than ever.
+            {t(
+              "The calculator automatically applies Ohm's Law and adjusts based on the forward voltage typical for each LED color. You'll instantly get the resistor value, power dissipation, and total circuit voltage making LED design easier than ever.",
+            )}
           </p>
         </div>
         <div>
           <div className={calc_wrapper}>
-            <h3 className={calc_h_3_title}>LED resistor calculator.</h3>
+            <h3 className={calc_h_3_title}>{t("LED Resistor Calculator")}</h3>
 
             <div className="space-y-2">
               <div className="flex items-center gap-2 w-full">
                 {" "}
                 <Input
                   type="number"
-                  placeholder="Tension appliquée (V)"
+                  placeholder={t("Supply voltage (V)")}
                   value={tensionAppliquer}
                   onChange={(e) =>
                     setTensionAppliquer(parseFloat(e.target.value))
@@ -114,22 +121,22 @@ export default function LedResistorCalculator() {
               <div className="flex items-center gap-2 w-full">
                 <Input
                   type="number"
-                  placeholder="Nombre de LED"
+                  placeholder={t("Number of LEDs")}
                   value={nbrdeLed}
                   onChange={(e) => setNbrdeLed(parseFloat(e.target.value))}
                   className="w-full"
                 />
-                <p>LED</p>
+                <p>{t("LED")}</p>
               </div>
               <div className="flex items-center gap-2 w-full">
                 <Input
                   type="number"
-                  placeholder="Intensité (mA)"
+                  placeholder={t("LED current (mA)")}
                   value={intensiteMa}
                   onChange={(e) => setIntensiteMa(parseFloat(e.target.value))}
                   className="w-full"
                 />
-                <p>ma</p>
+                <p>{t("mA")}</p>
               </div>
 
               <select
@@ -137,12 +144,12 @@ export default function LedResistorCalculator() {
                 onChange={(e) => setVTypeDeLed(parseFloat(e.target.value))}
                 className="w-full border rounded p-2"
               >
-                <option value={1.8}>LED Rouge (1.8V)</option>
-                <option value={3.6}>LED Bleue (3.6V)</option>
-                <option value={3.5}>LED Verte (3.5V)</option>
-                <option value={2.2}>LED Jaune (2.2V)</option>
-                <option value={4.0}>LED Blanche (4.0V)</option>
-                <option value={3.3}>LED 1W Blanche (3.3V)</option>
+                <option value={1.8}>{t("Red LED (1.8 V)")}</option>
+                <option value={3.6}>{t("Blue LED (3.6 V)")}</option>
+                <option value={3.5}>{t("Green LED (3.5 V)")}</option>
+                <option value={2.2}>{t("Yellow LED (2.2 V)")}</option>
+                <option value={4.0}>{t("White LED (4.0 V)")}</option>
+                <option value={3.3}>{t("White LED 1 W (3.3 V)")}</option>
               </select>
               <div className="flex space-x-4">
                 <label>
@@ -151,7 +158,7 @@ export default function LedResistorCalculator() {
                     checked={checkTypeMontage}
                     onChange={() => setCheckTypeMontage(true)}
                   />
-                  Serie
+                  {t("Series")}
                 </label>
                 <label>
                   <input
@@ -159,14 +166,14 @@ export default function LedResistorCalculator() {
                     checked={!checkTypeMontage}
                     onChange={() => setCheckTypeMontage(false)}
                   />
-                  Parallel
+                  {t("Parallel")}
                 </label>
               </div>
               <Button
                 onClick={handleCompute}
                 className="w-full p-2 bg-gray-600 text-white rounded"
               >
-                Compute
+                {t("Compute")}
               </Button>
               <Button
                 onClick={() => {
@@ -177,7 +184,7 @@ export default function LedResistorCalculator() {
                 }}
                 className="w-full p-2 bg-red-500 text-white rounded"
               >
-                reset
+                {t("Reset")}
               </Button>
             </div>
 
@@ -190,12 +197,12 @@ export default function LedResistorCalculator() {
             )}
             <Image
               src={ledResistorFormula}
-              alt="led resistor formula"
+              alt={t("LED resistor formula")}
               className="my-3 rounded-md"
             />
             <Image
               src={ledimg}
-              alt="led resistor"
+              alt={t("LED resistor")}
               className="my-3 rounded-md"
             />
           </div>{" "}

@@ -1,11 +1,13 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
 import capacitorconcp from "@/public/calculator_condensator_concp.png";
 const CapacitorCalculator = () => {
+  const { t } = useI18n();
   const [surface, setSurface] = useState("");
   const [distance, setDistance] = useState("");
   const [capacitance, setCapacitance] = useState("");
@@ -45,11 +47,11 @@ const CapacitorCalculator = () => {
         setResult(
           `${(cap * convertC).toFixed(2)} ${
             capacitanceOptions.find((opt) => opt.value === convertC)?.label
-          }`
+          }`,
         );
       }
     } catch (e) {
-      setResult("Error");
+      setResult(t("Error"));
     }
   };
 
@@ -59,15 +61,15 @@ const CapacitorCalculator = () => {
       <br />
       <br />
       <div className="p-4 w-full max-w-md mx-auto bg-white rounded-lg shadow-md">
-        <h2 className="text-lg font-bold mb-4 text-center">
-          Capacitor Calculator.
-        </h2>
+        <h1 className="text-lg font-bold mb-4 text-center">
+          {t("Capacitor Calculator")}
+        </h1>
 
         <p className=" text-center text-gray-500">
-          (Leave one field empty to compute it&apos;s value).
+          {t("(Leave one field empty to compute its value)")}
         </p>
 
-        <label className="block mb-2">Surface Area:</label>
+        <label className="block mb-2">{t("Surface Area:")}</label>
         <Input
           type="number"
           className="w-full p-2 border rounded mb-2"
@@ -85,7 +87,7 @@ const CapacitorCalculator = () => {
           ))}
         </select>
 
-        <label className="block mb-2">Distance:</label>
+        <label className="block mb-2">{t("Distance:")}</label>
         <Input
           type="number"
           className="w-full p-2 border rounded mb-2"
@@ -103,7 +105,7 @@ const CapacitorCalculator = () => {
           ))}
         </select>
 
-        <label className="block mb-2">Capacitance:</label>
+        <label className="block mb-2">{t("Capacitance:")}</label>
         <Input
           type="number"
           className="w-full p-2 border rounded mb-2"
@@ -125,7 +127,7 @@ const CapacitorCalculator = () => {
           className="w-full bg-gray-600 text-white p-2 rounded mb-2"
           onClick={computeValue}
         >
-          Compute
+          {t("Compute")}
         </Button>
         <Button
           className="w-full bg-red-500 text-white p-2 rounded"
@@ -136,11 +138,13 @@ const CapacitorCalculator = () => {
             setResult(null);
           }}
         >
-          Reset
+          {t("Reset")}
         </Button>
 
         {result && (
-          <p className="mt-4 font-bold text-center">Result: {result}</p>
+          <p className="mt-4 font-bold text-center">
+            {t("Result: {result}", { result })}
+          </p>
         )}
 
         <div className="flex justify-center my-5">
