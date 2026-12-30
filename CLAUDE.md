@@ -1,0 +1,102 @@
+# CLAUDE.md
+
+CircuitSkill main site, https://www.circuitskill.com: Next.js 16, Firebase sign-in, Stripe, Tailwind 3. All the code is in `my-app/`. The user (Djovany Levasseur) writes in French: answer in short, plain French.
+
+**Update this file whenever a status below changes.**
+
+## Two different projects: do not mix them up
+
+- **This repo**: `orceleu/electronique` = the main site. It belongs to the user's partner, Orcel Euler; the user can push but is not an administrator. The Vercel project and the domain are not in the user's Vercel account.
+- **The store**: `skywalker2k17/circuitskill-store`, folder `cs` on the PC, https://circuitskill-store.vercel.app. Another Claude session looks after it: do not touch it from here.
+- Before any commit or deployment, check `git remote -v` and the site really online.
+- **A push to `main` should put the site online** (Vercel deployed the last commits). Ask the user before pushing, and `git pull` first: Orcel works here too.
+
+## Status on 2026-12-30 (read from the code and the live pages; nothing changed yet)
+
+- English only. 129 addresses in the sitemap. `app/robots.ts`, `app/sitemap.ts`, an image sitemap and an IndexNow route exist.
+- No hreflang, no `x-default`. The only JSON-LD is on the home page.
+- Of 61 page files, about 38 have their own title and 37 a canonical. The others show the default title (`/tutor`, `/offre` for example): give them one, or `noindex` if they are private.
+- `sitemap.ts` uses today's date for every page: replace it with real change dates. `robots.ts` points to the sitemap without `www`, while the site's address is `www`: align them.
+- **No consent request at all**: GA4 (`G-PGV109QGSL`) loads for everyone in `app/layout.tsx`, and the Meta pixel is in the code too, with events also sent from the server (`/api/meta/capi`).
+- AdSense: `ads.txt` is online and components exist, but no page uses them.
+
+## To settle first
+
+1. Orcel's agreement: these changes touch the whole site.
+2. Who has access to Vercel, the domain's DNS, Search Console, GA4 and Meta. Look for what already exists before creating anything.
+
+## Languages: 56, same list as StockEasy and ExpiTracker
+
+URL code, which is also the `hreflang` and `<html lang>` value:
+
+`en` (default), `fr`, `es`, `pt`, `ar`, `tr`, `de`, `id`, `ru`, `hi`, `sw`, `bn`, `ur`, `vi`, `th`, `ja`, `ko`, `am`, `ms`, `fil`, `it`, `pl`, `ro`, `nl`, `bg`, `hr`, `cs`, `da`, `el`, `et`, `fi`, `hu`, `is`, `lv`, `lt`, `nb`, `sk`, `sl`, `sv`, `sq`, `hy`, `az`, `km`, `zh-Hans`, `zh-Hant`, `ka`, `fa`, `he`, `lo`, `mn`, `my`, `ne`, `mk`, `sr`, `si`, `uk`
+
+- Three codes differ from the apps: `no` → `nb`, `zh` → `zh-Hans`, `zh_TW` → `zh-Hant`. Play Store codes (`iw-IL`, `zh-CN`…) are not used here.
+- Right-to-left: `ar`, `ur`, `fa`, `he`.
+- Left out by the user's decision: Haitian Creole, Uzbek, Turkmen.
+
+## SEO: one version per language, not per country
+
+The apps target 178 countries on Google Play. A website has no country list: it is reachable everywhere, and Google matches people by language. So:
+
+- **56 language versions cover the 178 countries.** Do not create country pages (`fr-FR`, `fr-HT`, `fr-CA`…): price and content would be the same, so they would be duplicates. Add a country version only if something real differs (currency, offer, law).
+
+**URLs**: English keeps its present addresses, so nothing already in Google is lost; the others get a folder: `/fr`, `/fr/calc/ohms-law`. Slugs stay in English. 129 pages × 56 = 7,224 addresses: split the sitemap by language, and add a page's translations only when they are complete. Checkout, account and private pages stay `noindex` and out of the sitemap.
+
+**Every indexable page needs**
+- its own title (about 60 characters) and description (about 155) in its language;
+- a canonical pointing to itself, never to the English page;
+- `hreflang` links to all 56 versions including itself, plus `x-default` = English. They must be reciprocal, otherwise Google ignores them;
+- the right `<html lang>` and `dir`;
+- translated Open Graph title, description and image;
+- JSON-LD that matches the page: `WebApplication` for calculators, `Course` for courses, `BreadcrumbList`. No rating markup without real, visible reviews of that item.
+
+**Site-wide**
+- Language alternates in `app/sitemap.ts`. Use the real last change as `lastModified`.
+- Visible language picker with real links, so Google and visitors can reach every version.
+- **No automatic redirect by IP or browser language**: Googlebot mostly crawls from the USA and would miss the other versions. A small dismissible suggestion is fine.
+- One constant for the site address (`WEBSITE_URL` in `app/constKey/constKey.ts` today).
+- Pages stay static (`generateStaticParams`).
+
+**Texts: same method as the Play Store listings**
+- Adapt, do not translate word for word: title and description use the words people really type in that language ("simulateur de circuit", "calculadora de resistencias"). Check them with a search in that language.
+- Translate the whole page. An English page with a translated title is a duplicate, and masses of thin automatic pages can be treated as spam by Google.
+- Pages in order: home, calculators, components, courses, then schematics. Languages in waves, all strings complete for each: first `en fr es pt de it ar hi id ru tr ja`, look at Search Console, then the others. All 56 remain the goal.
+- Texts written by Claude are not checked by native speakers. Least sure: Burmese, Khmer, Lao, Sinhala, Mongolian.
+- Never invent reviews, user numbers or features. Formulas, units and component names must stay exact.
+
+**In the code**
+- One file per language in `locales/`, and a test or script that fails if a key is missing, a variable is lost, a title is too long, or an `hreflang` is not reciprocal.
+- Texts are written inside the pages today: move them to the locale files page by page. A `[lang]` folder must not break the present English addresses, the API routes or the Stripe and Firebase return addresses.
+- Right-to-left: Tailwind 3 logical classes (`ms-`, `pe-`, `start-`, `text-start`), arrows flipped, no `tracking-*` in Arabic script. Schematics, prices and code stay left-to-right.
+- Stripe Checkout: pass `locale` when Stripe supports the language, otherwise `auto`.
+- Fonts: check Burmese, Khmer, Lao, Sinhala, Amharic, Georgian and Armenian on screen.
+- Long languages (German, Finnish, Greek) overflow buttons first: look at a phone-width screenshot of every language.
+- Next.js 16 differs from older versions: read its own documentation first.
+
+## Consent for Europe
+
+Applies to the EEA (EU, Iceland, Liechtenstein, Norway), the United Kingdom and Switzerland. AdMob's UMP form, used in the apps, is for apps only: the site needs its own.
+
+- **Before consent, no Google script and no statistics cookie.** Load GA4 and the Meta pixel only after "Accept", and block `/api/meta/capi` on the server too: hiding the pixel in the browser is not enough.
+- Banner with "Accept" and "Refuse" equally visible, nothing pre-ticked, link to the privacy policy, translated in the 56 languages and right-to-left where needed.
+- A "Cookie choices" link in the footer reopens it: withdrawing must be as easy as accepting. Remember a refusal and do not ask again on each page.
+- Google Consent Mode v2: `analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`, all `denied` by default there. The Meta pixel is advertising: ask for statistics and advertising separately, or name both clearly.
+- Country comes from Vercel's `x-vercel-ip-country` header, read by a small endpoint so pages stay static. Country unknown: treat as Europe. Elsewhere: no banner, statistics on, as in the apps.
+- If AdSense is ever added, Google requires a certified consent platform in these countries (for example its own "Privacy & messaging"): this banner would not be enough.
+- Stripe's payment page sets its own necessary cookies: no consent needed, but mention it in the privacy policy.
+- Never send names, emails or payment session IDs to GA4. The Meta code can send an email or phone number in hashed form: that is still personal data, so only after consent.
+- Check that `/privacy` covers GA4, Meta, Stripe, Firebase and the AI tutor, and update it with the banner.
+- Selling to European consumers also needs terms of sale, seller identity, a refund/withdrawal rule for digital products, and VAT. Ask the user; do not invent any of it.
+
+## Full setup, in this order
+
+1. Consent banner first: the site already collects statistics from European visitors without asking.
+2. SEO corrections on the English pages (titles, canonicals, sitemap, robots, JSON-LD).
+3. Languages, in waves.
+4. **Search Console**: look for an existing property first; a domain property needs a DNS record. Send the sitemap; follow "Pages" and "Rich results". (Google removed its hreflang report: rely on our own test.)
+5. **GA4**: keep the existing property. Key events: sign-up, checkout started, purchase. Link it to Search Console.
+6. **Bing Webmaster Tools** (imports from Search Console), IndexNow (route already in the code); Yandex and Naver for Russian and Korean if useful.
+7. PageSpeed on a phone, and a sharing preview test.
+
+Ask the user before creating any account or property, changing DNS, pushing, or paying for anything. The user types passwords and codes.
