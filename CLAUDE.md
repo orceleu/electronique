@@ -7,23 +7,23 @@ CircuitSkill main site, https://www.circuitskill.com: Next.js 16, Firebase sign-
 ## Two different projects: do not mix them up
 
 - **This repo**: `orceleu/electronique` = the main site. It belongs to the user's partner, Orcel Euler; the user can push but is not an administrator. The Vercel project and the domain are not in the user's Vercel account.
-- **The store**: `skywalker2k17/circuitskill-store`, folder `cs` on the PC, https://circuitskill-store.vercel.app. Another Claude session looks after it: do not touch it from here.
+- **The store**: `skywalker2k17/cs` (named `circuitskill-store` until 2026-12-30), folder `cs` on the PC, https://circuitskill-store.vercel.app. Another Claude session looks after it: do not touch it from here.
 - Before any commit or deployment, check `git remote -v` and the site really online.
 - **A push to `main` should put the site online** (Vercel deployed the last commits). Ask the user before pushing, and `git pull` first: Orcel works here too.
 
-## Status on 2026-12-30 (read from the code and the live pages; nothing changed yet)
+## Status on 2026-12-30 (read from the code and the live pages)
 
 - English only. 129 addresses in the sitemap. `app/robots.ts`, `app/sitemap.ts`, an image sitemap and an IndexNow route exist.
 - No hreflang, no `x-default`. The only JSON-LD is on the home page.
 - Of 61 page files, about 38 have their own title and 37 a canonical. The others show the default title (`/tutor`, `/offre` for example): give them one, or `noindex` if they are private.
 - `sitemap.ts` uses today's date for every page: replace it with real change dates. `robots.ts` points to the sitemap without `www`, while the site's address is `www`: align them.
-- **No consent request at all**: GA4 (`G-PGV109QGSL`) loads for everyone in `app/layout.tsx`, and the Meta pixel is in the code too, with events also sent from the server (`/api/meta/capi`).
+- **Consent for Europe: done** (see below). GA4 (`G-PGV109QGSL`), the Meta pixel and the server events (`/api/meta/capi`) wait for it.
+- To report to Orcel, not changed: `Purchase` is missing from the event lists of `meta-tracking.ts` and of the `/api/meta/capi` route, so purchases are refused by our server (400) and reach Meta only as a custom browser event; `loginPoppup.tsx` prints the visitor's password in the browser console; `npm run lint` does not work (ESLint configuration).
 - AdSense: `ads.txt` is online and components exist, but no page uses them.
 
 ## To settle first
 
-1. Orcel's agreement: these changes touch the whole site.
-2. Who has access to Vercel, the domain's DNS, Search Console, GA4 and Meta. Look for what already exists before creating anything.
+The user confirmed on 2026-12-30 that these changes are agreed. Still to find out: Who has access to Vercel, the domain's DNS, Search Console, GA4 and Meta. Look for what already exists before creating anything.
 
 ## Languages: 56, same list as StockEasy and ExpiTracker
 
@@ -76,6 +76,15 @@ The apps target 178 countries on Google Play. A website has no country list: it 
 
 ## Consent for Europe
 
+**Built on 2026-12-30:**
+- `app/lib/consent-rules.ts`: countries, cookie `cs_consent` (6 months), rule shared by browser and server. Change `VERSION` to ask everyone again, for example when a tracker is added.
+- `app/lib/consent.ts`: state and Google Consent Mode. `app/clientComponent/ConsentManager.tsx` is the **only** place that may load a tracker: never put one back in `layout.tsx`.
+- `app/clientComponent/ConsentBanner.tsx`, texts in `app/lib/consent-texts.ts` (24 European languages, by browser language, not checked by native speakers). "Cookie choices" is in the footer.
+- `/api/consent-region` gives the visitor's region; `/api/meta/capi` answers 204 and sends nothing without consent.
+- Local build: `npm run build` needs dummy values for `PRIVATE_STRIPE_SECRET_KEY`, `RESEND_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY` and `WEBHOOK_SECRET`. To test a country, send the header `x-vercel-ip-country`, and block Google and Meta addresses so that no test visit is counted.
+
+**Rules to keep:**
+
 Applies to the EEA (EU, Iceland, Liechtenstein, Norway), the United Kingdom and Switzerland. AdMob's UMP form, used in the apps, is for apps only: the site needs its own.
 
 - **Before consent, no Google script and no statistics cookie.** Load GA4 and the Meta pixel only after "Accept", and block `/api/meta/capi` on the server too: hiding the pixel in the browser is not enough.
@@ -91,7 +100,7 @@ Applies to the EEA (EU, Iceland, Liechtenstein, Norway), the United Kingdom and 
 
 ## Full setup, in this order
 
-1. Consent banner first: the site already collects statistics from European visitors without asking.
+1. Done: consent banner.
 2. SEO corrections on the English pages (titles, canonicals, sitemap, robots, JSON-LD).
 3. Languages, in waves.
 4. **Search Console**: look for an existing property first; a domain property needs a DNS record. Send the sitemap; follow "Pages" and "Rich results". (Google removed its hreflang report: rely on our own test.)

@@ -21,9 +21,10 @@ import {
   IoLogoPinterest,
 } from "react-icons/io5";
 import { FaThreads, FaTiktok } from "react-icons/fa6";
-import { Mail, ShieldCheck, Info } from "lucide-react";
+import { Cookie, Mail, ShieldCheck, Info } from "lucide-react";
 
 // Components
+import { openConsentBanner } from "../lib/consent";
 import ReportAndSuggestion from "./reportAndSuggestion";
 
 const Footer: React.FC = () => {
@@ -81,6 +82,16 @@ const Footer: React.FC = () => {
                     label="Privacy Policy"
                     icon={<ShieldCheck className="w-3 h-3" />}
                   />
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={openConsentBanner}
+                    className="flex items-center gap-2 text-sm text-slate-400 hover:text-emerald-400 transition-colors duration-200"
+                  >
+                    <Cookie className="w-3 h-3" />
+                    Cookie choices
+                  </button>
                 </li>
               </ul>
             </div>

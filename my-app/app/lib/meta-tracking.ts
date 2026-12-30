@@ -1,5 +1,7 @@
 "use client";
 
+import { whenMarketingAllowed } from "./consent";
+
 declare global {
   interface Window {
     fbq?: (...args: any[]) => void;
@@ -58,6 +60,14 @@ export function trackMetaEvent(
 ) {
   if (typeof window === "undefined") return;
 
+  whenMarketingAllowed(() => sendMetaEvent(eventName, data, userData));
+}
+
+function sendMetaEvent(
+  eventName: MetaEventName,
+  data: MetaEventData,
+  userData?: MetaUserData,
+) {
   const eventId = crypto.randomUUID();
 
   // Browser Pixel

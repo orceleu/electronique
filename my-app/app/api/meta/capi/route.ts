@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
+import { CONSENT_COOKIE, marketingAllowed } from "@/app/lib/consent-rules";
 
 export const runtime = "nodejs";
 
@@ -127,6 +128,16 @@ function isValidSourceUrl(value: unknown): value is string {
 
 export async function POST(request: NextRequest) {
   try {
+    // Without consent nothing is sent to Meta, whatever the browser asks.
+    if (
+      !marketingAllowed(
+        request.cookies.get(CONSENT_COOKIE)?.value,
+        request.headers.get("x-vercel-ip-country"),
+      )
+    ) {
+      return new NextResponse(null, { status: 204 });
+    }
+
     if (!PIXEL_ID || !ACCESS_TOKEN || !API_VERSION) {
       return NextResponse.json(
         { error: "Meta CAPI is not configured" },

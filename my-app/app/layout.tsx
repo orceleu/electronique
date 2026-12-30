@@ -3,9 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from "./auth/context/AuthContext";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import NavBar from "./clientComponent/navBar";
-import MetaPixel from "./clientComponent/MetaPixel";
+import ConsentManager from "./clientComponent/ConsentManager";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -35,10 +34,9 @@ export default function RootLayout({
           {children}
 
           <Toaster />
-          <MetaPixel />
+          <ConsentManager />
         </body>
       </AuthProvider>
-      <GoogleAnalytics gaId="G-PGV109QGSL" />
     </html>
   );
 }

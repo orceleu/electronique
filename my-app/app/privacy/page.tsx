@@ -28,10 +28,10 @@ const PrivacyPolicyPage = () => {
 
       <main className="max-w-3xl mx-auto py-10 px-4">
         <h1 className="text-3xl font-bold mb-6">Privacy Policy</h1>
-        <p className="text-sm mb-2">Last updated: June 10, 2025</p>
+        <p className="text-sm mb-2">Last updated: December 30, 2026</p>
 
         <p className="mb-4">
-          At <strong>CircuitSkill</strong> (https://circuitskills.app), your
+          At <strong>CircuitSkill</strong> (https://www.circuitskill.com), your
           privacy is a top priority. This Privacy Policy explains what data we
           collect, how we use it, and your rights regarding your information.
         </p>
@@ -44,7 +44,8 @@ const PrivacyPolicyPage = () => {
             info)
           </li>
           <li>
-            Usage data: pages visited, session duration (anonymous analytics)
+            Usage data: pages visited, session duration and actions on the site,
+            measured with Google Analytics and Meta
           </li>
         </ul>
 
@@ -55,6 +56,7 @@ const PrivacyPolicyPage = () => {
           <li>To manage your account and provide access to the platform</li>
           <li>To ensure security and improve user experience</li>
           <li>To analyze usage and improve the service</li>
+          <li>To measure our advertising</li>
         </ul>
 
         <h2 className="text-xl font-semibold mt-6 mb-2">3. Data Sharing</h2>
@@ -64,6 +66,12 @@ const PrivacyPolicyPage = () => {
         <ul className="list-disc list-inside mb-4">
           <li>Stripe (payment processing)</li>
           <li>Firebase (authentication and data storage)</li>
+          <li>Google (Google Analytics, visit statistics)</li>
+          <li>
+            Meta (advertising measurement): pages visited and actions, IP
+            address, browser type, Meta cookies and, for some actions, your
+            email address in hashed form
+          </li>
           <li>Authorities if legally required</li>
         </ul>
 
@@ -76,8 +84,12 @@ const PrivacyPolicyPage = () => {
 
         <h2 className="text-xl font-semibold mt-6 mb-2">5. Cookies</h2>
         <p className="mb-4">
-          We use cookies to maintain your session and enhance your experience.
-          You may disable cookies via your browser settings.
+          Some cookies are necessary to keep you signed in and to remember your
+          choices. Google Analytics and Meta cookies are optional. In the
+          European Economic Area, the United Kingdom and Switzerland, they are
+          used only if you agree. Wherever you are, you can refuse them or change
+          your choice at any time with &quot;Cookie choices&quot; at the bottom
+          of the page. Your choice is kept for six months.
         </p>
 
         <h2 className="text-xl font-semibold mt-6 mb-2">6. Your Rights</h2>
