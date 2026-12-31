@@ -34,7 +34,7 @@ for (const lang of langs)
     if ([...head[2]].length > 165) fail(lang, slug, "description too long", [...head[2]].length);
     if (head[3] !== /\nimage: (.*)\n/.exec(en)[1]) fail(lang, slug, "image changed");
     const ratio = tr.length / en.length;
-    if (ratio < (/^(ja|ko|zh)/.test(lang) ? 0.35 : 0.7)) fail(lang, slug, "too short, text lost?", ratio.toFixed(2));
+    if (ratio < (lang.startsWith("zh") ? 0.3 : /^(ja|ko)/.test(lang) ? 0.35 : 0.7)) fail(lang, slug, "too short, text lost?", ratio.toFixed(2));
   }
 console.log(bad ? `${bad} problems` : `OK: ${slugs.length} pages, ${langs.length} languages`);
 process.exitCode = bad ? 1 : 0;

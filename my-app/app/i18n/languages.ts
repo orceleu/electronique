@@ -387,6 +387,16 @@ export const COMPONENT_LANGS = [
   "ru",
   "tr",
   "ja",
+  "zh-Hans",
+  "vi",
+  "ko",
+  "pl",
+  "nl",
+  "uk",
+  "bn",
+  "fa",
+  "th",
+  "zh-Hant",
 ];
 
 /** Pages that exist in every ready language. */
