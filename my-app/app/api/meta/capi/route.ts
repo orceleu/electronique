@@ -19,6 +19,7 @@ const STANDARD_EVENTS = new Set([
   "AddToWishlist",
   "AddToCart",
   "AddPaymentInfo",
+  "Purchase",
 ]);
 
 const CUSTOM_EVENTS = new Set([
@@ -124,6 +125,51 @@ function isValidSourceUrl(value: unknown): value is string {
   } catch {
     return false;
   }
+}
+
+function sanitizeCustomData(
+  input: unknown,
+): Record<string, unknown> | undefined {
+  if (!input || typeof input !== "object" || Array.isArray(input)) {
+    return undefined;
+  }
+
+  const clean: Record<string, unknown> = {
+    ...(input as Record<string, unknown>),
+  };
+
+  const rawValue = clean.value;
+  const numericValue =
+    typeof rawValue === "number"
+      ? rawValue
+      : typeof rawValue === "string"
+        ? Number(rawValue.replace(",", ".").replace(/[^0-9.-]/g, ""))
+        : NaN;
+
+  const currency =
+    typeof clean.currency === "string"
+      ? clean.currency.trim().toUpperCase()
+      : "";
+
+  const isValidValue = Number.isFinite(numericValue) && numericValue > 0;
+  const isValidCurrency = /^[A-Z]{3}$/.test(currency);
+
+  if (isValidValue && isValidCurrency) {
+    clean.value = Number(numericValue.toFixed(2));
+    clean.currency = currency;
+  } else {
+    delete clean.value;
+    delete clean.currency;
+  }
+
+  // Nettoyage optionnel des champs vides/invalides
+  for (const [key, val] of Object.entries(clean)) {
+    if (val === undefined || val === null || val === "") {
+      delete clean[key];
+    }
+  }
+
+  return Object.keys(clean).length > 0 ? clean : undefined;
 }
 
 export async function POST(request: NextRequest) {
@@ -236,11 +282,8 @@ export async function POST(request: NextRequest) {
       userData.external_id = [externalId];
     }
 
-    // Données personnalisées
-    const safeCustomData =
-      customData && typeof customData === "object" && !Array.isArray(customData)
-        ? customData
-        : undefined;
+    // Données personnalisées nettoyées
+    const safeCustomData = sanitizeCustomData(customData);
 
     // Payload Meta CAPI
     const payload = {

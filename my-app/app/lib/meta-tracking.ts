@@ -17,11 +17,11 @@ type MetaEventName =
   | "AddToWishlist"
   | "AddToCart"
   | "AddPaymentInfo"
+  | "Purchase"
   | "EbookDownloaded"
   | "SchematicDownloaded"
   | "SimulatorStarted"
   | "CalculatorUsed"
-  | "Purchase"
   | "VideoPlayed";
 
 type MetaEventData = {
@@ -51,7 +51,45 @@ const STANDARD_EVENTS = new Set([
   "AddToWishlist",
   "AddToCart",
   "AddPaymentInfo",
+  "Purchase",
 ]);
+
+function sanitizeCustomData(data: MetaEventData = {}): MetaEventData {
+  const clean: MetaEventData = { ...data };
+
+  const rawValue = clean.value as unknown;
+  const numericValue =
+    typeof rawValue === "number"
+      ? rawValue
+      : typeof rawValue === "string"
+        ? Number(rawValue.replace(",", ".").replace(/[^0-9.-]/g, ""))
+        : NaN;
+
+  const rawCurrency =
+    typeof clean.currency === "string"
+      ? clean.currency.trim().toUpperCase()
+      : "";
+
+  const isValidValue = Number.isFinite(numericValue) && numericValue > 0;
+  const isValidCurrency = /^[A-Z]{3}$/.test(rawCurrency);
+
+  if (isValidValue && isValidCurrency) {
+    clean.value = Number(numericValue.toFixed(2));
+    clean.currency = rawCurrency;
+  } else {
+    delete clean.value;
+    delete clean.currency;
+  }
+
+  for (const key of Object.keys(clean) as (keyof MetaEventData)[]) {
+    const val = clean[key];
+    if (val === undefined || val === null || val === "") {
+      delete clean[key];
+    }
+  }
+
+  return clean;
+}
 
 export function trackMetaEvent(
   eventName: MetaEventName,
@@ -69,15 +107,16 @@ function sendMetaEvent(
   userData?: MetaUserData,
 ) {
   const eventId = crypto.randomUUID();
+  const cleanData = sanitizeCustomData(data);
 
   // Browser Pixel
   if (window.fbq) {
     if (STANDARD_EVENTS.has(eventName)) {
-      window.fbq("track", eventName, data, {
+      window.fbq("track", eventName, cleanData, {
         eventID: eventId,
       });
     } else {
-      window.fbq("trackCustom", eventName, data, {
+      window.fbq("trackCustom", eventName, cleanData, {
         eventID: eventId,
       });
     }
@@ -95,7 +134,7 @@ function sendMetaEvent(
       eventName,
       eventId,
       eventSourceUrl: window.location.origin + window.location.pathname,
-      customData: data,
+      customData: cleanData,
       userData,
     }),
   }).catch((error) => {
