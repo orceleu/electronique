@@ -1,5 +1,6 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
 import { appName } from "@/app/constKey/constKey";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +12,7 @@ import React from "react";
 import impedancerlcimg from "@/public/impedance_r_l_c.png";
 
 export default function ImpedanceCalculator() {
+  const { t } = useI18n();
   const [circuitType, setCircuitType] = useState("rl");
   const [resistance, setResistance] = useState(1000);
   const [resistanceUnit, setResistanceUnit] = useState("Ω");
@@ -62,26 +64,26 @@ export default function ImpedanceCalculator() {
           <ArrowLeftIcon />
         </Button>
         <pre className="my-auto mx-auto text-gray-700 font-bold text-center">
-          {appName}: RL/C reactance calculation.
+          {t("{appName}: RL/C reactance calculation.", { appName })}
         </pre>
       </div>
       <div className="max-w-md mx-auto p-4 rounded-md mt-[100px] shadow-md bg-gray-100">
-        <h2 className="text-xl font-bold text-center mb-4">
-          Impedance calculator.
-        </h2>
+        <h1 className="text-xl font-bold text-center mb-4">
+          {t("Impedance Calculator")}
+        </h1>
         <div className="mb-4">
-          <label className="block font-semibold">Circuit type:</label>
+          <label className="block font-semibold">{t("Circuit type:")}</label>
           <select
             className="border p-2 w-full"
             value={circuitType}
             onChange={(e) => setCircuitType(e.target.value)}
           >
-            <option value="rl">RL (Resistance - Inductance)</option>
-            <option value="rc">RC (Resistance - Capacitance)</option>
+            <option value="rl">{t("RL (Resistance - Inductance)")}</option>
+            <option value="rc">{t("RC (Resistance - Capacitance)")}</option>
           </select>
         </div>
         <div className="mb-4">
-          <label className="block font-semibold">Resistance:</label>
+          <label className="block font-semibold">{t("Resistance:")}</label>
           <div className="flex">
             <Input
               type="number"
@@ -102,7 +104,7 @@ export default function ImpedanceCalculator() {
         </div>
         {circuitType === "rl" && (
           <div className="mb-4">
-            <label className="block font-semibold">Inductor:</label>
+            <label className="block font-semibold">{t("Inductor:")}</label>
             <div className="flex">
               <Input
                 type="number"
@@ -124,7 +126,7 @@ export default function ImpedanceCalculator() {
         )}
         {circuitType === "rc" && (
           <div className="mb-4">
-            <label className="block font-semibold">Capacitor:</label>
+            <label className="block font-semibold">{t("Capacitor:")}</label>
             <div className="flex">
               <Input
                 type="number"
@@ -146,7 +148,7 @@ export default function ImpedanceCalculator() {
           </div>
         )}
         <div className="mb-4">
-          <label className="block font-semibold">Frequency:</label>
+          <label className="block font-semibold">{t("Frequency:")}</label>
           <div className="flex">
             <Input
               type="number"
@@ -167,7 +169,9 @@ export default function ImpedanceCalculator() {
         </div>
         <div className="p-2 border rounded-md bg-white my-10">
           <pre className="whitespace-pre-wrap font-bold text-center">
-            Impedance: {calculateImpedance()} Ω
+            {t("Impedance: {calculateImpedance} Ω", {
+              calculateImpedance: calculateImpedance(),
+            })}
           </pre>
         </div>
 

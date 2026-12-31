@@ -1,18 +1,20 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useState, useEffect } from "react";
 
 const CeramicCapacitorCalculator: React.FC = () => {
+  const { t } = useI18n();
   const [inputValue, setInputValue] = useState("");
   const [result, setResult] = useState("");
   const [tolerance, setTolerance] = useState("C"); // Default tolerance
   const tolerances = [
-    { value: "C", label: "+-0.25pF" },
+    { value: "C", label: t("+-0.25pF") },
     { value: "J", label: "+-5%" },
     { value: "K", label: "+-10%" },
     { value: "M", label: "+-20%" },
-    { value: "D", label: "+-0.5pF" },
+    { value: "D", label: t("+-0.5pF") },
     { value: "Z", label: "-20 +80%" },
     { value: "F", label: "+-1%" },
     { value: "G", label: "+-2%" },
@@ -25,7 +27,7 @@ const CeramicCapacitorCalculator: React.FC = () => {
       setResult(
         `${enteredValue} pF ${
           tolerances.find((t) => t.value === tolerance)?.label || ""
-        }`
+        }`,
       );
       return;
     }
@@ -39,7 +41,7 @@ const CeramicCapacitorCalculator: React.FC = () => {
       multiplierDigit === "8" ||
       multiplierDigit === "9"
     ) {
-      setResult("Invalid multiplier digit (7, 8, or 9).");
+      setResult(t("Invalid multiplier digit (7, 8, or 9)."));
       return;
     }
 
@@ -79,7 +81,7 @@ const CeramicCapacitorCalculator: React.FC = () => {
     setResult(
       `${calculatedValue} ${unit} ${
         tolerances.find((t) => t.value === tolerance)?.label || ""
-      }`
+      }`,
     );
   };
 
@@ -95,16 +97,16 @@ const CeramicCapacitorCalculator: React.FC = () => {
   return (
     <>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
-        <h2 className="text-2xl font-bold mb-4">
-          Ceramic Capacitor Calculator.
-        </h2>
+        <h1 className="text-2xl font-bold mb-4">
+          {t("Ceramic Capacitor Calculator")}
+        </h1>
 
         <div className="flex items-center gap-3 mb-4 w-full ">
           <label
             htmlFor="inputValue"
             className="block text-gray-700 font-bold mb-2"
           >
-            Value:
+            {t("Value:")}
           </label>
           <Input
             type="number"
@@ -119,7 +121,7 @@ const CeramicCapacitorCalculator: React.FC = () => {
               htmlFor="tolerance"
               className="block text-gray-700 font-bold "
             >
-              Tolerance:
+              {t("Tolerance:")}
             </label>
             <select
               id="tolerance"
@@ -141,20 +143,20 @@ const CeramicCapacitorCalculator: React.FC = () => {
             onClick={computeCapacitor}
             className="bg-gray-600  text-white font-bold py-2 px-4 rounded mr-2"
           >
-            Compute
+            {t("Compute")}
           </Button>
           <Button
             onClick={clear}
             className="bg-gray-500 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded"
           >
-            Clear
+            {t("Clear")}
           </Button>
         </div>
 
         {result && (
           <div className="p-2 border rounded-md bg-white my-10">
             <pre className="whitespace-pre-wrap font-bold text-center">
-              Result: {result}
+              {t("Result: {result}", { result })}
             </pre>
           </div>
         )}

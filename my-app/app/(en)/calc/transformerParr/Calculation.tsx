@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
@@ -22,6 +24,7 @@ import {
   text_container,
 } from "@/app/constKey/constKey";
 export default function TransformerCalculator() {
+  const { t } = useI18n();
   const [up, setUp] = useState("");
   const [us, setUs] = useState("");
   const [np, setNp] = useState("");
@@ -31,7 +34,7 @@ export default function TransformerCalculator() {
   const handleCompute = () => {
     if (!np && !ns && !up && !us) {
       alert(
-        "Veuillez remplir au moins trois champs pour calculer le quatrième."
+        "Veuillez remplir au moins trois champs pour calculer le quatrième.",
       );
       return;
     }
@@ -54,7 +57,7 @@ export default function TransformerCalculator() {
         setUp(result.toString());
       }
     } catch (e) {
-      alert("Erreur de calcul. Veuillez vérifier les valeurs saisies.");
+      alert(t("Calculation error. Please check your inputs."));
     }
   };
 
@@ -70,72 +73,67 @@ export default function TransformerCalculator() {
     <>
       <div className={grid_container}>
         <div className={text_container}>
-          <h1 className={h_1}>Ideal Transformer Calculator</h1>
+          <h1 className={h_1}>{t("Ideal Transformer Calculator")}</h1>
           <p className={paragraph}>
-            Our Ideal Transformer Calculator lets you instantly determine the
-            primary or secondary voltage of a transformer, as well as the turn
-            ratio, using the key parameters Vp, Vs, Np, and Ns. With this
-            intuitive tool, you can quickly calculate any variable from the
-            others—perfect for students, hobbyists, and electronics engineers.
+            {t(
+              "Our Ideal Transformer Calculator lets you instantly determine the primary or secondary voltage of a transformer, as well as the turn ratio, using the key parameters Vp, Vs, Np, and Ns. With this intuitive tool, you can quickly calculate any variable from the others—perfect for students, hobbyists, and electronics engineers.",
+            )}
           </p>
 
           <p className={paragraph_bar}>
-            Acting as a full transformer turn ratio calculator, it provides an
-            easy way to find the exact ratio between primary and secondary
-            windings. It also serves as a transformer calculator turns, ideal
-            for verifying or designing a theoretical transformer before testing
-            or simulation.
+            {t(
+              "Acting as a full transformer turn ratio calculator, it provides an easy way to find the exact ratio between primary and secondary windings. It also serves as a transformer calculator turns, ideal for verifying or designing a theoretical transformer before testing or simulation.",
+            )}
           </p>
           <p className={paragraph_bar}>
-            Whether you need to compute an unknown voltage, validate a circuit
-            design, or better understand transformer behavior, this tool works
-            as a complete transformer secondary & primairie voltage calculator.
-            Streamline your calculations, save time, and enhance your
-            understanding of electrical circuits with this essential utility.
+            {t(
+              "Whether you need to compute an unknown voltage, validate a circuit design, or better understand transformer behavior, this tool works as a complete transformer secondary & primairie voltage calculator. Streamline your calculations, save time, and enhance your understanding of electrical circuits with this essential utility.",
+            )}
           </p>
 
-          <h2 className={h_2}>How does a transformer work?</h2>
+          <h2 className={h_2}>{t("How does a transformer work?")}</h2>
           <p>
-            A transformer works by transferring electrical energy from one
-            circuit to another through a{" "}
-            <strong>changing magnetic field</strong>, without any direct
-            electrical connection between the windings. When an AC voltage is
-            applied to the primary coil, the alternating current creates a
-            varying magnetic field in the core. This magnetic field links to the
-            secondary coil and induces a voltage according to Faraday&apos;s
-            law. The output voltage depends on the <strong>turn ratio</strong>{" "}
-            between the primary and secondary: more turns on the secondary
-            increase the voltage, while fewer turns reduce it. In this way, a
-            transformer can <strong>step up or step down voltage</strong> while
-            ideally preserving the same power, making it a fundamental component
-            in energy distribution and electrical systems.
+            {rich(
+              t(
+                "A transformer works by transferring electrical energy from one circuit to another through a <0>changing magnetic field</0>, without any direct electrical connection between the windings. When an AC voltage is applied to the primary coil, the alternating current creates a varying magnetic field in the core. This magnetic field links to the secondary coil and induces a voltage according to Faraday's law. The output voltage depends on the <1>turn ratio</1> between the primary and secondary: more turns on the secondary increase the voltage, while fewer turns reduce it. In this way, a transformer can <2>step up or step down voltage</2> while ideally preserving the same power, making it a fundamental component in energy distribution and electrical systems.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
-          <h2 className={h_2}>The Turn Ratio Determines the Output Voltage</h2>
+          <h2 className={h_2}>
+            {t("The Turn Ratio Determines the Output Voltage")}
+          </h2>
           <p className={paragraph}>
-            The output voltage depends on the ratio of the number of turns:
+            {t(
+              "The output voltage depends on the ratio of the number of turns:",
+            )}
           </p>
           <Image src={trs} alt="" />
           <p className={paragraph}>
-            If Ns {">"} Np, the transformer steps up the voltage.
+            {t("If Ns > Np, the transformer steps up the voltage.")}
           </p>
           <p className={paragraph}>
-            If Ns {"<"} Np, it steps down the voltage.
+            {t("If Ns < Np, it steps down the voltage.")}
           </p>
-          <h2 className={h_2}>Power Is (Almost) Conserved</h2>
-          <p className={paragraph}>In an ideal transformer:</p>
+          <h2 className={h_2}>{t("Power Is (Almost) Conserved")}</h2>
+          <p className={paragraph}>{t("In an ideal transformer:")}</p>
           <Image src={powertrs} alt="" />
           <p className={paragraph}>
-            So if voltage goes up, current goes down, and vice versa.
+            {t("So if voltage goes up, current goes down, and vice versa.")}
           </p>
         </div>
         <div>
           <div className={calc_wrapper}>
-            <h3 className={calc_h_3_title}>Transformer Calculator.</h3>
+            <h3 className={calc_h_3_title}>{t("Transformer Calculator")}</h3>
 
             <div className="flex flex-col gap-2">
               <Input
                 type="number"
-                placeholder="Vp"
+                placeholder={t("Vp")}
                 value={up}
                 onChange={(e) => setUp(e.target.value)}
                 className="border p-2 rounded"
@@ -143,7 +141,7 @@ export default function TransformerCalculator() {
               />
               <Input
                 type="number"
-                placeholder="Vs"
+                placeholder={t("Vs")}
                 value={us}
                 onChange={(e) => setUs(e.target.value)}
                 className="w-full"
@@ -151,7 +149,7 @@ export default function TransformerCalculator() {
               />
               <Input
                 type="number"
-                placeholder="Np"
+                placeholder={t("Np")}
                 value={np}
                 onChange={(e) => setNp(e.target.value)}
                 className="w-full"
@@ -159,7 +157,7 @@ export default function TransformerCalculator() {
               />
               <Input
                 type="number"
-                placeholder="Ns"
+                placeholder={t("Ns")}
                 value={ns}
                 onChange={(e) => setNs(e.target.value)}
                 className="w-full"
@@ -171,14 +169,14 @@ export default function TransformerCalculator() {
                 onClick={handleCompute}
                 className="bg-gray-600 text-white px-4 py-2 "
               >
-                Compute
+                {t("Compute")}
               </Button>
               <Button
                 onClick={handleClear}
                 className="bg-red-500 text-white px-4 py-2 
         "
               >
-                reset
+                {t("Reset")}
               </Button>
             </div>
 

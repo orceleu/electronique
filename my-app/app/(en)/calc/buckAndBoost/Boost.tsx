@@ -1,3 +1,5 @@
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -26,6 +28,7 @@ const inductanceOptions = [
 ];
 
 const Boost = () => {
+  const { t } = useI18n();
   const [vin, setVin] = useState<string>("");
   const [vout, setVout] = useState<string>("");
   const [fsw, setFsw] = useState<string>("");
@@ -123,13 +126,15 @@ const Boost = () => {
 
   return (
     <div className="p-4 bg-gray-100 rounded-md shadow-md">
-      <h2 className="text-xl font-bold mb-4">Boost Converter Calculator</h2>
+      <h1 className="text-xl font-bold mb-4">
+        {t("Boost Converter Calculator")}
+      </h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Input Voltage */}
         <div>
           <label className="block text-sm font-medium mb-1">
-            Input Voltage (Vin)
+            {t("Input Voltage (Vin)")}
           </label>
           <div className="flex">
             <Input
@@ -151,14 +156,14 @@ const Boost = () => {
             </select>
           </div>
           <p className="text-[9px]">
-            This is the maximum value of the input voltage.
+            {t("This is the maximum value of the input voltage.")}
           </p>
         </div>
 
         {/* Output Voltage */}
         <div>
           <label className="block text-sm font-medium mb-1">
-            Output Voltage (Vout)
+            {t("Output Voltage (Vout)")}
           </label>
           <div className="flex">
             <Input
@@ -180,21 +185,21 @@ const Boost = () => {
             </select>
           </div>
           <p className="text-[9px]">
-            The output voltage measured at the end of the circuit.
+            {t("The output voltage measured at the end of the circuit.")}
           </p>
         </div>
 
         {/* Switching Frequency */}
         <div>
           <label className="block text-sm font-medium mb-1">
-            Switching Frequency (fsw)
+            {t("Switching Frequency (fsw)")}
           </label>
           <div className="flex">
             <Input
               type="number"
               value={fsw}
               onChange={(e) => setFsw(e.target.value)}
-              placeholder="fsw"
+              placeholder={t("fsw")}
             />
             <select
               value={fswUnit}
@@ -209,21 +214,21 @@ const Boost = () => {
             </select>
           </div>
           <p className="text-[9px]">
-            This is the rate of the power switch in the boost converter.
+            {t("This is the rate of the power switch in the boost converter.")}
           </p>
         </div>
 
         {/* Ripple Current */}
         <div>
           <label className="block text-sm font-medium mb-1">
-            Ripple Current (Iripple)
+            {t("Ripple Current (Iripple)")}
           </label>
           <div className="flex">
             <Input
               type="number"
               value={iripple}
               onChange={(e) => setIripple(e.target.value)}
-              placeholder="Iripple"
+              placeholder={t("Iripple")}
             />
             <select
               value={irippleUnit}
@@ -238,8 +243,9 @@ const Boost = () => {
             </select>
           </div>{" "}
           <p className="text-[9px]">
-            It is important to work with a ripple current value of 10%-30% of
-            maximum inductor current.
+            {t(
+              "It is important to work with a ripple current value of 10%-30% of maximum inductor current.",
+            )}
           </p>
         </div>
       </div>
@@ -249,27 +255,31 @@ const Boost = () => {
       <div className="mt-6 space-y-2">
         <div className="p-3 bg-gray-50 rounded-md">
           <p className="font-medium">
-            Duty Cycle:{" "}
-            <span className="font-bold">
-              {dutyCycle ? `${(dutyCycle * 100).toFixed(2)}%` : "-"}
-            </span>
+            {rich(
+              t("Duty Cycle: <0>{2}</0>", {
+                2: dutyCycle ? `${(dutyCycle * 100).toFixed(2)}%` : "-",
+              }),
+              [(c) => <span className="font-bold">{c}</span>],
+            )}
           </p>
         </div>
         <div className="p-3 bg-gray-50 rounded-md">
           <p className="font-medium">
-            Inductance (L2):{" "}
-            <span className="font-bold">
-              {inductance ? convertInductance(inductance) : "-"}
-            </span>
+            {rich(
+              t("Inductance (L2): <0>{inductance}</0>", {
+                inductance: inductance ? convertInductance(inductance) : "-",
+              }),
+              [(c) => <span className="font-bold">{c}</span>],
+            )}
           </p>
         </div>
         <div className="mt-4 text-sm text-gray-600">
-          <p>Formula: L = Vin × D / (fsw × Iripple)</p>
-          <p>Where D = 1 - (Vin / Vout)</p>
+          <p>{t("Formula: L = Vin × D / (fsw × Iripple)")}</p>
+          <p>{t("Where D = 1 - (Vin / Vout)")}</p>
         </div>
       </div>
 
-      <Image src={boost} alt="boost converter" />
+      <Image src={boost} alt={t("Boost Converter Calculator")} />
     </div>
   );
 };

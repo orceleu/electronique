@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
@@ -26,6 +28,7 @@ import {
 import React from "react";
 
 export default function Containt() {
+  const { t } = useI18n();
   const [frequency, setFrequency] = useState("");
   const [inductance, setInductance] = useState("");
   const [capacitance, setCapacitance] = useState("");
@@ -58,14 +61,14 @@ export default function Containt() {
       { value: 1, label: "H" },
     ],
     result: [
-      { value: 1e-12, label: "pico" },
-      { value: 1e-9, label: "nano" },
-      { value: 1e-6, label: "micro" },
-      { value: 1e-3, label: "milli" },
+      { value: 1e-12, label: t("pico") },
+      { value: 1e-9, label: t("nano") },
+      { value: 1e-6, label: t("micro") },
+      { value: 1e-3, label: t("milli") },
       { value: 1, label: "1" },
-      { value: 1e3, label: "Kilo" },
-      { value: 1e6, label: "Mega" },
-      { value: 1e9, label: "Giga" },
+      { value: 1e3, label: t("Kilo") },
+      { value: 1e6, label: t("Mega") },
+      { value: 1e9, label: t("Giga") },
     ],
   };
 
@@ -86,7 +89,7 @@ export default function Containt() {
     } else if (f === 0 && l === 0 && c === 0) {
       setResult("-");
     } else if (f === 0 || l === 0 || c === 0) {
-      setResult("incomplete");
+      setResult(t("Incomplete"));
     }
   };
 
@@ -116,39 +119,44 @@ export default function Containt() {
       <br />
       <div className={grid_container}>
         <div className={text_container}>
-          <h1 className={h_1}>LC Resonance Calculator.</h1>
+          <h1 className={h_1}>{t("LC Resonance Calculator")}</h1>
           <p className={paragraph}>
-            Discover how <strong>inductance (L) </strong> and{" "}
-            <strong>capacitance (C)</strong> work together to create the perfect
-            resonant frequency for your circuit. This LC resonance calculator
-            helps you instantly find one value when you know the other two,
-            whether it&apos;s the resonant frequency, the inductance, or the
-            capacitance.
+            {rich(
+              t(
+                "Discover how <0>inductance (L)</0> and <1>capacitance (C)</1> work together to create the perfect resonant frequency for your circuit. This LC resonance calculator helps you instantly find one value when you know the other two, whether it's the resonant frequency, the inductance, or the capacitance.",
+              ),
+              [(c) => <strong>{c}</strong>, (c) => <strong>{c}</strong>],
+            )}
           </p>
           <p className={paragraph_bar}>
-            Simply leave the unknown field empty, enter the two known values,
-            and the tool will automatically apply the resonance formula:{" "}
-            <strong>f=1/(2πL×C)</strong>
+            {rich(
+              t(
+                "Simply leave the unknown field empty, enter the two known values, and the tool will automatically apply the resonance formula: <0>f = 1/(2π√(L×C))</0>",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}
           </p>
-          <h2 className={h_2}>You can use it to:</h2>
+          <h2 className={h_2}>{t("You can use it to:")}</h2>
 
           <p className={paragraph_bar}>
-            {" "}
-            <strong>Calculate the resonant frequency (f)</strong> based on L and
-            C. <strong>Find the required inductance (L)</strong> for a given
-            frequency and capacitance.{" "}
-            <strong>Determine the needed capacitance (C)</strong> for a given
-            frequency and inductance. Perfect for designing LC filters,
-            oscillators, or radio frequency circuits, this calculator saves time
-            and ensures precision in your electronic projects.
+            {rich(
+              t(
+                "<0>Calculate the resonant frequency (f)</0> based on L and C. <1>Find the required inductance (L)</1> for a given frequency and capacitance. <2>Determine the needed capacitance (C)</2> for a given frequency and inductance. Perfect for designing LC filters, oscillators, or radio frequency circuits, this calculator saves time and ensures precision in your electronic projects.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
         </div>
         <div>
           <div className={calc_wrapper}>
-            <h3 className={calc_h_3_title}>LC Resonance Calculator.</h3>
+            <h3 className={calc_h_3_title}>{t("LC Resonance Calculator")}</h3>
 
             <p className="text-center text-gray-600 my-2">
-              (Leave one field empty to calculate it&apos;s value)
+              {t("(Leave one field empty to compute its value)")}
             </p>
 
             <div className="my-4">
@@ -156,7 +164,7 @@ export default function Containt() {
                 htmlFor="frequency"
                 className="block text-gray-700 font-bold mb-2"
               >
-                Frequency:
+                {t("Frequency:")}
               </label>
               <div className="flex items-center gap-2">
                 <Input
@@ -186,7 +194,7 @@ export default function Containt() {
                 htmlFor="inductance"
                 className="block text-gray-700 font-bold mb-2"
               >
-                Inductor:
+                {t("Inductor:")}
               </label>
               <div className="flex items-center gap-2">
                 <Input
@@ -218,7 +226,7 @@ export default function Containt() {
                 htmlFor="capacitance"
                 className="block text-gray-700 font-bold mb-2"
               >
-                Capacitor:
+                {t("Capacitor:")}
               </label>
               <div className="flex items-center gap-2">
                 <Input
@@ -249,13 +257,13 @@ export default function Containt() {
               onClick={compute}
               className="bg-gray-600 w-full text-white font-bold my-2 px-4 rounded "
             >
-              Compute
+              {t("Compute")}
             </Button>
             <Button
               onClick={clear}
               className="bg-red-500 w-full  text-white font-bold my-2 px-4 rounded"
             >
-              Reset
+              {t("Reset")}
             </Button>
             <div className="my-4 p-4 bg-white border rounded-md text-center">
               <div className="flex justify-center">
@@ -283,9 +291,9 @@ export default function Containt() {
               </div>
 
               <div className="mt-4 text-sm text-gray-600">
-                <p>Formula: F = 1/(2π√(LC))</p>
-                <p>C = 1 /((2πF)^2 × L)</p>
-                <p>L = 1 /((2πF)^2 × C)</p>
+                <p>{t("Formula: F = 1/(2π√(LC))")}</p>
+                <p>{t("C = 1 /((2πF)^2 × L)")}</p>
+                <p>{t("L = 1 /((2πF)^2 × C)")}</p>
               </div>
             </div>
 

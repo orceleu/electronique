@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ArrowLeftIcon } from "lucide-react";
@@ -8,6 +9,7 @@ import { useState, useEffect } from "react";
 import schematicsLowpassFilter from "@/public/filte_passe_haut_passe_bas.png";
 import { appName } from "@/app/constKey/constKey";
 const HighLowPassFilter: React.FC = () => {
+  const { t } = useI18n();
   const [inputVoltage, setInputVoltage] = useState("");
   const [capacitance, setCapacitance] = useState("");
   const [resistance, setResistance] = useState("");
@@ -45,7 +47,7 @@ const HighLowPassFilter: React.FC = () => {
     frequency: number,
     inputVoltage: number,
     r: number,
-    c: number
+    c: number,
   ): number => {
     const omega = 2.0 * Math.PI * frequency;
     const impedance = 1.0 / (omega * c * capacitanceUnit);
@@ -60,10 +62,10 @@ const HighLowPassFilter: React.FC = () => {
     frequency: number,
     inputVoltage: number,
     r: number,
-    c: number
+    c: number,
   ): number => {
     const denominator = Math.sqrt(
-      1 + Math.pow(2 * Math.PI * frequency * r * c * capacitanceUnit, 2)
+      1 + Math.pow(2 * Math.PI * frequency * r * c * capacitanceUnit, 2),
     );
     return isHighPass
       ? inputVoltage / denominator
@@ -80,7 +82,7 @@ const HighLowPassFilter: React.FC = () => {
       if (c && f && v && r) {
         const outputVoltage = calculateOutputVoltage(f, v, r, c);
         setResult(
-          `Output Voltage: ${outputVoltage} V\n${decibel(v, outputVoltage)} dB`
+          `Output Voltage: ${outputVoltage} V\n${decibel(v, outputVoltage)} dB`,
         );
       } else if (v && c && r) {
         const fc = cutoffFrequency(r, c);
@@ -88,8 +90,8 @@ const HighLowPassFilter: React.FC = () => {
         setResult(
           `Cutoff Frequency: ${fc} Hz\n${decibel(
             v,
-            outputVoltageAtFc
-          )} dB\n${outputVoltageAtFc} V`
+            outputVoltageAtFc,
+          )} dB\n${outputVoltageAtFc} V`,
         );
       } else if (r && f) {
         setResult(`Capacitance: ${calculateCapacitance(f, r)} F`);
@@ -98,7 +100,7 @@ const HighLowPassFilter: React.FC = () => {
       }
     } catch (error) {
       console.error("Calculation Error:", error);
-      setResult("Calculation Error");
+      setResult(t("Error"));
     }
   };
 
@@ -124,11 +126,11 @@ const HighLowPassFilter: React.FC = () => {
   return (
     <>
       <div className="p-4 w-full max-w-md mx-auto mt-[100px] bg-gray-100 shadow-md rounded-xl">
-        <h2 className="text-2xl font-bold mb-4">
-          High/Low Pass Filter Calculator
-        </h2>
+        <h1 className="text-2xl font-bold mb-4">
+          {t("High/Low Pass Filter Calculator")}
+        </h1>
         <p className="text-gray-500 font-bold text-center">
-          Leave one field empty to calculate it's value
+          {t("(Leave one field empty to compute its value)")}
         </p>
 
         <div className="mb-4 w-full mt-10">
@@ -136,7 +138,7 @@ const HighLowPassFilter: React.FC = () => {
             htmlFor="inputVoltage"
             className="block text-gray-700 font-bold mb-2"
           >
-            Input Voltage (V):
+            {t("Input Voltage (V):")}
           </label>
           <Input
             type="number"
@@ -152,7 +154,7 @@ const HighLowPassFilter: React.FC = () => {
             htmlFor="capacitance"
             className="block text-gray-700 font-bold mb-2"
           >
-            Capacitance:
+            {t("Capacitance:")}
           </label>
           <div className="flex w-full">
             <Input
@@ -181,7 +183,7 @@ const HighLowPassFilter: React.FC = () => {
             htmlFor="resistance"
             className="block text-gray-700 font-bold mb-2"
           >
-            Resistance (Ω):
+            {t("Resistance (Ω):")}
           </label>
           <Input
             type="number"
@@ -197,7 +199,7 @@ const HighLowPassFilter: React.FC = () => {
             htmlFor="frequency"
             className="block text-gray-700 font-bold mb-2"
           >
-            Frequency (Hz):
+            {t("Frequency (Hz):")}
           </label>
           <Input
             type="number"
@@ -210,7 +212,7 @@ const HighLowPassFilter: React.FC = () => {
 
         <div className="mb-4">
           <label className="block text-gray-700 font-bold mb-2">
-            Filter Type:
+            {t("Filter type:")}
           </label>
           <div className="flex">
             <label className="mr-4">
@@ -220,7 +222,7 @@ const HighLowPassFilter: React.FC = () => {
                 onChange={() => setIsHighPass(true)}
                 className="mr-2"
               />
-              Low-Pass
+              {t("Low-Pass")}
             </label>
             <label>
               <input
@@ -229,7 +231,7 @@ const HighLowPassFilter: React.FC = () => {
                 onChange={() => setIsHighPass(false)}
                 className="mr-2"
               />
-              High-Pass
+              {t("High-Pass")}
             </label>
           </div>
         </div>
@@ -239,13 +241,13 @@ const HighLowPassFilter: React.FC = () => {
             onClick={computeResult}
             className="bg-gray-600  text-white font-bold py-2 px-4 rounded mr-2"
           >
-            Compute
+            {t("Compute")}
           </Button>
           <Button
             onClick={clear}
             className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded"
           >
-            Clear
+            {t("Clear")}
           </Button>
         </div>
 

@@ -9,17 +9,19 @@ CircuitSkill main site, https://www.circuitskill.com: Next.js 16, Firebase sign-
 - **This repo**: `orceleu/electronique` = the main site. It belongs to the user's partner, Orcel Euler; the user can push but is not an administrator. The Vercel project and the domain are not in the user's Vercel account.
 - **The store**: `skywalker2k17/cs` (named `circuitskill-store` until 2026-12-30), folder `cs` on the PC, https://circuitskill-store.vercel.app. Another Claude session looks after it: do not touch it from here.
 - Before any commit or deployment, check `git remote -v` and the site really online.
-- **A push by the user does not put the site online**: on 2026-12-30 Vercel answered "Deployment was blocked" (project `orceleus-projects/circuitskills`) for commit bb3f0fd, the first ones not made by Orcel. Likely reason, not confirmed: on a free Vercel account, a private repo only deploys its owner's commits. Orcel must push a commit of their own (an empty one is enough) or change this in Vercel. Never commit under Orcel's name. After each push, check `gh api repos/orceleu/electronique/commits/main/status` and the live site.
+- **A push by the user does not put the site online**: on 2026-12-30 Vercel answered "Deployment was blocked" (project `orceleus-projects/circuitskills`) for commit bb3f0fd, the first ones not made by Orcel. Reason, confirmed by Vercel's email the same day: the user is not a member of Orcel's Vercel team (free plan), and a private repo then only deploys its owner's commits. Free solution, for each release: Orcel runs `git pull`, `git commit --allow-empty -m "deploy"`, `git push`. Do not make the repo public, and no paid plan without the user's decision. Never commit under Orcel's name. After each push, check `gh api repos/orceleu/electronique/commits/main/status` and the live site.
 - `git pull` before working: Orcel works here too.
 
 ## Status on 2026-12-30 (read from the code and the live pages)
 
-- **12 languages** (en fr es pt de it ar hi id ru tr ja) on 3 pages: `/`, `/calculators`, `/components`, plus the header, footer, sign-in window and pop-ups. The other pages are still in English. Translated by Claude, not checked by native speakers.
+- **All 56 languages** (since 2026-12-30) on 36 pages: `/`, `/calculators`, `/components` and the 33 calculators (`/calc/…`), plus the header, footer, sign-in window and pop-ups. The other pages are still in English. Translated by Claude, not checked by native speakers.
 - Language picker with a search bar in the header, and plain language links in the footer.
 - Done on 2026-12-30: hreflang, `x-default`, canonicals; titles for the 14 calculators and `/tutor` that had none; `noindex` on auth, download, overview, uploadschematics, offre; sitemap with language alternates and without dead addresses; robots and image sitemap on `www`; calculator and component cards are real links.
-- Still to do: real change dates in the sitemap; JSON-LD beyond the home page; `/contact` and `/schematic/[slug]` have no title.
+- Calculators (2026-12-30): title and description of each one in `app/lib/calc-pages.ts`; `app/views/CalcFrame.tsx` prints the JSON-LD (`WebApplication`, `BreadcrumbList`); one `<h1>` per page.
+- **Component pages** (23 of the 24, without op-amp): one Markdown file per page and language in `app/content/components/<code>/<slug>.md` (header: title, description, image), shown by `app/views/ComponentPage.tsx`. 12 languages: `COMPONENT_LANGS` in `languages.ts`. The 44 others are to come. The English had serious technical errors (wrong pinouts of TL494, TDA2822 and LM3886, checked on the web), corrected on 2026-12-30 in every language.
+- Still to do: the op-amp page in other languages; real change dates in the sitemap; JSON-LD on courses; `/contact` and `/schematic/[slug]` have no title.
 - **Consent for Europe: pushed (bb3f0fd), tested locally, not online yet** (deployment blocked, see above). GA4 (`G-PGV109QGSL`), the Meta pixel and the server events (`/api/meta/capi`) wait for it.
-- To report to Orcel, not changed: `Purchase` is missing from the event lists of `meta-tracking.ts` and of the `/api/meta/capi` route, so purchases are refused by our server (400) and reach Meta only as a custom browser event; `npm run lint` does not work (ESLint configuration).
+- `Purchase` was missing from the event lists of `meta-tracking.ts` and of the `/api/meta/capi` route, so our server refused purchases (400): added on 2026-12-30 with the user's agreement, not checked with a real purchase. `npm run lint` does not work (ESLint configuration).
 - AdSense: `ads.txt` is online and components exist, but no page uses them.
 
 ## To settle first
@@ -43,7 +45,10 @@ URL code, which is also the `hreflang` and `<html lang>` value:
 - Internal links: `href("/calculators")` gives the address in the current language if that page is translated.
 - `node scripts/i18n-check.mjs` finds missing or unused texts, lost variables and titles that are too long; `--list` prints the English texts. Run it before every commit.
 - **Add a language**: create its JSON file, add its code to `READY` in `app/i18n/languages.ts`, its locale to `ogLocale` in `app/i18n/server.ts`, its row in `app/lib/consent-texts.ts` if missing, then run the check.
-- **Translate a page**: move its content to `app/views/` with `pageMetadata()`, add the page under `(intl)/[lang]/`, add its path to `TRANSLATED_PATHS`. `scripts/i18n-wrap.mjs` wraps most texts in `t()`; read the result.
+- **Calculators**: `app/(intl)/[lang]/calc/[slug]/page.tsx` shows the English page of `app/(en)/calc/<slug>/` in the language. A new calculator needs its route in `app/lib/item-routes.ts`, its texts in `calc-pages.ts`, a `layout.tsx` like the others, and a line in that `[slug]` page.
+- **Component pages**: follow `app/content/components/RULES.md`, run `node scripts/components-check.mjs`, then add the code to `COMPONENT_LANGS`. When the English changes, change every language.
+- **Page weight**: the browser only receives the texts listed in `app/i18n/client-keys.json` (common ones + those of the calculator shown). After adding or changing a text, run `node scripts/i18n-check.mjs --write`.
+- **Translate a page**: move its content to `app/views/` with `pageMetadata()`, add the page under `(intl)/[lang]/`, add its path to `TRANSLATED_PATHS` (`languagesOf(path)` gives the languages of a page). `scripts/i18n-wrap.mjs` wraps most texts in `t()`; read the result.
 
 ## SEO: one version per language, not per country
 
@@ -89,7 +94,7 @@ The apps target 178 countries on Google Play. A website has no country list: it 
 **Built on 2026-12-30:**
 - `app/lib/consent-rules.ts`: countries, cookie `cs_consent` (6 months), rule shared by browser and server. Change `VERSION` to ask everyone again, for example when a tracker is added.
 - `app/lib/consent.ts`: state and Google Consent Mode. `app/clientComponent/ConsentManager.tsx` is the **only** place that may load a tracker: never put one back in `layout.tsx`.
-- `app/clientComponent/ConsentBanner.tsx`, texts in `app/lib/consent-texts.ts` (30 languages: the page language on translated pages, else the browser language; not checked by native speakers). "Cookie choices" is in the footer.
+- `app/clientComponent/ConsentBanner.tsx`, texts in `app/lib/consent-texts.ts` (56 languages: the page language on translated pages, else the browser language; not checked by native speakers). "Cookie choices" is in the footer.
 - `/api/consent-region` gives the visitor's region; `/api/meta/capi` answers 204 and sends nothing without consent.
 - Local build: `npm run build` needs dummy values for `PRIVATE_STRIPE_SECRET_KEY`, `RESEND_API_KEY`, `GEMINI_API_KEY`, `DEEPSEEK_API_KEY` and `WEBHOOK_SECRET`. To test a country, send the header `x-vercel-ip-country`, and block Google and Meta addresses so that no test visit is counted.
 

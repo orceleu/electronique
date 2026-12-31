@@ -1,8 +1,11 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { textUpgradeSimple } from "@/app/constKey/constKey";
 import React, { useState, useEffect } from "react";
 
 const PcbTraceCalculator: React.FC = () => {
+  const { t } = useI18n();
   const [current, setCurrent] = useState<number | "">(""); // Amps
   const [temperatureRise, setTemperatureRise] = useState<number | "">(""); // Celsius
   const [traceLength, setTraceLength] = useState<number | "">(""); // mm
@@ -121,11 +124,13 @@ const PcbTraceCalculator: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-6 rounded-lg shadow-md">
           {/* Input Section */}
           <div>
-            <h2 className="text-2xl font-semibold mb-4">Input Parameters</h2>
+            <h1 className="text-2xl font-semibold mb-4">
+              {t("Input Parameters")}
+            </h1>
 
             {!allInputsFilled && (
               <p className="text-emerald-600 text-lg font-semibold mb-4 text-center">
-                Please fill in all inputs to calculate!
+                {t("Please fill in all the fields.")}
               </p>
             )}
 
@@ -134,7 +139,7 @@ const PcbTraceCalculator: React.FC = () => {
                 htmlFor="current"
                 className="block text-gray-700 text-sm font-bold mb-2"
               >
-                Current (Amperes):
+                {t("Current (Amperes):")}
               </label>
               <input
                 type="number"
@@ -156,7 +161,7 @@ const PcbTraceCalculator: React.FC = () => {
                 htmlFor="temperatureRise"
                 className="block text-gray-700 text-sm font-bold mb-2"
               >
-                Max Temperature Rise (°C):
+                {t("Max Temperature Rise (°C):")}
               </label>
               <input
                 type="number"
@@ -178,7 +183,7 @@ const PcbTraceCalculator: React.FC = () => {
                 htmlFor="traceLength"
                 className="block text-gray-700 text-sm font-bold mb-2"
               >
-                Trace Length (mm):
+                {t("Trace Length (mm):")}
               </label>
               <input
                 type="number"
@@ -200,7 +205,7 @@ const PcbTraceCalculator: React.FC = () => {
                 htmlFor="copperThickness"
                 className="block text-gray-700 text-sm font-bold mb-2"
               >
-                Copper Thickness (µm - e.g., 35 for 1 oz/ft²):
+                {t("Copper Thickness (µm - e.g., 35 for 1 oz/ft²):")}
               </label>
               <input
                 type="number"
@@ -216,8 +221,9 @@ const PcbTraceCalculator: React.FC = () => {
                 step="1"
               />
               <p className="text-gray-600 text-xs italic mt-1">
-                Common values are 18µm (0.5oz), 35µm (1oz), 70µm (2oz), 105µm
-                (3oz).
+                {t(
+                  "Common values are 18µm (0.5oz), 35µm (1oz), 70µm (2oz), 105µm (3oz).",
+                )}
               </p>
             </div>
 
@@ -226,7 +232,7 @@ const PcbTraceCalculator: React.FC = () => {
                 htmlFor="internalLayer"
                 className="block text-gray-700 text-sm font-bold mb-2"
               >
-                Internal Layer:
+                {t("Internal Layer:")}
               </label>
               <input
                 type="checkbox"
@@ -236,82 +242,99 @@ const PcbTraceCalculator: React.FC = () => {
                 className="mr-2 leading-tight"
               />
               <span className="text-sm">
-                Check if the trace is on an internal PCB layer.
+                {t("Check if the trace is on an internal PCB layer.")}
               </span>
             </div>
           </div>
 
           {/* Results Section */}
           <div>
-            <h2 className="text-2xl font-semibold mb-4">Results</h2>
+            <h2 className="text-2xl font-semibold mb-4">{t("Results")}</h2>
 
             <div>
               <div className="bg-gray-100 p-4 rounded-md mb-4">
                 <p className="text-lg font-bold text-gray-800">
-                  Estimated Trace Width:
-                  <span className="text-blue-600 ml-2">
-                    {traceWidth !== null
-                      ? `${traceWidth.toFixed(3)} mm (${(
-                          traceWidth / 0.0254
-                        ).toFixed(2)} mils)`
-                      : "-"}
-                  </span>
+                  {rich(
+                    t("Estimated Trace Width: <0>{mils}</0>", {
+                      mils:
+                        traceWidth !== null
+                          ? `${traceWidth.toFixed(3)} mm (${(
+                              traceWidth / 0.0254
+                            ).toFixed(2)} mils)`
+                          : "-",
+                    }),
+                    [(c) => <span className="text-blue-600 ml-2">{c}</span>],
+                  )}
                 </p>
                 {traceWidth !== null && (
                   <p className="text-gray-600 text-sm mt-1">
-                    (Based on IPC-2221 and copper thickness)
+                    {t("(Based on IPC-2221 and copper thickness)")}
                   </p>
                 )}
               </div>
 
               <div className="bg-gray-100 p-4 rounded-md mb-4">
                 <p className="text-lg font-bold text-gray-800">
-                  Trace Resistance:
-                  <span className="text-blue-600 ml-2">
-                    {resistance !== null
-                      ? `${resistance.toExponential(3)} Ω`
-                      : "-"}
-                  </span>
+                  {rich(
+                    t("Trace Resistance: <0>{3}</0>", {
+                      3:
+                        resistance !== null
+                          ? `${resistance.toExponential(3)} Ω`
+                          : "-",
+                    }),
+                    [(c) => <span className="text-blue-600 ml-2">{c}</span>],
+                  )}
                 </p>
               </div>
 
               <div className="bg-gray-100 p-4 rounded-md mb-4">
                 <p className="text-lg font-bold text-gray-800">
-                  Voltage Drop:
-                  <span className="text-blue-600 ml-2">
-                    {voltageDrop !== null ? `${voltageDrop.toFixed(4)} V` : "-"}
-                  </span>
+                  {rich(
+                    t("Voltage Drop: <0>{V}</0>", {
+                      V:
+                        voltageDrop !== null
+                          ? `${voltageDrop.toFixed(4)} V`
+                          : "-",
+                    }),
+                    [(c) => <span className="text-blue-600 ml-2">{c}</span>],
+                  )}
                 </p>
               </div>
 
               <div className="bg-gray-100 p-4 rounded-md mb-4">
                 <p className="text-lg font-bold text-gray-800">
-                  Power Loss:
-                  <span className="text-blue-600 ml-2">
-                    {powerLoss !== null ? `${powerLoss.toFixed(4)} W` : "-"}
-                  </span>
+                  {rich(
+                    t("Power Loss: <0>{W}</0>", {
+                      W: powerLoss !== null ? `${powerLoss.toFixed(4)} W` : "-",
+                    }),
+                    [(c) => <span className="text-blue-600 ml-2">{c}</span>],
+                  )}
                 </p>
               </div>
             </div>
 
             <div className="mt-8 text-sm text-gray-600">
-              <h3 className="font-semibold mb-2">Calculation Notes:</h3>
+              <h3 className="font-semibold mb-2">{t("Calculation Notes:")}</h3>
               <ul className="list-disc list-inside">
                 <li>
-                  The trace width calculation is based on approximate formulas
-                  derived from the IPC-2221 standard for allowable current and
-                  temperature rise.
+                  {t(
+                    "The trace width calculation is based on approximate formulas derived from the IPC-2221 standard for allowable current and temperature rise.",
+                  )}
                 </li>
                 <li>
-                  Copper resistivity is adjusted based on the estimated
-                  operating temperature.
+                  {t(
+                    "Copper resistivity is adjusted based on the estimated operating temperature.",
+                  )}
                 </li>
                 <li>
-                  These calculations are estimations. For critical applications,
-                  more in-depth simulations and testing are recommended.
+                  {t(
+                    "These calculations are estimations. For critical applications, more in-depth simulations and testing are recommended.",
+                  )}
                 </li>
                 <li>
-                  1 oz/ft² of copper is approximately 35 micrometers (µm).
+                  {t(
+                    "1 oz/ft² of copper is approximately 35 micrometers (µm).",
+                  )}
                 </li>
               </ul>
             </div>

@@ -1,3 +1,4 @@
+import { useI18n } from "@/app/i18n/client";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useState } from "react";
@@ -22,6 +23,7 @@ const frequencyUnitOptions = [
 ];
 
 const RC = () => {
+  const { t } = useI18n();
   const [resistance, setResistance] = useState<string>("");
   const [capacitance, setCapacitance] = useState<string>("");
   const [frequency, setFrequency] = useState<string>("");
@@ -136,17 +138,17 @@ const RC = () => {
       const result = calculateResistance();
       return result
         ? `Resistance required: ${result}`
-        : "Please enter valid values";
+        : t("Please enter valid values");
     } else if (!capacitance && resistance && frequency) {
       const result = calculateCapacitance();
       return result
         ? `required capacitance: ${result}`
-        : "Please enter valid values";
+        : t("Please enter valid values");
     } else if (!frequency && resistance && capacitance) {
       const result = calculateFrequency();
       return result
         ? `Cutoff frequency: ${result}`
-        : "Please enter valid values";
+        : t("Please enter valid values");
     }
     return "-";
   };
@@ -155,7 +157,7 @@ const RC = () => {
     <div>
       <div className="mb-4">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Resistor (R)
+          {t("Resistor (R)")}
         </label>
         <div className="flex gap-3">
           <Input
@@ -163,7 +165,7 @@ const RC = () => {
             value={resistance}
             onChange={(e) => setResistance(e.target.value)}
             className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Leave blank to calculate"
+            placeholder={t("Leave blank to calculate")}
           />
           <select
             value={resistanceUnit}
@@ -183,7 +185,7 @@ const RC = () => {
 
       <div className="mb-4">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          Capacitance (C)
+          {t("Capacitance (C)")}
         </label>
         <div className="flex gap-3">
           <Input
@@ -191,7 +193,7 @@ const RC = () => {
             value={capacitance}
             onChange={(e) => setCapacitance(e.target.value)}
             className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Leave blank to calculate"
+            placeholder={t("Leave blank to calculate")}
           />
           <select
             value={capacitanceUnit}
@@ -211,7 +213,7 @@ const RC = () => {
 
       <div className="mb-6">
         <label className="block text-sm font-medium text-gray-700 mb-1">
-          -3dB cuttoff Frequency (Fc)
+          {t("-3 dB cutoff frequency (Fc)")}
         </label>
         <div className="flex gap-3">
           <Input
@@ -219,7 +221,7 @@ const RC = () => {
             value={frequency}
             onChange={(e) => setFrequency(e.target.value)}
             className="flex-1 p-2 border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-            placeholder="Leave blank to calculate"
+            placeholder={t("Leave blank to calculate")}
           />
           <select
             value={frequencyUnit}
@@ -242,9 +244,9 @@ const RC = () => {
               {getResult()}
 
               <div className="mt-3">
-                <p>Fc = 1/(2πRC)</p>
-                <p>C = 1 /(2πFC)</p>
-                <p>R = 1 /(2πFR)</p>
+                <p>{t("Fc = 1/(2πRC)")}</p>
+                <p>{t("C = 1 /(2πFC)")}</p>
+                <p>{t("R = 1 /(2πFR)")}</p>
               </div>
             </pre>
           </div>
@@ -253,7 +255,7 @@ const RC = () => {
 
       <Image
         src={RCImg}
-        alt="filter calculator, rc fiter,rl filter, passband filter and lc filter"
+        alt={t("RC filter schematic")}
         className="rounded-sm mx-auto"
       />
     </div>

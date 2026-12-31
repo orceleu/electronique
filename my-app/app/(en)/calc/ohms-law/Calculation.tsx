@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -18,6 +20,7 @@ import {
 } from "@/app/constKey/constKey";
 import { useRouter } from "next/navigation";
 const Containt = () => {
+  const { t } = useI18n();
   const [voltage, setVoltage] = useState<string>("");
   const [resistance, setResistance] = useState<string>("");
   const [current, setCurrent] = useState<string>("");
@@ -59,26 +62,33 @@ const Containt = () => {
     <>
       <div className={grid_container}>
         <div className={text_container}>
-          <h1 className={h_1}> Ohm&apos;s Law calculator</h1>
+          <h1 className={h_1}> {t("Ohm's Law Calculator")}</h1>
           <p className={paragraph}>
-            Understand and apply Ohm&apos;s Law effortlessly with our{" "}
-            <strong>Ohm&apos;s Law Calculator</strong>: the essential tool for
-            determining the relationship between voltage (V), current (I),
-            resistance (R), and power (P).
+            {rich(
+              t(
+                "Understand and apply Ohm's Law effortlessly with our <0>Ohm's Law Calculator</0>: the essential tool for determining the relationship between voltage (V), current (I), resistance (R), and power (P).",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}
           </p>
-          <h2 className={h_2}>What is Ohm&apos;s Law?</h2>
+          <h2 className={h_2}>{t("What is Ohm's Law?")}</h2>
           <p className={paragraph_bar}>
-            Ohm&apos;s Law defines the relationship between{" "}
-            <strong>voltage</strong> , <strong>current</strong>, and{" "}
-            <strong>resistance</strong> in an electrical circuit: V = I × R It
-            means that the voltage (V) across a resistor equals the current (I)
-            flowing through it multiplied by its resistance (R). This principle
-            is fundamental for analyzing and designing electronic circuits.
+            {rich(
+              t(
+                "Ohm's Law defines the relationship between <0>voltage</0>, <1>current</1>, and <2>resistance</2> in an electrical circuit: V = I × R It means that the voltage (V) across a resistor equals the current (I) flowing through it multiplied by its resistance (R). This principle is fundamental for analyzing and designing electronic circuits.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
-          <h2 className={h_2}>Power Calculation</h2>
+          <h2 className={h_2}>{t("Power Calculation")}</h2>
           <p className={paragraph_bar}>
-            The calculator also determines electrical power (P) using these
-            related formulas:
+            {t(
+              "The calculator also determines electrical power (P) using these related formulas:",
+            )}
           </p>
           <ul>
             <li>P = V × I</li>
@@ -88,9 +98,9 @@ const Containt = () => {
         </div>
         <div>
           <div className={calc_wrapper}>
-            <h3 className={calc_h_3_title}>Ohm&apos;s Law calculator</h3>
+            <h3 className={calc_h_3_title}>{t("Ohm's Law Calculator")}</h3>
             <p className="text-center text-gray-600 my-5">
-              (Leave two field empty to compute it&apos;s value.)
+              {t("(Leave two fields empty to compute them)")}
             </p>
             <div className="space-y-2">
               <div className="flex items-center gap-3">
@@ -101,7 +111,7 @@ const Containt = () => {
                   onChange={(e) => setVoltage(e.target.value)}
                   className="w-full p-2 border rounded"
                 />
-                <p className="text-gray-600 font-bold ">Volts.</p>
+                <p className="text-gray-600 font-bold ">{t("Volts")}</p>
               </div>
               <div className="flex items-center gap-3">
                 <Input
@@ -117,22 +127,22 @@ const Containt = () => {
                 {" "}
                 <Input
                   type="number"
-                  placeholder="Current"
+                  placeholder={t("Current")}
                   value={current}
                   onChange={(e) => setCurrent(e.target.value)}
                   className="w-full p-2 border rounded"
                 />
-                <p className="text-gray-600 font-bold ">Amps.</p>
+                <p className="text-gray-600 font-bold ">{t("Amps")}</p>
               </div>
               <div className="flex items-center gap-3">
                 <Input
                   type="number"
-                  placeholder="Power"
+                  placeholder={t("Power")}
                   value={power}
                   onChange={(e) => setPower(e.target.value)}
                   className="w-full p-2 border rounded"
                 />
-                <p className="text-gray-600 font-bold ">Watts.</p>
+                <p className="text-gray-600 font-bold ">{t("Watts")}</p>
               </div>
             </div>
             <div className=" mt-4">
@@ -140,13 +150,13 @@ const Containt = () => {
                 onClick={calculate}
                 className="px-4 py-2 bg-gray-600 my-4 w-full text-white rounded"
               >
-                Compute
+                {t("Compute")}
               </Button>
               <Button
                 onClick={clearFields}
                 className="px-4 py-2 bg-red-500 w-full text-white rounded"
               >
-                Clear
+                {t("Clear")}
               </Button>
             </div>{" "}
             <div className="flex justify-center">

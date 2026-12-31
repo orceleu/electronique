@@ -1,4 +1,5 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { useState } from "react";
 import Head from "next/head";
 
@@ -19,6 +20,7 @@ const frequencyUnitFactors = {
 };
 
 const SecondOrderButterWorth = () => {
+  const { t } = useI18n();
   const [wooferImpedance, setWooferImpedance] = useState<number | "">("");
   const [wooferUnit, setWooferUnit] = useState<Unit>("base");
   const [tweeterImpedance, setTweeterImpedance] = useState<number | "">("");
@@ -41,7 +43,7 @@ const SecondOrderButterWorth = () => {
       tweeterImpedance === "" ||
       crossoverFrequency === ""
     ) {
-      setError("Veuillez remplir tous les champs.");
+      setError(t("Please fill in all the fields."));
       return;
     }
 
@@ -51,7 +53,7 @@ const SecondOrderButterWorth = () => {
       Number(crossoverFrequency) * frequencyUnitFactors[frequencyUnit];
 
     if (Z_w <= 0 || Z_t <= 0 || f_c <= 0) {
-      setError("Les valeurs doivent être positives.");
+      setError(t("Values must be positive."));
       return;
     }
 
@@ -103,11 +105,11 @@ const SecondOrderButterWorth = () => {
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">
       <Head>
-        <title>Calculateur de Filtre Crossover 2nd ordre Butterworth</title>
+        <title>{t("2nd Order Butterworth Crossover Calculator")}</title>
       </Head>
       <div className="w-full max-w-xl bg-white p-8 rounded-xl shadow-lg">
         <h2 className="text-3xl font-bold text-center mb-6 text-gray-800">
-          Calculateur de Filtre Crossover (2nd ordre Butterworth)
+          {t("Crossover Filter Calculator (2nd order Butterworth)")}
         </h2>
 
         <div className="mb-4">
@@ -115,7 +117,7 @@ const SecondOrderButterWorth = () => {
             htmlFor="wooferImpedance"
             className="block text-gray-700 font-semibold mb-2"
           >
-            Impédance du Woofer (Z_w)
+            {t("Woofer Impedance (Z_w)")}
           </label>
           <div className="flex space-x-2">
             <input
@@ -130,10 +132,10 @@ const SecondOrderButterWorth = () => {
               onChange={(e) => setWooferUnit(e.target.value as Unit)}
               className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value="milli">milliOhm</option>
-              <option value="base">Ohm</option>
-              <option value="kilo">kOhm</option>
-              <option value="mega">MOhm</option>
+              <option value="milli">{t("milliOhm")}</option>
+              <option value="base">{t("Ohm")}</option>
+              <option value="kilo">{t("kOhm")}</option>
+              <option value="mega">{t("MOhm")}</option>
             </select>
           </div>
         </div>
@@ -143,7 +145,7 @@ const SecondOrderButterWorth = () => {
             htmlFor="tweeterImpedance"
             className="block text-gray-700 font-semibold mb-2"
           >
-            Impédance du Tweeter (Z_t)
+            {t("Tweeter Impedance (Z_t)")}
           </label>
           <div className="flex space-x-2">
             <input
@@ -158,10 +160,10 @@ const SecondOrderButterWorth = () => {
               onChange={(e) => setTweeterUnit(e.target.value as Unit)}
               className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value="milli">milliOhm</option>
-              <option value="base">Ohm</option>
-              <option value="kilo">kOhm</option>
-              <option value="mega">MOhm</option>
+              <option value="milli">{t("milliOhm")}</option>
+              <option value="base">{t("Ohm")}</option>
+              <option value="kilo">{t("kOhm")}</option>
+              <option value="mega">{t("MOhm")}</option>
             </select>
           </div>
         </div>
@@ -171,7 +173,7 @@ const SecondOrderButterWorth = () => {
             htmlFor="crossoverFrequency"
             className="block text-gray-700 font-semibold mb-2"
           >
-            Fréquence de Coupure (f_c)
+            {t("Crossover Frequency (f_c)")}
           </label>
           <div className="flex space-x-2">
             <input
@@ -186,7 +188,7 @@ const SecondOrderButterWorth = () => {
               onChange={(e) => setFrequencyUnit(e.target.value as Unit)}
               className="p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
-              <option value="milli">milliHz</option>
+              <option value="milli">{t("milliHz")}</option>
               <option value="base">Hz</option>
               <option value="kilo">kHz</option>
               <option value="mega">MHz</option>
@@ -207,42 +209,42 @@ const SecondOrderButterWorth = () => {
           onClick={calculate}
           className="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition duration-300 mb-6"
         >
-          Calculer
+          {t("Compute")}
         </button>
 
         {C1 !== null && L1 !== null && C2 !== null && L2 !== null && (
           <div className="bg-gray-50 p-6 rounded-lg border border-gray-200">
             <h2 className="text-xl font-bold text-gray-800 mb-4">
-              Résultats (2nd ordre Butterworth)
+              {t("Results (2nd order Butterworth)")}
             </h2>
             <div className="space-y-3">
               <p className="text-lg text-gray-700">
                 <span className="font-semibold text-blue-600">
-                  C1 (Tweeter):
+                  {t("C1 (Tweeter):")}
                 </span>{" "}
                 <span className="font-bold">{formatResult(C1, "F")}</span>
               </p>
               <p className="text-lg text-gray-700">
                 <span className="font-semibold text-blue-600">
-                  L1 (Tweeter):
+                  {t("L1 (Tweeter):")}
                 </span>{" "}
                 <span className="font-bold">{formatResult(L1, "H")}</span>
               </p>
               <p className="text-lg text-gray-700">
                 <span className="font-semibold text-blue-600">
-                  C2 (Woofer):
+                  {t("C2 (Woofer):")}
                 </span>{" "}
                 <span className="font-bold">{formatResult(C2, "F")}</span>
               </p>
               <p className="text-lg text-gray-700">
                 <span className="font-semibold text-blue-600">
-                  L2 (Woofer):
+                  {t("L2 (Woofer):")}
                 </span>{" "}
                 <span className="font-bold">{formatResult(L2, "H")}</span>
               </p>
             </div>
             <p className="text-sm text-gray-500 mt-4 italic">
-              Note : Les valeurs sont arrondies pour une meilleure lisibilité.
+              {t("Note: Values are rounded for better readability.")}
             </p>
           </div>
         )}

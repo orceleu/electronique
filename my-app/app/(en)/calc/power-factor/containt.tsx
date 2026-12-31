@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -16,6 +18,7 @@ import {
 import Image from "next/image";
 import acPowertriangle from "@/public/formulaScreen/Power_Triangle_01.png";
 export default function PowerFactorCalculator() {
+  const { t } = useI18n();
   const [P, setP] = useState("");
   const [Q, setQ] = useState("");
   const [S, setS] = useState("");
@@ -84,103 +87,125 @@ export default function PowerFactorCalculator() {
   return (
     <div className={grid_container}>
       <div className={text_container}>
-        <h1 className={h_1}>Power Factor Calculator</h1>
+        <h1 className={h_1}>{t("Power Factor Calculator")}</h1>
 
         <p className={paragraph}>
-          Use our <strong>Power Factor Calculator</strong> to quickly determine
-          all key AC power parameters, including
-          <strong> true power (P)</strong>, <strong>reactive power (Q)</strong>,
-          <strong> apparent power (S)</strong>,{" "}
-          <strong>power factor (PF)</strong>, and
-          <strong>phase angle (φ)</strong>. Enter any three known values and the
-          tool will instantly compute the missing ones using the fundamental AC
-          power equations:
-          <strong> S² = P² + Q²</strong>, <strong>PF = P / S</strong>, and{" "}
-          <strong>PF = cos φ</strong>. This calculator is ideal for{" "}
-          <strong>electrical engineering</strong>,
-          <strong>industrial power systems</strong>,{" "}
-          <strong>motor loads</strong>,<strong>transformers</strong>, and{" "}
-          <strong>energy efficiency optimization</strong>.
+          {rich(
+            t(
+              "Use our <0>Power Factor Calculator</0> to quickly determine all key AC power parameters, including <1>true power (P)</1>, <2>reactive power (Q)</2>, <3>apparent power (S)</3>, <4>power factor (PF)</4>, and <5>phase angle (φ)</5>. Enter any three known values and the tool will instantly compute the missing ones using the fundamental AC power equations: <6>S² = P² + Q²</6>, <7>PF = P / S</7>, and <8>PF = cos φ</8>. This calculator is ideal for <9>electrical engineering</9>, <10>industrial power systems</10>, <11>motor loads</11>, <12>transformers</12>, and <13>energy efficiency optimization</13>.",
+            ),
+            [
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+            ],
+          )}
         </p>
 
-        <h2 className={h_2}>What Is Power Factor?</h2>
+        <h2 className={h_2}>{t("What Is Power Factor?")}</h2>
         <p className={paragraph_bar}>
-          <strong>Power factor</strong> is a key measure of how efficiently
-          electrical power is converted into useful work. It represents the
-          ratio between <strong>true power (P)</strong> and{" "}
-          <strong>apparent power (S)</strong>:
-          <br />
-          <br />
-          <strong>PF = P / S</strong>
-          <br />
-          <br />A power factor of <strong>1</strong> means all supplied power is
-          used effectively, while a<strong>low power factor</strong> indicates
-          wasted energy due to reactive loads such as motors, inductors, or
-          transformers. Improving power factor reduces
-          <strong>system losses</strong>, <strong>electricity bills</strong>,
-          and boosts
-          <strong>overall system efficiency</strong>.
+          {rich(
+            t(
+              "<0>Power factor</0> is a key measure of how efficiently electrical power is converted into useful work. It represents the ratio between <1>true power (P)</1> and <2>apparent power (S)</2>:<3/><4/><5>PF = P / S</5><6/><7/>A power factor of <8>1</8> means all supplied power is used effectively, while a <9>low power factor</9> indicates wasted energy due to reactive loads such as motors, inductors, or transformers. Improving power factor reduces <10>system losses</10>, <11>electricity bills</11>, and boosts <12>overall system efficiency</12>.",
+            ),
+            [
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              () => <br />,
+              () => <br />,
+              (c) => <strong>{c}</strong>,
+              () => <br />,
+              () => <br />,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+            ],
+          )}
         </p>
 
-        <h2 className={h_2}>True Power, Reactive Power, and Apparent Power</h2>
+        <h2 className={h_2}>
+          {t("True Power, Reactive Power, and Apparent Power")}
+        </h2>
         <p className={paragraph_bar}>
-          In AC circuits, electrical power is divided into three components:
-          <br />
-          <br />• <strong>True Power (P)</strong> — measured in watts (W), it
-          represents the real work performed. •{" "}
-          <strong>Reactive Power (Q)</strong> — measured in VAR, it represents
-          energy exchanged between source and reactive components. •{" "}
-          <strong>Apparent Power (S)</strong> — measured in VA, it is the vector
-          sum of P and Q.
-          <br />
-          <br />
-          Their relationship forms the well-known{" "}
-          <strong>power triangle</strong>:
-          <br />
-          <br />
-          <strong>S² = P² + Q²</strong>
-          <br />
-          <br />
-          This equation allows the calculator to compute any unknown value
-          automatically. Understanding these quantities is essential for{" "}
-          <strong>AC design</strong>,<strong>motor control</strong>,{" "}
-          <strong>UPS systems</strong>,<strong>grid installations</strong>, and{" "}
-          <strong>power-quality diagnostics</strong>.
+          {rich(
+            t(
+              "In AC circuits, electrical power is divided into three components:<0/><1/>• <2>True Power (P)</2> — measured in watts (W), it represents the real work performed. • <3>Reactive Power (Q)</3> — measured in VAR, it represents energy exchanged between source and reactive components. • <4>Apparent Power (S)</4> — measured in VA, it is the vector sum of P and Q.<5/><6/>Their relationship forms the well-known <7>power triangle</7>:<8/><9/><10>S² = P² + Q²</10><11/><12/>This equation allows the calculator to compute any unknown value automatically. Understanding these quantities is essential for <13>AC design</13>, <14>motor control</14>, <15>UPS systems</15>, <16>grid installations</16>, and <17>power-quality diagnostics</17>.",
+            ),
+            [
+              () => <br />,
+              () => <br />,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              () => <br />,
+              () => <br />,
+              (c) => <strong>{c}</strong>,
+              () => <br />,
+              () => <br />,
+              (c) => <strong>{c}</strong>,
+              () => <br />,
+              () => <br />,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+            ],
+          )}
         </p>
 
-        <Image src={acPowertriangle} alt="AC power triangle" />
+        <Image src={acPowertriangle} alt={t("AC power triangle")} />
 
-        <h2 className={h_2}>Power Factor and Phase Angle</h2>
+        <h2 className={h_2}>{t("Power Factor and Phase Angle")}</h2>
         <p className={paragraph_bar}>
-          The phase angle <strong>φ</strong> between voltage and current
-          determines how much power is actually used. It is directly linked to
-          the <strong>power factor</strong> through the cosine function:
-          <br />
-          <br />
-          <strong>PF = cos φ</strong>
-          <br />
-          <br />A larger angle means more reactive behavior, reducing power
-          factor. By computing φ, P, Q, S, and PF, this calculator gives you
-          full insight into your AC system’s performance. It is ideal for{" "}
-          <strong>industrial audits</strong>, <strong>energy saving</strong>,
-          <strong>motor sizing</strong>, <strong>transformer loading</strong>,
-          and
-          <strong>electrical safety analysis</strong>.
+          {rich(
+            t(
+              "The phase angle <0>φ</0> between voltage and current determines how much power is actually used. It is directly linked to the <1>power factor</1> through the cosine function:<2/><3/><4>PF = cos φ</4><5/><6/>A larger angle means more reactive behavior, reducing power factor. By computing φ, P, Q, S, and PF, this calculator gives you full insight into your AC system’s performance. It is ideal for <7>industrial audits</7>, <8>energy saving</8>, <9>motor sizing</9>, <10>transformer loading</10>, and <11>electrical safety analysis</11>.",
+            ),
+            [
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              () => <br />,
+              () => <br />,
+              (c) => <strong>{c}</strong>,
+              () => <br />,
+              () => <br />,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+              (c) => <strong>{c}</strong>,
+            ],
+          )}
         </p>
       </div>
 
       <div>
         <div className={calc_wrapper}>
-          <h3 className={calc_h_3_title}>Power Factor Calculator</h3>
+          <h3 className={calc_h_3_title}>{t("Power Factor Calculator")}</h3>
 
           <p className="my-3 text-center text-gray-600">
-            (Leave two fields empty to compute them)
+            {t("(Leave two fields empty to compute them)")}
           </p>
 
           <div className="flex items-center gap-2">
             <Input
               type="number"
-              placeholder="True Power P (W)"
+              placeholder={t("True Power P (W)")}
               value={P}
               onChange={(e) => setP(e.target.value)}
               className="w-full p-2 border mb-2"
@@ -191,29 +216,29 @@ export default function PowerFactorCalculator() {
           <div className="flex items-center gap-2">
             <Input
               type="number"
-              placeholder="Reactive Power Q (VAR)"
+              placeholder={t("Reactive Power Q (VAR)")}
               value={Q}
               onChange={(e) => setQ(e.target.value)}
               className="w-full p-2 border mb-2"
             />
-            <p>Q (VAR)</p>
+            <p>{t("Q (VAR)")}</p>
           </div>
 
           <div className="flex items-center gap-2">
             <Input
               type="number"
-              placeholder="Apparent Power S (VA)"
+              placeholder={t("Apparent Power S (VA)")}
               value={S}
               onChange={(e) => setS(e.target.value)}
               className="w-full p-2 border mb-2"
             />
-            <p>S (VA)</p>
+            <p>{t("S (VA)")}</p>
           </div>
 
           <div className="flex items-center gap-2">
             <Input
               type="number"
-              placeholder="Phase Angle φ (deg)"
+              placeholder={t("Phase Angle φ (deg)")}
               value={phi}
               onChange={(e) => setPhi(e.target.value)}
               className="w-full p-2 border mb-2"
@@ -224,26 +249,26 @@ export default function PowerFactorCalculator() {
           <div className="flex items-center gap-2">
             <Input
               type="number"
-              placeholder="Power Factor"
+              placeholder={t("Power Factor")}
               value={pf}
               onChange={(e) => setPf(e.target.value)}
               className="w-full p-2 border mb-2"
             />
-            <p>PF</p>
+            <p>{t("PF")}</p>
           </div>
 
           <Button
             className="w-full bg-gray-600 text-white px-4 py-2"
             onClick={computeValues}
           >
-            compute
+            {t("Compute")}
           </Button>
 
           <Button
             onClick={clearFields}
             className="w-full mt-4 px-4 py-2 bg-red-500 text-white"
           >
-            reset
+            {t("Reset")}
           </Button>
         </div>
       </div>

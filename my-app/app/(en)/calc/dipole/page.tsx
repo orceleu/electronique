@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { textUpgradeSimple } from "@/app/constKey/constKey";
@@ -20,6 +22,7 @@ const lengthUnitOptions = [
 ];
 
 const DipoleCalculator = () => {
+  const { t } = useI18n();
   const [frequency, setFrequency] = useState<string>("");
   const [wavelength, setWavelength] = useState<string>("");
   const [conductorDiameter, setConductorDiameter] = useState<string>("2");
@@ -136,14 +139,16 @@ const DipoleCalculator = () => {
       <br />
       <br />
       <div className="p-4 bg-gray-100 rounded-lg shadow-md max-w-md mx-auto">
-        <h2 className="text-xl font-bold mb-4 text-center">
-          Dipole calculator
-        </h2>
+        <h1 className="text-xl font-bold mb-4 text-center">
+          {t("Dipole Calculator")}
+        </h1>
 
         <div className="space-y-4">
           {/* Fréquence */}
           <div>
-            <label className="block text-sm font-medium mb-1">Frequency</label>
+            <label className="block text-sm font-medium mb-1">
+              {t("Frequency")}
+            </label>
             <div className="flex">
               <Input
                 type="number"
@@ -152,7 +157,7 @@ const DipoleCalculator = () => {
                   setFrequency(e.target.value);
                   if (e.target.value) setWavelength("");
                 }}
-                placeholder="Leave blank to calculate"
+                placeholder={t("Leave blank to calculate")}
               />
               <select
                 value={frequencyUnit}
@@ -170,7 +175,9 @@ const DipoleCalculator = () => {
 
           {/* Longueur d'onde */}
           <div>
-            <label className="block text-sm font-medium mb-1">Wavelenght</label>
+            <label className="block text-sm font-medium mb-1">
+              {t("Wavelength")}
+            </label>
             <div className="flex">
               <Input
                 type="number"
@@ -179,7 +186,7 @@ const DipoleCalculator = () => {
                   setWavelength(e.target.value);
                   if (e.target.value) setFrequency("");
                 }}
-                placeholder="Leave blank to calculate"
+                placeholder={t("Leave blank to calculate")}
               />
               <select
                 value={lengthUnit}
@@ -204,13 +211,15 @@ const DipoleCalculator = () => {
                 onChange={(e) => setUseAdjustmentFactor(e.target.checked)}
                 className="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500"
               />
-              <span className="text-sm font-medium">Adjustment factor</span>
+              <span className="text-sm font-medium">
+                {t("Adjustment factor")}
+              </span>
             </label>
 
             {useAdjustmentFactor && (
               <div className="mt-2">
                 <label className="block text-sm font-medium mb-1">
-                  Dipole conductor diameter (mm)
+                  {t("Dipole conductor diameter (mm)")}
                 </label>
                 <Input
                   type="number"
@@ -220,8 +229,9 @@ const DipoleCalculator = () => {
                   min="0.1"
                 />
                 <p className="text-[9px]">
-                  The factor that depends on the wavelength and the diameter of
-                  the dipole
+                  {t(
+                    "The factor that depends on the wavelength and the diameter of the dipole",
+                  )}
                 </p>
               </div>
             )}
@@ -232,48 +242,63 @@ const DipoleCalculator = () => {
           <div className="mt-6 space-y-2">
             <div className="p-3 bg-gray-50 rounded-md">
               <p className="font-medium">
-                Wavelength
-                <span className="font-bold">
-                  {wavelength
-                    ? `${(
-                        parseFloat(wavelength) * getLengthMultiplier(lengthUnit)
-                      ).toFixed(6)} ${lengthUnit}`
-                    : "-"}
-                </span>
+                {rich(
+                  t("Wavelength <0>{lengthUnit}</0>", {
+                    lengthUnit: wavelength
+                      ? `${(
+                          parseFloat(wavelength) *
+                          getLengthMultiplier(lengthUnit)
+                        ).toFixed(6)} ${lengthUnit}`
+                      : "-",
+                  }),
+                  [(c) => <span className="font-bold">{c}</span>],
+                )}
               </p>
             </div>
             <div className="p-3 bg-gray-50 rounded-md">
               <p className="font-medium">
-                Frequency:{" "}
-                <span className="font-bold">
-                  {frequency ? `${frequency} ${frequencyUnit}` : "-"}
-                </span>
+                {rich(
+                  t("Frequency: <0>{frequencyUnit}</0>", {
+                    frequencyUnit: frequency
+                      ? `${frequency} ${frequencyUnit}`
+                      : "-",
+                  }),
+                  [(c) => <span className="font-bold">{c}</span>],
+                )}
               </p>
             </div>
             {useAdjustmentFactor && (
               <div className="p-3 bg-purple-50 rounded-md">
                 <p className="font-medium">
-                  Adjustment factor (K):{" "}
-                  <span className="font-bold">
-                    {adjustmentFactor.toFixed(6)}
-                  </span>
+                  {rich(
+                    t("Adjustment factor (K): <0>{6}</0>", {
+                      6: adjustmentFactor.toFixed(6),
+                    }),
+                    [(c) => <span className="font-bold">{c}</span>],
+                  )}
                 </p>
               </div>
             )}
             <div className="p-3 bg-blue-50 rounded-md">
               <p className="font-medium">
-                1/2 wavelength:{" "}
-                <span className="font-bold">
-                  {halfWaveLength} {lengthUnit}
-                </span>
+                {rich(
+                  t("1/2 wavelength: <0>{halfWaveLength} {lengthUnit}</0>", {
+                    halfWaveLength,
+                    lengthUnit,
+                  }),
+                  [(c) => <span className="font-bold">{c}</span>],
+                )}
               </p>
             </div>
             <div className="p-3 bg-blue-50 rounded-md">
               <p className="font-medium">
-                1/4 wavelength:{" "}
-                <span className="font-bold">
-                  {quarterWaveLength} {lengthUnit}
-                </span>
+                {rich(
+                  t("1/4 wavelength: <0>{quarterWaveLength} {lengthUnit}</0>", {
+                    quarterWaveLength,
+                    lengthUnit,
+                  }),
+                  [(c) => <span className="font-bold">{c}</span>],
+                )}
               </p>
             </div>
           </div>

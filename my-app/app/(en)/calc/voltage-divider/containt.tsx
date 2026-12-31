@@ -1,5 +1,7 @@
 "use client";
 
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -19,6 +21,7 @@ import {
   text_container,
 } from "@/app/constKey/constKey";
 export default function VoltageDivider() {
+  const { t } = useI18n();
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");
   const [vin, setVin] = useState("");
@@ -74,40 +77,49 @@ export default function VoltageDivider() {
     <>
       <div className={grid_container}>
         <div className={text_container}>
-          <h1 className={h_1}>Voltage Divider Calculator</h1>
+          <h1 className={h_1}>{t("Voltage Divider Calculator")}</h1>
           <p className={paragraph}>
-            Use our <strong>Voltage Divider Calculator</strong> to quickly
-            determine the output voltage of a divider network. Simply enter the
-            input voltage and resistor values, and the tool will{" "}
-            <strong>calculate the missing value</strong>, whether you need
-            <strong> Vout</strong>, <strong>Vin</strong>, <strong>R1</strong>,
-            or <strong>R2</strong>. Ideal for electronics design, sensor
-            interfacing, level shifting, and educational applications.
+            {rich(
+              t(
+                "Use our <0>Voltage Divider Calculator</0> to quickly determine the output voltage of a divider network. Simply enter the input voltage and resistor values, and the tool will <1>calculate the missing value</1>, whether you need <2>Vout</2>, <3>Vin</3>, <4>R1</4>, or <5>R2</5>. Ideal for electronics design, sensor interfacing, level shifting, and educational applications.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
 
-          <h2 className={h_2}>How a Voltage Divider Works</h2>
+          <h2 className={h_2}>{t("How a Voltage Divider Works")}</h2>
           <p className={paragraph_bar}>
-            A <strong>voltage divider</strong> uses two resistors in series to
-            produce a fraction of the input voltage. The output is taken across
-            the second resistor and follows the classic formula:
-            <strong>
-              {" "}
-              V<sub>out</sub> = Vin × (R2 / (R1 + R2))
-            </strong>{" "}
-            This configuration is widely used for{" "}
-            <strong>
-              signal conditioning, biasing circuits, and voltage scaling
-            </strong>
-            . Our calculator automatically computes the unknown variable so you
-            can design circuits faster and more accurately.
+            {" "}
+            {rich(
+              t(
+                "A <0>voltage divider</0> uses two resistors in series to produce a fraction of the input voltage. The output is taken across the second resistor and follows the classic formula:",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}{" "}
+            <strong>Vout = Vin × (R2 / (R1 + R2))</strong>.{" "}
+            {rich(
+              t(
+                "This configuration is widely used for <0>signal conditioning, biasing circuits and voltage scaling</0>. The calculator computes the unknown value automatically, so you can design circuits faster and more accurately.",
+              ),
+              [(c) => <strong>{c}</strong>],
+            )}
           </p>
         </div>
         <div>
           <div className={calc_wrapper}>
-            <h3 className={calc_h_3_title}>Voltage divider calculator</h3>
+            <h3 className={calc_h_3_title}>
+              {t("Voltage Divider Calculator")}
+            </h3>
 
             <p className="my-3 text-center text-gray-600">
-              (Leave one field empty to compute it&apos;s value)
+              {t("(Leave one field empty to compute its value)")}
             </p>
             <div className="flex items-center gap-2">
               <Input
@@ -136,7 +148,7 @@ export default function VoltageDivider() {
             <div className="flex items-center gap-2">
               <Input
                 type="number"
-                placeholder="Vin (V)"
+                placeholder={t("Vin (V)")}
                 value={vin}
                 onChange={(e) => {
                   setVin(e.target.value);
@@ -149,7 +161,7 @@ export default function VoltageDivider() {
             <div className="flex items-center gap-2">
               <Input
                 type="number"
-                placeholder="Vout (V)"
+                placeholder={t("Vout (V)")}
                 value={vout}
                 onChange={(e) => {
                   setVout(e.target.value);
@@ -164,13 +176,13 @@ export default function VoltageDivider() {
                 computeValues();
               }}
             >
-              compute
+              {t("Compute")}
             </Button>
             <Button
               onClick={clearFields}
               className="w-full mt-4 px-4 py-2 bg-red-500 text-white rounded"
             >
-              reset
+              {t("Reset")}
             </Button>
             <div className="flex justify-center my-5">
               <Image src={voltageDivider} alt="" className="rounded-md" />

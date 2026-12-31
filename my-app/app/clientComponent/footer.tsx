@@ -6,8 +6,7 @@ import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  LANGUAGES,
-  TRANSLATED_PATHS,
+  languagesOf,
   localizedPath,
   splitPath,
 } from "../i18n/languages";
@@ -124,10 +123,10 @@ const Footer: React.FC = () => {
           </div>
         </div>
 
-        {TRANSLATED_PATHS.includes(path) && (
+        {languagesOf(path).length > 0 && (
           <nav aria-label={t("Language")} className="mb-8">
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {LANGUAGES.map((l) => (
+              {languagesOf(path).map((l) => (
                 <li key={l.code}>
                   <a
                     href={localizedPath(path, l.code)}

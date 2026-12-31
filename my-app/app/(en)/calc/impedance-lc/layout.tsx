@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import CalcFrame from "@/app/views/CalcFrame";
+import { calcMetadata } from "@/app/lib/calc-pages";
 
-export const metadata: Metadata = {
-  title: "Inductor & Capacitor Impedance Calculator",
-  description:
-    "Calculate the impedance of an inductor or a capacitor at any frequency. Free online calculator.",
-  alternates: { canonical: "https://www.circuitskill.com/calc/impedance-lc" },
-};
+export const generateMetadata = () => calcMetadata("en", "impedance-lc");
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <CalcFrame lang="en" slug="impedance-lc">
+      {children}
+    </CalcFrame>
+  );
 }

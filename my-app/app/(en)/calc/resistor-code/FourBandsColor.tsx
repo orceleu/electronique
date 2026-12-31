@@ -1,9 +1,12 @@
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import React, { useEffect, useRef, useState } from "react";
 import { isResistanceValueValid } from "../resistance-to-color/CkeckResistor";
 import { AlertTriangleIcon, CheckCheck } from "lucide-react";
 
 const FourBandsColor: React.FC = () => {
+  const { t } = useI18n();
   const [band1, setBand1] = useState<string>("#4C1A0B");
   const [value1, setvalue1] = useState("1");
   const [band2, setBand2] = useState<string>("#0B0303");
@@ -28,7 +31,7 @@ const FourBandsColor: React.FC = () => {
         (setValueTolDetail.current * numbFromRes) / 100 + numbFromRes
       } Ω \ntol min: ${
         numbFromRes - (setValueTolDetail.current * numbFromRes) / 100
-      } Ω `
+      } Ω `,
     );
     setIsValid(isResistanceValueValid(numbFromRes, serie.current));
   }, [
@@ -43,14 +46,16 @@ const FourBandsColor: React.FC = () => {
   return (
     <div className="p-1 bg-gray-100 rounded-md">
       <h2 className="text-xl font-bold mb-4 text-center my-4">
-        Four Bands Resistor Calculator
+        {t("Four Bands Resistor Calculator")}
       </h2>
       <div className="flex justify-center">
         <div className="flex items-center gap-2">
           <p>
-            serie:<span className="font-semibold">{serie.current}</span>
+            {rich(t("Series: <0>{current}</0>", { current: serie.current }), [
+              (c) => <span className="font-semibold">{c}</span>,
+            ])}
           </p>
-          <p>isValid:</p>{" "}
+          <p>{t("Valid:")}</p>{" "}
           <p>
             {isvalid ? (
               <CheckCheck
@@ -106,7 +111,7 @@ const FourBandsColor: React.FC = () => {
 
       <div className="grid grid-cols-4 gap-2">
         <div>
-          <pre className="text-center my-2 font-bold">1st</pre>
+          <pre className="text-center my-2 font-bold">{t("1st")}</pre>
 
           <div className="grid gap-2 h-min">
             <Button
@@ -194,7 +199,7 @@ const FourBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold">2nd</pre>
+          <pre className="text-center my-2 font-bold">{t("2nd")}</pre>
 
           <div className="grid gap-2 h-min">
             <Button
@@ -291,7 +296,7 @@ const FourBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold  ">Multip</pre>
+          <pre className="text-center my-2 font-bold  ">{t("Multip")}</pre>
 
           <div className="grid gap-2 h-min">
             <Button
@@ -484,7 +489,7 @@ const FourBandsColor: React.FC = () => {
           </div>
         </div>
         <div>
-          <pre className="text-center my-2 font-bold ">Tol</pre>
+          <pre className="text-center my-2 font-bold ">{t("Tol")}</pre>
 
           <div className="grid gap-2 h-min">
             <Button

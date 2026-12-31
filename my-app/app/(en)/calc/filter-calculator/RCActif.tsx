@@ -1,3 +1,4 @@
+import { useI18n } from "@/app/i18n/client";
 import { useAuth } from "@/app/auth/context/AuthContext";
 import { textUpgradeSimple } from "@/app/constKey/constKey";
 import { Input } from "@/components/ui/input";
@@ -21,6 +22,7 @@ const frequencyUnitOptions = [
 ];
 
 const ActiveLowPassFilter = () => {
+  const { t } = useI18n();
   const [r1, setR1] = useState("");
   const [r2, setR2] = useState("");
   const [c, setC] = useState("");
@@ -125,7 +127,9 @@ const ActiveLowPassFilter = () => {
 
   return (
     <div>
-      <h2 className="text-lg font-semibold mb-4">Active Low-Pass Filter</h2>
+      <h2 className="text-lg font-semibold mb-4">
+        {t("Active Low-Pass Filter")}
+      </h2>
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
@@ -189,7 +193,7 @@ const ActiveLowPassFilter = () => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Gain</label>
+          <label className="block text-sm font-medium mb-1">{t("Gain")}</label>
           <Input
             type="number"
             value={gain}
@@ -199,7 +203,7 @@ const ActiveLowPassFilter = () => {
 
         <div>
           <label className="block text-sm font-medium mb-1">
-            Cutoff Frequency
+            {t("Cutoff Frequency")}
           </label>
           <div className="flex">
             <Input
@@ -227,19 +231,26 @@ const ActiveLowPassFilter = () => {
             <pre className="text-center  font-bold">
               {result && (
                 <div>
-                  {result.r1 && <p>Calculated R1: {result.r1}</p>}
-                  {result.r2 && <p>Calculated R2: {result.r2}</p>}
-                  {result.c && <p>Calculated C: {result.c}</p>}
-                  {result.gain && <p>Calculated Gain: {result.gain}</p>}
+                  {result.r1 && (
+                    <p>{t("Calculated R1: {r1}", { r1: result.r1 })}</p>
+                  )}
+                  {result.r2 && (
+                    <p>{t("Calculated R2: {r2}", { r2: result.r2 })}</p>
+                  )}
+                  {result.c && <p>{t("Calculated C: {c}", { c: result.c })}</p>}
+                  {result.gain && (
+                    <p>{t("Calculated Gain: {gain}", { gain: result.gain })}</p>
+                  )}
                 </div>
               )}
               {calculatedFc && (
                 <p>
-                  Cutoff Frequency:{" "}
-                  {(
-                    calculatedFc / getFrequencyMultiplier(frequencyUnit)
-                  ).toFixed(2)}{" "}
-                  {frequencyUnit}
+                  {t("Cutoff Frequency: {2} {frequencyUnit}", {
+                    2: (
+                      calculatedFc / getFrequencyMultiplier(frequencyUnit)
+                    ).toFixed(2),
+                    frequencyUnit,
+                  })}
                 </p>
               )}
             </pre>

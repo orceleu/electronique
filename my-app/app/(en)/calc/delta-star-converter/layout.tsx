@@ -1,14 +1,13 @@
-import type { Metadata } from "next";
+import CalcFrame from "@/app/views/CalcFrame";
+import { calcMetadata } from "@/app/lib/calc-pages";
 
-export const metadata: Metadata = {
-  title: "Delta to Star (Wye) Converter Calculator",
-  description:
-    "Convert a delta resistor network to its equivalent star (wye) network. Free online calculator.",
-  alternates: {
-    canonical: "https://www.circuitskill.com/calc/delta-star-converter",
-  },
-};
+export const generateMetadata = () =>
+  calcMetadata("en", "delta-star-converter");
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <CalcFrame lang="en" slug="delta-star-converter">
+      {children}
+    </CalcFrame>
+  );
 }

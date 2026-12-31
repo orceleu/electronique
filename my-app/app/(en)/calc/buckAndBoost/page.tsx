@@ -1,13 +1,15 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
 import { useState } from "react";
 import Buck from "./Buck";
 import Boost from "./Boost";
 
 const BuckBoostSelector = () => {
+  const { t } = useI18n();
   const [selectedFilter, setSelectedFilter] = useState<string>("Boost");
   const filters = [
-    { value: "Buck", label: " Buck converter" },
-    { value: "Boost", label: " Boost converter" },
+    { value: "Buck", label: t("Buck Converter Calculator") },
+    { value: "Boost", label: t("Boost Converter Calculator") },
   ];
 
   return (
@@ -17,14 +19,14 @@ const BuckBoostSelector = () => {
       <div className="p-2">
         <div className="border p-2 max-w-md mx-auto bg-white shadow-md rounded-sm mt-[100px]">
           <p className="text-center my-5 font-bold md:text-xl">
-            Please fill in all the fields.
+            {t("Please fill in all the fields.")}
           </p>
           <div className="mb-6">
             <label
               htmlFor="filter-select"
               className="block text-sm font-medium text-gray-700 mb-2"
             >
-              Select a filter type:
+              {t("Select a filter type:")}
             </label>
             <select
               id="filter-select"

@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import CalcFrame from "@/app/views/CalcFrame";
+import { calcMetadata } from "@/app/lib/calc-pages";
 
-export const metadata: Metadata = {
-  title: "Dipole Antenna Length Calculator",
-  description:
-    "Calculate the length of a dipole antenna from its frequency. Free online calculator.",
-  alternates: { canonical: "https://www.circuitskill.com/calc/dipole" },
-};
+export const generateMetadata = () => calcMetadata("en", "dipole");
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return children;
+  return (
+    <CalcFrame lang="en" slug="dipole">
+      {children}
+    </CalcFrame>
+  );
 }

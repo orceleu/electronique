@@ -1,4 +1,6 @@
 "use client";
+import { useI18n } from "@/app/i18n/client";
+import { rich } from "@/app/i18n/translate";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
@@ -29,6 +31,7 @@ const CAPACITOR_CONVERSIONS: any = {
 };
 
 export default function RcTimeConstantCalculator() {
+  const { t } = useI18n();
   const [resistance, setResistance] = useState("");
   const [capacitance, setCapacitance] = useState("");
   const [voltage, setVoltage] = useState("");
@@ -43,7 +46,7 @@ export default function RcTimeConstantCalculator() {
       const V = parseFloat(voltage);
 
       if (isNaN(R) || isNaN(C) || isNaN(V)) {
-        setResult("Entry invalid.");
+        setResult(t("Invalid input"));
         return;
       }
 
@@ -53,7 +56,7 @@ export default function RcTimeConstantCalculator() {
         `T: ${timeConstant.toFixed(6)} s\nEnergy: ${energy.toFixed(6)} Joules`,
       );
     } catch (error) {
-      setResult("Error.");
+      setResult(t("Error"));
     }
   };
 
@@ -61,45 +64,57 @@ export default function RcTimeConstantCalculator() {
     <>
       <div className={grid_container}>
         <div className={text_container}>
-          <h1 className={h_1}>RC Time Constant Calculator</h1>
+          <h1 className={h_1}>{t("RC Time Constant Calculator")}</h1>
           <p className={paragraph}>
-            Use our <strong>RC Time Constant Calculator</strong> to quickly
-            determine the time constant <strong>τ = R × C</strong> of any
-            resistor–capacitor circuit. Enter your resistance and capacitance
-            values, and the tool will instantly compute the{" "}
-            <strong>time constant</strong> as well as the{" "}
-            <strong>energy stored in the capacitor</strong> using the formula{" "}
-            <strong>J = ½ × C × V²</strong>. Perfect for timing circuits,
-            filters, charge/discharge analysis, and general electronics design.
+            {rich(
+              t(
+                "Use our <0>RC Time Constant Calculator</0> to quickly determine the time constant <1>τ = R × C</1> of any resistor–capacitor circuit. Enter your resistance and capacitance values, and the tool will instantly compute the <2>time constant</2> as well as the <3>energy stored in the capacitor</3> using the formula <4>J = ½ × C × V²</4>. Perfect for timing circuits, filters, charge/discharge analysis, and general electronics design.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
 
-          <h2 className={h_2}>RC Time Constant</h2>
+          <h2 className={h_2}>{t("RC Time Constant")}</h2>
           <p className={paragraph_bar}>
-            The <strong>RC time constant</strong> represents how long a
-            capacitor takes to charge or discharge to about 63% of its final
-            value. It is calculated as:
-            <strong> τ = R × C</strong>. A larger value means slower charge and
-            discharge behavior, making RC circuits essential in{" "}
-            <strong>filters, delays, and smoothing applications</strong>.
+            {rich(
+              t(
+                "The <0>RC time constant</0> represents how long a capacitor takes to charge to about 63% of its final value. It is calculated as: <1>τ = R × C</1>. A larger value means slower charge and discharge behavior, making RC circuits essential in <2>filters, delays, and smoothing applications</2>.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
 
-          <h2 className={h_2}>Energy Stored in a Capacitor</h2>
+          <h2 className={h_2}>{t("Energy Stored in a Capacitor")}</h2>
           <p className={paragraph_bar}>
-            The calculator also computes the <strong>stored energy</strong> in
-            joules. A capacitor holds electrical energy according to:
-            <strong> J = ½ × C × V²</strong>. This value is crucial for{" "}
-            <strong>
-              power electronics, timing systems, and safety analysis
-            </strong>
-            , helping you ensure proper component selection and circuit
-            performance.
+            {rich(
+              t(
+                "The calculator also computes the <0>stored energy</0> in joules. A capacitor holds electrical energy according to: <1>J = ½ × C × V²</1>. This value is crucial for <2>power electronics, timing systems, and safety analysis</2>, helping you ensure proper component selection and circuit performance.",
+              ),
+              [
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+                (c) => <strong>{c}</strong>,
+              ],
+            )}
           </p>
         </div>
         <div>
           <div className={calc_wrapper}>
-            <h3 className={calc_h_3_title}>RC time constant Calculator.</h3>
+            <h3 className={calc_h_3_title}>
+              {t("RC Time Constant Calculator")}
+            </h3>
             <div className="mb-2">
-              <label>Resistor:</label>
+              <label>{t("Resistor:")}</label>
               <div className="flex gap-2">
                 <Input
                   type="number"
@@ -122,7 +137,7 @@ export default function RcTimeConstantCalculator() {
               </div>
             </div>
             <div className="mb-2">
-              <label>Capacitor:</label>
+              <label>{t("Capacitor:")}</label>
               <div className="flex gap-2">
                 <Input
                   type="number"
@@ -145,7 +160,7 @@ export default function RcTimeConstantCalculator() {
               </div>
             </div>
             <div className="mb-2">
-              <label>Voltage (V):</label>
+              <label>{t("Voltage (V):")}</label>
               <Input
                 type="number"
                 value={voltage}
@@ -158,7 +173,7 @@ export default function RcTimeConstantCalculator() {
               onClick={calculateTimeConstant}
               className="bg-gray-600 text-white p-2 w-full rounded-md mt-2"
             >
-              Compute
+              {t("Compute")}
             </Button>
             {result && (
               <div className="mt-4 p-4 bg-white border rounded-md text-center">
@@ -169,7 +184,9 @@ export default function RcTimeConstantCalculator() {
             )}{" "}
             <Image
               src={tempRcimg}
-              alt="The RC time constant represents how long a capacitor takes to charge or discharge to about 63% of its final value."
+              alt={t(
+                "The RC time constant represents how long a capacitor takes to charge to about 63% of its final value, or to lose about 63% of its charge.",
+              )}
               className="my-3 rounded-md"
             />
           </div>

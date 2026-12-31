@@ -1,3 +1,4 @@
+import { useI18n } from "@/app/i18n/client";
 import React, { useEffect, useState } from "react";
 const SPEED_OF_LIGHT = 299_792_458; // m/s
 
@@ -21,6 +22,7 @@ const units = {
   ],
 };
 function WaveLengh() {
+  const { t } = useI18n();
   const [frequency, setFrequency] = useState<number | "">("");
   const [wavelength, setWavelength] = useState<number | "">("");
   const [freqUnit, setFreqUnit] = useState(units.frequency[0]);
@@ -30,7 +32,7 @@ function WaveLengh() {
   useEffect(() => {
     if (frequency !== "") {
       setResult(
-        SPEED_OF_LIGHT / (frequency * freqUnit.factor) / waveUnit.factor
+        SPEED_OF_LIGHT / (frequency * freqUnit.factor) / waveUnit.factor,
       );
     }
   }, [frequency, freqUnit, waveUnit]);
@@ -38,7 +40,7 @@ function WaveLengh() {
   useEffect(() => {
     if (wavelength !== "") {
       setResult(
-        SPEED_OF_LIGHT / (wavelength * waveUnit.factor) / freqUnit.factor
+        SPEED_OF_LIGHT / (wavelength * waveUnit.factor) / freqUnit.factor,
       );
     }
   }, [wavelength, freqUnit, waveUnit]);
@@ -55,23 +57,23 @@ function WaveLengh() {
 
   return (
     <div className="w-full mx-auto p-6 bg-gray-100  rounded-sm">
-      <h2 className="text-xl font-semibold mb-4">Frequency.</h2>
+      <h2 className="text-xl font-semibold mb-4">{t("Frequency")}</h2>
 
       <div className="mb-4">
-        <label className="block font-medium">WaveLengh.</label>
+        <label className="block font-medium">{t("Wavelength")}</label>
         <div className="flex items-center gap-2">
           <input
             type="number"
             value={wavelength}
             onChange={(e) => handleWavelengthChange(e.target.value)}
-            placeholder="Enter wavelengh"
+            placeholder={t("Enter wavelength")}
             className="border p-2 rounded w-full"
           />
           <select
             value={waveUnit.label}
             onChange={(e) =>
               setWaveUnit(
-                units.wavelength.find((u) => u.label === e.target.value)!
+                units.wavelength.find((u) => u.label === e.target.value)!,
               )
             }
             className="border p-2 rounded"
@@ -86,13 +88,16 @@ function WaveLengh() {
       </div>
       <div className="my-4 p-4 bg-white border rounded-md text-center">
         <pre className="whitespace-pre-wrap font-bold text-center">
-          Result: {result || "-"} {freqUnit.label}
+          {t("Result: {result} {label}", {
+            result: result || "-",
+            label: freqUnit.label,
+          })}
         </pre>{" "}
         <select
           value={freqUnit.label}
           onChange={(e) =>
             setFreqUnit(
-              units.frequency.find((u) => u.label === e.target.value)!
+              units.frequency.find((u) => u.label === e.target.value)!,
             )
           }
           className="border p-2 rounded"

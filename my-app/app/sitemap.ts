@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { alternates } from "./i18n/server";
-import { LANGUAGES, TRANSLATED_PATHS, localizedPath } from "./i18n/languages";
+import { languagesOf, localizedPath } from "./i18n/languages";
 import { CALCULATOR_ROUTES, COMPONENT_ROUTES } from "./lib/item-routes";
 import { createSlug, getAllSchematics } from "./lib/schematics";
 
@@ -32,8 +32,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // naming all the others. No date: Google ignores dates that are not true.
   const staticUrls: MetadataRoute.Sitemap = staticRoutes.flatMap((route) => {
     const path = route || "/";
-    if (!TRANSLATED_PATHS.includes(path)) return [{ url: BASE_URL + path }];
-    return LANGUAGES.map((l) => ({
+    const languages = languagesOf(path);
+    if (!languages.length) return [{ url: BASE_URL + path }];
+    return languages.map((l) => ({
       url: BASE_URL + localizedPath(path, l.code),
       alternates: { languages: alternates(path, l.code)?.languages },
     }));
